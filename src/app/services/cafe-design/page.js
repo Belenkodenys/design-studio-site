@@ -58,7 +58,7 @@ export default function CafeDesignPage() {
       stats={[
         { number: '50+', label: 'Cafes Designed' },
         { number: '27', label: 'Years Experience' },
-        { number: '10+', label: 'Countries' }
+        { number: '11', label: 'Countries' }
       ]}
       introTitle="We design cafes that build community"
       introText={[

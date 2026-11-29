@@ -86,7 +86,7 @@ const faqs = [
   },
   {
     question: 'Do you design restaurants outside Barcelona?',
-    answer: 'Yes, while based in Barcelona, we work with clients throughout Spain, Europe, and worldwide. We have completed projects across 15+ countries including Spain, Turkey, Ukraine, Azerbaijan, and more. Remote collaboration tools allow us to deliver excellent results regardless of location.'
+    answer: 'Yes, while based in Barcelona, we work with clients throughout Spain, Europe, and worldwide. We have completed projects across 11 countries including Spain, Turkey, Ukraine, Azerbaijan, and more. Remote collaboration tools allow us to deliver excellent results regardless of location.'
   },
   {
     question: 'What services are included in restaurant interior design?',
@@ -177,7 +177,7 @@ export default function RestaurantDesignPage() {
         stats={[
           { number: '250', label: 'Restaurants Designed' },
           { number: '27', label: 'Years Experience' },
-          { number: '15+', label: 'Countries' }
+          { number: '11', label: 'Countries' }
         ]}
         introTitle="Barcelona's premier restaurant interior design studio"
         introText={[

@@ -21,7 +21,7 @@ export default function InteriorDesignPage() {
       stats={[
         { number: '250', labelKey: 'interiorsDesigned' },
         { number: '27', labelKey: 'yearsExperience' },
-        { number: '15+', labelKey: 'countriesWorked' }
+        { number: '11', labelKey: 'countriesWorked' }
       ]}
       projects={projects.slice(0, 6)}
     />

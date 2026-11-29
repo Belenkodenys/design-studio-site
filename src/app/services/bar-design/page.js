@@ -57,7 +57,7 @@ export default function BarDesignPage() {
       stats={[
         { number: '80+', label: 'Bars Designed' },
         { number: '27', label: 'Years Experience' },
-        { number: '12+', label: 'Countries' }
+        { number: '11', label: 'Countries' }
       ]}
       introTitle="We create bars that become destinations"
       introText={[

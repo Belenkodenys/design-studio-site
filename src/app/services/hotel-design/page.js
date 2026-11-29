@@ -58,7 +58,7 @@ export default function HotelDesignPage() {
       stats={[
         { number: '30+', label: 'Hotels Designed' },
         { number: '27', label: 'Years Experience' },
-        { number: '12+', label: 'Countries' }
+        { number: '11', label: 'Countries' }
       ]}
       introTitle="We design hotels that guests remember forever"
       introText={[
