@@ -110,6 +110,23 @@ button{font:inherit}
 #bkNl input::placeholder{color:#8E8E8A}#bkNl input[type=checkbox]:checked{background:#F1F0EC}#bkNl input[type=email]:-webkit-autofill{-webkit-text-fill-color:#F1F0EC;transition:background-color 9999s ease-out}</style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
 <script defer src="/_vercel/insights/script.js"></script>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+/* consent: nothing is sent to Meta until the visitor accepts cookies (same choice as on the main site) */
+var bkConsent=null;try{bkConsent=localStorage.getItem('cookieConsent')}catch(e){}
+fbq('consent', bkConsent==='accepted' ? 'grant' : 'revoke');
+fbq('init', '404907462596504');
+fbq('track', 'PageView');
+</script>
+<!-- End Meta Pixel Code -->
 </head>
 <body>
 <!-- Hidden working page: not linked from the site, not in the sitemap, noindex. -->
@@ -564,7 +581,7 @@ if(form){
       })
     }).then(function(r){ return r.json().catch(function(){ return {}; }).then(function(d){ return r.ok && d.success!==false; }); })
       .then(function(ok){
-        if(ok){ form.reset(); formNote.style.color='#F1F0EC'; formNote.textContent='Thank you. We will get back to you shortly.'; }
+        if(ok){ form.reset(); if(window.fbq) fbq('track', 'Lead'); formNote.style.color='#F1F0EC'; formNote.textContent='Thank you. We will get back to you shortly.'; }
         else { formNote.style.color='#F1F0EC'; formNote.textContent='Something went wrong. Please write to office@belenko.design.'; }
       })
       .catch(function(){ formNote.style.color='#F1F0EC'; formNote.textContent='Something went wrong. Please write to office@belenko.design.'; })
@@ -611,6 +628,29 @@ document.addEventListener('keydown',function(e){
   if(lb.hidden) return;
   if(e.key==='Escape') closeLb(); else if(e.key==='ArrowRight') go(idx+1); else if(e.key==='ArrowLeft') go(idx-1);
 });
+})();
+</script>
+
+<!-- COOKIE CONSENT (Meta Pixel) -->
+<div id="bkCookie" hidden role="dialog" aria-label="Cookies" style="position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 900; max-width: 720px; margin: 0 auto; background: #171719; color: #F1F0EC; border: 1px solid #55554F; padding: 18px 22px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; font-family: Oswald, sans-serif; font-weight: 300; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.5">
+<p style="margin: 0; flex: 1 1 300px">We use cookies and the Meta Pixel to measure visits and advertising. <a href="/residential/cookies" style="text-decoration: underline; text-underline-offset: 3px">Cookies</a></p>
+<div style="display: flex; gap: 10px">
+<button type="button" data-bk-cookie="declined" style="min-height: 40px; padding: 0 18px; border: 1px solid #55554F; background: transparent; color: #F1F0EC; cursor: pointer; font: inherit; letter-spacing: 0.1em; text-transform: uppercase">Decline</button>
+<button type="button" data-bk-cookie="accepted" style="min-height: 40px; padding: 0 18px; border: 1px solid #F1F0EC; background: #F1F0EC; color: #171719; cursor: pointer; font: inherit; letter-spacing: 0.1em; text-transform: uppercase">Accept</button>
+</div>
+</div>
+<script>
+(function(){
+  var box=document.getElementById('bkCookie'); if(!box) return;
+  var saved=null; try{ saved=localStorage.getItem('cookieConsent'); }catch(e){}
+  if(saved!=='accepted' && saved!=='declined'){ box.hidden=false; box.style.display='flex'; } else box.style.display='none';
+  box.addEventListener('click',function(e){
+    var b=e.target.closest('[data-bk-cookie]'); if(!b) return;
+    var v=b.getAttribute('data-bk-cookie');
+    try{ localStorage.setItem('cookieConsent',v); }catch(err){}
+    if(window.fbq) fbq('consent', v==='accepted' ? 'grant' : 'revoke');
+    box.hidden=true; box.style.display='none';
+  });
 })();
 </script>
 </body>
