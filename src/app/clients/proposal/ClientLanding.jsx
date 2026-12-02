@@ -1253,7 +1253,7 @@ function PixiVideo() {
 // Reusable click-to-play video module (cover + sound + return-to-cover, and a
 // rotated/upright full-screen overlay on phones). `landscape` rotates 90° for
 // landscape clips; portrait clips fill the phone screen as-is.
-function VideoModule({ src, poster, posterMobile, landscape = false, alt = 'Hospitality interior design film — Belenko Design Studio, Barcelona' }) {
+function VideoModule({ src, poster, posterMobile, logo, logoAlt = '', landscape = false, alt = 'Hospitality interior design film — Belenko Design Studio, Barcelona' }) {
   const videoRef = useRef(null)
   const frameRef = useRef(null)
   const startedRef = useRef(false)
@@ -1377,6 +1377,7 @@ function VideoModule({ src, poster, posterMobile, landscape = false, alt = 'Hosp
           <img src={poster} alt={alt} draggable={false} />
         </picture>
       )}
+      {!started && logo && <img className="vmod-logo" src={logo} alt={logoAlt} draggable={false} />}
       {!started && <PlayBadge />}
       {started && (
         <div className="vmod-controls">
@@ -1781,6 +1782,10 @@ export default function ClientLanding() {
       <section className="proposal-modules-row proposal-final-row" aria-label="Projects">
         <VideoModule src="/projects/final.mp4" alt="Cent Aura restaurant interior — film by Belenko Design Studio" poster="/projects/belenko-interior-design-cent-aura-poster-2x.webp" />
         <VideoModule src="/projects/nikos.mp4" alt="Nikos restaurant interior — film by Belenko Design Studio" poster="/projects/belenko-interior-design-nikos-poster2-2x.webp" />
+      </section>
+
+      <section className="proposal-modules-row proposal-monkeys-row proposal-monica-row" aria-label="Monica pinza pasta bar">
+        <VideoModule src="/projects/monica-pinza-pasta-bar.mp4" alt="Monica pinza pasta bar interior — film by Belenko Design Studio" poster="/projects/belenko-interior-design-monica-poster-2x.webp" logo="/projects/monica-logo-white.png" logoAlt="Monica — pinza pasta bar" />
       </section>
 
       <Sections servicesOpen={servicesOpen} setServicesOpen={setServicesOpen} />

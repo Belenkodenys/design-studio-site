@@ -1092,6 +1092,27 @@ html.is-glitching .proposal-glitch-btn {
   z-index: 12;
 }
 
+/* Monica (portrait film, last video before the Services texts). */
+.proposal-monica-row {
+  z-index: 13;
+}
+@media (max-width: 720px) {
+  .proposal-monica-row .vmod-frame:nth-of-type(1) { z-index: 13; }
+}
+
+/* Brand logo laid over an idle cover (transparent PNG, centred). */
+.vmod-logo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: clamp(200px, 52%, 420px);
+  height: auto;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 4px 18px rgba(0, 0, 0, 0.45));
+  pointer-events: none;
+  z-index: 2;
+}
+
 /* Mobile separators + Saint Bar cover fit. Cards play inline with native
    controls (pause / play / fullscreen — fullscreen rotates landscape clips
    on iOS); no custom overlay. */
