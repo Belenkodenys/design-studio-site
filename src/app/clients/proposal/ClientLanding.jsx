@@ -1377,7 +1377,11 @@ function VideoModule({ src, poster, posterMobile, logo, logoAlt = '', landscape 
           <img src={poster} alt={alt} draggable={false} />
         </picture>
       )}
-      {!started && logo && <img className="vmod-logo" src={logo} alt={logoAlt} draggable={false} />}
+      {!started && logo && (
+        <div className="vmod-logo-wrap" aria-hidden={logoAlt ? undefined : true}>
+          <img className="vmod-logo" src={logo} alt={logoAlt} draggable={false} />
+        </div>
+      )}
       {!started && <PlayBadge />}
       {started && (
         <div className="vmod-controls">
