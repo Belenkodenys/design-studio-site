@@ -1102,25 +1102,6 @@ html.is-glitching .proposal-glitch-btn {
   height: 100svh;
 }
 
-/* Burlesque film — first full-screen video right after the hero; 16:9 clip,
-   same sticky panel as the intro film below it (which slides over it). */
-.proposal-stack > .proposal-burlesque-stage { z-index: 2; }
-@media (max-width: 720px) {
-  /* Phone: a full-width 16:9 strip rather than a full-height panel — the
-     clip fills the screen width, cover and playback alike. */
-  .proposal-stack > .proposal-burlesque-stage {
-    min-height: 0;
-    height: auto;
-    align-items: flex-start;
-  }
-  .proposal-burlesque-stage .vmod-frame {
-    width: 100vw;
-    height: auto;
-    aspect-ratio: 16 / 9;
-  }
-  .proposal-burlesque-stage .vmod-video { object-fit: cover; }
-}
-
 /* Intro film — full-screen sticky video block right after the hero (before the
    studio galleries). 4:3 clip shown whole (contain); tap to play with sound. */
 .proposal-stack > .proposal-intro-video-stage {
@@ -1141,6 +1122,26 @@ html.is-glitching .proposal-glitch-btn {
   height: 100vh;
   height: 100svh;
 }
+
+/* Burlesque film — first full-screen video right after the hero; 16:9 clip,
+   same sticky panel as the intro film below it (which slides over it). */
+.proposal-stack > .proposal-burlesque-stage { z-index: 2; }
+@media (max-width: 720px) {
+  /* Phone: a full-width 16:9 strip rather than a full-height panel — the
+     clip fills the screen width, cover and playback alike. */
+  .proposal-stack > .proposal-burlesque-stage {
+    min-height: 0;
+    height: auto;
+    align-items: flex-start;
+  }
+  .proposal-stack > .proposal-burlesque-stage .vmod-frame {
+    width: 100vw;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+  .proposal-burlesque-stage .vmod-video { object-fit: cover; }
+}
+
 
 /* Outro (Fun button + footer) sits inside the pinned stack, above the Pixi
    pin, so the video sticks to the top of the screen and this panel slides up
