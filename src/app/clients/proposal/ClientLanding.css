@@ -1106,8 +1106,19 @@ html.is-glitching .proposal-glitch-btn {
    same sticky panel as the intro film below it (which slides over it). */
 .proposal-stack > .proposal-burlesque-stage { z-index: 2; }
 @media (max-width: 720px) {
-  /* Landscape clip on a phone: show the whole frame when playing. */
-  .proposal-burlesque-stage .vmod-video { object-fit: contain; }
+  /* Phone: a full-width 16:9 strip rather than a full-height panel — the
+     clip fills the screen width, cover and playback alike. */
+  .proposal-stack > .proposal-burlesque-stage {
+    min-height: 0;
+    height: auto;
+    align-items: flex-start;
+  }
+  .proposal-burlesque-stage .vmod-frame {
+    width: 100vw;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+  .proposal-burlesque-stage .vmod-video { object-fit: cover; }
 }
 
 /* Intro film — full-screen sticky video block right after the hero (before the
