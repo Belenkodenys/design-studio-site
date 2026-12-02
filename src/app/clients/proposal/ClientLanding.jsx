@@ -1789,7 +1789,7 @@ export default function ClientLanding() {
       </section>
 
       <section className="proposal-modules-row proposal-monkeys-row proposal-monica-row" aria-label="Monica pinza pasta bar">
-        <VideoModule src="/projects/monica-pinza-pasta-bar.mp4" alt="Monica pinza pasta bar interior — film by Belenko Design Studio" poster="/projects/belenko-interior-design-monica-poster-2x.webp" logo="/projects/monica-logo-white.png" logoAlt="Monica — pinza pasta bar" />
+        <VideoModule src="/projects/monica-pinza-pasta-bar.mp4" alt="Monica pinza pasta bar interior — film by Belenko Design Studio" poster="/projects/belenko-interior-design-monica-poster-2x.webp" logo="/projects/belenko-interior-design-monica-logo-white.png" logoAlt="Monica — pinza pasta bar" />
       </section>
 
       <Sections servicesOpen={servicesOpen} setServicesOpen={setServicesOpen} />
