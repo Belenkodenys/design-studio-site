@@ -512,7 +512,7 @@ html.is-glitching .proposal-glitch-btn {
   letter-spacing: -0.01em;
   text-transform: uppercase;
   text-decoration: none;
-  border-bottom: 1px solid currentColor;
+  border-bottom: 0;
   padding-bottom: 4px;
 }
 
@@ -1121,6 +1121,14 @@ html.is-glitching .proposal-glitch-btn {
 }
 @media (max-width: 720px) {
   .proposal-ladies-row .vmod-frame:nth-of-type(1) { z-index: 15; }
+}
+
+/* "All ideas in one place" statement between Cent Aura and Nikos; the two
+   films now sit in their own rows (z 12 → statement 12 → Nikos 13). */
+.proposal-stack > .proposal-statement--ideas { z-index: 12; }
+.proposal-stack > .proposal-final-row--2 { z-index: 13; }
+@media (max-width: 720px) {
+  .proposal-final-row--2 .vmod-frame:nth-of-type(1) { z-index: 13; }
 }
 
 /* Monica (portrait film, last video before the Services texts). */

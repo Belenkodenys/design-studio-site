@@ -1230,6 +1230,11 @@ function PixiVideo() {
           <img src="/projects/belenko-interior-design-pixi-poster2-2x.webp" alt="Pixi Istanbul" draggable={false} />
         </picture>
       )}
+      {!started && (
+        <div className="vmod-logo-wrap">
+          <img className="vmod-logo" src="/projects/belenko-interior-design-pixi-logo-white.png" alt="Pixi Istanbul" draggable={false} />
+        </div>
+      )}
       {!started && <PlayBadge />}
       {started && (
         <div className="vmod-controls">
@@ -1770,28 +1775,35 @@ export default function ClientLanding() {
       </section>
 
       <section className="proposal-modules-row" aria-label="Projects">
-        <VideoModule src="/projects/agata.mp4" alt="Agatha restaurant interior — film by Belenko Design Studio" poster="/projects/belenko-interior-design-agata-poster2-2x.webp" />
-        <VideoModule src="/projects/video3.mp4" alt="Restaurant interior — film by Belenko Design Studio" poster="/projects/belenko-interior-design-video3-poster-2x.webp" />
+        <VideoModule src="/projects/agata.mp4" alt="Agatha restaurant interior — film by Belenko Design Studio" poster="/projects/belenko-interior-design-agata-poster2-2x.webp" logo="/projects/belenko-interior-design-agata-logo-white.png" logoAlt="Agatha" />
+        <VideoModule src="/projects/video3.mp4" alt="Restaurant interior — film by Belenko Design Studio" poster="/projects/belenko-interior-design-video3-poster-2x.webp" logo="/projects/belenko-interior-design-mimosa-logo-white.png" logoAlt="Mimosa Brooklyn Pizza" />
       </section>
 
 
       <section className="proposal-saint-stage" aria-label="Saint Bar">
-        <VideoModule src="/projects/saint.mp4" alt="Saint Bar interior — film by Belenko Design Studio" poster="/projects/belenko-interior-design-saint-poster2-2x.webp" posterMobile="/projects/belenko-interior-design-saint-poster-mobile-2x.webp" landscape />
+        <VideoModule src="/projects/saint.mp4" alt="Saint Bar interior — film by Belenko Design Studio" poster="/projects/belenko-interior-design-saint-poster2-2x.webp" posterMobile="/projects/belenko-interior-design-saint-poster-mobile-2x.webp" logo="/projects/belenko-interior-design-saint-logo-white.png" logoAlt="Saint Bar" landscape />
       </section>
 
       <section className="proposal-statement proposal-statement--branding" aria-label="Branding">
         <FlyInStatement lines={['Branding that', 'reinforces the concept']} />
-        <a href="/branding" className="proposal-statement-link">See our branding work →</a>
+        <a href="/branding" className="proposal-statement-link">Check it out →</a>
       </section>
 
 
       <section className="proposal-modules-row proposal-monkeys-row" aria-label="12 Monkeys">
-        <VideoModule src="/projects/monkeys2.mp4" alt="12 Monkeys bar interior, Odesa — film by Belenko Design Studio" poster="/projects/belenko-interior-design-monkeys2-poster3-2x.webp" />
+        <VideoModule src="/projects/monkeys2.mp4" alt="12 Monkeys bar interior, Odesa — film by Belenko Design Studio" poster="/projects/belenko-interior-design-monkeys2-poster3-2x.webp" logo="/projects/belenko-interior-design-12-monkeys-old-logo-white.png" logoAlt="12 Monkeys" />
       </section>
 
-      <section className="proposal-modules-row proposal-final-row" aria-label="Projects">
-        <VideoModule src="/projects/final.mp4" alt="Cent Aura restaurant interior — film by Belenko Design Studio" poster="/projects/belenko-interior-design-cent-aura-poster-2x.webp" />
-        <VideoModule src="/projects/nikos.mp4" alt="Nikos restaurant interior — film by Belenko Design Studio" poster="/projects/belenko-interior-design-nikos-poster2-2x.webp" />
+      <section className="proposal-modules-row proposal-monkeys-row proposal-final-row" aria-label="Cent Aura">
+        <VideoModule src="/projects/final.mp4" alt="Cent Aura restaurant interior — film by Belenko Design Studio" poster="/projects/belenko-interior-design-cent-aura-poster-2x.webp" logo="/projects/belenko-interior-design-cent-aura-logo-white.png" logoAlt="Cent Aura" />
+      </section>
+
+      <section className="proposal-statement proposal-statement--ideas" aria-label="All ideas in one place">
+        <FlyInStatement lines={['All ideas you need', 'in one place']} />
+      </section>
+
+      <section className="proposal-modules-row proposal-monkeys-row proposal-final-row proposal-final-row--2" aria-label="Nikos">
+        <VideoModule src="/projects/nikos.mp4" alt="Nikos restaurant interior — film by Belenko Design Studio" poster="/projects/belenko-interior-design-nikos-poster2-2x.webp" logo="/projects/belenko-interior-design-nikos-logo-white.png" logoAlt="Nikos" />
       </section>
 
       <section className="proposal-modules-row proposal-monkeys-row proposal-monica-row" aria-label="Monica pinza pasta bar">
