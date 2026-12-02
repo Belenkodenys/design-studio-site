@@ -1110,7 +1110,7 @@ html.is-glitching .proposal-glitch-btn {
   transform: translate(-50%, -50%);
   filter: drop-shadow(0 4px 18px rgba(0, 0, 0, 0.45));
   pointer-events: none;
-  z-index: 2;
+  z-index: 3;
 }
 
 /* Mobile separators + Saint Bar cover fit. Cards play inline with native
