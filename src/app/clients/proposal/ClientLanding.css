@@ -222,10 +222,14 @@ html.is-glitching .proposal-glitch-btn {
   cursor: pointer;
 }
 
-/* Shared zoom container — Ken Burns runs continuously on this wrapper so
-   leaving and entering slides are always at the same scale during a
-   crossfade. We use the standalone `scale` CSS property (independent of
-   `transform`) so it composes cleanly with the JS-driven parallax. */
+/* Backdrop = two layers so that each animation owns its own element:
+   - .proposal-hero-slides  → scroll parallax only (translate, scroll-driven /
+     JS fallback var)
+   - .proposal-hero-zoom    → continuous Ken Burns zoom (scale)
+   WebKit drops a layer back to the main thread when a time-based and a
+   scroll-driven animation touch the same transform on one element, which is
+   what made the first screen stutter on iPhone. Keeping them apart lets both
+   run on the compositor. */
 .proposal-hero-slides {
   position: absolute;
   inset: 0;
@@ -233,10 +237,18 @@ html.is-glitching .proposal-glitch-btn {
   pointer-events: none;
   overflow: hidden;
   background: #111;
+  transform: translate3d(0, var(--hero-bg-shift-y, 0px), 0);
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.proposal-hero-zoom {
+  position: absolute;
+  inset: 0;
   transform-origin: center center;
-  translate: 0 var(--hero-bg-shift-y, 0px);
   animation: hero-ken-burns 14s ease-in-out infinite alternate;
-  will-change: translate, scale;
+  will-change: transform;
+  backface-visibility: hidden;
 }
 
 .proposal-hero-slide {
@@ -254,49 +266,41 @@ html.is-glitching .proposal-glitch-btn {
 }
 
 @keyframes hero-ken-burns {
-  from { scale: 1; }
-  to   { scale: 1.1; }
+  from { transform: scale(1); }
+  to   { transform: scale(1.1); }
 }
 
 @keyframes hero-ken-burns-mobile {
-  from { scale: 1; }
-  to   { scale: 1.22; }
+  from { transform: scale(1); }
+  to   { transform: scale(1.22); }
 }
 
 @media (max-width: 720px) {
-  .proposal-hero-slides {
+  .proposal-hero-zoom {
     animation-name: hero-ken-burns-mobile;
     animation-duration: 10s;
   }
 }
 
-/* Scroll parallax on the compositor. Where scroll-driven animations are
-   supported the backdrop's vertical drift is bound to the page scroll
-   position itself (no scroll-event → rAF → style write round trip, which on
-   phones lags a frame or two behind the finger and reads as a stutter).
-   The JS fallback in ClientLanding.jsx is skipped in that case. */
+/* Scroll parallax bound to the page scroll position itself (no scroll event →
+   rAF → style write round trip). The JS fallback in ClientLanding.jsx is
+   skipped where this is supported. */
 @supports (animation-timeline: scroll()) {
   .proposal-hero-slides {
-    translate: none;
-    animation-name: hero-ken-burns, hero-parallax;
-    animation-duration: 14s, 1s;
-    animation-timing-function: ease-in-out, linear;
-    animation-iteration-count: infinite, 1;
-    animation-direction: alternate, normal;
-    animation-fill-mode: none, both;
-    animation-timeline: auto, scroll(root block);
-    animation-range: normal, 0px 100vh;
+    transform: none;
+    animation: hero-parallax 1s linear both;
+    animation-timeline: scroll(root block);
+    animation-range: 0px 100vh;
   }
   @media (max-width: 720px) {
     .proposal-hero-slides {
-      animation-name: hero-ken-burns-mobile, hero-parallax-mobile;
-      animation-duration: 10s, 1s;
+      animation-name: hero-parallax-mobile;
     }
   }
 }
 
-@keyframes hero-parallax        { from { translate: 0 0; } to { translate: 0 -40vh; } }
-@keyframes hero-parallax-mobile { from { translate: 0 0; } to { translate: 0 -80vh; } }
+@keyframes hero-parallax        { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, -40vh, 0); } }
+@keyframes hero-parallax-mobile { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, -80vh, 0); } }
 
 .proposal-hero-slide.is-current {
   opacity: 1;

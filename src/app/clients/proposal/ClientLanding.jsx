@@ -1635,6 +1635,7 @@ export default function ClientLanding() {
         onTouchEnd={handleTouchEnd}
       >
         <div className="proposal-hero-slides" aria-hidden="true">
+          <div className="proposal-hero-zoom">
           {heroSlides.map((src, i) => {
             const isCurrent = i === currentSlide
             const isLeaving = i === leavingSlide
@@ -1659,6 +1660,7 @@ export default function ClientLanding() {
               />
             )
           })}
+          </div>
         </div>
         <img
           className="proposal-hero-title"
