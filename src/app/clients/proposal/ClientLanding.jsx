@@ -1704,7 +1704,7 @@ export default function ClientLanding() {
       </header>
 
       <section className="proposal-intro-video-stage proposal-burlesque-stage" aria-label="Burlesque dance show">
-        <VideoModule src="/projects/burlesque-dance-show.mp4" alt="Burlesque dance show in a restaurant interior by Belenko Design Studio" poster="/projects/belenko-interior-design-burlesque-poster-2x.webp" posterMobile="/projects/belenko-interior-design-burlesque-poster-mobile-2x.webp" landscape />
+        <VideoModule src="/projects/burlesque-dance-show.mp4" alt="Burlesque dance show in a restaurant interior by Belenko Design Studio" poster="/projects/belenko-interior-design-burlesque-poster-2x.webp" posterMobile="/projects/belenko-interior-design-burlesque-poster-mobile-2x.webp" logo="/projects/belenko-interior-design-burlesque-logo-white.png" logoAlt="Burlesque" landscape />
       </section>
 
       <section className="proposal-modules-row proposal-monkeys-row proposal-fitz-row" aria-label="Fitz bar">
