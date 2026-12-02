@@ -1114,7 +1114,7 @@ html.is-glitching .proposal-glitch-btn {
 }
 .vmod-logo {
   display: block;
-  width: clamp(220px, 58%, 460px);
+  width: clamp(290px, 77%, 610px);
   height: auto;
 }
 
