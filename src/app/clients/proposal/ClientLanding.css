@@ -1102,6 +1102,14 @@ html.is-glitching .proposal-glitch-btn {
   height: 100svh;
 }
 
+/* Burlesque film — first full-screen video right after the hero; 16:9 clip,
+   same sticky panel as the intro film below it (which slides over it). */
+.proposal-stack > .proposal-burlesque-stage { z-index: 2; }
+@media (max-width: 720px) {
+  /* Landscape clip on a phone: show the whole frame when playing. */
+  .proposal-burlesque-stage .vmod-video { object-fit: contain; }
+}
+
 /* Intro film — full-screen sticky video block right after the hero (before the
    studio galleries). 4:3 clip shown whole (contain); tap to play with sound. */
 .proposal-stack > .proposal-intro-video-stage {
