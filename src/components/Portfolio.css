@@ -13,6 +13,7 @@
 
 .portfolio-card {
   display: block;
+  position: relative;
   text-decoration: none;
   background: #1a1a1a;
   border-radius: 12px;
@@ -34,7 +35,13 @@
 }
 
 .portfolio-card-info {
-  padding: 16px 20px;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 56px 20px 18px;
+  background: linear-gradient(to top, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.35) 55%, rgba(0,0,0,0) 100%);
+  pointer-events: none;
 }
 
 .portfolio-card-info h3 {
@@ -45,7 +52,7 @@
 }
 
 .portfolio-card-info span {
-  color: #888;
+  color: rgba(255,255,255,0.72);
   font-size: 13px;
   text-transform: uppercase;
   letter-spacing: 0.5px;
