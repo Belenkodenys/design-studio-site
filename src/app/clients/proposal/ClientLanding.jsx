@@ -1724,7 +1724,7 @@ export default function ClientLanding() {
         <FlyInStatement lines={['Creative Design Studio', 'for Hospitality Business']} />
       </section>
 
-      <div className="studio-gallery-pin proposal-galleries-row">
+      <div className="studio-gallery-pin proposal-galleries-row tl-stmt-1">
         <StudioGallery
           bare
           slides={[
@@ -1774,7 +1774,7 @@ export default function ClientLanding() {
         <FlyInStatement lines={['We create the concept:', 'from the first idea on a napkin', 'to the first guests']} />
       </section>
 
-      <section className="proposal-modules-row" aria-label="Projects">
+      <section className="proposal-modules-row tl-stmt-2" aria-label="Projects">
         <VideoModule src="/projects/agata.mp4" alt="Agatha restaurant interior — film by Belenko Design Studio" poster="/projects/belenko-interior-design-agata-poster2-2x.webp" logo="/projects/belenko-interior-design-agata-logo-white.png" logoAlt="Agatha" />
         <VideoModule src="/projects/video3.mp4" alt="Restaurant interior — film by Belenko Design Studio" poster="/projects/belenko-interior-design-video3-poster-2x.webp" logo="/projects/belenko-interior-design-mimosa-logo-white.png" logoAlt="Mimosa Brooklyn Pizza" />
       </section>
@@ -1790,7 +1790,7 @@ export default function ClientLanding() {
       </section>
 
 
-      <section className="proposal-modules-row proposal-monkeys-row" aria-label="12 Monkeys">
+      <section className="proposal-modules-row proposal-monkeys-row tl-stmt-3" aria-label="12 Monkeys">
         <VideoModule src="/projects/monkeys2.mp4" alt="12 Monkeys bar interior, Odesa — film by Belenko Design Studio" poster="/projects/belenko-interior-design-monkeys2-poster3-2x.webp" logo="/projects/belenko-interior-design-12-monkeys-old-logo-white.png" logoAlt="12 Monkeys" />
       </section>
 
@@ -1802,7 +1802,7 @@ export default function ClientLanding() {
         <FlyInStatement lines={['All ideas you need', 'in one place']} />
       </section>
 
-      <section className="proposal-modules-row proposal-monkeys-row proposal-final-row proposal-final-row--2" aria-label="Nikos">
+      <section className="proposal-modules-row proposal-monkeys-row proposal-final-row proposal-final-row--2 tl-stmt-4" aria-label="Nikos">
         <VideoModule src="/projects/nikos.mp4" alt="Nikos restaurant interior — film by Belenko Design Studio" poster="/projects/belenko-interior-design-nikos-poster2-2x.webp" logo="/projects/belenko-interior-design-nikos-logo-white.png" logoAlt="Nikos" />
       </section>
 

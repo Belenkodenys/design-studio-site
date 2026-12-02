@@ -2436,3 +2436,32 @@ html .proposal-statement-text--bold {
   }
   .proposal-flyin-word { margin-right: 0.22em; }
 }
+
+/* Statement panels drift upward while the next card slides over them, so the
+   type follows the pictures out instead of sitting still under the overlay.
+   Driven by the next card's entry into the viewport (view timeline, runs on
+   the compositor); browsers without scroll-driven animations keep the static
+   pinned text. */
+@supports (animation-timeline: view()) {
+  .proposal-stack { timeline-scope: --stmt-1, --stmt-2, --stmt-3, --stmt-4; }
+  .tl-stmt-1 { view-timeline: --stmt-1 block; }
+  .tl-stmt-2 > .vmod-frame:first-child { view-timeline: --stmt-2 block; }
+  .tl-stmt-3 > .vmod-frame:first-child { view-timeline: --stmt-3 block; }
+  .tl-stmt-4 > .vmod-frame:first-child { view-timeline: --stmt-4 block; }
+
+  .proposal-statement .proposal-statement-text--bold,
+  .proposal-statement .proposal-statement-link {
+    animation: stmt-drift linear both;
+    animation-range: entry 0% entry 100%;
+    will-change: transform;
+  }
+  .proposal-statement:not(.proposal-statement--concept):not(.proposal-statement--branding):not(.proposal-statement--ideas) .proposal-statement-text--bold { animation-timeline: --stmt-1; }
+  .proposal-statement--concept .proposal-statement-text--bold { animation-timeline: --stmt-2; }
+  .proposal-statement--branding .proposal-statement-text--bold,
+  .proposal-statement--branding .proposal-statement-link { animation-timeline: --stmt-3; }
+  .proposal-statement--ideas .proposal-statement-text--bold { animation-timeline: --stmt-4; }
+}
+@keyframes stmt-drift {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(0, -45vh, 0); }
+}
