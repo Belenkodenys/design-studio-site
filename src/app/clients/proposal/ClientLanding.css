@@ -1101,6 +1101,15 @@ html.is-glitching .proposal-glitch-btn {
   .proposal-fitz-row .vmod-frame:nth-of-type(1) { z-index: 2; }
 }
 
+/* Ladies Room (portrait film right after the Portfolio grid; the About panel
+   — z 16 — slides over it). */
+.proposal-stack > .proposal-ladies-row {
+  z-index: 15;
+}
+@media (max-width: 720px) {
+  .proposal-ladies-row .vmod-frame:nth-of-type(1) { z-index: 15; }
+}
+
 /* Monica (portrait film, last video before the Services texts). */
 .proposal-monica-row {
   z-index: 13;
