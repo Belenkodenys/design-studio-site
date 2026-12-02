@@ -1092,6 +1092,15 @@ html.is-glitching .proposal-glitch-btn {
   z-index: 12;
 }
 
+/* Fitz (portrait film, second video after the hero — between Burlesque and
+   the showreel, so it must sit at their z-level, not the modules' default). */
+.proposal-stack > .proposal-fitz-row {
+  z-index: 2;
+}
+@media (max-width: 720px) {
+  .proposal-fitz-row .vmod-frame:nth-of-type(1) { z-index: 2; }
+}
+
 /* Monica (portrait film, last video before the Services texts). */
 .proposal-monica-row {
   z-index: 13;

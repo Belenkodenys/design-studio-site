@@ -1707,6 +1707,10 @@ export default function ClientLanding() {
         <VideoModule src="/projects/burlesque-dance-show.mp4" alt="Burlesque dance show in a restaurant interior by Belenko Design Studio" poster="/projects/belenko-interior-design-burlesque-poster-2x.webp" posterMobile="/projects/belenko-interior-design-burlesque-poster-mobile-2x.webp" landscape />
       </section>
 
+      <section className="proposal-modules-row proposal-monkeys-row proposal-fitz-row" aria-label="Fitz bar">
+        <VideoModule src="/projects/fitz-bar.mp4" alt="Fitz bar interior — film by Belenko Design Studio" poster="/projects/belenko-interior-design-fitz-poster-2x.webp" />
+      </section>
+
       <section className="proposal-intro-video-stage" aria-label="Intro film">
         <VideoModule src="/projects/intro.mp4" alt="Belenko Design Studio showreel — restaurant, bar and hotel interiors" poster="/projects/belenko-interior-design-intro-poster-2x.webp" />
       </section>
