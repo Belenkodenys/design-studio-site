@@ -166,7 +166,7 @@ export default function AwardsPageClient() {
       </section>
 
       <section className="aw-cta">
-        <h2>Let&rsquo;s talk about<br />your project</h2>
+        <h2>Drop us a line</h2>
         <a href="/#contact" className="aw-cta-btn">Contact the studio</a>
       </section>
 

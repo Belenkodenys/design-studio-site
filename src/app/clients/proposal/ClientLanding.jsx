@@ -767,7 +767,7 @@ export function HomeContactForm() {
       </div>
       <div className="rcon-row">
         <div className="rcon-left">
-          <h2>Let&rsquo;s talk about<br />your project</h2>
+          <h2>Drop us a line</h2>
           <div className="rcon-info">
             <div className="rcon-meta">VAT B21779202 / © Belenko Design S.L. 2026<br />Sq. Lesseps, 6<br />08023, Barcelona, Catalonia, Spain</div>
             <a href="https://wa.me/34671825489" target="_blank" rel="noopener noreferrer" aria-label="Write to us on WhatsApp: +34 671 825 489" className="rcon-phone">
@@ -1801,7 +1801,7 @@ export default function ClientLanding() {
       <PortfolioSection open={portfolioOpen} setOpen={setPortfolioOpen} />
 
       <section className="proposal-modules-row proposal-monkeys-row proposal-ladies-row" aria-label="Ladies Room bar">
-        <VideoModule src="/projects/ladies-room-bar.mp4" alt="Ladies Room bar interior — film by Belenko Design Studio" poster="/projects/belenko-interior-design-ladies-room-poster-2x.webp" />
+        <VideoModule src="/projects/ladies-room-bar.mp4" alt="Ladies Room bar interior — film by Belenko Design Studio" poster="/projects/belenko-interior-design-ladies-room-poster-2x.webp" logo="/projects/belenko-interior-design-ladies-room-logo-white.png" logoAlt="Ladies Room" />
       </section>
 
       <section id="about" className="proposal-mission-stage">
