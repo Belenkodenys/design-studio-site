@@ -2385,3 +2385,15 @@ html .proposal-statement-text--bold {
 
 /* One-frame measurement mode used by the top menu: no sticky offsets */
 .proposal-stack.is-measuring > * { position: relative !important; top: auto !important; }
+
+/* Phones: the three typographic statements fill the screen width — one or
+   two words per line, edge to edge. */
+@media (max-width: 720px) {
+  .proposal-stack > .proposal-statement { padding-left: 16px; padding-right: 16px; }
+  html .proposal-statement-text--bold {
+    font-size: 15vw;
+    line-height: 0.98;
+    text-wrap: balance;
+  }
+  .proposal-flyin-word { margin-right: 0.22em; }
+}
