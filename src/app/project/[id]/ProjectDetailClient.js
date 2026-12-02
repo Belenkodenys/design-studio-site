@@ -21,7 +21,14 @@ export default function ProjectDetailClient({ project, prevProject, nextProject 
   // Swipe state for lightbox (TikTok style)
   const [swipeOffset, setSwipeOffset] = useState(0)
   // Pinch-zoom state for the active lightbox slide (phones)
-  const [zoom, setZoom] = useState({ s: 1, x: 0, y: 0 })
+  const [zoom, setZoomState] = useState({ s: 1, x: 0, y: 0 })
+  // Mirror of the zoom state for touch handlers (they can fire before React re-renders).
+  const zoomRef = useRef({ s: 1, x: 0, y: 0 })
+  const setZoom = (v) => {
+    const next = typeof v === 'function' ? v(zoomRef.current) : v
+    zoomRef.current = next
+    setZoomState(next)
+  }
   const pinch = useRef(null) // { d0, s0, cx, cy, x0, y0 }
   const pan = useRef(null) // { x0, y0, px, py }
   const lastTap = useRef(0)
@@ -195,13 +202,14 @@ export default function ProjectDetailClient({ project, prevProject, nextProject 
     if (e.touches.length === 2) {
       const [a, b] = e.touches
       const d0 = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY)
-      pinch.current = { d0, s0: zoom.s, cx: (a.clientX + b.clientX) / 2, cy: (a.clientY + b.clientY) / 2, x0: zoom.x, y0: zoom.y }
+      pinch.current = { d0, s0: zoomRef.current.s, cx: (a.clientX + b.clientX) / 2, cy: (a.clientY + b.clientY) / 2, x0: zoomRef.current.x, y0: zoomRef.current.y }
       setIsSwiping(false)
+      setSwipeOffset(0)
       return
     }
     // One finger while zoomed: pan the image instead of swiping slides.
-    if (zoom.s > 1) {
-      pan.current = { x0: e.touches[0].clientX, y0: e.touches[0].clientY, px: zoom.x, py: zoom.y }
+    if (zoomRef.current.s > 1) {
+      pan.current = { x0: e.touches[0].clientX, y0: e.touches[0].clientY, px: zoomRef.current.x, py: zoomRef.current.y }
       return
     }
     // Double tap toggles 2.5x zoom.
@@ -230,12 +238,12 @@ export default function ProjectDetailClient({ project, prevProject, nextProject 
       e.preventDefault()
       const [a, b] = e.touches
       const d = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY)
-      const ns = Math.min(5, Math.max(1, pinch.current.s0 * (d / pinch.current.d0)))
+      const ns = Math.min(3, Math.max(1, pinch.current.s0 * (d / pinch.current.d0)))
       const cx = (a.clientX + b.clientX) / 2, cy = (a.clientY + b.clientY) / 2
       setZoom({ s: ns, x: pinch.current.x0 + (cx - pinch.current.cx), y: pinch.current.y0 + (cy - pinch.current.cy) })
       return
     }
-    if (pan.current && zoom.s > 1) {
+    if (pan.current && zoomRef.current.s > 1) {
       e.preventDefault()
       setZoom((z) => ({ ...z, x: pan.current.px + (e.touches[0].clientX - pan.current.x0), y: pan.current.py + (e.touches[0].clientY - pan.current.y0) }))
       return
@@ -261,12 +269,12 @@ export default function ProjectDetailClient({ project, prevProject, nextProject 
     if (pinch.current) {
       if (!e || e.touches.length < 2) {
         pinch.current = null
-        if (zoom.s <= 1.02) resetZoom()
+        if (zoomRef.current.s <= 1.02) resetZoom()
       }
       return
     }
     if (pan.current) { pan.current = null; return }
-    if (zoom.s > 1) return
+    if (zoomRef.current.s > 1) return
     if (!isSwiping) return
     setIsSwiping(false)
 
@@ -582,6 +590,10 @@ export default function ProjectDetailClient({ project, prevProject, nextProject 
             onClick={(e) => e.stopPropagation()}
           >
             {project.images.map((image, index) => (
+              // Only the current slide and its two neighbours are mounted: a
+              // full set of 2K images each on its own compositor layer is what
+              // blew Safari's GPU memory when pinch-zooming on phones.
+              Math.abs(index - lightboxIndex) > 1 ? null : (
               <div
                 key={index}
                 className={`lightbox-slide ${index === lightboxIndex ? 'active' : ''}`}
@@ -599,6 +611,7 @@ export default function ProjectDetailClient({ project, prevProject, nextProject 
                   style={index === lightboxIndex && zoom.s > 1 ? { transform: `translate(${zoom.x}px, ${zoom.y}px) scale(${zoom.s})`, transition: pinch.current || pan.current ? 'none' : 'transform .2s ease-out' } : undefined}
                 />
               </div>
+              )
             ))}
           </div>
 

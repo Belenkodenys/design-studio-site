@@ -611,7 +611,6 @@
   align-items: center;
   justify-content: center;
   padding: 20px;
-  will-change: transform, opacity;
 }
 
 /* No transitions during drag */
