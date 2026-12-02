@@ -895,6 +895,39 @@ html.is-glitching .proposal-glitch-btn {
   cursor: pointer;
 }
 
+/* Play badge on idle covers (VideoModule and Pixi). */
+.vmod-play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: clamp(64px, 7vw, 92px);
+  height: clamp(64px, 7vw, 92px);
+  margin: calc(clamp(64px, 7vw, 92px) / -2) 0 0 calc(clamp(64px, 7vw, 92px) / -2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.28);
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+  z-index: 2;
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+.vmod-play svg {
+  width: 42%;
+  height: 42%;
+  margin-left: 6%;
+}
+.vmod-frame.is-idle:hover .vmod-play,
+.proposal-pixi-frame.is-idle:hover .vmod-play {
+  transform: scale(1.08);
+  background: rgba(0, 0, 0, 0.45);
+}
+
 /* Big, prominent Full Screen launcher overlaid on the playing video (top
    right, clear of the native control bar at the bottom). Enters fullscreen. */
 /* Our frame is the fullscreen element, so the video fills the screen and the

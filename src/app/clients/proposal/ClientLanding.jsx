@@ -1086,6 +1086,18 @@ let activeVideoReset = null
 // (which can fire a scroll) doesn't stop playback.
 let suppressScrollResetUntil = 0
 
+// Play badge shown on every idle video cover (tap anywhere on the cover starts
+// playback; the badge is purely a visual cue).
+function PlayBadge() {
+  return (
+    <span className="vmod-play" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M8 5.5v13l11-6.5z" />
+      </svg>
+    </span>
+  )
+}
+
 function PixiVideo() {
   const videoRef = useRef(null)
   const frameRef = useRef(null)
@@ -1218,6 +1230,7 @@ function PixiVideo() {
           <img src="/projects/belenko-interior-design-pixi-poster2-2x.webp" alt="Pixi Istanbul" draggable={false} />
         </picture>
       )}
+      {!started && <PlayBadge />}
       {started && (
         <div className="vmod-controls">
           <button type="button" className="vmod-fs-btn" onClick={onFullScreenClick}>
@@ -1364,6 +1377,7 @@ function VideoModule({ src, poster, posterMobile, landscape = false, alt = 'Hosp
           <img src={poster} alt={alt} draggable={false} />
         </picture>
       )}
+      {!started && <PlayBadge />}
       {started && (
         <div className="vmod-controls">
           <button type="button" className="vmod-fs-btn" onClick={onFullScreenClick}>
