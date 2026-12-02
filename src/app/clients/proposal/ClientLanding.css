@@ -270,6 +270,34 @@ html.is-glitching .proposal-glitch-btn {
   }
 }
 
+/* Scroll parallax on the compositor. Where scroll-driven animations are
+   supported the backdrop's vertical drift is bound to the page scroll
+   position itself (no scroll-event → rAF → style write round trip, which on
+   phones lags a frame or two behind the finger and reads as a stutter).
+   The JS fallback in ClientLanding.jsx is skipped in that case. */
+@supports (animation-timeline: scroll()) {
+  .proposal-hero-slides {
+    translate: none;
+    animation-name: hero-ken-burns, hero-parallax;
+    animation-duration: 14s, 1s;
+    animation-timing-function: ease-in-out, linear;
+    animation-iteration-count: infinite, 1;
+    animation-direction: alternate, normal;
+    animation-fill-mode: none, both;
+    animation-timeline: auto, scroll(root block);
+    animation-range: normal, 0px 100vh;
+  }
+  @media (max-width: 720px) {
+    .proposal-hero-slides {
+      animation-name: hero-ken-burns-mobile, hero-parallax-mobile;
+      animation-duration: 10s, 1s;
+    }
+  }
+}
+
+@keyframes hero-parallax        { from { translate: 0 0; } to { translate: 0 -40vh; } }
+@keyframes hero-parallax-mobile { from { translate: 0 0; } to { translate: 0 -80vh; } }
+
 .proposal-hero-slide.is-current {
   opacity: 1;
   transform: translateX(0);

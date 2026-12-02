@@ -1512,6 +1512,9 @@ export default function ClientLanding() {
     const ENTRY_DURATION = 1200
     const MAX_SECTION_SHIFT = 80
 
+    // Browsers with scroll-driven animations get the hero parallax from CSS
+    // (see .proposal-hero-slides in ClientLanding.css); the JS path is a fallback.
+    const cssParallax = typeof CSS !== 'undefined' && CSS.supports && CSS.supports('animation-timeline: scroll()')
     const update = () => {
       rafId = null
       const scrollY = window.scrollY
@@ -1537,11 +1540,13 @@ export default function ClientLanding() {
           '--hero-bg-shift-right',
           `${scrollClamped + entryShiftRight}px`
         )
-        // Mobile: vertical parallax — background flies upward faster than the screen
-        heroRef.current.style.setProperty(
-          '--hero-bg-shift-y',
-          `${-scrollY * (window.innerWidth <= 720 ? 0.8 : 0.4)}px`
-        )
+        // Vertical parallax — background drifts upward faster than the screen
+        if (!cssParallax) {
+          heroRef.current.style.setProperty(
+            '--hero-bg-shift-y',
+            `${-scrollY * (window.innerWidth <= 720 ? 0.8 : 0.4)}px`
+          )
+        }
       }
       // Sections — slide-in-from-right when entering and slide-out-to-right when leaving.
       // Read every rect first, then write every style: interleaving the two forces a
