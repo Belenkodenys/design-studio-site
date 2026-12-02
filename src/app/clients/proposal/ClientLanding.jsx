@@ -1708,7 +1708,7 @@ export default function ClientLanding() {
       </section>
 
       <section className="proposal-modules-row proposal-monkeys-row proposal-fitz-row" aria-label="Fitz bar">
-        <VideoModule src="/projects/fitz-bar.mp4" alt="Fitz bar interior — film by Belenko Design Studio" poster="/projects/belenko-interior-design-fitz-poster-2x.webp" />
+        <VideoModule src="/projects/fitz-bar.mp4" alt="Fitz bar interior — film by Belenko Design Studio" poster="/projects/belenko-interior-design-fitz-poster-2x.webp" logo="/projects/belenko-interior-design-fitz-logo-white.png" logoAlt="The Fitz" />
       </section>
 
       <section className="proposal-intro-video-stage" aria-label="Intro film">
