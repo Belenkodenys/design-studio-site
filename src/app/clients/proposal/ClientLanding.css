@@ -2428,3 +2428,34 @@ html .proposal-statement-text--bold {
   }
   .proposal-flyin-word { margin-right: 0.22em; }
 }
+
+/* Phones: the positioning and branding statements fill the whole screen —
+   one word per line, sized to the longest word, lines spread over the
+   full height of the panel. */
+@media (max-width: 720px) {
+  .proposal-stack > .proposal-statement:not(.proposal-statement--concept) {
+    padding-top: 110px;   /* clear of the top bar */
+    padding-bottom: 32px;
+  }
+  .proposal-statement:not(.proposal-statement--concept) .proposal-statement-text--bold {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    min-height: calc(100svh - 142px);
+    width: 100%;
+    font-size: 18vw;
+    line-height: 0.92;
+  }
+  .proposal-statement:not(.proposal-statement--concept) .proposal-flyin-line {
+    display: contents;
+  }
+  .proposal-statement:not(.proposal-statement--concept) .proposal-flyin-word {
+    display: block;
+    margin-right: 0;
+    text-align: center;
+  }
+  .proposal-statement--branding .proposal-statement-text--bold {
+    min-height: calc(100svh - 142px - 64px);  /* room for the link below */
+  }
+  .proposal-statement--branding .proposal-statement-link { margin-top: 0; }
+}
