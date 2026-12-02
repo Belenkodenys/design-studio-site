@@ -102,16 +102,15 @@
     overflow: hidden;
   }
   .portfolio-more-btn {
-    display: inline-flex;
+    display: flex;
     align-items: center;
     gap: 10px;
-    width: auto;
-    margin-top: 28px;
+    width: max-content;
+    margin: 28px auto 0;
     padding: 6px 0;
     background: none;
     color: #fff;
     border: 0;
-    border-bottom: 1px solid currentColor;
     border-radius: 0;
     box-shadow: none;
     font-family: inherit;

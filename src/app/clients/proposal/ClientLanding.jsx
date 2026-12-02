@@ -1752,11 +1752,13 @@ export default function ClientLanding() {
             '/studio-gallery-27.jpg',
           ]}
         />
-        <StudioGallery bare slides={BELLA_SLIDES} className="proposal-gallery-bella-inline" />
+        <div className="proposal-gallery-bella-inline">
+          <VideoModule src="/projects/12-monkeys-bar.mp4" alt="12 Monkeys bar, Odesa — film by Belenko Design Studio" poster="/projects/belenko-interior-design-12-monkeys-poster-2x.webp" logo="/projects/belenko-interior-design-12-monkeys-logo-white.png" logoAlt="12 Monkeys" />
+        </div>
       </div>
 
-      <section className="proposal-bella-stage">
-        <StudioGallery bare slides={BELLA_SLIDES} />
+      <section className="proposal-bella-stage" aria-label="12 Monkeys">
+        <VideoModule src="/projects/12-monkeys-bar.mp4" alt="12 Monkeys bar, Odesa — film by Belenko Design Studio" poster="/projects/belenko-interior-design-12-monkeys-poster-2x.webp" logo="/projects/belenko-interior-design-12-monkeys-logo-white.png" logoAlt="12 Monkeys" />
       </section>
 
       <section className="proposal-pixi-stage" aria-label="Pixi Istanbul">

@@ -804,6 +804,19 @@ html.is-glitching .proposal-glitch-btn {
   justify-content: center;
 }
 
+/* Narrow screens: the 12 Monkeys film fills the stacked Bella panel. */
+@media (max-width: 1299px) {
+  .proposal-bella-stage .vmod-frame {
+    width: 100vw;
+    height: 100vh;
+    height: 100svh;
+  }
+}
+@media (min-width: 721px) and (max-width: 1299px) {
+  .proposal-bella-stage { background: #0b0b0b; }
+  .proposal-bella-stage .vmod-frame { width: min(56.25vh, 100vw); }
+}
+
 /* Pixi — video project. Sits right after the two galleries (Studio + Bella),
    before the services texts, at the combined width of the two sliders. A
    white full-viewport panel (z-index 4) that scrolls up over the pinned
@@ -1363,6 +1376,15 @@ html.is-glitching .proposal-glitch-btn {
   }
   .proposal-gallery-bella-inline {
     display: block;
+    /* same height as the 3:4 Studio slider beside it; 9:16 film inside */
+    height: calc(min(520px, 40vw) * 4 / 3);
+    max-height: 90svh;
+    aspect-ratio: 9 / 16;
+    flex: 0 0 auto;
+  }
+  .proposal-gallery-bella-inline .vmod-frame {
+    width: 100%;
+    height: 100%;
   }
   .proposal-bella-stage {
     display: none;
