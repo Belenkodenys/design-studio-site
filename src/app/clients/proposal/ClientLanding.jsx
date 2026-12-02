@@ -1771,7 +1771,7 @@ export default function ClientLanding() {
       </section>
 
       <section className="proposal-statement proposal-statement--concept" aria-label="Our approach">
-        <FlyInStatement lines={['We create the concept:', 'from the first idea on a napkin', 'to the first guests']} />
+        <FlyInStatement lines={['Concepts', 'from the first idea', 'to the first guests']} />
       </section>
 
       <section className="proposal-modules-row tl-stmt-2" aria-label="Projects">
