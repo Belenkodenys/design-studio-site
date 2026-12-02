@@ -46,7 +46,7 @@ function Portfolio() {
       </div>
       {!open && rest.length > 0 && (
         <button type="button" className="portfolio-more-btn" onClick={() => setOpen(true)}>
-          More Projects <span className="portfolio-more-count">+{rest.length}</span>
+          More Projects <span className="portfolio-more-count">+{rest.length}</span> <span className="portfolio-more-arrow" aria-hidden="true">→</span>
         </button>
       )}
     </section>
