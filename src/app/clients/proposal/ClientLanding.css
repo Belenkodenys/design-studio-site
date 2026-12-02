@@ -899,7 +899,7 @@ html.is-glitching .proposal-glitch-btn {
 .vmod-play {
   position: absolute;
   left: 50%;
-  top: 33.333%; /* upper third of the cover — clear of the centred logos */
+  top: 66.666%; /* lower third of the cover — clear of the centred logos */
   width: clamp(64px, 7vw, 92px);
   height: clamp(64px, 7vw, 92px);
   margin: calc(clamp(64px, 7vw, 92px) / -2) 0 0 calc(clamp(64px, 7vw, 92px) / -2);
