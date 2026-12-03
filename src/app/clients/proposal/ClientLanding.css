@@ -2420,6 +2420,19 @@ html .proposal-statement-text--bold {
   transition-delay: var(--dl);
 }
 .proposal-flyin.is-on .proposal-flyin-ch { opacity: 1; transform: none; filter: blur(0); }
+
+/* Wave-warped resting state: each letter sits on a sine wave, tilted along the
+   tangent and stretched at the crest (values set per letter by FlyInStatement). */
+@media (min-width: 721px) {
+  .proposal-flyin--wave { line-height: 1.5; }
+  .proposal-flyin--wave .proposal-flyin-ch { transform-origin: 50% 100%; }
+  .proposal-flyin--wave.is-on .proposal-flyin-ch {
+    transform: translateY(var(--wy, 0px)) rotate(var(--wr, 0deg)) scaleY(var(--ws, 1));
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .proposal-flyin--wave .proposal-flyin-ch { transform: translateY(var(--wy, 0px)) rotate(var(--wr, 0deg)) scaleY(var(--ws, 1)); }
+  }
+}
 @media (prefers-reduced-motion: reduce) { .proposal-flyin-ch { opacity: 1; transform: none; filter: none; transition: none; } }
 
 /* One-frame measurement mode used by the top menu: no sticky offsets */
@@ -2540,4 +2553,16 @@ html .proposal-statement-text--bold {
   .proposal-stack > .proposal-intro-video-stage .vmod-video,
   .proposal-stack > .proposal-saint-stage .vmod-video,
   .proposal-stack > .proposal-pixi-stage .proposal-pixi-video { object-fit: cover; }
+}
+
+/* Wide screens: the Studio slider and the 12 Monkeys film are no longer a
+   pair on one line — pulled apart and set at different heights. */
+@media (min-width: 1300px) {
+  .proposal-stack > .studio-gallery-pin.proposal-galleries-row {
+    align-items: flex-start;
+    gap: clamp(80px, 9vw, 180px);
+    padding-top: 6svh;
+  }
+  .proposal-galleries-row .studio-gallery { margin-top: 0; }
+  .proposal-galleries-row .proposal-gallery-bella-inline { margin-top: 18svh; }
 }

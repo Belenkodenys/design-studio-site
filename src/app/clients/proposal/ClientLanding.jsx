@@ -544,9 +544,48 @@ function FlyInStatement({ lines, className = 'proposal-statement-text proposal-s
     io.observe(el)
     return () => io.disconnect()
   }, [])
+  // Wave warp: once laid out, every letter gets its resting offset / tilt /
+  // stretch from its position along the line, so the settled composition reads
+  // as type flowing along a sine wave (the fly-in still lands on these values).
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const apply = () => {
+      // Laptop/desktop only — the phone layout keeps its straight lines.
+      if (window.innerWidth <= 720) {
+        el.querySelectorAll('.proposal-flyin-ch').forEach((ch) => { ch.style.removeProperty('--wy'); ch.style.removeProperty('--wr'); ch.style.removeProperty('--ws') })
+        return
+      }
+      const fs = parseFloat(getComputedStyle(el).fontSize) || 60
+      const A = fs * 0.55          // wave amplitude
+      const K = 18                 // max tilt, degrees
+      const FREQ = 0.8             // periods across one line
+      const PH0 = -0.7             // start below the axis, crest near the middle
+      el.querySelectorAll('.proposal-flyin-line').forEach((line) => {
+        const lr = line.getBoundingClientRect()
+        if (!lr.width) return
+        line.querySelectorAll('.proposal-flyin-ch').forEach((ch) => {
+          const r = ch.getBoundingClientRect()
+          const t = (r.left + r.width / 2 - lr.left) / lr.width
+          const ph = 2 * Math.PI * FREQ * t + PH0
+          const y = -A * Math.sin(ph)                      // up at the first crest, down at the end
+          const rot = -K * Math.cos(ph)                    // follow the tangent
+          const sy = 1 + 0.38 * Math.max(0, Math.sin(ph)) - 0.12 * Math.max(0, -Math.sin(ph))
+          ch.style.setProperty('--wy', `${y.toFixed(1)}px`)
+          ch.style.setProperty('--wr', `${rot.toFixed(1)}deg`)
+          ch.style.setProperty('--ws', sy.toFixed(3))
+        })
+      })
+    }
+    apply()
+    const ro = new ResizeObserver(apply)
+    ro.observe(el)
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(apply).catch(() => {})
+    return () => ro.disconnect()
+  }, [lines])
   let k = 0
   return (
-    <h2 ref={ref} className={`${className} proposal-flyin${on ? ' is-on' : ''}`} aria-label={lines.join(' ')}>
+    <h2 ref={ref} className={`${className} proposal-flyin proposal-flyin--wave${on ? ' is-on' : ''}`} aria-label={lines.join(' ')}>
       {lines.map((line, li) => (
         <span key={li} className="proposal-flyin-line" aria-hidden="true">
           {line.split(' ').map((word, wi) => (
