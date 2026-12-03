@@ -2482,7 +2482,7 @@ html .proposal-statement-text--bold {
     height: 100vh;
     height: 100svh;
     min-height: 0;
-    background: #0b0b0b;
+    background: #fff;
     overflow: hidden;
   }
 
@@ -2506,7 +2506,7 @@ html .proposal-statement-text--bold {
     flex: none;
     border-radius: 6px;
     overflow: hidden;
-    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.28);
   }
   .proposal-stack > .proposal-modules-row .vmod-frame:only-child { width: var(--w); }
   .proposal-stack > .proposal-pixi-stage .proposal-pixi-frame { background: #000; }
