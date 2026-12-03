@@ -1298,7 +1298,9 @@ function PixiVideo() {
   const start = () => {
     const v = videoRef.current
     if (!v || startedRef.current) return
-    if (activeVideoReset && activeVideoReset !== reset) activeVideoReset()
+    // Phones: one video at a time (full screen). Laptop/desktop: the cards play
+    // independently, so a paired card keeps running when its neighbour starts.
+    if (activeVideoReset && activeVideoReset !== reset && typeof window !== 'undefined' && window.innerWidth <= 720) activeVideoReset()
     startedRef.current = true
     activeVideoReset = reset
     v.muted = false
@@ -1455,7 +1457,9 @@ function VideoModule({ src, poster, posterMobile, logo, logoAlt = '', landscape 
   const start = () => {
     const v = videoRef.current
     if (!v || startedRef.current) return
-    if (activeVideoReset && activeVideoReset !== reset) activeVideoReset()
+    // Phones: one video at a time (full screen). Laptop/desktop: the cards play
+    // independently, so a paired card keeps running when its neighbour starts.
+    if (activeVideoReset && activeVideoReset !== reset && typeof window !== 'undefined' && window.innerWidth <= 720) activeVideoReset()
     startedRef.current = true
     activeVideoReset = reset
     v.muted = false

@@ -2692,3 +2692,13 @@ html .proposal-statement-text--bold {
    next card arrives and the letters fly apart. Not rendered on phones. */
 .proposal-stack > .proposal-statement-hold { height: 70svh; pointer-events: none; }
 @media (max-width: 720px) { .proposal-stack > .proposal-statement-hold { display: none; } }
+
+/* Laptop/desktop pairs: the second (transparent) panel used to sit over the
+   whole first panel and swallow its clicks once the cards lined up. Let
+   pointer events pass through the empty panel and keep only the card itself
+   interactive — both cards of a pair play independently. */
+@media (min-width: 721px) {
+  .proposal-stack > .proposal-pair-second { pointer-events: none; }
+  .proposal-stack > .proposal-pair-second .vmod-frame,
+  .proposal-stack > .proposal-pair-second .proposal-pixi-frame { pointer-events: auto; }
+}
