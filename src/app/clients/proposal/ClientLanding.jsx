@@ -1402,10 +1402,13 @@ function PixiVideo() {
       {started && (
         <div className="vmod-controls">
           <button type="button" className="vmod-fs-btn" onClick={onFullScreenClick}>
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <svg className="vmod-fs-ico-corners" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
-            Full Screen
+            <svg className="vmod-fs-ico-square" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="5" y="5" width="14" height="14" rx="1.5" stroke="currentColor" strokeWidth="2" />
+            </svg>
+            <span className="vmod-fs-label">Full Screen</span>
           </button>
           <button type="button" className="vmod-close-btn" aria-label="Close video" onClick={onCloseClick}>
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -1555,10 +1558,13 @@ function VideoModule({ src, poster, posterMobile, logo, logoAlt = '', landscape 
       {started && (
         <div className="vmod-controls">
           <button type="button" className="vmod-fs-btn" onClick={onFullScreenClick}>
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <svg className="vmod-fs-ico-corners" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
-            Full Screen
+            <svg className="vmod-fs-ico-square" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="5" y="5" width="14" height="14" rx="1.5" stroke="currentColor" strokeWidth="2" />
+            </svg>
+            <span className="vmod-fs-label">Full Screen</span>
           </button>
           <button type="button" className="vmod-close-btn" aria-label="Close video" onClick={onCloseClick}>
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">

@@ -2536,7 +2536,6 @@ html .proposal-statement-text--bold {
     flex: none;
     border-radius: 6px;
     overflow: hidden;
-    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.28);
   }
   .proposal-stack > .proposal-modules-row .vmod-frame:only-child { width: var(--w); }
   .proposal-stack > .proposal-pixi-stage .proposal-pixi-frame { background: #000; }
@@ -2626,3 +2625,26 @@ html .proposal-statement-text--bold {
 
 /* All statement panels on white. */
 .proposal-stack > .proposal-statement { background: #fff; }
+
+/* Laptop/desktop: compact video controls — square icon instead of the
+   "Full Screen" label, close and fullscreen buttons at half size, no shadows. */
+@media (min-width: 721px) {
+  .vmod-fs-btn .vmod-fs-label { display: none; }
+  .vmod-fs-btn .vmod-fs-ico-corners { display: none; }
+  .vmod-fs-btn, .vmod-close-btn {
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    gap: 0;
+    border-radius: 50%;
+    border-width: 1px;
+    box-shadow: none;
+    justify-content: center;
+  }
+  .vmod-fs-btn svg, .vmod-close-btn svg { width: 12px; height: 12px; }
+  .vmod-fs-btn:hover { transform: none; box-shadow: none; }
+  .vmod-controls { gap: 8px; }
+  /* no shadows on the statement letters either */
+  .cds-letter { box-shadow: none; }
+}
+@media (max-width: 720px) { .vmod-fs-btn .vmod-fs-ico-square { display: none; } }
