@@ -2,6 +2,146 @@
   "framework": "nextjs",
   "redirects": [
     {
+      "source": "/projects/intro.mp4",
+      "destination": "/projects/belenko-design-chou-chou-restaurant-chisinau-film.mp4",
+      "permanent": true
+    },
+    {
+      "source": "/projects/burlesque-dance-show.mp4",
+      "destination": "/projects/belenko-design-chou-chou-burlesque-dance-show.mp4",
+      "permanent": true
+    },
+    {
+      "source": "/projects/fitz-bar.mp4",
+      "destination": "/projects/belenko-design-fitz-bar-interior-film.mp4",
+      "permanent": true
+    },
+    {
+      "source": "/projects/12-monkeys-bar.mp4",
+      "destination": "/projects/belenko-design-12-monkeys-bar-odesa-film.mp4",
+      "permanent": true
+    },
+    {
+      "source": "/projects/monkeys2.mp4",
+      "destination": "/projects/belenko-design-12-monkeys-bar-odesa-interior.mp4",
+      "permanent": true
+    },
+    {
+      "source": "/projects/pixi.mp4",
+      "destination": "/projects/belenko-design-pixi-bar-interior-film.mp4",
+      "permanent": true
+    },
+    {
+      "source": "/projects/agata.mp4",
+      "destination": "/projects/belenko-design-agatha-restaurant-interior-film.mp4",
+      "permanent": true
+    },
+    {
+      "source": "/projects/video3.mp4",
+      "destination": "/projects/belenko-design-mimosa-restaurant-terrace-film.mp4",
+      "permanent": true
+    },
+    {
+      "source": "/projects/saint.mp4",
+      "destination": "/projects/belenko-design-saint-bar-interior-film.mp4",
+      "permanent": true
+    },
+    {
+      "source": "/projects/final.mp4",
+      "destination": "/projects/belenko-design-cent-aura-restaurant-interior-film.mp4",
+      "permanent": true
+    },
+    {
+      "source": "/projects/nikos.mp4",
+      "destination": "/projects/belenko-design-nikos-restaurant-interior-film.mp4",
+      "permanent": true
+    },
+    {
+      "source": "/projects/monica-pinza-pasta-bar.mp4",
+      "destination": "/projects/belenko-design-monica-pinza-pasta-bar-film.mp4",
+      "permanent": true
+    },
+    {
+      "source": "/projects/ladies-room-bar.mp4",
+      "destination": "/projects/belenko-design-ladies-room-bar-interior-film.mp4",
+      "permanent": true
+    },
+    {
+      "source": "/projects/costa-brava-hotel-video.mp4",
+      "destination": "/projects/belenko-design-costa-brava-hotel-video.mp4",
+      "permanent": true
+    },
+    {
+      "source": "/projects/chou-chou-video.mp4",
+      "destination": "/projects/belenko-design-chou-chou-restaurant-video.mp4",
+      "permanent": true
+    },
+    {
+      "source": "/projects/bella-video.mov",
+      "destination": "/projects/belenko-design-bella-restaurant-video.mov",
+      "permanent": true
+    },
+    {
+      "source": "/projects/sereia-video.mov",
+      "destination": "/projects/belenko-design-sereia-restaurant-video.mov",
+      "permanent": true
+    },
+    {
+      "source": "/projects/mamaliga-video.mov",
+      "destination": "/projects/belenko-design-mamaliga-restaurant-video.mov",
+      "permanent": true
+    },
+    {
+      "source": "/projects/coco-video.mov",
+      "destination": "/projects/belenko-design-coco-restaurant-video.mov",
+      "permanent": true
+    },
+    {
+      "source": "/projects/nikos-video.mov",
+      "destination": "/projects/belenko-design-nikos-restaurant-video.mov",
+      "permanent": true
+    },
+    {
+      "source": "/projects/monica-video.mp4",
+      "destination": "/projects/belenko-design-monica-pinza-pasta-bar-video.mp4",
+      "permanent": true
+    },
+    {
+      "source": "/projects/12monkeys-video.mov",
+      "destination": "/projects/belenko-design-12-monkeys-bar-video.mov",
+      "permanent": true
+    },
+    {
+      "source": "/projects/fitz-video.mp4",
+      "destination": "/projects/belenko-design-fitz-bar-video.mp4",
+      "permanent": true
+    },
+    {
+      "source": "/projects/winelove-video.mp4",
+      "destination": "/projects/belenko-design-winelove-wine-bar-video.mp4",
+      "permanent": true
+    },
+    {
+      "source": "/projects/bratia-grill-video.mp4",
+      "destination": "/projects/belenko-design-bratia-grill-restaurant-video.mp4",
+      "permanent": true
+    },
+    {
+      "source": "/projects/agatha-video.mov",
+      "destination": "/projects/belenko-design-agatha-restaurant-video.mov",
+      "permanent": true
+    },
+    {
+      "source": "/projects/centaura-video.mov",
+      "destination": "/projects/belenko-design-cent-aura-restaurant-video.mov",
+      "permanent": true
+    },
+    {
+      "source": "/projects/bruno-video.mov",
+      "destination": "/projects/belenko-design-bruno-restaurant-video.mov",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         {

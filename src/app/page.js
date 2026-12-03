@@ -24,6 +24,201 @@ export const metadata = {
   }
 }
 
+// Films on the home page as VideoObject structured data so Google Video can
+// index them under Belenko Design.
+const homeVideosLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "VideoObject",
+      "name": "Chou Chou restaurant, Chișinău — interior design by Belenko Design",
+      "description": "Film of the Chou Chou restaurant interior in Chișinău designed by Belenko Design Studio, Barcelona: chandelier, mosaic floor, dining room.",
+      "thumbnailUrl": "https://www.belenko.design/projects/belenko-interior-design-intro-poster-2x.webp",
+      "contentUrl": "https://www.belenko.design/projects/belenko-design-chou-chou-restaurant-chisinau-film.mp4",
+      "uploadDate": "2026-12-03",
+      "duration": "PT0M55S",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Belenko Design Studio",
+        "url": "https://www.belenko.design/"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "name": "Burlesque dance show at Chou Chou — Belenko Design",
+      "description": "Burlesque dance show in the Chou Chou restaurant interior designed by Belenko Design Studio.",
+      "thumbnailUrl": "https://www.belenko.design/projects/belenko-interior-design-burlesque-poster-2x.webp",
+      "contentUrl": "https://www.belenko.design/projects/belenko-design-chou-chou-burlesque-dance-show.mp4",
+      "uploadDate": "2026-12-03",
+      "duration": "PT0M28S",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Belenko Design Studio",
+        "url": "https://www.belenko.design/"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "name": "Fitz bar — interior design by Belenko Design",
+      "description": "Film of the Fitz bar interior designed by Belenko Design Studio.",
+      "thumbnailUrl": "https://www.belenko.design/projects/belenko-interior-design-fitz-poster-2x.webp",
+      "contentUrl": "https://www.belenko.design/projects/belenko-design-fitz-bar-interior-film.mp4",
+      "uploadDate": "2026-12-03",
+      "duration": "PT0M26S",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Belenko Design Studio",
+        "url": "https://www.belenko.design/"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "name": "12 Monkeys bar, Odesa — interior design by Belenko Design",
+      "description": "Film of the 12 Monkeys bar in Odesa designed by Belenko Design Studio.",
+      "thumbnailUrl": "https://www.belenko.design/projects/belenko-interior-design-12-monkeys-poster-2x.webp",
+      "contentUrl": "https://www.belenko.design/projects/belenko-design-12-monkeys-bar-odesa-film.mp4",
+      "uploadDate": "2026-12-03",
+      "duration": "PT0M26S",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Belenko Design Studio",
+        "url": "https://www.belenko.design/"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "name": "Pixi bar — interior design by Belenko Design",
+      "description": "Film of the Pixi bar interior designed by Belenko Design Studio.",
+      "thumbnailUrl": "https://www.belenko.design/projects/belenko-interior-design-pixi-poster2-2x.webp",
+      "contentUrl": "https://www.belenko.design/projects/belenko-design-pixi-bar-interior-film.mp4",
+      "uploadDate": "2026-12-03",
+      "duration": "PT1M49S",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Belenko Design Studio",
+        "url": "https://www.belenko.design/"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "name": "Agatha restaurant — interior design by Belenko Design",
+      "description": "Film of the Agatha restaurant interior designed by Belenko Design Studio.",
+      "thumbnailUrl": "https://www.belenko.design/projects/belenko-interior-design-agata-poster2-2x.webp",
+      "contentUrl": "https://www.belenko.design/projects/belenko-design-agatha-restaurant-interior-film.mp4",
+      "uploadDate": "2026-12-03",
+      "duration": "PT0M32S",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Belenko Design Studio",
+        "url": "https://www.belenko.design/"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "name": "Mimosa restaurant — interior and terrace by Belenko Design",
+      "description": "Film of the Mimosa restaurant and its terrace designed by Belenko Design Studio.",
+      "thumbnailUrl": "https://www.belenko.design/projects/belenko-interior-design-video3-poster-2x.webp",
+      "contentUrl": "https://www.belenko.design/projects/belenko-design-mimosa-restaurant-terrace-film.mp4",
+      "uploadDate": "2026-12-03",
+      "duration": "PT0M22S",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Belenko Design Studio",
+        "url": "https://www.belenko.design/"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "name": "Saint Bar — interior design by Belenko Design",
+      "description": "Film of the Saint Bar interior designed by Belenko Design Studio.",
+      "thumbnailUrl": "https://www.belenko.design/projects/belenko-interior-design-saint-poster2-2x.webp",
+      "contentUrl": "https://www.belenko.design/projects/belenko-design-saint-bar-interior-film.mp4",
+      "uploadDate": "2026-12-03",
+      "duration": "PT4M21S",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Belenko Design Studio",
+        "url": "https://www.belenko.design/"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "name": "12 Monkeys bar interior, Odesa — Belenko Design",
+      "description": "Interior film of the 12 Monkeys bar in Odesa designed by Belenko Design Studio.",
+      "thumbnailUrl": "https://www.belenko.design/projects/belenko-interior-design-monkeys2-poster3-2x.webp",
+      "contentUrl": "https://www.belenko.design/projects/belenko-design-12-monkeys-bar-odesa-interior.mp4",
+      "uploadDate": "2026-12-03",
+      "duration": "PT0M18S",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Belenko Design Studio",
+        "url": "https://www.belenko.design/"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "name": "Cent Aura restaurant — interior design by Belenko Design",
+      "description": "Film of the Cent Aura restaurant interior designed by Belenko Design Studio.",
+      "thumbnailUrl": "https://www.belenko.design/projects/belenko-interior-design-cent-aura-poster-2x.webp",
+      "contentUrl": "https://www.belenko.design/projects/belenko-design-cent-aura-restaurant-interior-film.mp4",
+      "uploadDate": "2026-12-03",
+      "duration": "PT0M49S",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Belenko Design Studio",
+        "url": "https://www.belenko.design/"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "name": "Nikos restaurant — interior design by Belenko Design",
+      "description": "Film of the Nikos restaurant interior designed by Belenko Design Studio.",
+      "thumbnailUrl": "https://www.belenko.design/projects/belenko-interior-design-nikos-poster2-2x.webp",
+      "contentUrl": "https://www.belenko.design/projects/belenko-design-nikos-restaurant-interior-film.mp4",
+      "uploadDate": "2026-12-03",
+      "duration": "PT0M59S",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Belenko Design Studio",
+        "url": "https://www.belenko.design/"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "name": "Monica pinza pasta bar — interior design by Belenko Design",
+      "description": "Film of the Monica pinza pasta bar interior designed by Belenko Design Studio.",
+      "thumbnailUrl": "https://www.belenko.design/projects/belenko-interior-design-monica-poster-2x.webp",
+      "contentUrl": "https://www.belenko.design/projects/belenko-design-monica-pinza-pasta-bar-film.mp4",
+      "uploadDate": "2026-12-03",
+      "duration": "PT0M24S",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Belenko Design Studio",
+        "url": "https://www.belenko.design/"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "name": "Ladies Room bar — interior design by Belenko Design",
+      "description": "Film of the Ladies Room bar interior designed by Belenko Design Studio.",
+      "thumbnailUrl": "https://www.belenko.design/projects/belenko-interior-design-ladies-room-poster-2x.webp",
+      "contentUrl": "https://www.belenko.design/projects/belenko-design-ladies-room-bar-interior-film.mp4",
+      "uploadDate": "2026-12-03",
+      "duration": "PT0M14S",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Belenko Design Studio",
+        "url": "https://www.belenko.design/"
+      }
+    }
+  ]
+}
+
 export default function HomePage() {
-  return <ClientLanding />
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(homeVideosLd) }} />
+      <ClientLanding />
+    </>
+  )
 }

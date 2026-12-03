@@ -8,7 +8,7 @@ export const projects = [
     description: 'A 560 m² boutique hotel under vaulted plaster ceilings: guest rooms with bouclé beds and arched oak doors, a lounge with a carved plaster relief, limewashed bathrooms with brass fittings and a staircase lit by a recessed handrail — warm, quiet and shaped by Mediterranean light.',
     services: ['Concept', 'Interior Design', 'Lighting Design', 'FF&E'],
     image: '/projects/belenko-design-barcelona-hotel-interior-design-hotel-on-the-costa-brava-01.webp',
-    video: '/projects/costa-brava-hotel-video.mp4',
+    video: '/projects/belenko-design-costa-brava-hotel-video.mp4',
     videoFit: 'width', // show the whole frame full-width (no vertical crop)
     videoPoster: '/projects/belenko-interior-design-costa-brava-hotel-video-poster.webp',
     images: [
@@ -59,7 +59,7 @@ export const projects = [
     description: 'An elegant French-inspired restaurant featuring rich mahogany woodwork, luxurious red velvet seating, stunning crystal chandeliers, and classic mosaic flooring creating a sophisticated Parisian brasserie atmosphere.',
     services: ['Concept', 'Interior Design', 'Lighting Design'],
     image: '/projects/belenko-design-barcelona-restaurant-interior-design-chou-chou-chisinau-08.webp',
-    video: '/projects/chou-chou-video.mp4',
+    video: '/projects/belenko-design-chou-chou-restaurant-video.mp4',
     videoPoster: '/projects/belenko-interior-design-chou-chou-video-poster.webp',
     images: [
       '/projects/belenko-design-barcelona-restaurant-interior-design-chou-chou-chisinau-01.webp',
@@ -103,7 +103,7 @@ export const projects = [
     services: ['Concept', 'Interior Design', 'Lighting Design'],
     image: '/projects/belenko-design-barcelona-restaurant-interior-design-bella-dnipro-01.webp',
     images: ['/projects/belenko-design-barcelona-restaurant-interior-design-bella-dnipro-01.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-bella-dnipro-02.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-bella-dnipro-03.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-bella-dnipro-04.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-bella-dnipro-05.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-bella-dnipro-06.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-bella-dnipro-07.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-bella-dnipro-08.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-bella-dnipro-09.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-bella-dnipro-10.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-bella-dnipro-11.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-bella-dnipro-12.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-bella-dnipro-13.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-bella-dnipro-14.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-bella-dnipro-15.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-bella-dnipro-16.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-bella-dnipro-17.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-bella-dnipro-18.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-bella-dnipro-19.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-bella-dnipro-20.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-bella-dnipro-21.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-bella-dnipro-22.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-bella-dnipro-23.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-bella-dnipro-24.webp'],
-    video: '/projects/bella-video.mov'
+    video: '/projects/belenko-design-bella-restaurant-video.mov'
   },
   {
     id: 39,
@@ -141,7 +141,7 @@ export const projects = [
     services: ['Concept', 'Interior Design', 'Architecture'],
     image: '/projects/belenko-design-barcelona-restaurant-interior-design-sereia-alachati-01.webp',
     images: ['/projects/belenko-design-barcelona-restaurant-interior-design-sereia-alachati-01.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-sereia-alachati-02.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-sereia-alachati-03.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-sereia-alachati-04.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-sereia-alachati-05.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-sereia-alachati-06.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-sereia-alachati-07.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-sereia-alachati-08.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-sereia-alachati-09.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-sereia-alachati-10.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-sereia-alachati-11.webp'],
-    video: '/projects/sereia-video.mov'
+    video: '/projects/belenko-design-sereia-restaurant-video.mov'
   },
   {
     id: 3,
@@ -153,7 +153,7 @@ export const projects = [
     services: ['Concept', 'Interior Design', 'Decor'],
     image: '/projects/belenko-design-barcelona-restaurant-interior-design-mamaliga-odesa-01.webp',
     images: ['/projects/belenko-design-barcelona-restaurant-interior-design-mamaliga-odesa-01.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-mamaliga-odesa-02.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-mamaliga-odesa-03.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-mamaliga-odesa-04.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-mamaliga-odesa-05.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-mamaliga-odesa-06.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-mamaliga-odesa-07.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-mamaliga-odesa-08.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-mamaliga-odesa-09.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-mamaliga-odesa-10.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-mamaliga-odesa-11.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-mamaliga-odesa-12.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-mamaliga-odesa-13.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-mamaliga-odesa-14.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-mamaliga-odesa-15.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-mamaliga-odesa-16.webp'],
-    video: '/projects/mamaliga-video.mov'
+    video: '/projects/belenko-design-mamaliga-restaurant-video.mov'
   },
   {
     id: 4,
@@ -174,7 +174,7 @@ export const projects = [
     year: '2021',
     description: 'A luxurious Japanese restaurant featuring a stunning fusion of Japanese and Art Nouveau aesthetics. The interior showcases traditional Japanese umbrellas on the ceiling, elegant geisha murals, intricate Chinese lattice screens, red velvet banquettes, vintage furniture with crane patterns, and warm lantern lighting creating an unforgettable dining atmosphere.',
     services: ['Concept', 'Interior Design', 'Decor'],
-    video: '/projects/coco-video.mov',
+    video: '/projects/belenko-design-coco-restaurant-video.mov',
     image: '/projects/belenko-design-barcelona-restaurant-interior-design-coco-japanese-kyiv-07.webp',
     images: [
       '/projects/belenko-design-barcelona-restaurant-interior-design-coco-japanese-kyiv-01.webp',
@@ -257,7 +257,7 @@ export const projects = [
       '/projects/belenko-design-barcelona-restaurant-interior-design-nikos-odesa-10.webp',
       '/projects/belenko-design-barcelona-restaurant-interior-design-nikos-odesa-11.webp'
     ],
-    video: '/projects/nikos-video.mov'
+    video: '/projects/belenko-design-nikos-restaurant-video.mov'
   },
   {
     id: 8,
@@ -363,7 +363,7 @@ export const projects = [
       '/projects/belenko-design-barcelona-restaurant-interior-design-monica-odessa-69.webp',
       '/projects/belenko-design-barcelona-restaurant-interior-design-monica-odessa-70.webp'
     ],
-    video: '/projects/monica-video.mp4'
+    video: '/projects/belenko-design-monica-pinza-pasta-bar-video.mp4'
   },
   {
     id: 10,
@@ -456,7 +456,7 @@ export const projects = [
       '/projects/belenko-design-barcelona-bar-interior-design-12-monkeys-odessa-12.webp',
       '/projects/belenko-design-barcelona-bar-interior-design-12-monkeys-odessa-13.webp'
     ],
-    video: '/projects/12monkeys-video.mov'
+    video: '/projects/belenko-design-12-monkeys-bar-video.mov'
   },
   {
     id: 13,
@@ -540,7 +540,7 @@ export const projects = [
       '/projects/belenko-design-barcelona-bar-interior-design-fitz-odesa-17.webp',
       '/projects/belenko-design-barcelona-bar-interior-design-fitz-odesa-18.webp'
     ],
-    video: '/projects/fitz-video.mp4',
+    video: '/projects/belenko-design-fitz-bar-video.mp4',
     videoPoster: '/projects/belenko-design-barcelona-bar-interior-design-fitz-odesa-19.webp'
   },
   {
@@ -580,7 +580,7 @@ export const projects = [
     year: '2019',
     description: 'An elegant fine dining establishment featuring luxurious interior design with signature red velvet seating, ornate chandeliers, and sophisticated ambiance.',
     services: ['Concept', 'Interior Design', 'Branding'],
-    video: '/projects/winelove-video.mp4',
+    video: '/projects/belenko-design-winelove-wine-bar-video.mp4',
     image: '/projects/belenko-design-barcelona-restaurant-interior-design-wine-love-kyiv-01.webp',
     images: [
       '/projects/belenko-design-barcelona-restaurant-interior-design-wine-love-kyiv-01.webp',
@@ -617,7 +617,7 @@ export const projects = [
     description: 'Interior design project for a modern grilled cuisine restaurant featuring multi-level dining spaces with contemporary and rustic design elements.',
     services: ['Concept', 'Interior Design'],
     image: '/projects/belenko-design-barcelona-restaurant-interior-design-bratia-grill-odesa-01.webp',
-    video: '/projects/bratia-grill-video.mp4',
+    video: '/projects/belenko-design-bratia-grill-restaurant-video.mp4',
     videoPoster: '/projects/belenko-interior-design-bratia-grill-video-poster.webp',
     images: ['/projects/belenko-design-barcelona-restaurant-interior-design-bratia-grill-odesa-01.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-bratia-grill-odesa-02.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-bratia-grill-odesa-03.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-bratia-grill-odesa-04.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-bratia-grill-odesa-05.webp']
   },
@@ -698,7 +698,7 @@ export const projects = [
     services: ['Concept', 'Interior Design', 'Architecture'],
     image: '/projects/belenko-design-barcelona-restaurant-interior-design-agatha-kyiv-01.webp',
     images: ['/projects/belenko-design-barcelona-restaurant-interior-design-agatha-kyiv-01.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-agatha-kyiv-02.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-agatha-kyiv-03.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-agatha-kyiv-04.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-agatha-kyiv-05.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-agatha-kyiv-06.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-agatha-kyiv-07.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-agatha-kyiv-08.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-agatha-kyiv-09.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-agatha-kyiv-10.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-agatha-kyiv-11.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-agatha-kyiv-12.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-agatha-kyiv-13.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-agatha-kyiv-14.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-agatha-kyiv-15.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-agatha-kyiv-16.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-agatha-kyiv-17.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-agatha-kyiv-18.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-agatha-kyiv-19.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-agatha-kyiv-20.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-agatha-kyiv-21.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-agatha-kyiv-22.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-agatha-kyiv-23.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-agatha-kyiv-24.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-agatha-kyiv-25.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-agatha-kyiv-26.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-agatha-kyiv-27.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-agatha-kyiv-28.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-agatha-kyiv-29.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-agatha-kyiv-30.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-agatha-kyiv-31.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-agatha-kyiv-32.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-agatha-kyiv-33.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-agatha-kyiv-34.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-agatha-kyiv-35.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-agatha-kyiv-36.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-agatha-kyiv-37.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-agatha-kyiv-38.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-agatha-kyiv-39.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-agatha-kyiv-40.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-agatha-kyiv-41.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-agatha-kyiv-42.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-agatha-kyiv-43.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-agatha-kyiv-44.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-agatha-kyiv-45.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-agatha-kyiv-46.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-agatha-kyiv-47.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-agatha-kyiv-48.webp'],
-    video: '/projects/agatha-video.mov'
+    video: '/projects/belenko-design-agatha-restaurant-video.mov'
   },
   {
     id: 24,
@@ -743,7 +743,7 @@ export const projects = [
     services: ['Concept', 'Interior Design', 'Architecture'],
     image: '/projects/belenko-design-barcelona-restaurant-interior-design-cent-aura-lviv-01.webp',
     images: ['/projects/belenko-design-barcelona-restaurant-interior-design-cent-aura-lviv-01.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-cent-aura-lviv-02.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-cent-aura-lviv-03.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-cent-aura-lviv-04.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-cent-aura-lviv-05.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-cent-aura-lviv-06.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-cent-aura-lviv-07.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-cent-aura-lviv-08.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-cent-aura-lviv-09.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-cent-aura-lviv-10.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-cent-aura-lviv-11.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-cent-aura-lviv-12.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-cent-aura-lviv-13.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-cent-aura-lviv-14.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-cent-aura-lviv-15.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-cent-aura-lviv-16.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-cent-aura-lviv-17.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-cent-aura-lviv-18.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-cent-aura-lviv-19.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-cent-aura-lviv-20.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-cent-aura-lviv-21.webp'],
-    video: '/projects/centaura-video.mov'
+    video: '/projects/belenko-design-cent-aura-restaurant-video.mov'
   },
   {
     id: 28,
@@ -775,7 +775,7 @@ export const projects = [
       '/projects/belenko-design-barcelona-restaurant-interior-design-bruno-odesa-07.webp',
       '/projects/belenko-design-barcelona-restaurant-interior-design-bruno-odesa-08.webp'
     ],
-    video: '/projects/bruno-video.mov'
+    video: '/projects/belenko-design-bruno-restaurant-video.mov'
   },
   {
     id: 30,
