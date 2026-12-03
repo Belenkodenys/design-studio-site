@@ -140,7 +140,7 @@ export const projects = [
     description: 'Summer Restaurant & Club featuring Mediterranean-inspired design with open-air spaces, natural textures, and a relaxed coastal atmosphere perfect for seaside dining and entertainment.',
     services: ['Concept', 'Interior Design', 'Architecture'],
     image: '/projects/belenko-design-barcelona-restaurant-interior-design-sereia-alachati-01.webp',
-    images: ['/projects/belenko-design-barcelona-restaurant-interior-design-sereia-alachati-01.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-sereia-alachati-02.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-sereia-alachati-03.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-sereia-alachati-04.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-sereia-alachati-05.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-sereia-alachati-06.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-sereia-alachati-07.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-sereia-alachati-08.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-sereia-alachati-09.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-sereia-alachati-10.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-sereia-alachati-11.webp'],
+    images: ['/projects/belenko-design-barcelona-restaurant-interior-design-sereia-alachati-01.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-sereia-alachati-02.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-sereia-alachati-03.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-sereia-alachati-04.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-sereia-alachati-05.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-sereia-alachati-07.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-sereia-alachati-08.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-sereia-alachati-09.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-sereia-alachati-10.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-sereia-alachati-11.webp'],
     video: '/projects/belenko-design-sereia-restaurant-video.mov'
   },
   {
@@ -352,7 +352,6 @@ export const projects = [
       '/projects/belenko-design-barcelona-restaurant-interior-design-monica-odessa-58.webp',
       '/projects/belenko-design-barcelona-restaurant-interior-design-monica-odessa-59.webp',
       '/projects/belenko-design-barcelona-restaurant-interior-design-monica-odessa-60.webp',
-      '/projects/belenko-design-barcelona-restaurant-interior-design-monica-odessa-61.webp',
       '/projects/belenko-design-barcelona-restaurant-interior-design-monica-odessa-62.webp',
       '/projects/belenko-design-barcelona-restaurant-interior-design-monica-odessa-63.webp',
       '/projects/belenko-design-barcelona-restaurant-interior-design-monica-odessa-64.webp',
@@ -472,7 +471,6 @@ export const projects = [
       '/projects/belenko-design-barcelona-cafe-interior-design-milk-bar-kyiv-02.webp',
       '/projects/belenko-design-barcelona-cafe-interior-design-milk-bar-kyiv-03.webp',
       '/projects/belenko-design-barcelona-cafe-interior-design-milk-bar-kyiv-04.webp',
-      '/projects/belenko-design-barcelona-cafe-interior-design-milk-bar-kyiv-05.webp',
       '/projects/belenko-design-barcelona-cafe-interior-design-milk-bar-kyiv-06.webp',
       '/projects/belenko-design-barcelona-cafe-interior-design-milk-bar-kyiv-07.webp',
       '/projects/belenko-design-barcelona-cafe-interior-design-milk-bar-kyiv-08.webp',
@@ -536,7 +534,6 @@ export const projects = [
       '/projects/belenko-design-barcelona-bar-interior-design-fitz-odesa-13.webp',
       '/projects/belenko-design-barcelona-bar-interior-design-fitz-odesa-14.webp',
       '/projects/belenko-design-barcelona-bar-interior-design-fitz-odesa-15.webp',
-      '/projects/belenko-design-barcelona-bar-interior-design-fitz-odesa-16.webp',
       '/projects/belenko-design-barcelona-bar-interior-design-fitz-odesa-17.webp',
       '/projects/belenko-design-barcelona-bar-interior-design-fitz-odesa-18.webp'
     ],
@@ -589,7 +586,6 @@ export const projects = [
       '/projects/belenko-design-barcelona-restaurant-interior-design-wine-love-kyiv-04.webp',
       '/projects/belenko-design-barcelona-restaurant-interior-design-wine-love-kyiv-05.webp',
       '/projects/belenko-design-barcelona-restaurant-interior-design-wine-love-kyiv-06.webp',
-      '/projects/belenko-design-barcelona-restaurant-interior-design-wine-love-kyiv-07.webp',
       '/projects/belenko-design-barcelona-restaurant-interior-design-wine-love-kyiv-08.webp',
       '/projects/belenko-design-barcelona-restaurant-interior-design-wine-love-kyiv-09.webp',
       '/projects/belenko-design-barcelona-restaurant-interior-design-wine-love-kyiv-10.webp',
