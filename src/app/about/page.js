@@ -1,6 +1,7 @@
 import SubpageShell from '../../components/subpage/SubpageShell'
 import { StudioMission } from '../clients/proposal/ClientLanding'
 import '../clients/proposal/ClientLanding.css'
+import FounderBlock from '../../components/FounderBlock'
 
 export const metadata = {
   title: 'About Us',
@@ -23,7 +24,7 @@ export default function AboutPage() {
       lead="Belenko Design Studio is a Barcelona-based hospitality interior design studio founded by architect Denys Belenko in 2000. We design restaurants, bars, cafés, hotels and beach clubs as complete business products — concept, interior, brand, guest experience, FF&E and opening."
     >
       <div className="about-wrap">
-        <StudioMission />
+        <StudioMission founder={<FounderBlock />} />
       </div>
     </SubpageShell>
   )

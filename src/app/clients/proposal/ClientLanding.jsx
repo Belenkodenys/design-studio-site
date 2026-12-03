@@ -439,7 +439,7 @@ function ExpandIcon() {
 
 // Studio mission statement followed by the full About content (studio story,
 // principles and stats from the earlier site) — always expanded, no toggle.
-export function StudioMission({ more = false, setMore = () => {} }) {
+export function StudioMission({ more = false, setMore = () => {}, founder = null }) {
   return (
     <div className="proposal-mission-block is-open">
       <h2 className="proposal-accordion-title proposal-about-title">About</h2>
@@ -463,6 +463,7 @@ export function StudioMission({ more = false, setMore = () => {} }) {
               loading="lazy"
             />
           </figure>
+          {founder}
           <button
             type="button"
             className={`proposal-mission-more-btn${more ? ' is-open' : ''}`}
