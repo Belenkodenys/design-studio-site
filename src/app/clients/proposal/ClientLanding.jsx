@@ -11,6 +11,7 @@ import ProposalFooter from './ProposalFooter'
 import Portfolio from '../../../components/Portfolio'
 import './ClientLanding.css'
 import './layout-left.css'
+import FounderBlock from '@/components/FounderBlock'
 
 const rotatingWords = ['restaurants', 'hotels', 'cafés', 'shops', 'bars']
 const longestRotatingWord = rotatingWords.reduce(
@@ -2027,7 +2028,7 @@ export default function ClientLanding() {
       </section>
 
       <section id="about" className="proposal-mission-stage">
-        <StudioMission more={aboutMore} setMore={setAboutMore} />
+        <StudioMission more={aboutMore} setMore={setAboutMore} founder={<FounderBlock />} />
       </section>
 
       <section className={`proposal-who proposal-mission-fold${aboutMore ? ' is-open' : ''}`} aria-label="Who we work with" aria-hidden={!aboutMore}>
