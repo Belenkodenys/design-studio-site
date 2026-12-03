@@ -2540,29 +2540,36 @@ html .proposal-statement-text--bold {
   .proposal-stack > .proposal-modules-row .vmod-frame:only-child { width: var(--w); }
   .proposal-stack > .proposal-pixi-stage .proposal-pixi-frame { background: #000; }
 
-  /* Burlesque — 16:9, upper left */
-  .proposal-stack > .proposal-burlesque-stage .vmod-frame { --ar: 1.7778; --hmax: 72svh; --rx: 0.08; --ry: 0.14; }
-  /* Fitz — 9:16, right of centre */
-  .proposal-stack > .proposal-fitz-row .vmod-frame { --ar: 0.5625; --hmax: 86svh; --rx: 0.72; --ry: 0.5; }
-  /* Showreel — 4:3, lower centre-left */
-  .proposal-stack > .proposal-intro-video-stage:not(.proposal-burlesque-stage) .vmod-frame { --ar: 1.3333; --hmax: 74svh; --rx: 0.3; --ry: 0.84; }
-  /* Pixi — 16:9, upper right */
-  .proposal-stack > .proposal-pixi-stage .proposal-pixi-frame { --ar: 1.7778; --hmax: 70svh; --rx: 0.92; --ry: 0.3; }
-  /* Agatha (9:16) left, Mimosa (2:3) right — same panel */
-  .proposal-stack > .proposal-modules-row.tl-stmt-2 .vmod-frame:nth-child(1) { --ar: 0.5625; --hmax: 84svh; --rx: 0.12; --ry: 0.2; }
-  .proposal-stack > .proposal-modules-row.tl-stmt-2 .vmod-frame:nth-child(2) { --ar: 0.6667; --hmax: 76svh; --rx: 0.8; --ry: 0.78; }
-  /* Saint Bar — 16:9, bottom centre */
-  .proposal-stack > .proposal-saint-stage .vmod-frame { --ar: 1.7778; --hmax: 70svh; --rx: 0.5; --ry: 0.9; }
-  /* 12 Monkeys — 9:16, left of centre */
-  .proposal-stack > .proposal-monkeys-row.tl-stmt-3 .vmod-frame { --ar: 0.5625; --hmax: 86svh; --rx: 0.22; --ry: 0.4; }
-  /* Cent Aura — 9:16, top right */
-  .proposal-stack > .proposal-final-row:not(.proposal-final-row--2) .vmod-frame { --ar: 0.5625; --hmax: 86svh; --rx: 0.84; --ry: 0.1; }
-  /* Nikos — 9:16, centre-low */
-  .proposal-stack > .proposal-final-row--2 .vmod-frame { --ar: 0.5625; --hmax: 86svh; --rx: 0.42; --ry: 0.72; }
-  /* Ladies Room — 9:16, right */
-  .proposal-stack > .proposal-ladies-row .vmod-frame { --ar: 0.5625; --hmax: 86svh; --rx: 0.66; --ry: 0.26; }
-  /* Monica — 9:16, left */
-  .proposal-stack > .proposal-monica-row .vmod-frame { --ar: 0.5625; --hmax: 86svh; --rx: 0.1; --ry: 0.62; }
+  /* ---- Pairs: the second panel of a pair is transparent, so the first card
+     stays on screen until the second slides up level with it (same top);
+     the following white panel then covers both. Pair width is centred. ---- */
+  .proposal-stack > .proposal-modules-row .vmod-frame,
+  .proposal-stack > .proposal-intro-video-stage .vmod-frame,
+  .proposal-stack > .proposal-saint-stage .vmod-frame,
+  .proposal-stack > .proposal-pixi-stage .proposal-pixi-frame { --ry: 0.5; }   /* every card vertically centred */
+  .proposal-stack > .proposal-pair-second { background: transparent; }
+
+  /* Pair 1 — Burlesque 16:9 + Fitz 9:16, both 62svh tall; total = 110.2svh + 34.9svh + 4vw */
+  .proposal-stack > .proposal-burlesque-stage .vmod-frame { --ar: 1.7778; --hmax: 62svh; left: calc(50vw - (145.1svh + 4vw) / 2); }
+  .proposal-stack > .proposal-fitz-row .vmod-frame       { --ar: 0.5625; --hmax: 62svh; left: calc(50vw - (145.1svh + 4vw) / 2 + 110.2svh + 4vw); }
+  /* Showreel — 4:3, single, a little left */
+  .proposal-stack > .proposal-intro-video-stage:not(.proposal-burlesque-stage) .vmod-frame { --ar: 1.3333; --hmax: 70svh; --rx: 0.3; }
+  /* Pixi — 16:9, single, a little right */
+  .proposal-stack > .proposal-pixi-stage .proposal-pixi-frame { --ar: 1.7778; --hmax: 66svh; --rx: 0.72; }
+  /* Pair — Agatha 9:16 + Mimosa 2:3, same panel, both 70svh; total = 39.4 + 46.7 svh + 4vw */
+  .proposal-stack > .proposal-modules-row.tl-stmt-2 .vmod-frame:nth-child(1) { --ar: 0.5625; --hmax: 70svh; left: calc(50vw - (86.1svh + 4vw) / 2); }
+  .proposal-stack > .proposal-modules-row.tl-stmt-2 .vmod-frame:nth-child(2) { --ar: 0.6667; --hmax: 70svh; left: calc(50vw - (86.1svh + 4vw) / 2 + 39.4svh + 4vw); }
+  /* Saint Bar — 16:9, single */
+  .proposal-stack > .proposal-saint-stage .vmod-frame { --ar: 1.7778; --hmax: 66svh; --rx: 0.5; }
+  /* Pair — 12 Monkeys 9:16 + Cent Aura 9:16, both 72svh; total = 40.5*2 svh + 4vw */
+  .proposal-stack > .proposal-monkeys-row.tl-stmt-3 .vmod-frame { --ar: 0.5625; --hmax: 72svh; left: calc(50vw - (81svh + 4vw) / 2); }
+  .proposal-stack > .proposal-final-row:not(.proposal-final-row--2) .vmod-frame { --ar: 0.5625; --hmax: 72svh; left: calc(50vw - (81svh + 4vw) / 2 + 40.5svh + 4vw); }
+  /* Nikos — 9:16, single, centre-right */
+  .proposal-stack > .proposal-final-row--2 .vmod-frame { --ar: 0.5625; --hmax: 78svh; --rx: 0.6; }
+  /* Ladies Room — 9:16, single, right */
+  .proposal-stack > .proposal-ladies-row .vmod-frame { --ar: 0.5625; --hmax: 78svh; --rx: 0.66; }
+  /* Monica — 9:16, single, left */
+  .proposal-stack > .proposal-monica-row .vmod-frame { --ar: 0.5625; --hmax: 78svh; --rx: 0.34; }
 
   /* The clip and its cover fill the card exactly. */
   .proposal-stack > .proposal-modules-row .vmod-video,
@@ -2584,6 +2591,7 @@ html .proposal-statement-text--bold {
 }
 
 /* ---- Warped poster statements (cut-out letters) ---- */
+/* In-flow sizer: reserves the composition's box inside the white panel. */
 .cds-wrap {
   position: relative;
   display: none;
@@ -2591,6 +2599,14 @@ html .proposal-statement-text--bold {
   margin: 0 auto;
   font-size: 0;
   line-height: 0;
+}
+/* Fixed overlay glued to the sizer: it sits above every card, so letters fly
+   in and out over the pictures; centred, the panel beneath is white. */
+.cds-layer {
+  position: fixed;
+  z-index: 60;
+  display: none;
+  pointer-events: none;
   user-select: none;
 }
 .cds-letter {
@@ -2600,24 +2616,25 @@ html .proposal-statement-text--bold {
   opacity: 0;
   --lz: 1;
   --lb: 0px;
-  transform: translate(var(--dx), var(--dy)) rotate(var(--dr)) scale(0.8);
-  filter: blur(3px);
-  transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.6s ease, filter 0.7s ease;
+  transform: translate(var(--dx), var(--dy)) rotate(var(--dr)) scale(0.7);
+  filter: blur(4px);
+  transition: transform 1.1s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.7s ease, filter 0.8s ease;
   transition-delay: var(--dl), var(--dl), var(--dl);
   will-change: transform, filter;
 }
-/* Assembled: letters sit in place; the lens (--lz) magnifies those under it. */
-.cds-wrap.is-on .cds-letter {
+.cds-layer.is-on .cds-letter {
   opacity: 1;
   transform: scale(var(--lz));
   filter: blur(var(--lb));
-  transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.6s ease, filter 0.7s ease;
+  transition: transform 1.1s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.7s ease, filter 0.8s ease;
 }
-/* Once a letter has landed, lens changes should feel fluid, not sluggish. */
-.cds-wrap.is-on.is-live .cds-letter { transition-duration: 0.18s, 0.6s, 0.25s; transition-delay: 0ms; }
+.cds-layer.is-on.is-live .cds-letter { transition-duration: 0.18s, 0.6s, 0.25s; transition-delay: 0ms; }
 @media (min-width: 721px) {
   .cds-wrap { display: block; }
   .cds-fallback { display: none; }
+}
+@media (max-width: 720px) {
+  .cds-layer { display: none !important; }
 }
 @media (prefers-reduced-motion: reduce) {
   .cds-letter { opacity: 1; transform: none; filter: none; transition: none; }
@@ -2644,7 +2661,5 @@ html .proposal-statement-text--bold {
   .vmod-fs-btn svg, .vmod-close-btn svg { width: 12px; height: 12px; }
   .vmod-fs-btn:hover { transform: none; box-shadow: none; }
   .vmod-controls { gap: 8px; }
-  /* no shadows on the statement letters either */
-  .cds-letter { box-shadow: none; }
 }
 @media (max-width: 720px) { .vmod-fs-btn .vmod-fs-ico-square { display: none; } }

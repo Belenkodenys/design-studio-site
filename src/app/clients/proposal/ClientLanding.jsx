@@ -5,6 +5,7 @@ import conceptsType from '@/data/conceptsType.json'
 import brandingType from '@/data/brandingType.json'
 
 import { useState, useEffect, useRef, useCallback } from 'react'
+import { createPortal } from 'react-dom'
 import { sections } from './sections'
 import ProposalFooter from './ProposalFooter'
 import Portfolio from '../../../components/Portfolio'
@@ -621,51 +622,63 @@ function FlyInStatement({ lines, className = 'proposal-statement-text proposal-s
 // next card slides over it. A "lens" follows the pointer — and sweeps across
 // the composition while the page scrolls — magnifying the letters under it.
 function WarpedStatement({ data, label }) {
-  const ref = useRef(null)
+  const ref = useRef(null)          // in-flow sizer (keeps the panel layout)
+  const layer = useRef(null)        // fixed overlay that actually holds the letters
   const lens = useRef({ x: -1, y: -1, s: 0 })
   const raf = useRef(0)
   const idle = useRef(0)
   const [on, setOn] = useState(false)
   const [live, setLive] = useState(false)
+  const [mounted, setMounted] = useState(false)
+  useEffect(() => { setMounted(true) }, [])
+
   // Fast lens transitions only once the letters have landed.
   useEffect(() => {
     if (!on) { setLive(false); return }
-    const t = setTimeout(() => setLive(true), data.letters.length * 26 + 950)
+    const t = setTimeout(() => setLive(true), data.letters.length * 26 + 1100)
     return () => clearTimeout(t)
   }, [on, data.letters.length])
 
-  // Assemble / disassemble with scroll: on while the panel is on screen and
-  // less than ~45% covered by the next card; off otherwise.
+  // Keep the overlay glued to the sizer (which drifts with the panel), decide
+  // assembled / disassembled from how far the next card has covered the panel,
+  // and hide the overlay entirely when the panel is far off screen.
   useEffect(() => {
     const el = ref.current
     if (!el) return
     const panel = el.closest('.proposal-statement') || el
-    const update = () => {
-      const r = panel.getBoundingClientRect()
+    let frame = 0
+    const sync = () => {
+      frame = 0
+      const L = layer.current
+      if (!L) return
+      const r = el.getBoundingClientRect()
       const vh = window.innerHeight
-      const visible = r.top < vh * 0.65 && r.bottom > vh * 0.35
+      L.style.left = `${r.left}px`; L.style.top = `${r.top}px`; L.style.width = `${r.width}px`; L.style.height = `${r.height}px`
+      const pr = panel.getBoundingClientRect()
+      const near = pr.bottom > -vh * 0.5 && pr.top < vh * 1.5
+      L.style.display = near ? 'block' : 'none'
+      const visible = pr.top < vh * 0.65 && pr.bottom > vh * 0.35
       const next = panel.nextElementSibling
       let covered = 0
-      if (next) {
-        const nr = next.getBoundingClientRect()
-        covered = Math.max(0, Math.min(1, 1 - nr.top / vh))
-      }
+      if (next) { const nr = next.getBoundingClientRect(); covered = Math.max(0, Math.min(1, 1 - nr.top / vh)) }
       setOn(visible && covered < 0.45)
     }
-    update()
-    window.addEventListener('scroll', update, { passive: true })
-    window.addEventListener('resize', update)
-    return () => { window.removeEventListener('scroll', update); window.removeEventListener('resize', update) }
-  }, [])
+    const ask = () => { if (!frame) frame = requestAnimationFrame(sync) }
+    sync()
+    window.addEventListener('scroll', ask, { passive: true })
+    window.addEventListener('resize', ask)
+    const ro = new ResizeObserver(ask); ro.observe(el)
+    return () => { window.removeEventListener('scroll', ask); window.removeEventListener('resize', ask); ro.disconnect(); if (frame) cancelAnimationFrame(frame) }
+  }, [mounted])
 
-  // Lens: apply per-letter scale from the distance to the lens centre.
+  // Lens: per-letter magnification from the distance to the lens centre.
   const paint = useCallback(() => {
     raf.current = 0
-    const el = ref.current
-    if (!el) return
+    const L = layer.current
+    if (!L) return
     const { x, y, s } = lens.current
-    const R = el.clientWidth * 0.11
-    el.querySelectorAll('.cds-letter').forEach((img) => {
+    const R = L.clientWidth * 0.11
+    L.querySelectorAll('.cds-letter').forEach((img) => {
       if (s <= 0) { img.style.removeProperty('--lz'); img.style.removeProperty('--lb'); return }
       const cx = img.offsetLeft + img.offsetWidth / 2
       const cy = img.offsetTop + img.offsetHeight / 2
@@ -678,19 +691,19 @@ function WarpedStatement({ data, label }) {
   const schedule = useCallback(() => { if (!raf.current) raf.current = requestAnimationFrame(paint) }, [paint])
 
   useEffect(() => {
-    const el = ref.current
-    if (!el) return
+    const L = layer.current
+    if (!L) return
     const onMove = (e) => {
-      const r = el.getBoundingClientRect()
-      lens.current = { x: e.clientX - r.left, y: e.clientY - r.top, s: 1 }
+      if (L.style.display === 'none') return
+      const r = L.getBoundingClientRect()
+      const inside = e.clientX >= r.left - 40 && e.clientX <= r.right + 40 && e.clientY >= r.top - 40 && e.clientY <= r.bottom + 40
+      lens.current = inside ? { x: e.clientX - r.left, y: e.clientY - r.top, s: 1 } : { x: -1, y: -1, s: 0 }
       clearTimeout(idle.current)
       schedule()
     }
-    const onLeave = () => { lens.current = { x: -1, y: -1, s: 0 }; schedule() }
-    // While scrolling, the lens sweeps across the composition with the scroll
-    // position and fades out shortly after scrolling stops.
     const onScroll = () => {
-      const r = el.getBoundingClientRect()
+      if (L.style.display === 'none') return
+      const r = L.getBoundingClientRect()
       if (r.bottom < 0 || r.top > window.innerHeight) return
       const t = ((window.scrollY * 0.9) % (r.width * 1.4)) / (r.width * 1.4)
       lens.current = { x: t * r.width, y: r.height * (0.35 + 0.3 * Math.sin(t * 6.28)), s: 1 }
@@ -698,38 +711,45 @@ function WarpedStatement({ data, label }) {
       clearTimeout(idle.current)
       idle.current = setTimeout(() => { lens.current = { x: -1, y: -1, s: 0 }; schedule() }, 500)
     }
-    el.addEventListener('mousemove', onMove)
-    el.addEventListener('mouseleave', onLeave)
+    window.addEventListener('mousemove', onMove, { passive: true })
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => {
-      el.removeEventListener('mousemove', onMove)
-      el.removeEventListener('mouseleave', onLeave)
+      window.removeEventListener('mousemove', onMove)
       window.removeEventListener('scroll', onScroll)
       clearTimeout(idle.current)
       if (raf.current) cancelAnimationFrame(raf.current)
     }
-  }, [schedule])
+  }, [schedule, mounted])
+
+  const letters = data.letters.map((l, i) => {
+    // Fly-in / fly-out across the whole screen: random direction, 55–105% of the viewport away.
+    const a = (i * 137.508) % 360
+    const d = 55 + ((i * 53) % 50)
+    const x = (Math.cos((a * Math.PI) / 180) * d).toFixed(1)
+    const y = (Math.sin((a * Math.PI) / 180) * d).toFixed(1)
+    const r = ((i * 29) % 61) - 30
+    return (
+      <img
+        key={i}
+        src={l.src}
+        alt=""
+        draggable={false}
+        className="cds-letter"
+        style={{ left: `${l.x * 100}%`, top: `${l.y * 100}%`, width: `${l.w * 100}%`, height: `${l.h * 100}%`, '--dx': `${x}vw`, '--dy': `${y}vh`, '--dr': `${r}deg`, '--dl': `${i * 26}ms` }}
+      />
+    )
+  })
 
   return (
-    <div ref={ref} className={`cds-wrap proposal-statement-text proposal-statement-text--bold${on ? ' is-on' : ''}${live ? ' is-live' : ''}`} style={{ aspectRatio: String(data.aspect), '--ar': String(data.aspect) }} role="img" aria-label={label}>
-      {data.letters.map((l, i) => {
-        const a = (i * 137.508) % 360
-        const d = 90 + ((i * 53) % 120)
-        const x = Math.round(Math.cos((a * Math.PI) / 180) * d)
-        const y = Math.round(Math.sin((a * Math.PI) / 180) * d)
-        const r = ((i * 29) % 41) - 20
-        return (
-          <img
-            key={i}
-            src={l.src}
-            alt=""
-            draggable={false}
-            className="cds-letter"
-            style={{ left: `${l.x * 100}%`, top: `${l.y * 100}%`, width: `${l.w * 100}%`, height: `${l.h * 100}%`, '--dx': `${x}px`, '--dy': `${y}px`, '--dr': `${r}deg`, '--dl': `${i * 26}ms` }}
-          />
-        )
-      })}
-    </div>
+    <>
+      <div ref={ref} className="cds-wrap proposal-statement-text proposal-statement-text--bold" style={{ aspectRatio: String(data.aspect), '--ar': String(data.aspect) }} role="img" aria-label={label} />
+      {mounted && createPortal(
+        <div ref={layer} className={`cds-layer${on ? ' is-on' : ''}${live ? ' is-live' : ''}`} aria-hidden="true">
+          {letters}
+        </div>,
+        document.body
+      )}
+    </>
   )
 }
 
@@ -1882,7 +1902,7 @@ export default function ClientLanding() {
         <VideoModule src="/projects/burlesque-dance-show.mp4" alt="Burlesque dance show in a restaurant interior by Belenko Design Studio" poster="/projects/belenko-interior-design-burlesque-poster-2x.webp" posterMobile="/projects/belenko-interior-design-burlesque-poster-mobile-2x.webp" logo="/projects/belenko-interior-design-burlesque-logo-white.png" logoAlt="Burlesque" landscape />
       </section>
 
-      <section className="proposal-modules-row proposal-monkeys-row proposal-fitz-row" aria-label="Fitz bar">
+      <section className="proposal-modules-row proposal-monkeys-row proposal-fitz-row proposal-pair-second" aria-label="Fitz bar">
         <VideoModule src="/projects/fitz-bar.mp4" alt="Fitz bar interior — film by Belenko Design Studio" poster="/projects/belenko-interior-design-fitz-poster-2x.webp" logo="/projects/belenko-interior-design-fitz-logo-white.png" logoAlt="The Fitz" />
       </section>
 
@@ -1967,7 +1987,7 @@ export default function ClientLanding() {
         <VideoModule src="/projects/monkeys2.mp4" alt="12 Monkeys bar interior, Odesa — film by Belenko Design Studio" poster="/projects/belenko-interior-design-monkeys2-poster3-2x.webp" logo="/projects/belenko-interior-design-12-monkeys-old-logo-white.png" logoAlt="12 Monkeys" />
       </section>
 
-      <section className="proposal-modules-row proposal-monkeys-row proposal-final-row" aria-label="Cent Aura">
+      <section className="proposal-modules-row proposal-monkeys-row proposal-final-row proposal-pair-second" aria-label="Cent Aura">
         <VideoModule src="/projects/final.mp4" alt="Cent Aura restaurant interior — film by Belenko Design Studio" poster="/projects/belenko-interior-design-cent-aura-poster-2x.webp" logo="/projects/belenko-interior-design-cent-aura-logo-white.png" logoAlt="Cent Aura" />
       </section>
 
