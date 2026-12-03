@@ -2465,3 +2465,79 @@ html .proposal-statement-text--bold {
   from { transform: translate3d(0, 0, 0); }
   to   { transform: translate3d(0, -45vh, 0); }
 }
+
+/* ================================================================
+   Laptop / desktop: every film is a card shaped like its own video
+   (16:9, 4:3, 9:16, 2:3) and dropped at a fixed pseudo-random spot of
+   the panel instead of filling the screen. Panels stay full-height and
+   sticky, so the scroll stack is unchanged. Phones are not affected.
+   ================================================================ */
+@media (min-width: 721px) {
+  .proposal-stack > .proposal-intro-video-stage,
+  .proposal-stack > .proposal-pixi-stage,
+  .proposal-stack > .proposal-saint-stage,
+  .proposal-stack > .proposal-modules-row {
+    position: sticky;
+    display: block;
+    height: 100vh;
+    height: 100svh;
+    min-height: 0;
+    background: #0b0b0b;
+    overflow: hidden;
+  }
+
+  /* The card: size from its aspect ratio, place from its (rx, ry). */
+  .proposal-stack > .proposal-intro-video-stage .vmod-frame,
+  .proposal-stack > .proposal-modules-row .vmod-frame,
+  .proposal-stack > .proposal-saint-stage .vmod-frame,
+  .proposal-stack > .proposal-pixi-stage .proposal-pixi-frame {
+    --ar: 1.7778;      /* width / height */
+    --hmax: 70svh;
+    --rx: 0.5;
+    --ry: 0.5;
+    --h: min(var(--hmax), calc(90vw / var(--ar)));
+    --w: calc(var(--h) * var(--ar));
+    position: absolute;
+    width: var(--w);
+    height: var(--h);
+    left: calc(var(--rx) * (100vw - var(--w)));
+    top: calc(var(--ry) * (100svh - var(--h)));
+    margin: 0;
+    flex: none;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+  }
+  .proposal-stack > .proposal-modules-row .vmod-frame:only-child { width: var(--w); }
+  .proposal-stack > .proposal-pixi-stage .proposal-pixi-frame { background: #000; }
+
+  /* Burlesque — 16:9, upper left */
+  .proposal-stack > .proposal-burlesque-stage .vmod-frame { --ar: 1.7778; --hmax: 72svh; --rx: 0.08; --ry: 0.14; }
+  /* Fitz — 9:16, right of centre */
+  .proposal-stack > .proposal-fitz-row .vmod-frame { --ar: 0.5625; --hmax: 86svh; --rx: 0.72; --ry: 0.5; }
+  /* Showreel — 4:3, lower centre-left */
+  .proposal-stack > .proposal-intro-video-stage:not(.proposal-burlesque-stage) .vmod-frame { --ar: 1.3333; --hmax: 74svh; --rx: 0.3; --ry: 0.84; }
+  /* Pixi — 16:9, upper right */
+  .proposal-stack > .proposal-pixi-stage .proposal-pixi-frame { --ar: 1.7778; --hmax: 70svh; --rx: 0.92; --ry: 0.3; }
+  /* Agatha (9:16) left, Mimosa (2:3) right — same panel */
+  .proposal-stack > .proposal-modules-row.tl-stmt-2 .vmod-frame:nth-child(1) { --ar: 0.5625; --hmax: 84svh; --rx: 0.12; --ry: 0.2; }
+  .proposal-stack > .proposal-modules-row.tl-stmt-2 .vmod-frame:nth-child(2) { --ar: 0.6667; --hmax: 76svh; --rx: 0.8; --ry: 0.78; }
+  /* Saint Bar — 16:9, bottom centre */
+  .proposal-stack > .proposal-saint-stage .vmod-frame { --ar: 1.7778; --hmax: 70svh; --rx: 0.5; --ry: 0.9; }
+  /* 12 Monkeys — 9:16, left of centre */
+  .proposal-stack > .proposal-monkeys-row.tl-stmt-3 .vmod-frame { --ar: 0.5625; --hmax: 86svh; --rx: 0.22; --ry: 0.4; }
+  /* Cent Aura — 9:16, top right */
+  .proposal-stack > .proposal-final-row:not(.proposal-final-row--2) .vmod-frame { --ar: 0.5625; --hmax: 86svh; --rx: 0.84; --ry: 0.1; }
+  /* Nikos — 9:16, centre-low */
+  .proposal-stack > .proposal-final-row--2 .vmod-frame { --ar: 0.5625; --hmax: 86svh; --rx: 0.42; --ry: 0.72; }
+  /* Ladies Room — 9:16, right */
+  .proposal-stack > .proposal-ladies-row .vmod-frame { --ar: 0.5625; --hmax: 86svh; --rx: 0.66; --ry: 0.26; }
+  /* Monica — 9:16, left */
+  .proposal-stack > .proposal-monica-row .vmod-frame { --ar: 0.5625; --hmax: 86svh; --rx: 0.1; --ry: 0.62; }
+
+  /* The clip and its cover fill the card exactly. */
+  .proposal-stack > .proposal-modules-row .vmod-video,
+  .proposal-stack > .proposal-intro-video-stage .vmod-video,
+  .proposal-stack > .proposal-saint-stage .vmod-video,
+  .proposal-stack > .proposal-pixi-stage .proposal-pixi-video { object-fit: cover; }
+}
