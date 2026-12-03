@@ -1,5 +1,8 @@
 'use client'
 import cdsType from '@/data/cdsType.json'
+import ideasType from '@/data/ideasType.json'
+import conceptsType from '@/data/conceptsType.json'
+import brandingType from '@/data/brandingType.json'
 
 import { useState, useEffect, useRef, useCallback } from 'react'
 import { sections } from './sections'
@@ -612,23 +615,104 @@ function FlyInStatement({ lines, className = 'proposal-statement-text proposal-s
 }
 
 
-// "Creative Design Studio for Hospitality Business" as cut-out letters of the
-// warped poster (every glyph is its own PNG, placed at its exact position in
-// the composition, so the proportions are the poster's). Letters fly in like
-// the other statements; passing the mouse over them smears (blurs) them.
-function WarpedStatement() {
+// Warped typographic statements: every glyph is its own PNG placed at its
+// exact position in the poster composition (proportions preserved). Letters
+// fly in and assemble while the panel is in view, and fly apart again as the
+// next card slides over it. A "lens" follows the pointer — and sweeps across
+// the composition while the page scrolls — magnifying the letters under it.
+function WarpedStatement({ data, label }) {
   const ref = useRef(null)
+  const lens = useRef({ x: -1, y: -1, s: 0 })
+  const raf = useRef(0)
+  const idle = useRef(0)
   const [on, setOn] = useState(false)
+  const [live, setLive] = useState(false)
+  // Fast lens transitions only once the letters have landed.
+  useEffect(() => {
+    if (!on) { setLive(false); return }
+    const t = setTimeout(() => setLive(true), data.letters.length * 26 + 950)
+    return () => clearTimeout(t)
+  }, [on, data.letters.length])
+
+  // Assemble / disassemble with scroll: on while the panel is on screen and
+  // less than ~45% covered by the next card; off otherwise.
   useEffect(() => {
     const el = ref.current
     if (!el) return
-    const io = new IntersectionObserver(([e]) => setOn(e.isIntersecting && e.intersectionRatio > 0.35), { threshold: [0, 0.35, 0.6] })
-    io.observe(el)
-    return () => io.disconnect()
+    const panel = el.closest('.proposal-statement') || el
+    const update = () => {
+      const r = panel.getBoundingClientRect()
+      const vh = window.innerHeight
+      const visible = r.top < vh * 0.65 && r.bottom > vh * 0.35
+      const next = panel.nextElementSibling
+      let covered = 0
+      if (next) {
+        const nr = next.getBoundingClientRect()
+        covered = Math.max(0, Math.min(1, 1 - nr.top / vh))
+      }
+      setOn(visible && covered < 0.45)
+    }
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    return () => { window.removeEventListener('scroll', update); window.removeEventListener('resize', update) }
   }, [])
+
+  // Lens: apply per-letter scale from the distance to the lens centre.
+  const paint = useCallback(() => {
+    raf.current = 0
+    const el = ref.current
+    if (!el) return
+    const { x, y, s } = lens.current
+    const R = el.clientWidth * 0.11
+    el.querySelectorAll('.cds-letter').forEach((img) => {
+      if (s <= 0) { img.style.removeProperty('--lz'); img.style.removeProperty('--lb'); return }
+      const cx = img.offsetLeft + img.offsetWidth / 2
+      const cy = img.offsetTop + img.offsetHeight / 2
+      const d = Math.hypot(cx - x, cy - y)
+      const k = Math.exp(-(d * d) / (2 * R * R)) * s
+      img.style.setProperty('--lz', (1 + 0.55 * k).toFixed(3))
+      img.style.setProperty('--lb', `${(0.6 * k).toFixed(2)}px`)
+    })
+  }, [])
+  const schedule = useCallback(() => { if (!raf.current) raf.current = requestAnimationFrame(paint) }, [paint])
+
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const onMove = (e) => {
+      const r = el.getBoundingClientRect()
+      lens.current = { x: e.clientX - r.left, y: e.clientY - r.top, s: 1 }
+      clearTimeout(idle.current)
+      schedule()
+    }
+    const onLeave = () => { lens.current = { x: -1, y: -1, s: 0 }; schedule() }
+    // While scrolling, the lens sweeps across the composition with the scroll
+    // position and fades out shortly after scrolling stops.
+    const onScroll = () => {
+      const r = el.getBoundingClientRect()
+      if (r.bottom < 0 || r.top > window.innerHeight) return
+      const t = ((window.scrollY * 0.9) % (r.width * 1.4)) / (r.width * 1.4)
+      lens.current = { x: t * r.width, y: r.height * (0.35 + 0.3 * Math.sin(t * 6.28)), s: 1 }
+      schedule()
+      clearTimeout(idle.current)
+      idle.current = setTimeout(() => { lens.current = { x: -1, y: -1, s: 0 }; schedule() }, 500)
+    }
+    el.addEventListener('mousemove', onMove)
+    el.addEventListener('mouseleave', onLeave)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      el.removeEventListener('mousemove', onMove)
+      el.removeEventListener('mouseleave', onLeave)
+      window.removeEventListener('scroll', onScroll)
+      clearTimeout(idle.current)
+      if (raf.current) cancelAnimationFrame(raf.current)
+    }
+  }, [schedule])
+
   return (
-    <div ref={ref} className={`cds-wrap proposal-statement-text proposal-statement-text--bold${on ? ' is-on' : ''}`} style={{ aspectRatio: String(cdsType.aspect) }} role="img" aria-label="Creative Design Studio for Hospitality Business">
-      {cdsType.letters.map((l, i) => {
+    <div ref={ref} className={`cds-wrap proposal-statement-text proposal-statement-text--bold${on ? ' is-on' : ''}${live ? ' is-live' : ''}`} style={{ aspectRatio: String(data.aspect), '--ar': String(data.aspect) }} role="img" aria-label={label}>
+      {data.letters.map((l, i) => {
         const a = (i * 137.508) % 360
         const d = 90 + ((i * 53) % 120)
         const x = Math.round(Math.cos((a * Math.PI) / 180) * d)
@@ -1801,7 +1885,7 @@ export default function ClientLanding() {
       </section>
 
       <section className="proposal-statement" aria-label="Studio positioning">
-        <WarpedStatement />
+        <WarpedStatement data={cdsType} label="Creative Design Studio for Hospitality Business" />
         <div className="cds-fallback"><FlyInStatement lines={['Creative Design Studio', 'for Hospitality Business']} /></div>
       </section>
 
@@ -1852,7 +1936,8 @@ export default function ClientLanding() {
       </section>
 
       <section className="proposal-statement proposal-statement--concept" aria-label="Our approach">
-        <FlyInStatement lines={['Concepts', 'from the first idea', 'to the first guests']} />
+        <WarpedStatement data={conceptsType} label="Concepts: from the first idea to the first guests" />
+        <div className="cds-fallback"><FlyInStatement lines={['Concepts', 'from the first idea', 'to the first guests']} /></div>
       </section>
 
       <section className="proposal-modules-row tl-stmt-2" aria-label="Projects">
@@ -1866,7 +1951,8 @@ export default function ClientLanding() {
       </section>
 
       <section className="proposal-statement proposal-statement--branding" aria-label="Branding">
-        <FlyInStatement lines={['Branding that', 'reinforces the concept']} />
+        <WarpedStatement data={brandingType} label="Branding that reinforces the concept" />
+        <div className="cds-fallback"><FlyInStatement lines={['Branding that', 'reinforces the concept']} /></div>
         <a href="/branding" className="proposal-statement-link">Check it out →</a>
       </section>
 
@@ -1880,7 +1966,8 @@ export default function ClientLanding() {
       </section>
 
       <section className="proposal-statement proposal-statement--ideas" aria-label="All ideas in one place">
-        <FlyInStatement lines={['All ideas you need', 'in one place']} />
+        <WarpedStatement data={ideasType} label="All ideas you need in one place" />
+        <div className="cds-fallback"><FlyInStatement lines={['All ideas you need', 'in one place']} /></div>
       </section>
 
       <section className="proposal-modules-row proposal-monkeys-row proposal-final-row proposal-final-row--2 tl-stmt-4" aria-label="Nikos">
