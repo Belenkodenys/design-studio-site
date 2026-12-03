@@ -2556,20 +2556,20 @@ html .proposal-statement-text--bold {
   .proposal-stack > .proposal-intro-video-stage:not(.proposal-burlesque-stage) .vmod-frame { --ar: 1.3333; --hmax: 70svh; --rx: 0.3; }
   /* Pixi — 16:9, single, a little right */
   .proposal-stack > .proposal-pixi-stage .proposal-pixi-frame { --ar: 1.7778; --hmax: 66svh; --rx: 0.72; }
-  /* Pair — Agatha 9:16 + Mimosa 2:3, same panel, both 70svh; total = 39.4 + 46.7 svh + 4vw */
-  .proposal-stack > .proposal-modules-row.tl-stmt-2 .vmod-frame:nth-child(1) { --ar: 0.5625; --hmax: 70svh; left: calc(50vw - (86.1svh + 4vw) / 2); }
-  .proposal-stack > .proposal-modules-row.tl-stmt-2 .vmod-frame:nth-child(2) { --ar: 0.6667; --hmax: 70svh; left: calc(50vw - (86.1svh + 4vw) / 2 + 39.4svh + 4vw); }
+  /* Pair — Agatha 9:16 (right slot, comes first) + Mimosa 2:3 (left slot, rolls up to meet it); both 70svh;
+     total = 46.7 + 39.4 svh + 4vw */
+  .proposal-stack > .proposal-agata-row .vmod-frame  { --ar: 0.5625; --hmax: 70svh; left: calc(50vw - (86.1svh + 4vw) / 2 + 46.7svh + 4vw); }
+  .proposal-stack > .proposal-mimosa-row .vmod-frame { --ar: 0.6667; --hmax: 70svh; left: calc(50vw - (86.1svh + 4vw) / 2); }
   /* Saint Bar — 16:9, single */
   .proposal-stack > .proposal-saint-stage .vmod-frame { --ar: 1.7778; --hmax: 66svh; --rx: 0.5; }
   /* Pair — 12 Monkeys 9:16 + Cent Aura 9:16, both 72svh; total = 40.5*2 svh + 4vw */
   .proposal-stack > .proposal-monkeys-row.tl-stmt-3 .vmod-frame { --ar: 0.5625; --hmax: 72svh; left: calc(50vw - (81svh + 4vw) / 2); }
   .proposal-stack > .proposal-final-row:not(.proposal-final-row--2) .vmod-frame { --ar: 0.5625; --hmax: 72svh; left: calc(50vw - (81svh + 4vw) / 2 + 40.5svh + 4vw); }
-  /* Nikos — 9:16, single, centre-right */
-  .proposal-stack > .proposal-final-row--2 .vmod-frame { --ar: 0.5625; --hmax: 78svh; --rx: 0.6; }
+  /* Pair — Nikos 9:16 (right slot) + Monica 9:16 (left slot, rolls up to meet it); both 72svh */
+  .proposal-stack > .proposal-final-row--2 .vmod-frame { --ar: 0.5625; --hmax: 72svh; left: calc(50vw - (81svh + 4vw) / 2 + 40.5svh + 4vw); }
+  .proposal-stack > .proposal-monica-row .vmod-frame   { --ar: 0.5625; --hmax: 72svh; left: calc(50vw - (81svh + 4vw) / 2); }
   /* Ladies Room — 9:16, single, right */
   .proposal-stack > .proposal-ladies-row .vmod-frame { --ar: 0.5625; --hmax: 78svh; --rx: 0.66; }
-  /* Monica — 9:16, single, left */
-  .proposal-stack > .proposal-monica-row .vmod-frame { --ar: 0.5625; --hmax: 78svh; --rx: 0.34; }
 
   /* The clip and its cover fill the card exactly. */
   .proposal-stack > .proposal-modules-row .vmod-video,
@@ -2584,10 +2584,19 @@ html .proposal-statement-text--bold {
   .proposal-stack > .studio-gallery-pin.proposal-galleries-row {
     align-items: flex-start;
     gap: clamp(80px, 9vw, 180px);
-    padding-top: 6svh;
+    padding-top: 8svh;
+    /* taller than the viewport: while it is pinned there is 60svh of scroll
+       during which the right card travels up to meet the left one */
+    min-height: 160svh;
+    height: 160svh;
   }
   .proposal-galleries-row .studio-gallery { margin-top: 0; }
-  .proposal-galleries-row .proposal-gallery-bella-inline { margin-top: 18svh; }
+  .proposal-galleries-row .proposal-gallery-bella-inline { margin-top: 22svh; }
+  /* --gal-p (0→1) is written by ClientLanding while the pin is held. */
+  .proposal-galleries-row .proposal-gallery-bella-inline {
+    transform: translate3d(0, calc(-22svh * var(--gal-p, 0)), 0);
+    will-change: transform;
+  }
 }
 
 /* ---- Warped poster statements (cut-out letters) ---- */
@@ -2663,3 +2672,17 @@ html .proposal-statement-text--bold {
   .vmod-controls { gap: 8px; }
 }
 @media (max-width: 720px) { .vmod-fs-btn .vmod-fs-ico-square { display: none; } }
+
+/* Fullscreen from a card (laptop/desktop): the frame fills the screen and the
+   clip is fitted whole — a portrait film is sized by height, not cropped. */
+.vmod-frame:fullscreen, .proposal-pixi-frame:fullscreen {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  border-radius: 0 !important;
+  background: #000;
+}
+.vmod-frame:fullscreen .vmod-video, .proposal-pixi-frame:fullscreen .proposal-pixi-video { object-fit: contain !important; }
+
+.proposal-stack > .proposal-mimosa-row { z-index: 6; }

@@ -1729,9 +1729,22 @@ export default function ClientLanding() {
     // Browsers with scroll-driven animations get the hero parallax from CSS
     // (see .proposal-hero-slides in ClientLanding.css); the JS path is a fallback.
     const cssParallax = typeof CSS !== 'undefined' && CSS.supports && CSS.supports('animation-timeline: scroll()')
+    // Gallery pin: while it is held (it is 160svh tall on wide screens) the
+    // right card travels up to meet the left one: progress 0→1 over 60svh.
+    const galPin = document.querySelector('.studio-gallery-pin.proposal-galleries-row')
     const update = () => {
       rafId = null
       const scrollY = window.scrollY
+      let galNext = galPin && galPin.nextElementSibling
+      while (galNext && galNext.offsetParent === null && getComputedStyle(galNext).position !== 'fixed') galNext = galNext.nextElementSibling
+      if (galPin && window.innerWidth >= 1300 && galNext) {
+        // The pin is sticky (its own offsets move while held), so take its
+        // document position from the next visible in-flow panel minus the pin height.
+        const nextTop = galNext.getBoundingClientRect().top + scrollY
+        const pinTop = nextTop - galPin.offsetHeight
+        const p = Math.max(0, Math.min(1, (scrollY - pinTop) / (window.innerHeight * 0.6)))
+        galPin.style.setProperty('--gal-p', p.toFixed(4))
+      }
       const vh = window.innerHeight
       // Hero backgrounds — entry animation + scroll parallax (left slides L, right slides R).
       // Skipped once the hero has scrolled out of view: nothing visible changes and the
@@ -1966,8 +1979,11 @@ export default function ClientLanding() {
         <div className="cds-fallback"><FlyInStatement lines={['Concepts', 'from the first idea', 'to the first guests']} /></div>
       </section>
 
-      <section className="proposal-modules-row tl-stmt-2" aria-label="Projects">
+      <section className="proposal-modules-row tl-stmt-2 proposal-agata-row" aria-label="Agatha">
         <VideoModule src="/projects/agata.mp4" alt="Agatha restaurant interior — film by Belenko Design Studio" poster="/projects/belenko-interior-design-agata-poster2-2x.webp" logo="/projects/belenko-interior-design-agata-logo-white.png" logoAlt="Agatha" />
+      </section>
+
+      <section className="proposal-modules-row proposal-mimosa-row proposal-pair-second" aria-label="Mimosa">
         <VideoModule src="/projects/video3.mp4" alt="Restaurant interior — film by Belenko Design Studio" poster="/projects/belenko-interior-design-video3-poster-2x.webp" logo="/projects/belenko-interior-design-mimosa-logo-white.png" logoAlt="Mimosa Brooklyn Pizza" />
       </section>
 
@@ -2000,7 +2016,7 @@ export default function ClientLanding() {
         <VideoModule src="/projects/nikos.mp4" alt="Nikos restaurant interior — film by Belenko Design Studio" poster="/projects/belenko-interior-design-nikos-poster2-2x.webp" logo="/projects/belenko-interior-design-nikos-logo-white.png" logoAlt="Nikos" />
       </section>
 
-      <section className="proposal-modules-row proposal-monkeys-row proposal-monica-row" aria-label="Monica pinza pasta bar">
+      <section className="proposal-modules-row proposal-monkeys-row proposal-monica-row proposal-pair-second" aria-label="Monica pinza pasta bar">
         <VideoModule src="/projects/monica-pinza-pasta-bar.mp4" alt="Monica pinza pasta bar interior — film by Belenko Design Studio" poster="/projects/belenko-interior-design-monica-poster-2x.webp" logo="/projects/belenko-interior-design-monica-logo-white.png" logoAlt="Monica — pinza pasta bar" />
       </section>
 
