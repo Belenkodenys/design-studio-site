@@ -1,7 +1,7 @@
 /* Founder block (About page) and the founder page. */
 .founder {
   display: grid;
-  grid-template-columns: minmax(260px, 380px) 1fr;
+  grid-template-columns: minmax(280px, 420px) 1fr;
   gap: clamp(28px, 4vw, 56px);
   align-items: start;
   margin: clamp(36px, 5vw, 64px) 0 clamp(20px, 3vw, 36px);
@@ -103,7 +103,8 @@
 
 .founder-page-body {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(260px, 360px);
+  max-width: 760px;
+  grid-template-columns: minmax(0, 1fr);
   gap: clamp(28px, 4vw, 64px);
   align-items: start;
 }

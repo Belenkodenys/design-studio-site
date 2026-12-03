@@ -25,7 +25,7 @@ export default async function sitemap() {
   const staticPages = [
     { url: `${BASE}/`, lastModified: now, changeFrequency: 'weekly', priority: 1.0, images: HOME_IMAGES.map((i) => `${BASE}${i}`) },
     { url: `${BASE}/about`, changeFrequency: 'monthly', priority: 0.9 },
-    { url: `${BASE}/about/denys-belenko`, changeFrequency: 'yearly', priority: 0.7, images: [`${BASE}/belenko-design-founder-denys-belenko-studio.webp`, `${BASE}/belenko-design-founder-denys-belenko-portrait.webp`] },
+    { url: `${BASE}/about/denys-belenko`, changeFrequency: 'yearly', priority: 0.7, images: [`${BASE}/belenko-design-founder-denys-belenko-studio.webp`] },
     { url: `${BASE}/services`, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${BASE}/projects`, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${BASE}/contact`, changeFrequency: 'yearly', priority: 0.8 },

@@ -81,17 +81,6 @@ export default function FounderPage() {
               <Link href="/about" className="founder-more">&larr; About the studio</Link>
             </p>
           </div>
-          <figure>
-            <img
-              src={FOUNDER.portrait}
-              srcSet={`${FOUNDER.portraitM} 600w, ${FOUNDER.portrait} 965w`}
-              sizes="(max-width: 820px) 100vw, 360px"
-              width="965"
-              height="1630"
-              alt="Denys Belenko, architect and designer, Barcelona"
-              loading="lazy"
-            />
-          </figure>
         </div>
       </article>
     </SubpageShell>

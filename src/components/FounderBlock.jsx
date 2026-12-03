@@ -4,8 +4,6 @@ import './FounderBlock.css'
 export const FOUNDER = {
   name: 'Denys Belenko',
   role: 'Founder & Creative Director of BELENKO Design',
-  portrait: '/belenko-design-founder-denys-belenko-portrait.webp',
-  portraitM: '/belenko-design-founder-denys-belenko-portrait-m.webp',
   studio: '/belenko-design-founder-denys-belenko-studio.webp',
   studioM: '/belenko-design-founder-denys-belenko-studio-m.webp',
   og: '/belenko-design-founder-denys-belenko-og.jpg',
@@ -25,11 +23,11 @@ export default function FounderBlock() {
     <section className="founder" aria-labelledby="founder-name">
       <figure className="founder-photo">
         <img
-          src={FOUNDER.portrait}
-          srcSet={`${FOUNDER.portraitM} 600w, ${FOUNDER.portrait} 965w`}
-          sizes="(max-width: 720px) 100vw, 380px"
-          width="965"
-          height="1630"
+          src={FOUNDER.studio}
+          srcSet={`${FOUNDER.studioM} 700w, ${FOUNDER.studio} 1096w`}
+          sizes="(max-width: 720px) 100vw, 420px"
+          width="1096"
+          height="1436"
           alt="Denys Belenko, founder and creative director of Belenko Design Studio"
           loading="lazy"
         />
