@@ -2428,6 +2428,15 @@ html .proposal-statement-text--bold {
   .proposal-flyin--wave .proposal-flyin-ch { transform-origin: 50% 100%; }
   .proposal-flyin--wave.is-on .proposal-flyin-ch {
     transform: translateY(var(--wy, 0px)) rotate(var(--wr, 0deg)) scaleY(var(--ws, 1));
+    transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.6s ease, filter 1.4s ease;
+    transition-delay: var(--dl), var(--dl), 0ms;
+  }
+  /* Smear under the mouse, slow re-focus after it leaves (same as the poster slide). */
+  .proposal-flyin--wave.is-on .proposal-flyin-ch:hover {
+    filter: blur(10px);
+    transform: translateY(var(--wy, 0px)) rotate(var(--wr, 0deg)) scaleY(var(--ws, 1)) scale(1.08);
+    transition: filter 0.12s ease, transform 0.25s ease;
+    transition-delay: 0ms;
   }
   @media (prefers-reduced-motion: reduce) {
     .proposal-flyin--wave .proposal-flyin-ch { transform: translateY(var(--wy, 0px)) rotate(var(--wr, 0deg)) scaleY(var(--ws, 1)); }
@@ -2602,3 +2611,6 @@ html .proposal-statement-text--bold {
 @media (prefers-reduced-motion: reduce) {
   .cds-letter { opacity: 1; transform: none; filter: none; transition: none; }
 }
+
+/* All statement panels on white. */
+.proposal-stack > .proposal-statement { background: #fff; }
