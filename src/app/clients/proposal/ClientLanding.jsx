@@ -658,7 +658,8 @@ function WarpedStatement({ data, label }) {
       const near = pr.bottom > -vh * 0.5 && pr.top < vh * 1.5
       L.style.display = near ? 'block' : 'none'
       const visible = pr.top < vh * 0.65 && pr.bottom > vh * 0.35
-      const next = panel.nextElementSibling
+      let next = panel.nextElementSibling
+      while (next && next.classList.contains('proposal-statement-hold')) next = next.nextElementSibling
       let covered = 0
       if (next) { const nr = next.getBoundingClientRect(); covered = Math.max(0, Math.min(1, 1 - nr.top / vh)) }
       setOn(visible && covered < 0.45)
@@ -701,21 +702,9 @@ function WarpedStatement({ data, label }) {
       clearTimeout(idle.current)
       schedule()
     }
-    const onScroll = () => {
-      if (L.style.display === 'none') return
-      const r = L.getBoundingClientRect()
-      if (r.bottom < 0 || r.top > window.innerHeight) return
-      const t = ((window.scrollY * 0.9) % (r.width * 1.4)) / (r.width * 1.4)
-      lens.current = { x: t * r.width, y: r.height * (0.35 + 0.3 * Math.sin(t * 6.28)), s: 1 }
-      schedule()
-      clearTimeout(idle.current)
-      idle.current = setTimeout(() => { lens.current = { x: -1, y: -1, s: 0 }; schedule() }, 500)
-    }
     window.addEventListener('mousemove', onMove, { passive: true })
-    window.addEventListener('scroll', onScroll, { passive: true })
     return () => {
       window.removeEventListener('mousemove', onMove)
-      window.removeEventListener('scroll', onScroll)
       clearTimeout(idle.current)
       if (raf.current) cancelAnimationFrame(raf.current)
     }
@@ -1927,6 +1916,7 @@ export default function ClientLanding() {
         <WarpedStatement data={cdsType} label="Creative Design Studio for Hospitality Business" />
         <div className="cds-fallback"><FlyInStatement lines={['Creative Design Studio', 'for Hospitality Business']} /></div>
       </section>
+      <div className="proposal-statement-hold" aria-hidden="true" />
 
       <div className="studio-gallery-pin proposal-galleries-row tl-stmt-1">
         <StudioGallery
@@ -1978,6 +1968,7 @@ export default function ClientLanding() {
         <WarpedStatement data={conceptsType} label="Concepts: from the first idea to the first guests" />
         <div className="cds-fallback"><FlyInStatement lines={['Concepts', 'from the first idea', 'to the first guests']} /></div>
       </section>
+      <div className="proposal-statement-hold" aria-hidden="true" />
 
       <section className="proposal-modules-row tl-stmt-2 proposal-agata-row" aria-label="Agatha">
         <VideoModule src="/projects/agata.mp4" alt="Agatha restaurant interior — film by Belenko Design Studio" poster="/projects/belenko-interior-design-agata-poster2-2x.webp" logo="/projects/belenko-interior-design-agata-logo-white.png" logoAlt="Agatha" />
@@ -1997,6 +1988,7 @@ export default function ClientLanding() {
         <div className="cds-fallback"><FlyInStatement lines={['Branding that', 'reinforces the concept']} /></div>
         <a href="/branding" className="proposal-statement-link">Check it out →</a>
       </section>
+      <div className="proposal-statement-hold" aria-hidden="true" />
 
 
       <section className="proposal-modules-row proposal-monkeys-row tl-stmt-3" aria-label="12 Monkeys">
@@ -2011,6 +2003,7 @@ export default function ClientLanding() {
         <WarpedStatement data={ideasType} label="All ideas you need in one place" />
         <div className="cds-fallback"><FlyInStatement lines={['All ideas you need', 'in one place']} /></div>
       </section>
+      <div className="proposal-statement-hold" aria-hidden="true" />
 
       <section className="proposal-modules-row proposal-monkeys-row proposal-final-row proposal-final-row--2 tl-stmt-4" aria-label="Nikos">
         <VideoModule src="/projects/nikos.mp4" alt="Nikos restaurant interior — film by Belenko Design Studio" poster="/projects/belenko-interior-design-nikos-poster2-2x.webp" logo="/projects/belenko-interior-design-nikos-logo-white.png" logoAlt="Nikos" />

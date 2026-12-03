@@ -2686,3 +2686,9 @@ html .proposal-statement-text--bold {
 .vmod-frame:fullscreen .vmod-video, .proposal-pixi-frame:fullscreen .proposal-pixi-video { object-fit: contain !important; }
 
 .proposal-stack > .proposal-mimosa-row { z-index: 6; }
+
+/* Laptop/desktop: after each statement a transparent hold of 70svh — the
+   pinned composition stays perfectly still for that much scrolling before the
+   next card arrives and the letters fly apart. Not rendered on phones. */
+.proposal-stack > .proposal-statement-hold { height: 70svh; pointer-events: none; }
+@media (max-width: 720px) { .proposal-stack > .proposal-statement-hold { display: none; } }
