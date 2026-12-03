@@ -2566,3 +2566,39 @@ html .proposal-statement-text--bold {
   .proposal-galleries-row .studio-gallery { margin-top: 0; }
   .proposal-galleries-row .proposal-gallery-bella-inline { margin-top: 18svh; }
 }
+
+/* ---- Warped poster statement (cut-out letters) ---- */
+.cds-wrap {
+  position: relative;
+  display: none;
+  width: min(1200px, 84vw);
+  margin: 0 auto;
+  font-size: 0;           /* neutralise statement text sizing */
+  line-height: 0;
+  user-select: none;
+}
+.cds-letter {
+  position: absolute;
+  display: block;
+  object-fit: fill;
+  opacity: 0;
+  transform: translate(var(--dx), var(--dy)) rotate(var(--dr)) scale(0.8);
+  filter: blur(3px);
+  transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.6s ease, filter 1.4s ease;
+  transition-delay: var(--dl), var(--dl), 0ms;
+  will-change: transform, filter;
+}
+.cds-wrap.is-on .cds-letter { opacity: 1; transform: none; filter: blur(0); }
+/* Smear on hover: quick blur while the pointer is over a letter, slow re-focus after it leaves. */
+.cds-wrap.is-on .cds-letter:hover {
+  filter: blur(10px);
+  transform: scale(1.08);
+  transition: filter 0.12s ease, transform 0.25s ease;
+}
+@media (min-width: 721px) {
+  .cds-wrap { display: block; }
+  .cds-fallback { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cds-letter { opacity: 1; transform: none; filter: none; transition: none; }
+}

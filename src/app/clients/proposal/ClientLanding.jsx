@@ -1,4 +1,5 @@
 'use client'
+import cdsType from '@/data/cdsType.json'
 
 import { useState, useEffect, useRef, useCallback } from 'react'
 import { sections } from './sections'
@@ -607,6 +608,44 @@ function FlyInStatement({ lines, className = 'proposal-statement-text proposal-s
         </span>
       ))}
     </h2>
+  )
+}
+
+
+// "Creative Design Studio for Hospitality Business" as cut-out letters of the
+// warped poster (every glyph is its own PNG, placed at its exact position in
+// the composition, so the proportions are the poster's). Letters fly in like
+// the other statements; passing the mouse over them smears (blurs) them.
+function WarpedStatement() {
+  const ref = useRef(null)
+  const [on, setOn] = useState(false)
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const io = new IntersectionObserver(([e]) => setOn(e.isIntersecting && e.intersectionRatio > 0.35), { threshold: [0, 0.35, 0.6] })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+  return (
+    <div ref={ref} className={`cds-wrap proposal-statement-text proposal-statement-text--bold${on ? ' is-on' : ''}`} style={{ aspectRatio: String(cdsType.aspect) }} role="img" aria-label="Creative Design Studio for Hospitality Business">
+      {cdsType.letters.map((l, i) => {
+        const a = (i * 137.508) % 360
+        const d = 90 + ((i * 53) % 120)
+        const x = Math.round(Math.cos((a * Math.PI) / 180) * d)
+        const y = Math.round(Math.sin((a * Math.PI) / 180) * d)
+        const r = ((i * 29) % 41) - 20
+        return (
+          <img
+            key={i}
+            src={l.src}
+            alt=""
+            draggable={false}
+            className="cds-letter"
+            style={{ left: `${l.x * 100}%`, top: `${l.y * 100}%`, width: `${l.w * 100}%`, height: `${l.h * 100}%`, '--dx': `${x}px`, '--dy': `${y}px`, '--dr': `${r}deg`, '--dl': `${i * 26}ms` }}
+          />
+        )
+      })}
+    </div>
   )
 }
 
@@ -1762,7 +1801,8 @@ export default function ClientLanding() {
       </section>
 
       <section className="proposal-statement" aria-label="Studio positioning">
-        <FlyInStatement lines={['Creative Design Studio', 'for Hospitality Business']} />
+        <WarpedStatement />
+        <div className="cds-fallback"><FlyInStatement lines={['Creative Design Studio', 'for Hospitality Business']} /></div>
       </section>
 
       <div className="studio-gallery-pin proposal-galleries-row tl-stmt-1">
