@@ -2090,9 +2090,15 @@ export default function ClientLanding() {
           </article>
         </div>
         <div className="proposal-process-stage" aria-label="The process of space creation">
-          <div className="proposal-process-frame">
-            <VideoModule src="/projects/belenko-design-space-creation-process-film.mp4" alt="The process of space creation — 3D model walkthrough by Belenko Design Studio" poster="/projects/belenko-interior-design-process-poster-2x.webp" landscape />
-            <h2 className="proposal-process-title">The process of space creation</h2>
+          <div className="proposal-process-row">
+            <div className="proposal-process-frame proposal-process-frame--wide">
+              <VideoModule src="/projects/belenko-design-space-creation-process-film.mp4" alt="The process of space creation — 3D model walkthrough by Belenko Design Studio" poster="/projects/belenko-interior-design-process-poster-2x.webp" landscape />
+              <h2 className="proposal-process-title">The process of space creation</h2>
+            </div>
+            <div className="proposal-process-frame proposal-process-frame--tall">
+              <VideoModule src="/projects/belenko-design-25-years-film.mp4" alt="Belenko Design Studio — 25 years: building sites, details and the people behind the projects" poster="/projects/belenko-interior-design-25-years-poster-2x.webp" />
+              <h2 className="proposal-process-title">25 years of Belenko</h2>
+            </div>
           </div>
         </div>
         </div>

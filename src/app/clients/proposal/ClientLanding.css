@@ -2777,12 +2777,18 @@ html .proposal-statement-text--bold {
   background: #fff;
   padding: clamp(48px, 7vw, 96px) 0 clamp(24px, 3vw, 40px);
 }
-.proposal-process-frame {
-  position: relative;
-  width: 100%;
+.proposal-process-row {
+  display: flex;
+  gap: clamp(16px, 2vw, 28px);
+  align-items: stretch;
   max-width: 1100px;
   margin: 0 auto;
 }
+.proposal-process-frame { position: relative; min-width: 0; }
+/* same height for both: 16:9 takes 1.7778 shares of the width, 9:16 takes 0.5625 */
+.proposal-process-frame--wide { flex: 1.7778 1 0; }
+.proposal-process-frame--tall { flex: 0.5625 1 0; }
+.proposal-process-stage .proposal-process-frame--tall .vmod-frame { aspect-ratio: 9 / 16; }
 .proposal-process-title {
   position: absolute;
   left: clamp(18px, 3vw, 40px);
@@ -2809,6 +2815,8 @@ html .proposal-statement-text--bold {
 }
 .proposal-process-stage .vmod-video { object-fit: cover; }
 @media (max-width: 720px) {
+  .proposal-process-row { flex-direction: column; gap: 24px; }
+  .proposal-process-frame--wide, .proposal-process-frame--tall { flex: none; width: 100%; }
   .proposal-process-stage .vmod-frame { border-radius: 0; }
 }
 
@@ -2816,3 +2824,5 @@ html .proposal-statement-text--bold {
    clear of the Play button in the lower third. */
 .proposal-mimosa-burger-row .vmod-logo-wrap { align-items: flex-start; padding-top: 14%; }
 .proposal-mimosa-burger-row .vmod-logo { width: clamp(200px, 56%, 440px); }
+
+.proposal-process-frame--tall .proposal-process-title { font-size: clamp(14px, 1.4vw, 19px); left: clamp(14px, 1.8vw, 22px); bottom: clamp(12px, 1.6vw, 20px); }
