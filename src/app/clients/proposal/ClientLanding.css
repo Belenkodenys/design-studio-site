@@ -2811,3 +2811,8 @@ html .proposal-statement-text--bold {
 @media (max-width: 720px) {
   .proposal-process-stage .vmod-frame { border-radius: 0; }
 }
+
+/* Mimosa Burger: the round badge logo sits in the upper part of the cover,
+   clear of the Play button in the lower third. */
+.proposal-mimosa-burger-row .vmod-logo-wrap { align-items: flex-start; padding-top: 14%; }
+.proposal-mimosa-burger-row .vmod-logo { width: clamp(200px, 56%, 440px); }
