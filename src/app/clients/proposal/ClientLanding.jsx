@@ -2068,7 +2068,11 @@ export default function ClientLanding() {
 
       <PortfolioSection open={portfolioOpen} setOpen={setPortfolioOpen} />
 
-      <section className="proposal-modules-row proposal-monkeys-row proposal-ladies-row" aria-label="Ladies Room bar">
+      <section className="proposal-modules-row proposal-monkeys-cocktails-row" aria-label="12 Monkeys bar — cocktails film">
+        <VideoModule src="/projects/belenko-design-12-monkeys-bar-cocktails-film.mp4" alt="12 Monkeys bar, Odesa — bartender film by Belenko Design Studio" poster="/projects/belenko-interior-design-12-monkeys-cocktails-poster-2x.webp" logo="/projects/belenko-interior-design-12-monkeys-logo-white.png" logoAlt="12 Monkeys" landscape />
+      </section>
+
+      <section className="proposal-modules-row proposal-monkeys-row proposal-ladies-row proposal-pair-second" aria-label="Ladies Room bar">
         <VideoModule src="/projects/belenko-design-ladies-room-bar-interior-film.mp4" alt="Ladies Room bar interior — film by Belenko Design Studio" poster="/projects/belenko-interior-design-ladies-room-poster-2x.webp" logo="/projects/belenko-interior-design-ladies-room-logo-white.png" logoAlt="Ladies Room" />
       </section>
 

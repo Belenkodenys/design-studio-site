@@ -1124,12 +1124,14 @@ html.is-glitching .proposal-glitch-btn {
 
 /* Ladies Room (portrait film right after the Portfolio grid; the About panel
    — z 16 — slides over it). */
-.proposal-stack > .proposal-ladies-row {
+.proposal-stack > .proposal-ladies-row,
+.proposal-stack > .proposal-monkeys-cocktails-row {
   z-index: 15;
 }
 @media (max-width: 720px) {
-  /* Phones: the Ladies Room row is laptop/desktop only. */
-  .proposal-stack > .proposal-ladies-row { display: none; }
+  /* Phones: this row (12 Monkeys cocktails + Ladies Room) is laptop/desktop only. */
+  .proposal-stack > .proposal-ladies-row,
+  .proposal-stack > .proposal-monkeys-cocktails-row { display: none; }
 }
 
 /* "All ideas in one place" statement between Cent Aura and Nikos; the two
@@ -2594,8 +2596,9 @@ html .proposal-statement-text--bold {
   /* Pair — Nikos 9:16 (right slot) + Monica 9:16 (left slot, rolls up to meet it); both 72svh */
   .proposal-stack > .proposal-final-row--2 .vmod-frame { --ar: 0.5625; --hmax: 72svh; left: calc(50vw - (81svh + 4vw) / 2 + 40.5svh + 4vw); }
   .proposal-stack > .proposal-monica-row .vmod-frame   { --ar: 0.5625; --hmax: 72svh; left: calc(50vw - (81svh + 4vw) / 2); }
-  /* Ladies Room — 9:16, single, right */
-  .proposal-stack > .proposal-ladies-row .vmod-frame { --ar: 0.5625; --hmax: 78svh; --rx: 0.66; }
+  /* Pair after the Portfolio — 12 Monkeys cocktails 16:9 (left) + Ladies Room 9:16 (right, rolls up to meet it); both 62svh; total = 110.2svh + 34.9svh + 4vw */
+  .proposal-stack > .proposal-monkeys-cocktails-row .vmod-frame { --ar: 1.7778; --hmax: 62svh; left: calc(50vw - (145.1svh + 4vw) / 2); }
+  .proposal-stack > .proposal-ladies-row .vmod-frame            { --ar: 0.5625; --hmax: 62svh; left: calc(50vw - (145.1svh + 4vw) / 2 + 110.2svh + 4vw); }
 
   /* The clip and its cover fill the card exactly. */
   .proposal-stack > .proposal-modules-row .vmod-video,
