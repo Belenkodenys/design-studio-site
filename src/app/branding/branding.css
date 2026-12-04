@@ -1,94 +1,64 @@
-/* Branding page — title, lead and a scroll-animated gallery of cut-out images.
+/* Branding page — every picture is a full-screen panel. Panels are sticky, so
+   each next one rolls up over the previous (the home-page card mechanic); the
+   picture inside animates in with a CSS scroll-driven animation bound to the
+   panel's own wrapper entering the viewport — no JavaScript. */
 
-   Layout logic: a single column of slots of fixed height. Each slot is shorter
-   than the screen and consecutive slots are only a little closer than their
-   height, so wherever the page is scrolled to, the picture nearest the middle
-   of the screen is always whole — the motion (ScrollDrift.jsx) is zero at the
-   centre and grows with distance, so it never pushes that picture away. Slots
-   alternate left / centre / right, which keeps neighbours from stacking on top
-   of each other while leaving no empty white screens. */
-
-.br-gallery {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  --slot: 62vh;        /* visible height reserved for each picture */
-  --step: -6vh;        /* overlap between consecutive slots */
-  --side: 6vw;         /* inset of the left/right positions */
-  padding: 0 0 6vh;
+.brs { margin: 0 calc(50% - 50vw); }
+.brs-item {
+  height: 150svh;                 /* 100svh pinned + 50svh of "hold" while the next rolls in */
+  view-timeline: --brs block;
 }
-
-.br-slot {
-  /* as tall as the picture, never taller than --slot: wide logotypes make
-     short slots, so the next picture follows right behind them */
-  max-height: var(--slot);
-  display: flex;
-  align-items: center;
-  margin-top: var(--step);
+.brs-item:last-child { height: 100svh; }
+.brs-panel {
+  position: sticky; top: 0;
+  height: 100svh;
+  display: flex; align-items: center; justify-content: center;
+  background: #fff;
+  overflow: hidden;
 }
-.br-slot:first-child { margin-top: 0; }
-.br-slot--left   { justify-content: flex-start; padding-left: var(--side); }
-.br-slot--center { justify-content: center; }
-.br-slot--right  { justify-content: flex-end; padding-right: var(--side); }
-/* Wide, short pieces in a row (logotypes) need some air between them. */
-.br-slot--gap { margin-top: 10vh; }
-.br-slot--small img { max-width: 38vw; }
-
-.br-gallery img {
+.brs-panel img {
   display: block;
-  max-height: var(--slot);
-  max-width: 72vw;
-  width: auto;
-  height: auto;
-  background: transparent;
+  max-width: 84vw; max-height: 82svh;
+  width: auto; height: auto;
   filter: drop-shadow(0 24px 40px rgba(0, 0, 0, 0.12));
+  will-change: transform, opacity;
 }
-/* Wide pieces (logotypes, lettering) may use more of the width. */
-.br-slot--center img { max-width: 84vw; }
+.brs-item--small .brs-panel img { max-width: 48vw; }
 
-/* Less white above the gallery on desktop: tighter page head and padding. */
+/* entrance animations: progress = the wrapper entering the viewport */
+@supports (animation-timeline: view()) {
+  .brs-panel img {
+    animation: brs-rise linear both;
+    animation-timeline: --brs;
+    animation-range: entry 0% entry 100%;
+  }
+  .brs-fx-slide-l .brs-panel img { animation-name: brs-slide-l; }
+  .brs-fx-slide-r .brs-panel img { animation-name: brs-slide-r; }
+  .brs-fx-rise    .brs-panel img { animation-name: brs-rise; }
+  .brs-fx-zoom    .brs-panel img { animation-name: brs-zoom; }
+  .brs-fx-tilt    .brs-panel img { animation-name: brs-tilt; }
+  .brs-fx-drop    .brs-panel img { animation-name: brs-drop; }
+}
+@keyframes brs-slide-l { from { transform: translateX(-120vw) rotate(-8deg); } 60% { transform: translateX(4vw) rotate(1deg); } to { transform: none; } }
+@keyframes brs-slide-r { from { transform: translateX(120vw) rotate(8deg); } 60% { transform: translateX(-4vw) rotate(-1deg); } to { transform: none; } }
+@keyframes brs-rise    { from { transform: translateY(70svh) scale(0.7); opacity: 0; } 40% { opacity: 1; } to { transform: none; opacity: 1; } }
+@keyframes brs-zoom    { from { transform: scale(2.6); opacity: 0; } 50% { opacity: 1; } to { transform: none; opacity: 1; } }
+@keyframes brs-tilt    { from { transform: translate(-50vw, 30svh) rotate(-30deg) scale(0.6); opacity: 0; } 35% { opacity: 1; } to { transform: none; opacity: 1; } }
+@keyframes brs-drop    { from { transform: translateY(-110svh) rotate(12deg); } 70% { transform: translateY(3svh) rotate(-2deg); } to { transform: none; } }
+
+/* tighter page head above the stack */
+.subpage-main:has(.brs) { padding-bottom: 0; }
 @media (min-width: 601px) {
-  .subpage-main:has(.br-gallery) { padding-top: clamp(32px, 4vw, 56px); }
-  .subpage-main:has(.br-gallery) .subpage-head { margin-bottom: clamp(16px, 2vw, 28px); }
+  .subpage-main:has(.brs) { padding-top: clamp(32px, 4vw, 56px); }
+  .subpage-main:has(.brs) .subpage-head { margin-bottom: clamp(16px, 2vw, 28px); }
 }
 
-/* Phones: every picture is centred and 100% of the screen width at rest
-   (the scroll-driven scale enlarges it before and after). */
+/* Phones: picture fills the width of the screen */
 @media (max-width: 600px) {
-  .br-gallery {
-    --slot: 56vh;
-    --step: -4vh;
-    padding: 2vh 0 12vh;
-  }
-  .br-slot,
-  .br-slot--left,
-  .br-slot--right {
-    justify-content: center;
-    padding-left: 0;
-    padding-right: 0;
-  }
-  .br-gallery img,
-  .br-slot--center img {
-    width: 100vw;
-    max-width: 100vw;
-    max-height: var(--slot);
-    object-fit: contain;
-  }
-  .br-slot--gap { margin-top: 4vh; }
-  .br-slot--small img { width: 70vw; max-width: 70vw; }
-}
-
-/* Scroll-driven motion: transform/opacity are set per frame from the scroll
-   position (ScrollDrift.jsx); a short transition smooths the frames. */
-.drift {
-  transition: transform 0.12s linear, opacity 0.12s linear;
-  transform-origin: center;
+  .brs-item { height: 130svh; }
+  .brs-panel img { max-width: 96vw; max-height: 74svh; }
+  .brs-item--small .brs-panel img { max-width: 70vw; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .drift { transition: none; transform: none !important; opacity: 1 !important; }
+  .brs-panel img { animation: none !important; }
 }
-
-/* 1.5x pieces */
-.br-slot--large { max-height: calc(var(--slot) * 1.5); }
-.br-slot--large img { max-height: calc(var(--slot) * 1.5); max-width: 90vw; }
-@media (max-width: 600px) { .br-slot--large img { width: 100vw; max-width: 100vw; } }
