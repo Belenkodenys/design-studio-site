@@ -1171,6 +1171,91 @@ const MAP_PINS = [
   { city: 'Tashkent, Uzbekistan', x: 66.3, y: 35.3 },
 ]
 
+
+// ---------------------------------------------------------------------------
+// Laptop/desktop patchwork layout for the film cards. Cards keep their native
+// aspect ratio; consecutive card panels (between statements / the gallery) are
+// packed into screens: as many as fit side by side, the common height of the
+// screen chosen so the row spans the full width (94vw), capped at 90svh and
+// not below 50svh. The first card of a screen owns the white panel, the others
+// are transparent panels that roll up over it (the existing pair mechanics).
+// ---------------------------------------------------------------------------
+const CARD_AR = [
+  ['proposal-burlesque-stage', 16 / 9], ['proposal-fitz-row', 9 / 16], ['proposal-chou-party-row', 9 / 16],
+  ['proposal-mimosa-burger-row', 9 / 16], ['proposal-coco-row', 9 / 16], ['proposal-mamaliga-row', 9 / 16],
+  ['proposal-bella-film-row', 9 / 16], ['proposal-pixi-stage', 16 / 9], ['proposal-agata-row', 9 / 16],
+  ['proposal-mimosa-row', 2 / 3], ['proposal-saint-stage', 16 / 9], ['proposal-pixi-film-row', 9 / 16],
+  ['proposal-final-row--2', 9 / 16], ['proposal-final-row', 9 / 16], ['proposal-monica-row', 9 / 16],
+  ['proposal-monkeys-cocktails-row', 16 / 9], ['proposal-ladies-row', 9 / 16], ['proposal-fitz-evening-row', 9 / 16],
+  ['proposal-saint-evening-row', 9 / 16], ['tl-stmt-3', 9 / 16], ['proposal-intro-video-stage', 4 / 3]
+]
+function cardAspect(el) {
+  for (const [cls, ar] of CARD_AR) if (el.classList.contains(cls)) return ar
+  return null
+}
+function layoutPatchwork() {
+  const stack = document.querySelector('.proposal-stack')
+  if (!stack) return
+  const desktop = window.innerWidth >= 721
+  const kids = Array.from(stack.children)
+  const cards = kids.map((el) => {
+    const frame = el.querySelector(':scope > .vmod-frame, :scope > .proposal-pixi-frame')
+    const ar = frame ? cardAspect(el) : null
+    return frame && ar && getComputedStyle(el).display !== 'none' ? { el, frame, ar } : null
+  })
+  if (!desktop) {
+    cards.forEach((c) => { if (!c) return; c.frame.style.cssText = ''; if (c.el.dataset.pw === '1') c.el.classList.remove('proposal-pair-second'); else if (c.el.dataset.pw === '0') c.el.classList.add('proposal-pair-second') })
+    return
+  }
+  const vw = window.innerWidth, vh = window.innerHeight
+  const W = vw * 0.94, G = vw * 0.03, HMAX = vh * 0.9, HMIN = vh * 0.5
+  // consecutive runs of cards
+  const runs = []
+  let run = []
+  cards.forEach((c) => { if (c) run.push(c); else if (run.length) { runs.push(run); run = [] } })
+  if (run.length) runs.push(run)
+  const place = (row) => {
+    const sum = row.reduce((a, c) => a + c.ar, 0)
+    let h = (W - G * (row.length - 1)) / sum
+    h = Math.min(HMAX, h)
+    const total = row.reduce((a, c) => a + c.ar * h, 0) + G * (row.length - 1)
+    let x = (vw - total) / 2
+    const top = (vh - h) / 2
+    row.forEach((c, i) => {
+      const w = c.ar * h
+      c.frame.style.cssText = `width:${w}px;height:${h}px;left:${x}px;top:${top}px;`
+      if (!('pw' in c.el.dataset)) c.el.dataset.pw = c.el.classList.contains('proposal-pair-second') ? '1' : '0'
+      c.el.classList.toggle('proposal-pair-second', i > 0)
+      x += w + G
+    })
+  }
+  // Row breaks: choose the split of each run that leaves the least empty width
+  // (a row is "full" when its height is not capped by HMAX; rows that would be
+  // shorter than HMIN are not allowed).
+  const rowCost = (row) => {
+    const sum = row.reduce((a, c) => a + c.ar, 0)
+    const h = (W - G * (row.length - 1)) / sum
+    if (h < HMIN) return Infinity
+    if (h <= HMAX) return 0
+    const width = sum * HMAX + G * (row.length - 1)
+    return (W - width) ** 2
+  }
+  runs.forEach((r) => {
+    const n = r.length
+    const best = Array(n + 1).fill(Infinity), cut = Array(n + 1).fill(0)
+    best[0] = 0
+    for (let e = 1; e <= n; e++) {
+      for (let st = Math.max(0, e - 6); st < e; st++) {
+        const c = best[st] + rowCost(r.slice(st, e))
+        if (c < best[e]) { best[e] = c; cut[e] = st }
+      }
+    }
+    const rows = []
+    for (let e = n; e > 0; e = cut[e]) rows.unshift(r.slice(cut[e], e))
+    rows.forEach(place)
+  })
+}
+
 // World map before the footer: fades/scales in once it scrolls into view and
 // then stays visible for good.
 function WorldMapReveal() {
@@ -1267,7 +1352,7 @@ function Sections() {
   }, [])
 
   return (
-    <section id="services" className="proposal-sections">
+    <section id="services" className="proposal-sections tl-stmt-4">
       <div className="proposal-services-head is-static">
         <span className="proposal-accordion-title">Services</span>
       </div>
@@ -1724,6 +1809,16 @@ export default function ClientLanding() {
     return () => document.documentElement.classList.remove('client-proposal-bg')
   }, [])
 
+  // Laptop/desktop: patchwork layout of the film cards, recomputed on resize.
+  useEffect(() => {
+    let raf = 0
+    const run = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(layoutPatchwork) }
+    run()
+    const t = setTimeout(run, 300)
+    window.addEventListener('resize', run)
+    return () => { clearTimeout(t); window.removeEventListener('resize', run); cancelAnimationFrame(raf) }
+  }, [])
+
   // Phones: no browser pinch-zoom on the home page. iOS reports the zoomed
   // visual viewport as window.innerWidth/innerHeight and fires resize, which
   // flipped the phone/laptop layout branches and re-ran every scroll-stack
@@ -2161,19 +2256,19 @@ export default function ClientLanding() {
         <VideoModule src="/projects/belenko-design-cent-aura-restaurant-interior-film.mp4" alt="Cent Aura restaurant interior — film by Belenko Design Studio" poster="/projects/belenko-interior-design-cent-aura-poster-2x.webp" logo="/projects/belenko-interior-design-cent-aura-logo-white.png" logoAlt="Cent Aura" />
       </section>
 
-      <section className="proposal-statement proposal-statement--ideas" aria-label="All ideas in one place">
-        <WarpedStatement data={ideasType} label="All ideas you need in one place" />
-        <div className="cds-fallback"><FlyInStatement lines={['All ideas you need', 'in one place']} /></div>
-      </section>
-      <div className="proposal-statement-hold" aria-hidden="true" />
-
-      <section className="proposal-modules-row proposal-monkeys-row proposal-final-row proposal-final-row--2 tl-stmt-4" aria-label="Nikos">
+      <section className="proposal-modules-row proposal-monkeys-row proposal-final-row proposal-final-row--2" aria-label="Nikos">
         <VideoModule src="/projects/belenko-design-nikos-restaurant-interior-film.mp4" alt="Nikos restaurant interior — film by Belenko Design Studio" poster="/projects/belenko-interior-design-nikos-poster2-2x.webp" logo="/projects/belenko-interior-design-nikos-logo-white.png" logoAlt="Nikos" />
       </section>
 
       <section className="proposal-modules-row proposal-monkeys-row proposal-monica-row proposal-pair-second" aria-label="Monica pinza pasta bar">
         <VideoModule src="/projects/belenko-design-monica-pinza-pasta-bar-film.mp4" alt="Monica pinza pasta bar interior — film by Belenko Design Studio" poster="/projects/belenko-interior-design-monica-poster-2x.webp" logo="/projects/belenko-interior-design-monica-logo-white.png" logoAlt="Monica — pinza pasta bar" />
       </section>
+
+      <section className="proposal-statement proposal-statement--ideas" aria-label="All ideas in one place">
+        <WarpedStatement data={ideasType} label="All ideas you need in one place" />
+        <div className="cds-fallback"><FlyInStatement lines={['All ideas you need', 'in one place']} /></div>
+      </section>
+      <div className="proposal-statement-hold" aria-hidden="true" />
 
       <Sections servicesOpen={servicesOpen} setServicesOpen={setServicesOpen} />
 
