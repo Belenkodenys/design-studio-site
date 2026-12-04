@@ -20,7 +20,10 @@ html.sticky-page, html.sticky-page body { overflow-x: clip; overflow-y: visible;
   /* fallback before the script runs */
   left: 10vw; top: 15svh; width: 80vw; height: 70svh;
 }
+.brs-frame { cursor: zoom-in; }
 .brs-frame img {
+  transition: transform .12s linear;
+  will-change: transform;
   display: block;
   max-width: 100%; max-height: 100%;
   width: auto; height: auto;
@@ -32,3 +35,24 @@ html.sticky-page, html.sticky-page body { overflow-x: clip; overflow-y: visible;
   .subpage-main:has(.brs) { padding-top: clamp(32px, 4vw, 56px); }
   .subpage-main:has(.brs) .subpage-head { margin-bottom: clamp(16px, 2vw, 28px); }
 }
+
+/* Lightbox */
+.brl {
+  position: fixed; inset: 0; z-index: 1000;
+  background: #fff;
+  display: flex; align-items: center; justify-content: center;
+  animation: brl-in .25s ease;
+}
+@keyframes brl-in { from { opacity: 0; } to { opacity: 1; } }
+.brl img { max-width: 92vw; max-height: 90svh; width: auto; height: auto; filter: drop-shadow(0 30px 60px rgba(0,0,0,.14)); }
+.brl-close {
+  position: absolute; top: 18px; right: 22px; z-index: 2;
+  width: 44px; height: 44px; border: 0; border-radius: 50%; background: #111; color: #fff;
+  font-size: 26px; line-height: 1; cursor: pointer;
+}
+.brl-counter { position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); font-family: 'Oswald', sans-serif; font-size: 13px; letter-spacing: .12em; color: #666; }
+.brl-cursor { position: fixed; z-index: 3; pointer-events: none; color: #111; line-height: 0; margin: -11px 0 0 -11px; opacity: 0; transform: rotate(0deg); transition: transform .3s ease-in-out, opacity .3s ease-in-out; }
+.brl-cursor.is-on { opacity: 1; }
+.brl-cursor.is-left { transform: rotate(180deg); }
+@media (hover: hover) and (pointer: fine) { .brl { cursor: none; } .brl-close { cursor: pointer; } }
+@media (hover: none), (pointer: coarse) { .brl-cursor { display: none; } }

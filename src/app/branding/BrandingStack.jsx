@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 // Branding gallery with the home-page card mechanic: every picture is its own
 // sticky full-screen panel; pictures are grouped into rows of 3 / 4 / 5 (by
@@ -10,6 +10,47 @@ import { useEffect, useRef } from 'react'
 // panel rolls over everything. Phones: one picture per screen, full width.
 export default function BrandingStack({ items }) {
   const ref = useRef(null)
+  const [open, setOpen] = useState(-1)
+  const [cur, setCur] = useState({ x: 0, y: 0, left: false, on: false })
+
+  // Gentle wave while scrolling: every picture bobs and tilts a little, each
+  // with its own phase, driven by the scroll position (still when you stop).
+  useEffect(() => {
+    const root = ref.current
+    if (!root || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    let raf = 0
+    const tick = () => {
+      raf = 0
+      const y = window.scrollY
+      const imgs = root.querySelectorAll('.brs-frame img')
+      imgs.forEach((img, i) => {
+        const r = img.getBoundingClientRect()
+        if (r.bottom < -100 || r.top > window.innerHeight + 100) return
+        const ph = i * 0.9
+        const dy = Math.sin(y / 140 + ph) * 10
+        const rot = Math.sin(y / 220 + ph) * 1.6
+        img.style.transform = `translateY(${dy.toFixed(2)}px) rotate(${rot.toFixed(2)}deg)`
+      })
+    }
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(tick) }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    tick()
+    return () => { window.removeEventListener('scroll', onScroll); cancelAnimationFrame(raf) }
+  }, [items])
+
+  // Lightbox: Esc closes, arrows move; page scroll locked while open.
+  useEffect(() => {
+    if (open < 0) return
+    const onKey = (e) => {
+      if (e.key === 'Escape') setOpen(-1)
+      if (e.key === 'ArrowRight') setOpen((v) => (v + 1) % items.length)
+      if (e.key === 'ArrowLeft') setOpen((v) => (v - 1 + items.length) % items.length)
+    }
+    window.addEventListener('keydown', onKey)
+    const prev = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => { window.removeEventListener('keydown', onKey); document.body.style.overflow = prev }
+  }, [open, items.length])
 
   // body { overflow-x: hidden } (site default) turns <body> into a scroll
   // container and kills position: sticky; the home page switches it to clip,
@@ -57,7 +98,7 @@ export default function BrandingStack({ items }) {
     <div ref={ref} className="brs" aria-label="Branding gallery">
       {items.map((g, i) => (
         <div key={g.src} className="brs-item" data-ar={g.ar || 1}>
-          <div className="brs-frame">
+          <div className="brs-frame" role="button" tabIndex={0} aria-label={`Open: ${g.alt}`} onClick={() => setOpen(i)} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setOpen(i) } }}>
             <img
               src={g.src}
               srcSet={g.src.endsWith('.svg') ? undefined : `${g.src.replace('-cut.webp', '-cut-m.webp')} 1000w, ${g.src} 2200w`}
@@ -70,6 +111,28 @@ export default function BrandingStack({ items }) {
           </div>
         </div>
       ))}
+      {open >= 0 && (
+        <div
+          className="brl"
+          role="dialog"
+          aria-modal="true"
+          aria-label={items[open].alt}
+          onMouseMove={(e) => setCur({ x: e.clientX, y: e.clientY, left: e.clientX < window.innerWidth / 2, on: true })}
+          onMouseLeave={() => setCur((c) => ({ ...c, on: false }))}
+          onClick={(e) => {
+            if (e.target.closest('.brl-close')) return
+            if (e.clientX < window.innerWidth / 2) setOpen((v) => (v - 1 + items.length) % items.length)
+            else setOpen((v) => (v + 1) % items.length)
+          }}
+        >
+          <img src={items[open].src} alt={items[open].alt} draggable={false} />
+          <button type="button" className="brl-close" aria-label="Close" onClick={() => setOpen(-1)}>×</button>
+          <div className="brl-counter">{open + 1} / {items.length}</div>
+          <div className={`brl-cursor${cur.on ? ' is-on' : ''}${cur.left ? ' is-left' : ''}`} style={{ left: cur.x, top: cur.y }} aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 12 12" fill="currentColor"><path d="M8.8 3.7L12 6.2 8.8 8.8v-2H0V5.6h8.8z" /></svg>
+          </div>
+        </div>
+      )}
     </div>
   )
 }
