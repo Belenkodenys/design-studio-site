@@ -1959,6 +1959,10 @@ export default function ClientLanding() {
         <VideoModule src="/projects/belenko-design-coco-new-japanese-film.mp4" alt="COCO New Japanese restaurant — interior film by Belenko Design Studio" poster="/projects/belenko-interior-design-coco-poster-2x.webp" logo="/projects/belenko-interior-design-coco-logo-white.png" logoAlt="COCO New Japanese" />
       </section>
 
+      <section className="proposal-modules-row proposal-mamaliga-row" aria-label="Mamaliga restaurant film">
+        <VideoModule src="/projects/belenko-design-mamaliga-restaurant-film.mp4" alt="Mamaliga restaurant — interior film by Belenko Design Studio" poster="/projects/belenko-interior-design-mamaliga-poster-2x.webp" logo="/projects/belenko-interior-design-mamaliga-logo-white.png" logoAlt="Mamaliga" />
+      </section>
+
       <section className="proposal-statement" aria-label="Studio positioning">
         <WarpedStatement data={cdsType} label="Creative Design Studio for Hospitality Business" />
         <div className="cds-fallback"><FlyInStatement lines={['Creative Design Studio', 'for Hospitality Business']} /></div>
