@@ -2084,6 +2084,11 @@ export default function ClientLanding() {
         </div>
       </section>
 
+      <section className="proposal-process-stage" aria-label="The process of space creation">
+        <h2 className="proposal-process-title">The process of space creation</h2>
+        <VideoModule src="/projects/belenko-design-space-creation-process-film.mp4" alt="The process of space creation — 3D model walkthrough by Belenko Design Studio" poster="/projects/belenko-interior-design-process-poster-2x.webp" landscape />
+      </section>
+
       <HomeAwards />
 
       <HomeFaq />

@@ -2762,3 +2762,39 @@ html .proposal-statement-text--bold {
 @media (max-width: 720px) {
   .proposal-map-pin::after { font-size: 11px; padding: 6px 9px; }
 }
+
+/* "The process of space creation" — landscape film between Who we work with
+   and Awards, on both phone and laptop. */
+.proposal-stack > .proposal-process-stage {
+  position: relative;
+  z-index: 19;
+  background: #fff;
+  padding: clamp(48px, 7vw, 96px) var(--page-x, clamp(24px, 9vw, 130px)) clamp(56px, 8vw, 110px);
+}
+.proposal-process-title {
+  margin: 0 auto clamp(28px, 4vw, 48px);
+  max-width: 1100px;
+  font-family: 'Oswald', sans-serif;
+  font-weight: 200;
+  font-size: clamp(28px, 4.1vw, 57px);
+  line-height: 1.05;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: #111;
+}
+.proposal-stack > .proposal-process-stage .vmod-frame {
+  position: relative;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.proposal-stack > .proposal-process-stage .vmod-video { object-fit: cover; }
+@media (max-width: 720px) {
+  .proposal-stack > .proposal-process-stage { padding-left: 0; padding-right: 0; }
+  .proposal-process-title { padding: 0 20px; }
+  .proposal-stack > .proposal-process-stage .vmod-frame { border-radius: 0; }
+}
