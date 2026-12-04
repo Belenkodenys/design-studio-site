@@ -76,7 +76,8 @@ export default function TeamStack({ people = [], interval = 3200 }) {
           const ad = Math.abs(d)
           const vis = ad <= 4
           const side = d === 0 ? 0 : d > 0 ? 1 : -1
-          const dx = d * 64 + (d === 0 ? drag * 0.9 : drag * 0.35)
+          const narrow = typeof window !== 'undefined' && window.innerWidth <= 720
+          const dx = d * (narrow ? 70 : 64) + (d === 0 ? drag * 0.9 : drag * 0.35)
           const rot = d * 4 + (d === 0 ? drag * 0.04 : 0)
           const sc = 1 - ad * 0.09
           const z = 100 - ad

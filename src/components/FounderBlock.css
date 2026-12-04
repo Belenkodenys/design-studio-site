@@ -20,7 +20,8 @@
   border-radius: 6px;
 }
 @media (max-width: 720px) {
-  .founder-photo { aspect-ratio: 4 / 5; min-height: 0; }
+  .founder-photo { aspect-ratio: 3 / 4; min-height: 0; }
+  .founder-photo img { object-position: center 25%; }
 }
 
 .founder-text { min-width: 0; }
