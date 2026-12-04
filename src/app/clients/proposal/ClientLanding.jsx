@@ -1094,7 +1094,7 @@ const MAP_PINS = [
   { city: 'Kyiv, Ukraine', x: 53.6, y: 30.5 },
   { city: 'Odesa · Chișinău', x: 53.6, y: 33.1 },
   { city: 'Istanbul, Turkey', x: 54.4, y: 36.8 },
-  { city: 'Tbilisi, Georgia', x: 58.7, y: 36.3 },
+  { city: 'Batumi, Georgia', x: 58.7, y: 36.3 },
   { city: 'Baku, Azerbaijan', x: 61.1, y: 38.3 },
   { city: 'Dubai, UAE', x: 62.3, y: 47.3 },
   { city: 'Tashkent, Uzbekistan', x: 66.3, y: 35.3 },
