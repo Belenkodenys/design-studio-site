@@ -690,10 +690,31 @@ document.addEventListener('click',function(e){
 $$('.bk-mplay').forEach(function(b){
   var v=$('.bk-mvideo',b.parentElement); if(!v) return;
   var paint=function(){ var on=!v.paused && !v.ended; b.setAttribute('aria-label',on?'Pause the film':'Play the film'); $('.bk-mplay-tx',b).textContent=on?'Pause':'Play'; $('.bk-mplay-ic',b).textContent=on?'\u275A\u275A':'\u25B6'; };
-  b.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); if(v.paused){ var p=v.play(); if(p && p.catch) p.catch(function(){}); } else v.pause(); });
+  b.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); if(v.paused){ v._bkOff=false; var p=v.play(); if(p && p.catch) p.catch(function(){}); } else { v._bkOff=true; v.pause(); } });
   ['play','pause','ended','playing'].forEach(function(n){ v.addEventListener(n,paint); });
   paint();
 });
+/* films in Selected works start by themselves: each one plays while it is on screen and rests when it is not.
+   If the phone refuses autoplay (iOS Low Power Mode), the first touch anywhere on the page starts them. */
+(function(){
+  var films=$$('.bk-mvideo'); if(!films.length) return;
+  var shown=function(v){ return v.offsetParent!==null; };
+  var start=function(v){
+    if(v._bkOff || !v._bkIn || !shown(v) || !v.paused) return;
+    v.muted=true; v.defaultMuted=true; v.playsInline=true; v.setAttribute('muted',''); v.setAttribute('playsinline','');
+    var p=v.play(); if(p && p.catch) p.catch(function(){});
+  };
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(en){ var v=en.target; v._bkIn=en.isIntersecting; if(v._bkIn) start(v); else if(!v.paused) v.pause(); });
+    },{threshold:0.2});
+    films.forEach(function(v){ io.observe(v); });
+  } else films.forEach(function(v){ v._bkIn=true; start(v); });
+  var kick=function(){ films.forEach(start); };
+  ['touchend','click','keydown'].forEach(function(n){ document.addEventListener(n,kick,{passive:true}); });
+  document.addEventListener('visibilitychange',function(){ if(!document.hidden) kick(); });
+  window.addEventListener('pageshow',kick);
+})();
 $$('.bk-fscroll').forEach(function(feat){
   var box=feat.parentElement, num=$('.bk-fnum',box), n=feat.children.length;
   var at=function(){ return Math.max(0,Math.min(n-1,Math.round(feat.scrollLeft/Math.max(1,feat.clientWidth)))); };
