@@ -1963,6 +1963,10 @@ export default function ClientLanding() {
         <VideoModule src="/projects/belenko-design-mamaliga-restaurant-film.mp4" alt="Mamaliga restaurant — interior film by Belenko Design Studio" poster="/projects/belenko-interior-design-mamaliga-poster-2x.webp" logo="/projects/belenko-interior-design-mamaliga-logo-white.png" logoAlt="Mamaliga" />
       </section>
 
+      <section className="proposal-modules-row proposal-bella-film-row proposal-pair-second" aria-label="Bella restaurant film">
+        <VideoModule src="/projects/belenko-design-bella-restaurant-film.mp4" alt="Bella restaurant, Dnipro — interior film by Belenko Design Studio" poster="/projects/belenko-interior-design-bella-film-poster-2x.webp" logo="/projects/belenko-interior-design-bella-logo-white.png" logoAlt="Bella" />
+      </section>
+
       <section className="proposal-statement" aria-label="Studio positioning">
         <WarpedStatement data={cdsType} label="Creative Design Studio for Hospitality Business" />
         <div className="cds-fallback"><FlyInStatement lines={['Creative Design Studio', 'for Hospitality Business']} /></div>
@@ -2017,6 +2021,10 @@ export default function ClientLanding() {
 
       <section className="proposal-pixi-stage proposal-pair-second" aria-label="Pixi Istanbul">
         <PixiVideo />
+      </section>
+
+      <section className="proposal-modules-row proposal-pixi-night-row" aria-label="Pixi Istanbul — night film">
+        <VideoModule src="/projects/belenko-design-pixi-istanbul-night-film.mp4" alt="Pixi, Istanbul — night film by Belenko Design Studio" poster="/projects/belenko-interior-design-pixi-night-poster-2x.webp" logo="/projects/belenko-interior-design-pixi-logo-white.png" logoAlt="Pixi" />
       </section>
 
       <section className="proposal-statement proposal-statement--concept" aria-label="Our approach">

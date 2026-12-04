@@ -821,9 +821,11 @@ html.is-glitching .proposal-glitch-btn {
    before the services texts, at the combined width of the two sliders. A
    white full-viewport panel (z-index 4) that scrolls up over the pinned
    galleries; the texts then scroll over it. Click-to-play with sound. */
-.proposal-stack > .proposal-pixi-film-row { z-index: 5; }
+.proposal-stack > .proposal-pixi-film-row,
+.proposal-stack > .proposal-pixi-night-row { z-index: 5; }
 @media (max-width: 720px) {
-  .proposal-pixi-film-row .vmod-frame:nth-of-type(1) { z-index: 5; }
+  .proposal-pixi-film-row .vmod-frame:nth-of-type(1),
+  .proposal-pixi-night-row .vmod-frame:nth-of-type(1) { z-index: 5; }
 }
 .proposal-pixi-stage {
   position: sticky;
@@ -1115,7 +1117,8 @@ html.is-glitching .proposal-glitch-btn {
 .proposal-stack > .proposal-chou-party-row,
 .proposal-stack > .proposal-mimosa-burger-row,
 .proposal-stack > .proposal-coco-row,
-.proposal-stack > .proposal-mamaliga-row {
+.proposal-stack > .proposal-mamaliga-row,
+.proposal-stack > .proposal-bella-film-row {
   z-index: 2;
 }
 @media (max-width: 720px) {
@@ -1123,7 +1126,8 @@ html.is-glitching .proposal-glitch-btn {
   .proposal-chou-party-row .vmod-frame:nth-of-type(1),
   .proposal-mimosa-burger-row .vmod-frame:nth-of-type(1),
   .proposal-coco-row .vmod-frame:nth-of-type(1),
-  .proposal-mamaliga-row .vmod-frame:nth-of-type(1) { z-index: 2; }
+  .proposal-mamaliga-row .vmod-frame:nth-of-type(1),
+  .proposal-bella-film-row .vmod-frame:nth-of-type(1) { z-index: 2; }
 }
 
 /* Ladies Room (portrait film right after the Portfolio grid; the About panel
@@ -2588,12 +2592,15 @@ html .proposal-statement-text--bold {
   /* Pair — Mimosa Burger 9:16 (left) + COCO 9:16 (right, rolls up to meet it); both 72svh */
   .proposal-stack > .proposal-mimosa-burger-row .vmod-frame { --ar: 0.5625; --hmax: 72svh; left: calc(50vw - (81svh + 4vw) / 2); }
   .proposal-stack > .proposal-coco-row .vmod-frame          { --ar: 0.5625; --hmax: 72svh; left: calc(50vw - (81svh + 4vw) / 2 + 40.5svh + 4vw); }
-  /* Mamaliga — 9:16, single, a little right */
-  .proposal-stack > .proposal-mamaliga-row .vmod-frame { --ar: 0.5625; --hmax: 72svh; --rx: 0.62; }
+  /* Pair — Mamaliga 9:16 (left) + Bella 9:16 (right, rolls up to meet it); both 72svh */
+  .proposal-stack > .proposal-mamaliga-row .vmod-frame   { --ar: 0.5625; --hmax: 72svh; left: calc(50vw - (81svh + 4vw) / 2); }
+  .proposal-stack > .proposal-bella-film-row .vmod-frame { --ar: 0.5625; --hmax: 72svh; left: calc(50vw - (81svh + 4vw) / 2 + 40.5svh + 4vw); }
   /* Pixi — 16:9, single, a little right */
   /* Pair — Pixi film 9:16 (left) + Pixi 16:9 (right, rolls up to meet it); both 62svh; total = 34.9svh + 110.2svh + 4vw */
   .proposal-stack > .proposal-pixi-film-row .vmod-frame        { --ar: 0.5625; --hmax: 62svh; left: calc(50vw - (145.1svh + 4vw) / 2); }
   .proposal-stack > .proposal-pixi-stage .proposal-pixi-frame { --ar: 1.7778; --hmax: 62svh; left: calc(50vw - (145.1svh + 4vw) / 2 + 34.9svh + 4vw); }
+  /* Pixi night — 9:16, single, a little left */
+  .proposal-stack > .proposal-pixi-night-row .vmod-frame { --ar: 0.5625; --hmax: 72svh; --rx: 0.3; }
   /* Pair — Agatha 9:16 (right slot, comes first) + Mimosa 2:3 (left slot, rolls up to meet it); both 70svh;
      total = 46.7 + 39.4 svh + 4vw */
   .proposal-stack > .proposal-agata-row .vmod-frame  { --ar: 0.5625; --hmax: 70svh; left: calc(50vw - (86.1svh + 4vw) / 2 + 46.7svh + 4vw); }
