@@ -15,7 +15,8 @@ const NAV = [
 
 // Shared frame for the standalone pages (/services, /projects, /about,
 // /contact): light header with real links, page title, content, footer.
-export default function SubpageShell({ title, lead, current, children, wide = false }) {
+// `headMedia` is shown on phones only, between the title and the lead.
+export default function SubpageShell({ title, lead, current, children, wide = false, headMedia = null }) {
   // Phones: the menu folds into a square button at the right; tapping it
   // drops the links down under the header.
   const [open, setOpen] = useState(false)
@@ -68,6 +69,7 @@ export default function SubpageShell({ title, lead, current, children, wide = fa
         {title && (
           <div className="subpage-head">
             <h1 className="subpage-title">{title}</h1>
+            {headMedia && <div className="subpage-head-media">{headMedia}</div>}
             {lead && <p className="subpage-lead">{lead}</p>}
           </div>
         )}

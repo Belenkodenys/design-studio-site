@@ -310,3 +310,13 @@
   padding-bottom: 2px;
 }
 .svc-package-link:hover { opacity: 0.6; }
+
+/* Phones: the team photo comes first, the studio statement under it.
+   The photo is rendered in the page head there, and the copy inside the
+   About block is hidden. Laptop/desktop keep statement → photo. */
+.subpage-head-media { display: none; }
+@media (max-width: 720px) {
+  .subpage-head-media { display: block; margin: 0 0 28px; }
+  .subpage-head-media img { display: block; width: 100%; height: auto; }
+  .about-page .proposal-mission-photo { display: none; }
+}
