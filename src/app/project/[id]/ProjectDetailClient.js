@@ -31,6 +31,9 @@ export default function ProjectDetailClient({ project, prevProject, nextProject 
   }
   const pinch = useRef(null) // { d0, s0, cx, cy, x0, y0 }
   const pan = useRef(null) // { x0, y0, px, py }
+  // Desktop: a small arrow follows the mouse over the photo and flips left/right;
+  // a click on either half goes to the previous/next photo (as on Residential).
+  const [cursor, setCursor] = useState({ x: 0, y: 0, left: false, on: false })
   const lastTap = useRef(0)
   const [isSwiping, setIsSwiping] = useState(false)
   const [isAnimating, setIsAnimating] = useState(false)
@@ -372,6 +375,10 @@ export default function ProjectDetailClient({ project, prevProject, nextProject 
       lightboxNext()
     } else if (shouldGoPrev) {
       lightboxPrev()
+    } else if (Math.abs(diff) < 6 && zoomRef.current.s <= 1 && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      // A plain click (no drag): left half → previous, right half → next.
+      if (touchCurrentX.current < window.innerWidth / 2) lightboxPrev()
+      else lightboxNext()
     }
 
     setSwipeOffset(0)
@@ -614,8 +621,13 @@ export default function ProjectDetailClient({ project, prevProject, nextProject 
             onTouchMove={handleLightboxTouchMove}
             onTouchEnd={handleLightboxTouchEnd}
             onMouseDown={handleLightboxMouseDown}
+            onMouseMove={(e) => { const r = e.currentTarget.getBoundingClientRect(); setCursor({ x: e.clientX - r.left, y: e.clientY - r.top, left: e.clientX - r.left < r.width / 2, on: true }) }}
+            onMouseLeave={() => setCursor((c) => ({ ...c, on: false }))}
             onClick={(e) => e.stopPropagation()}
           >
+            <div className={`lightbox-cursor${cursor.on ? ' is-on' : ''}${cursor.left ? ' is-left' : ''}`} style={{ left: cursor.x, top: cursor.y }} aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 12 12" fill="currentColor"><path d="M8.8 3.7L12 6.2 8.8 8.8v-2H0V5.6h8.8z" /></svg>
+            </div>
             {project.images.map((image, index) => (
               // Only the current slide and its two neighbours are mounted: a
               // full set of 2K images each on its own compositor layer is what

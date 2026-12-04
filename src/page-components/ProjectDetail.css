@@ -739,3 +739,22 @@ html .project-nav-label svg { width: 12px; height: 12px; }
 
 /* Lightbox: the whole overlay refuses browser gestures; the photo is zoomed by our own handlers. */
 .lightbox, .lightbox * { touch-action: none; }
+
+/* Desktop lightbox: arrow cursor that follows the mouse and flips on the left
+   half; click on a half = previous/next. Hidden on touch devices. */
+.lightbox-cursor {
+  position: absolute; z-index: 10; pointer-events: none; color: #fff; line-height: 0;
+  margin: -11px 0 0 -11px; opacity: 0;
+  transform: rotate(0deg); transform-origin: center center;
+  transition: transform .3s ease-in-out, opacity .3s ease-in-out;
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,.6));
+}
+.lightbox-cursor.is-on { opacity: 1; }
+.lightbox-cursor.is-left { transform: rotate(180deg); }
+@media (hover: hover) and (pointer: fine) {
+  .lightbox-slider { cursor: none; }
+  .lightbox-slide img { cursor: none; }
+}
+@media (hover: none), (pointer: coarse) {
+  .lightbox-cursor { display: none; }
+}
