@@ -2011,7 +2011,11 @@ export default function ClientLanding() {
         <VideoModule src="/projects/belenko-design-12-monkeys-bar-odesa-film.mp4" alt="12 Monkeys bar, Odesa — film by Belenko Design Studio" poster="/projects/belenko-interior-design-12-monkeys-poster-2x.webp" logo="/projects/belenko-interior-design-12-monkeys-logo-white.png" logoAlt="12 Monkeys" />
       </section>
 
-      <section className="proposal-pixi-stage" aria-label="Pixi Istanbul">
+      <section className="proposal-modules-row proposal-pixi-film-row" aria-label="Pixi Istanbul — film">
+        <VideoModule src="/projects/belenko-design-pixi-istanbul-film.mp4" alt="Pixi, Istanbul — interior film by Belenko Design Studio" poster="/projects/belenko-interior-design-pixi-film-poster-2x.webp" logo="/projects/belenko-interior-design-pixi-logo-white.png" logoAlt="Pixi" />
+      </section>
+
+      <section className="proposal-pixi-stage proposal-pair-second" aria-label="Pixi Istanbul">
         <PixiVideo />
       </section>
 

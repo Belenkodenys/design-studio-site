@@ -821,6 +821,10 @@ html.is-glitching .proposal-glitch-btn {
    before the services texts, at the combined width of the two sliders. A
    white full-viewport panel (z-index 4) that scrolls up over the pinned
    galleries; the texts then scroll over it. Click-to-play with sound. */
+.proposal-stack > .proposal-pixi-film-row { z-index: 5; }
+@media (max-width: 720px) {
+  .proposal-pixi-film-row .vmod-frame:nth-of-type(1) { z-index: 5; }
+}
 .proposal-pixi-stage {
   position: sticky;
   top: 0;
@@ -2587,7 +2591,9 @@ html .proposal-statement-text--bold {
   /* Mamaliga — 9:16, single, a little right */
   .proposal-stack > .proposal-mamaliga-row .vmod-frame { --ar: 0.5625; --hmax: 72svh; --rx: 0.62; }
   /* Pixi — 16:9, single, a little right */
-  .proposal-stack > .proposal-pixi-stage .proposal-pixi-frame { --ar: 1.7778; --hmax: 66svh; --rx: 0.72; }
+  /* Pair — Pixi film 9:16 (left) + Pixi 16:9 (right, rolls up to meet it); both 62svh; total = 34.9svh + 110.2svh + 4vw */
+  .proposal-stack > .proposal-pixi-film-row .vmod-frame        { --ar: 0.5625; --hmax: 62svh; left: calc(50vw - (145.1svh + 4vw) / 2); }
+  .proposal-stack > .proposal-pixi-stage .proposal-pixi-frame { --ar: 1.7778; --hmax: 62svh; left: calc(50vw - (145.1svh + 4vw) / 2 + 34.9svh + 4vw); }
   /* Pair — Agatha 9:16 (right slot, comes first) + Mimosa 2:3 (left slot, rolls up to meet it); both 70svh;
      total = 46.7 + 39.4 svh + 4vw */
   .proposal-stack > .proposal-agata-row .vmod-frame  { --ar: 0.5625; --hmax: 70svh; left: calc(50vw - (86.1svh + 4vw) / 2 + 46.7svh + 4vw); }
