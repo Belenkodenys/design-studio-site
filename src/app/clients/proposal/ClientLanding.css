@@ -1185,26 +1185,11 @@ html.is-glitching .proposal-glitch-btn {
    controls (pause / play / fullscreen — fullscreen rotates landscape clips
    on iOS); no custom overlay. */
 @media (max-width: 720px) {
-  /* Zigzag top edge on every full-screen card (phones): the card's image is
-     CLIPPED along the teeth (the card beneath shows through the notches) and a
-     thin semi-transparent white zigzag line runs along that edge. Period 18px,
-     height 9px. */
+  /* Thin semi-transparent white divider between the full-screen cards. */
   .studio-gallery,
   .proposal-pixi-frame,
   .vmod-frame {
-    border-top: 0;
-    clip-path: polygon(0px 7.5px, 9px 1.5px, 18px 7.5px, 27px 1.5px, 36px 7.5px, 45px 1.5px, 54px 7.5px, 63px 1.5px, 72px 7.5px, 81px 1.5px, 90px 7.5px, 99px 1.5px, 108px 7.5px, 117px 1.5px, 126px 7.5px, 135px 1.5px, 144px 7.5px, 153px 1.5px, 162px 7.5px, 171px 1.5px, 180px 7.5px, 189px 1.5px, 198px 7.5px, 207px 1.5px, 216px 7.5px, 225px 1.5px, 234px 7.5px, 243px 1.5px, 252px 7.5px, 261px 1.5px, 270px 7.5px, 279px 1.5px, 288px 7.5px, 297px 1.5px, 306px 7.5px, 315px 1.5px, 324px 7.5px, 333px 1.5px, 342px 7.5px, 351px 1.5px, 360px 7.5px, 369px 1.5px, 378px 7.5px, 387px 1.5px, 396px 7.5px, 405px 1.5px, 414px 7.5px, 423px 1.5px, 432px 7.5px, 441px 1.5px, 450px 7.5px, 459px 1.5px, 468px 7.5px, 477px 1.5px, 486px 7.5px, 495px 1.5px, 504px 7.5px, 513px 1.5px, 522px 7.5px, 531px 1.5px, 540px 7.5px, 549px 1.5px, 558px 7.5px, 567px 1.5px, 576px 7.5px, 585px 1.5px, 594px 7.5px, 603px 1.5px, 612px 7.5px, 621px 1.5px, 630px 7.5px, 639px 1.5px, 648px 7.5px, 657px 1.5px, 666px 7.5px, 675px 1.5px, 684px 7.5px, 693px 1.5px, 702px 7.5px, 711px 1.5px, 720px 7.5px, 720px 100%, 0 100%);
-  }
-  .studio-gallery::before,
-  .proposal-pixi-frame::before,
-  .vmod-frame::before {
-    content: '';
-    position: absolute;
-    left: 0; right: 0; top: 0;
-    height: 10px;
-    z-index: 5;
-    pointer-events: none;
-    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='18' height='10' viewBox='0 0 18 10'><polyline points='0,8.3 4.5,2.3 9,8.3 13.5,2.3 18,8.3' fill='none' stroke='rgba(255,255,255,0.55)' stroke-width='1.6' stroke-linejoin='round'/></svg>") repeat-x left top / 18px 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.5);
   }
 
   /* Pixi and Saint Bar are landscape clips — when playing, show the whole

@@ -644,6 +644,15 @@ function WarpedStatement({ data, label }) {
   const [on, setOn] = useState(false)
   const [live, setLive] = useState(false)
   const [mounted, setMounted] = useState(false)
+  // Phones never show the cut-out composition (the FlyIn fallback does), so
+  // don't even mount its 30–40 letter images there.
+  const [desk, setDesk] = useState(false)
+  useEffect(() => {
+    const mql = window.matchMedia('(min-width: 721px)')
+    const upd = () => setDesk(mql.matches)
+    upd(); mql.addEventListener('change', upd)
+    return () => mql.removeEventListener('change', upd)
+  }, [])
   useEffect(() => { setMounted(true) }, [])
 
   // Fast lens transitions only once the letters have landed.
@@ -743,6 +752,7 @@ function WarpedStatement({ data, label }) {
     )
   })
 
+  if (!desk) return null
   return (
     <>
       <div ref={ref} className="cds-wrap proposal-statement-text proposal-statement-text--bold" style={{ aspectRatio: String(data.aspect), '--ar': String(data.aspect) }} role="img" aria-label={label} />
@@ -1392,6 +1402,9 @@ function PixiVideo() {
     if (!v || startedRef.current) return
     // One film at a time everywhere: starting a card stops whichever was playing.
     if (activeVideoReset && activeVideoReset !== reset) activeVideoReset()
+    // The file is attached only now: 20+ films on the page used to start
+    // downloading on load (150 MB on a phone) and choked the scroll.
+    if (!v.getAttribute('src')) v.src = v.dataset.src
     startedRef.current = true
     activeVideoReset = reset
     v.muted = false
@@ -1483,11 +1496,11 @@ function PixiVideo() {
       <video
         ref={videoRef}
         className="proposal-pixi-video"
-        src="/projects/belenko-design-pixi-bar-interior-film.mp4"
+        data-src="/projects/belenko-design-pixi-bar-interior-film.mp4"
         poster="/projects/belenko-interior-design-pixi-poster2-2x.webp"
         controls={started}
         playsInline
-        preload="metadata"
+        preload="none"
       />
       {!started && (
         <picture className="proposal-pixi-cover">
@@ -1550,6 +1563,9 @@ function VideoModule({ src, poster, posterMobile, logo, logoAlt = '', landscape 
     if (!v || startedRef.current) return
     // One film at a time everywhere: starting a card stops whichever was playing.
     if (activeVideoReset && activeVideoReset !== reset) activeVideoReset()
+    // The file is attached only now: 20+ films on the page used to start
+    // downloading on load (150 MB on a phone) and choked the scroll.
+    if (!v.getAttribute('src')) v.src = v.dataset.src
     startedRef.current = true
     activeVideoReset = reset
     v.muted = false
@@ -1640,11 +1656,11 @@ function VideoModule({ src, poster, posterMobile, logo, logoAlt = '', landscape 
         ref={videoRef}
         aria-label={alt}
         className="vmod-video"
-        src={src}
+        data-src={src}
         poster={poster}
         controls={started}
         playsInline
-        preload="metadata"
+        preload="none"
       />
       {!started && (
         <picture className="vmod-cover">
@@ -1762,12 +1778,13 @@ export default function ClientLanding() {
     setDirection(null)
   }, [heroSlides])
 
+  // Warm only the next two slides (the whole set — 29 files, ~10 MB with
+  // both phone and laptop sets — used to be fetched on load).
   useEffect(() => {
-    heroSlides.forEach((src) => {
-      const img = new window.Image()
-      img.src = src
-    })
-  }, [heroSlides])
+    const N = heroSlides.length
+    if (!N) return
+    ;[1, 2].forEach((k) => { const img = new window.Image(); img.src = heroSlides[(currentSlide + k) % N] })
+  }, [heroSlides, currentSlide])
 
   const goTo = useCallback((dir) => {
     const slides = heroSlidesRef.current

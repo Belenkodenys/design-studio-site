@@ -3,18 +3,24 @@
   display: grid;
   grid-template-columns: minmax(280px, 420px) 1fr;
   gap: clamp(28px, 4vw, 56px);
-  align-items: start;
+  align-items: stretch;
   margin: clamp(36px, 5vw, 64px) 0 clamp(20px, 3vw, 36px);
   padding-top: clamp(28px, 4vw, 48px);
   border-top: 1px solid #e3e1dc;
 }
 
-.founder-photo { margin: 0; }
+.founder-photo { margin: 0; position: relative; min-height: 320px; }
 .founder-photo img {
+  position: absolute; inset: 0;
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
   border-radius: 6px;
+}
+@media (max-width: 720px) {
+  .founder-photo { aspect-ratio: 4 / 5; min-height: 0; }
 }
 
 .founder-text { min-width: 0; }
