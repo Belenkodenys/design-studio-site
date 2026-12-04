@@ -195,6 +195,22 @@
   max-width: 900px;
   margin: 0 auto;
 }
+.about-page { max-width: 1100px; margin: 0 auto; }
+.about-page .proposal-who { background: transparent; padding-left: 0; padding-right: 0; margin-top: clamp(40px, 6vw, 80px); }
+.about-page .proposal-who.proposal-mission-fold.is-open > .proposal-mission-fold-inner { padding-top: 0; }
+.about-page .proposal-process-stage { padding-top: clamp(32px, 5vw, 64px); }
+/* awards + FAQ at the foot of About, full-bleed dark like on the home page */
+.about-dark { margin: clamp(48px, 7vw, 96px) calc(50% - 50vw) 0; }
+.about-dark .proposal-faq { background: #171719; color: #F1F0EC; padding: clamp(60px, 7vw, 110px) var(--page-x, clamp(24px, 9vw, 130px)); }
+.about-dark .proposal-faq-list { border-color: #2A2A2C; }
+.about-dark .proposal-faq-item { border-color: #2A2A2C; }
+.about-dark .proposal-faq-a p { color: #cfcdc8; }
+.about-page .proposal-who-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.about-page .proposal-who-item h3 { font-size: clamp(18px, 1.5vw, 22px); overflow-wrap: anywhere; }
+.about-page .proposal-who-title, .about-page .proposal-faq-title { text-align: left; }
+@media (max-width: 900px) { .about-page .proposal-who-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .about-page .proposal-who-grid { grid-template-columns: 1fr; } }
+.about-dark .proposal-faq-title, .about-dark .proposal-faq-q { color: #F1F0EC; }
 
 .about-wrap .proposal-about-title {
   display: none;

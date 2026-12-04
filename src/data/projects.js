@@ -163,7 +163,7 @@ export const projects = [
     year: '2024',
     description: 'A luxury restaurant and bar space featuring elegant interior design with marble countertops, sophisticated lighting, botanical elements, and upscale furnishings creating an unforgettable dining experience.',
     services: ['Architecture', 'Interior Design', 'Render'],
-    image: '/projects/belenko-design-barcelona-restaurant-interior-design-pixi-istanbul-01.webp',
+    image: '/projects/belenko-design-barcelona-restaurant-interior-design-pixi-istanbul-08.webp',
     images: ['/projects/belenko-design-barcelona-restaurant-interior-design-pixi-istanbul-01.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-pixi-istanbul-02.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-pixi-istanbul-03.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-pixi-istanbul-04.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-pixi-istanbul-05.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-pixi-istanbul-06.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-pixi-istanbul-07.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-pixi-istanbul-08.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-pixi-istanbul-09.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-pixi-istanbul-10.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-pixi-istanbul-11.webp']
   },
   {

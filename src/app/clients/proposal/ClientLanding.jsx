@@ -6,6 +6,7 @@ import brandingType from '@/data/brandingType.json'
 
 import { useState, useEffect, useRef, useCallback } from 'react'
 import { createPortal } from 'react-dom'
+import Link from 'next/link'
 import { sections } from './sections'
 import ProposalFooter from './ProposalFooter'
 import Portfolio from '../../../components/Portfolio'
@@ -440,9 +441,10 @@ function ExpandIcon() {
 
 // Studio mission statement followed by the full About content (studio story,
 // principles and stats from the earlier site) — always expanded, no toggle.
-export function StudioMission({ more = false, setMore = () => {}, founder = null }) {
+export function StudioMission({ more = false, setMore = () => {}, founder = null, compact = false, alwaysOpen = false }) {
+  const open = alwaysOpen || more
   return (
-    <div className="proposal-mission-block is-open">
+    <div className={`proposal-mission-block is-open${compact ? ' is-compact' : ''}`}>
       <h2 className="proposal-accordion-title proposal-about-title">About</h2>
       <p className="proposal-mission" lang="en">
         Barcelona-based, award-winning international hospitality studio. Through guest journey design, we create venues worldwide where interior, brand, and customer experience come together to make people fall in love — and come back
@@ -465,17 +467,27 @@ export function StudioMission({ more = false, setMore = () => {}, founder = null
             />
           </figure>
           {founder}
-          <button
-            type="button"
-            className={`proposal-mission-more-btn${more ? ' is-open' : ''}`}
-            aria-expanded={more}
-            aria-controls="proposal-mission-more"
-            onClick={() => setMore(!more)}
-          >
-            {more ? 'Show less' : 'Read more'}
-            <span aria-hidden="true">{more ? '↑' : '↓'}</span>
-          </button>
-          <div id="proposal-mission-more" className={`proposal-mission-fold${more ? ' is-open' : ''}`}>
+          {compact && (
+            <div className="proposal-mission-stats proposal-mission-stats--compact">
+              <div className="proposal-mission-stat"><span className="num">2000</span><span className="lbl">Founded in Barcelona</span></div>
+              <div className="proposal-mission-stat"><span className="num">250</span><span className="lbl">Restaurants, bars &amp; hotels</span></div>
+              <div className="proposal-mission-stat"><span className="num">11</span><span className="lbl">Countries</span></div>
+            </div>
+          )}
+          {compact && <Link href="/about" className="proposal-mission-about-link">About the studio &rarr;</Link>}
+          {!compact && !alwaysOpen && (
+            <button
+              type="button"
+              className={`proposal-mission-more-btn${more ? ' is-open' : ''}`}
+              aria-expanded={more}
+              aria-controls="proposal-mission-more"
+              onClick={() => setMore(!more)}
+            >
+              {more ? 'Show less' : 'Read more'}
+              <span aria-hidden="true">{more ? '↑' : '↓'}</span>
+            </button>
+          )}
+          {!compact && <div id="proposal-mission-more" className={`proposal-mission-fold${open ? ' is-open' : ''}`}>
           <div className="proposal-mission-fold-inner">
           <p>
             Belenko Design Studio is a hospitality interior design studio founded in Barcelona by architect Denys Belenko in 2000. In 27 years the studio has designed 250 restaurants, bars, cafés, hotels and beach clubs in 11 countries across Europe, the Caucasus and the United States — over 538,000 sq ft of venues, from concept and interior to brand, FF&amp;E and opening.
@@ -532,7 +544,7 @@ export function StudioMission({ more = false, setMore = () => {}, founder = null
             <cite>— Denys Belenko</cite>
           </blockquote>
           </div>
-          </div>
+          </div>}
         </div>
       </div>
     </div>
@@ -1013,7 +1025,7 @@ export const homeFaq = [
 ]
 
 // Compact awards strip — three international wins, links to /awards.
-function HomeAwards() {
+export function HomeAwards() {
   const wins = [
     { year: '2024', award: 'FoodInSpace Awards', status: 'Winner ×2', project: 'Pixi · Mamaliga' },
     { year: '2023', award: 'Kyoto Global Design Awards', status: 'Laureate', project: 'Nikos' },
@@ -1039,7 +1051,56 @@ function HomeAwards() {
   )
 }
 
-function HomeFaq() {
+// "Who we work with" — on the About page (always open). `children` lets the
+// page drop the process films into the same panel.
+export function WhoWeWorkWith({ open = true, children = null }) {
+  return (
+    <section className={`proposal-who proposal-mission-fold${open ? ' is-open' : ''}`} aria-label="Who we work with" aria-hidden={!open}>
+      <div className="proposal-mission-fold-inner">
+      <h2 className="proposal-who-title">Who we work with</h2>
+      <div className="proposal-who-grid">
+        <article className="proposal-who-item">
+          <h3>Restaurant Groups</h3>
+          <p>New concepts, flagships and rollouts.</p>
+        </article>
+        <article className="proposal-who-item">
+          <h3>Independent Restaurateurs</h3>
+          <p>Chef-driven and destination restaurants.</p>
+        </article>
+        <article className="proposal-who-item">
+          <h3>Hotel &amp; Resort Developers</h3>
+          <p>Boutique hotels, F&amp;B and lifestyle hospitality.</p>
+        </article>
+        <article className="proposal-who-item">
+          <h3>Investors &amp; Developers</h3>
+          <p>Hospitality concepts built around commercial performance.</p>
+        </article>
+      </div>
+      {children}
+      </div>
+    </section>
+  )
+}
+
+// The two studio films: "The process of space creation" and "25 years".
+export function ProcessFilms() {
+  return (
+    <div className="proposal-process-stage" aria-label="The process of space creation">
+      <div className="proposal-process-row">
+        <div className="proposal-process-frame proposal-process-frame--wide">
+          <VideoModule src="/projects/belenko-design-space-creation-process-film.mp4" alt="The process of space creation — 3D model walkthrough by Belenko Design Studio" poster="/projects/belenko-interior-design-process-poster-2x.webp" landscape />
+          <h2 className="proposal-process-title">The process of space creation</h2>
+        </div>
+        <div className="proposal-process-frame proposal-process-frame--tall">
+          <VideoModule src="/projects/belenko-design-25-years-film.mp4" alt="Belenko Design Studio — 25 years: building sites, details and the people behind the projects" poster="/projects/belenko-interior-design-25-years-poster-2x.webp" />
+          <h2 className="proposal-process-title">25 years of Belenko</h2>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export function HomeFaq() {
   const [open, setOpen] = useState(null)
   return (
     <section className="proposal-faq" aria-label="Frequently asked questions" id="faq">
@@ -2118,48 +2179,12 @@ export default function ClientLanding() {
       </section>
 
       <section id="about" className="proposal-mission-stage">
-        <StudioMission more={aboutMore} setMore={setAboutMore} founder={<FounderBlock />} />
+        <StudioMission compact />
       </section>
 
-      <section className={`proposal-who proposal-mission-fold${aboutMore ? ' is-open' : ''}`} aria-label="Who we work with" aria-hidden={!aboutMore}>
-        <div className="proposal-mission-fold-inner">
-        <h2 className="proposal-who-title">Who we work with</h2>
-        <div className="proposal-who-grid">
-          <article className="proposal-who-item">
-            <h3>Restaurant Groups</h3>
-            <p>New concepts, flagships and rollouts.</p>
-          </article>
-          <article className="proposal-who-item">
-            <h3>Independent Restaurateurs</h3>
-            <p>Chef-driven and destination restaurants.</p>
-          </article>
-          <article className="proposal-who-item">
-            <h3>Hotel &amp; Resort Developers</h3>
-            <p>Boutique hotels, F&amp;B and lifestyle hospitality.</p>
-          </article>
-          <article className="proposal-who-item">
-            <h3>Investors &amp; Developers</h3>
-            <p>Hospitality concepts built around commercial performance.</p>
-          </article>
-        </div>
-        <div className="proposal-process-stage" aria-label="The process of space creation">
-          <div className="proposal-process-row">
-            <div className="proposal-process-frame proposal-process-frame--wide">
-              <VideoModule src="/projects/belenko-design-space-creation-process-film.mp4" alt="The process of space creation — 3D model walkthrough by Belenko Design Studio" poster="/projects/belenko-interior-design-process-poster-2x.webp" landscape />
-              <h2 className="proposal-process-title">The process of space creation</h2>
-            </div>
-            <div className="proposal-process-frame proposal-process-frame--tall">
-              <VideoModule src="/projects/belenko-design-25-years-film.mp4" alt="Belenko Design Studio — 25 years: building sites, details and the people behind the projects" poster="/projects/belenko-interior-design-25-years-poster-2x.webp" />
-              <h2 className="proposal-process-title">25 years of Belenko</h2>
-            </div>
-          </div>
-        </div>
-        </div>
-      </section>
 
       <HomeAwards />
 
-      <HomeFaq />
 
       <HomeContactForm />
 

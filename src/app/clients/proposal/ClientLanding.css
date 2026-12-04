@@ -2877,3 +2877,13 @@ html .proposal-statement-text--bold {
 @media (max-width: 720px) {
   .proposal-pixi-film-row .vmod-frame:nth-of-type(1) { z-index: 8; }
 }
+
+/* Home: compact About card — mission, team photo, three figures, link. */
+.proposal-mission-block.is-compact .proposal-mission-photo img { max-height: 56vh; }
+.proposal-mission-stats--compact { margin: 28px 0 24px; }
+.proposal-mission-about-link {
+  display: inline-block; margin-top: 4px;
+  font-family: 'Oswald', sans-serif; font-size: 14px; letter-spacing: .14em; text-transform: uppercase;
+  color: #111; text-decoration: none; border-bottom: 1px solid #111; padding-bottom: 2px;
+}
+.proposal-mission-about-link:hover { opacity: .6; }
