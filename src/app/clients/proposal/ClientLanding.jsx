@@ -635,6 +635,42 @@ function FlyInStatement({ lines, className = 'proposal-statement-text proposal-s
 // fly in and assemble while the panel is in view, and fly apart again as the
 // next card slides over it. A "lens" follows the pointer — and sweeps across
 // the composition while the page scrolls — magnifying the letters under it.
+// Phones: the same warped cut-out composition, in normal flow (no fixed
+// overlay, no pointer lens). The letters fly in from both sides when the block
+// comes into view and fly out again when it leaves. Cheap: a single
+// IntersectionObserver and CSS transitions.
+function MobileWarped({ data, label }) {
+  const ref = useRef(null)
+  const [on, setOn] = useState(false)
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const io = new IntersectionObserver(([e]) => setOn(e.isIntersecting && e.intersectionRatio > 0.35), { threshold: [0, 0.35, 0.6] })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+  return (
+    <div ref={ref} className={`mwarp${on ? ' is-on' : ''}`} style={{ aspectRatio: String(data.aspect) }} role="img" aria-label={label}>
+      {data.letters.map((l, i) => (
+        <img
+          key={i}
+          src={l.src}
+          alt=""
+          className="mwarp-letter"
+          draggable={false}
+          style={{
+            left: `${l.x * 100}%`, top: `${l.y * 100}%`, width: `${l.w * 100}%`, height: `${l.h * 100}%`,
+            '--dx': `${(i % 2 ? 1 : -1) * (60 + (i * 37) % 50)}vw`,
+            '--dy': `${((i * 53) % 30) - 15}vh`,
+            '--dr': `${((i * 29) % 40) - 20}deg`,
+            '--dl': `${(i % 7) * 40}ms`
+          }}
+        />
+      ))}
+    </div>
+  )
+}
+
 function WarpedStatement({ data, label }) {
   const ref = useRef(null)          // in-flow sizer (keeps the panel layout)
   const layer = useRef(null)        // fixed overlay that actually holds the letters
@@ -752,7 +788,7 @@ function WarpedStatement({ data, label }) {
     )
   })
 
-  if (!desk) return null
+  if (!desk) return <MobileWarped data={data} label={label} />
   return (
     <>
       <div ref={ref} className="cds-wrap proposal-statement-text proposal-statement-text--bold" style={{ aspectRatio: String(data.aspect), '--ar': String(data.aspect) }} role="img" aria-label={label} />
@@ -2143,7 +2179,6 @@ export default function ClientLanding() {
 
       <section className="proposal-statement proposal-statement--cds" aria-label="Studio positioning">
         <WarpedStatement data={cdsType} label="Creative Design Studio for Hospitality Business" />
-        <div className="cds-fallback"><FlyInStatement lines={['Creative Design Studio', 'for Hospitality Business']} /></div>
       </section>
       <div className="proposal-statement-hold" aria-hidden="true" />
 
@@ -2219,7 +2254,6 @@ export default function ClientLanding() {
 
       <section className="proposal-statement proposal-statement--concept" aria-label="Our approach">
         <WarpedStatement data={conceptsType} label="Concepts: from the first idea to the first guests" />
-        <div className="cds-fallback"><FlyInStatement lines={['Concepts', 'from the first idea', 'to the first guests']} /></div>
       </section>
       <div className="proposal-statement-hold" aria-hidden="true" />
 
@@ -2242,7 +2276,6 @@ export default function ClientLanding() {
 
       <section className="proposal-statement proposal-statement--branding" aria-label="Branding">
         <WarpedStatement data={brandingType} label="Branding that reinforces the concept" />
-        <div className="cds-fallback"><FlyInStatement lines={['Branding that', 'reinforces the concept']} /></div>
         <a href="/branding" className="proposal-statement-link">Check it out →</a>
       </section>
       <div className="proposal-statement-hold" aria-hidden="true" />
@@ -2266,7 +2299,6 @@ export default function ClientLanding() {
 
       <section className="proposal-statement proposal-statement--ideas" aria-label="All ideas in one place">
         <WarpedStatement data={ideasType} label="All ideas you need in one place" />
-        <div className="cds-fallback"><FlyInStatement lines={['All ideas you need', 'in one place']} /></div>
       </section>
       <div className="proposal-statement-hold" aria-hidden="true" />
 
