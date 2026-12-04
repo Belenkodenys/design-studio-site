@@ -19,9 +19,19 @@
   object-position: center 30%;
   border-radius: 6px;
 }
+/* Phones: the portrait sits in normal flow. With the image absolutely
+   positioned the figure had no content of its own, and Safari does not
+   stretch a grid item that has an aspect-ratio — it collapsed to 0×0 and
+   the portrait disappeared on iPhones. */
 @media (max-width: 720px) {
-  .founder-photo { aspect-ratio: 3 / 4; min-height: 0; }
-  .founder-photo img { object-position: center 25%; }
+  .founder-photo { width: 100%; min-height: 0; justify-self: stretch; }
+  .founder-photo img {
+    position: static;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    object-position: center 25%;
+  }
 }
 
 .founder-text { min-width: 0; }
