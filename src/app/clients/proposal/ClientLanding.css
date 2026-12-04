@@ -2184,6 +2184,12 @@ html.is-glitching .proposal-glitch-btn {
   padding: clamp(24px, 4vh, 56px) clamp(16px, 3vw, 48px) 0;
   overflow: hidden;
 }
+.proposal-map-frame {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  line-height: 0;
+}
 .proposal-map-stage img {
   display: block;
   max-width: 100%;
@@ -2701,4 +2707,57 @@ html .proposal-statement-text--bold {
   .proposal-stack > .proposal-pair-second { pointer-events: none; }
   .proposal-stack > .proposal-pair-second .vmod-frame,
   .proposal-stack > .proposal-pair-second .proposal-pixi-frame { pointer-events: auto; }
+}
+
+/* Map pins: invisible hit areas over the baked dots; a tooltip with the city
+   appears on hover or keyboard focus. */
+.proposal-map-pin {
+  position: absolute;
+  width: 2.2%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.proposal-map-pin::before {
+  content: '';
+  position: absolute;
+  inset: 18%;
+  border-radius: 50%;
+  background: #9a0d0d;
+  transform: scale(0.001);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.proposal-map-pin:hover::before,
+.proposal-map-pin:focus-visible::before { transform: scale(1.5); }
+.proposal-map-pin::after {
+  content: attr(data-city);
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 10px);
+  transform: translate(-50%, 6px);
+  padding: 7px 12px;
+  background: #111;
+  color: #fff;
+  font-family: 'Oswald', sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  line-height: 1;
+  white-space: nowrap;
+  border-radius: 3px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.proposal-map-pin:hover::after,
+.proposal-map-pin:focus-visible::after { opacity: 1; transform: translate(-50%, 0); }
+.proposal-map-pin:focus { outline: none; }
+@media (max-width: 720px) {
+  .proposal-map-pin::after { font-size: 11px; padding: 6px 9px; }
 }

@@ -1083,6 +1083,23 @@ function HomeFaq() {
   )
 }
 
+// Project pins on the world map (percent of the 1536×800 map image), each
+// with a hover / focus tooltip naming the city.
+const MAP_PINS = [
+  { city: 'Miami, USA', x: 24.1, y: 44.6 },
+  { city: 'Sarasota, USA', x: 24.9, y: 44.8 },
+  { city: 'Funchal, Madeira', x: 40.4, y: 41.9 },
+  { city: 'Barcelona, Spain', x: 46.3, y: 37.0 },
+  { city: 'Costa Brava, Spain', x: 47.3, y: 35.9 },
+  { city: 'Kyiv, Ukraine', x: 53.6, y: 30.5 },
+  { city: 'Odesa · Chișinău', x: 53.6, y: 33.1 },
+  { city: 'Istanbul, Turkey', x: 54.4, y: 36.8 },
+  { city: 'Tbilisi, Georgia', x: 58.7, y: 36.3 },
+  { city: 'Baku, Azerbaijan', x: 61.1, y: 38.3 },
+  { city: 'Dubai, UAE', x: 62.3, y: 47.3 },
+  { city: 'Almaty, Kazakhstan', x: 66.3, y: 35.3 },
+]
+
 // World map before the footer: fades/scales in once it scrolls into view and
 // then stays visible for good.
 function WorldMapReveal() {
@@ -1107,12 +1124,24 @@ function WorldMapReveal() {
 
   return (
     <section ref={ref} className={`proposal-map-stage${shown ? ' is-shown' : ''}`} aria-label="Where we have worked">
-      <img
-        src="/projects/belenko-interior-design-world-map-projects-v3.webp"
-        alt="World map with Belenko Design Studio project locations: United States, Spain, Portugal, Ukraine, Moldova, Turkey, Azerbaijan, Central Asia"
-        loading="lazy"
-        draggable={false}
-      />
+      <div className="proposal-map-frame">
+        <img
+          src="/projects/belenko-interior-design-world-map-projects-v3.webp"
+          alt="World map with Belenko Design Studio project locations: United States, Spain, Portugal, Ukraine, Moldova, Turkey, Azerbaijan, Central Asia, United Arab Emirates"
+          loading="lazy"
+          draggable={false}
+        />
+        {MAP_PINS.map((pin) => (
+          <button
+            key={pin.city}
+            type="button"
+            className="proposal-map-pin"
+            style={{ left: `${pin.x}%`, top: `${pin.y}%` }}
+            aria-label={pin.city}
+            data-city={pin.city}
+          />
+        ))}
+      </div>
     </section>
   )
 }
