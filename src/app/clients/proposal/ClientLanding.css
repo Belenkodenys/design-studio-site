@@ -1120,7 +1120,8 @@ html.is-glitching .proposal-glitch-btn {
   z-index: 15;
 }
 @media (max-width: 720px) {
-  .proposal-ladies-row .vmod-frame:nth-of-type(1) { z-index: 15; }
+  /* Phones: the Ladies Room row is laptop/desktop only. */
+  .proposal-stack > .proposal-ladies-row { display: none; }
 }
 
 /* "All ideas in one place" statement between Cent Aura and Nikos; the two
