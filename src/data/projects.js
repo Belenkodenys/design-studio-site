@@ -744,7 +744,7 @@ export const projects = [
     image: '/projects/belenko-design-barcelona-bar-interior-design-ladies-room-istanbul-01.webp',
     video: '/projects/belenko-design-ladies-room-bar-video.mp4',
     videoPoster: '/projects/belenko-interior-design-ladies-room-video-poster.webp',
-    images: ['/projects/belenko-design-barcelona-bar-interior-design-ladies-room-istanbul-01.webp', '/projects/belenko-design-barcelona-bar-interior-design-ladies-room-istanbul-02.webp', '/projects/belenko-design-barcelona-bar-interior-design-ladies-room-istanbul-03.webp', '/projects/belenko-design-barcelona-bar-interior-design-ladies-room-istanbul-04.webp', '/projects/belenko-design-barcelona-bar-interior-design-ladies-room-istanbul-05.webp', '/projects/belenko-design-barcelona-bar-interior-design-ladies-room-istanbul-06.webp', '/projects/belenko-design-barcelona-bar-interior-design-ladies-room-istanbul-07.webp', '/projects/belenko-design-barcelona-bar-interior-design-ladies-room-istanbul-09.webp']
+    images: ['/projects/belenko-design-barcelona-bar-interior-design-ladies-room-istanbul-01.webp', '/projects/belenko-design-barcelona-bar-interior-design-ladies-room-istanbul-03.webp', '/projects/belenko-design-barcelona-bar-interior-design-ladies-room-istanbul-04.webp', '/projects/belenko-design-barcelona-bar-interior-design-ladies-room-istanbul-05.webp', '/projects/belenko-design-barcelona-bar-interior-design-ladies-room-istanbul-06.webp', '/projects/belenko-design-barcelona-bar-interior-design-ladies-room-istanbul-07.webp', '/projects/belenko-design-barcelona-bar-interior-design-ladies-room-istanbul-09.webp']
   },
   {
     id: 29,
