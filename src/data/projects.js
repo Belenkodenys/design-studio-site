@@ -774,7 +774,6 @@ export const projects = [
     images: [
       '/projects/belenko-design-barcelona-bar-interior-design-avangarden-kyiv-01.webp',
       '/projects/belenko-design-barcelona-bar-interior-design-avangarden-kyiv-02.webp',
-      '/projects/belenko-design-barcelona-bar-interior-design-avangarden-kyiv-03.webp',
       '/projects/belenko-design-barcelona-bar-interior-design-avangarden-kyiv-04.webp',
       '/projects/belenko-design-barcelona-bar-interior-design-avangarden-kyiv-05.webp',
       '/projects/belenko-design-barcelona-bar-interior-design-avangarden-kyiv-06.webp',
@@ -808,7 +807,6 @@ export const projects = [
       '/projects/belenko-design-barcelona-cafe-interior-design-adele-kyiv-14.webp',
       '/projects/belenko-design-barcelona-cafe-interior-design-adele-kyiv-15.webp',
       '/projects/belenko-design-barcelona-cafe-interior-design-adele-kyiv-16.webp',
-      '/projects/belenko-design-barcelona-cafe-interior-design-adele-kyiv-17.webp',
       '/projects/belenko-design-barcelona-cafe-interior-design-adele-kyiv-18.webp'
     ]
   },
@@ -823,15 +821,11 @@ export const projects = [
     image: '/projects/belenko-design-barcelona-restaurant-interior-design-moderna-dnipro-01.webp',
     images: [
       '/projects/belenko-design-barcelona-restaurant-interior-design-moderna-dnipro-01.webp',
-      '/projects/belenko-design-barcelona-restaurant-interior-design-moderna-dnipro-02.webp',
       '/projects/belenko-design-barcelona-restaurant-interior-design-moderna-dnipro-03.webp',
       '/projects/belenko-design-barcelona-restaurant-interior-design-moderna-dnipro-04.webp',
-      '/projects/belenko-design-barcelona-restaurant-interior-design-moderna-dnipro-05.webp',
       '/projects/belenko-design-barcelona-restaurant-interior-design-moderna-dnipro-06.webp',
       '/projects/belenko-design-barcelona-restaurant-interior-design-moderna-dnipro-07.webp',
       '/projects/belenko-design-barcelona-restaurant-interior-design-moderna-dnipro-08.webp',
-      '/projects/belenko-design-barcelona-restaurant-interior-design-moderna-dnipro-09.webp',
-      '/projects/belenko-design-barcelona-restaurant-interior-design-moderna-dnipro-10.webp',
       '/projects/belenko-design-barcelona-restaurant-interior-design-moderna-dnipro-11.webp',
       '/projects/belenko-design-barcelona-restaurant-interior-design-moderna-dnipro-12.webp',
       '/projects/belenko-design-barcelona-restaurant-interior-design-moderna-dnipro-13.webp',
@@ -850,7 +844,6 @@ export const projects = [
       '/projects/belenko-design-barcelona-restaurant-interior-design-moderna-dnipro-26.webp',
       '/projects/belenko-design-barcelona-restaurant-interior-design-moderna-dnipro-27.webp',
       '/projects/belenko-design-barcelona-restaurant-interior-design-moderna-dnipro-28.webp',
-      '/projects/belenko-design-barcelona-restaurant-interior-design-moderna-dnipro-29.webp',
       '/projects/belenko-design-barcelona-restaurant-interior-design-moderna-dnipro-30.webp',
       '/projects/belenko-design-barcelona-restaurant-interior-design-moderna-dnipro-31.webp',
       '/projects/belenko-design-barcelona-restaurant-interior-design-moderna-dnipro-32.webp'
@@ -867,15 +860,11 @@ export const projects = [
     image: '/projects/belenko-design-barcelona-restaurant-interior-design-baku-cafe-01.webp',
     images: [
       '/projects/belenko-design-barcelona-restaurant-interior-design-baku-cafe-01.webp',
-      '/projects/belenko-design-barcelona-restaurant-interior-design-baku-cafe-02.webp',
       '/projects/belenko-design-barcelona-restaurant-interior-design-baku-cafe-03.webp',
       '/projects/belenko-design-barcelona-restaurant-interior-design-baku-cafe-04.webp',
       '/projects/belenko-design-barcelona-restaurant-interior-design-baku-cafe-05.webp',
-      '/projects/belenko-design-barcelona-restaurant-interior-design-baku-cafe-06.webp',
       '/projects/belenko-design-barcelona-restaurant-interior-design-baku-cafe-07.webp',
-      '/projects/belenko-design-barcelona-restaurant-interior-design-baku-cafe-08.webp',
       '/projects/belenko-design-barcelona-restaurant-interior-design-baku-cafe-09.webp',
-      '/projects/belenko-design-barcelona-restaurant-interior-design-baku-cafe-10.webp'
     ]
   },
   {
@@ -894,7 +883,6 @@ export const projects = [
       '/projects/belenko-design-barcelona-restaurant-interior-design-mimosa-brooklyn-pizza-kyiv-04.webp',
       '/projects/belenko-design-barcelona-restaurant-interior-design-mimosa-brooklyn-pizza-kyiv-05.webp',
       '/projects/belenko-design-barcelona-restaurant-interior-design-mimosa-brooklyn-pizza-kyiv-06.webp',
-      '/projects/belenko-design-barcelona-restaurant-interior-design-mimosa-brooklyn-pizza-kyiv-07.webp',
       '/projects/belenko-design-barcelona-restaurant-interior-design-mimosa-brooklyn-pizza-kyiv-08.webp'
     ]
   },
@@ -906,14 +894,11 @@ export const projects = [
     year: '2008',
     description: 'A theatrical restaurant experience featuring dramatic interior design with rich velvet curtains, ornate chandeliers, intimate dining alcoves, and a sophisticated color palette of deep reds and golds creating an atmosphere of mystery and elegance.',
     services: ['Concept', 'Interior Design', 'Lighting Design'],
-    image: '/projects/belenko-design-barcelona-restaurant-interior-design-under-wonder-kyiv-01.webp',
+    image: '/projects/belenko-design-barcelona-restaurant-interior-design-under-wonder-kyiv-03.webp',
     images: [
-      '/projects/belenko-design-barcelona-restaurant-interior-design-under-wonder-kyiv-01.webp',
-      '/projects/belenko-design-barcelona-restaurant-interior-design-under-wonder-kyiv-02.webp',
       '/projects/belenko-design-barcelona-restaurant-interior-design-under-wonder-kyiv-03.webp',
       '/projects/belenko-design-barcelona-restaurant-interior-design-under-wonder-kyiv-04.webp',
       '/projects/belenko-design-barcelona-restaurant-interior-design-under-wonder-kyiv-05.webp',
-      '/projects/belenko-design-barcelona-restaurant-interior-design-under-wonder-kyiv-06.webp',
       '/projects/belenko-design-barcelona-restaurant-interior-design-under-wonder-kyiv-07.webp',
       '/projects/belenko-design-barcelona-restaurant-interior-design-under-wonder-kyiv-08.webp',
       '/projects/belenko-design-barcelona-restaurant-interior-design-under-wonder-kyiv-09.webp',
