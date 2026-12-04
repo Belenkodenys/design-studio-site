@@ -1,4 +1,3 @@
-import Link from 'next/link'
 import './FounderBlock.css'
 
 export const FOUNDER = {
@@ -35,12 +34,13 @@ export default function FounderBlock() {
       <div className="founder-text">
         <p className="founder-eyebrow">Founder &amp; Creative Director</p>
         <h3 id="founder-name" className="founder-name">{FOUNDER.name}</h3>
-        <p>{FOUNDER.paragraphs[0]}</p>
-        <p>{FOUNDER.paragraphs[1]}</p>
+        {FOUNDER.paragraphs.map((t, i) => (
+          <p key={i}>{t}</p>
+        ))}
+        <p>At the heart of his philosophy is a belief that exceptional design is defined not only by how a space looks, but by how it makes people feel.</p>
         <blockquote className="founder-quote">
           <p>&ldquo;{FOUNDER.quote}&rdquo;</p>
         </blockquote>
-        <Link href="/about/denys-belenko" className="founder-more">Full story &rarr;</Link>
       </div>
     </section>
   )
