@@ -2076,6 +2076,14 @@ export default function ClientLanding() {
         <VideoModule src="/projects/belenko-design-ladies-room-bar-interior-film.mp4" alt="Ladies Room bar interior — film by Belenko Design Studio" poster="/projects/belenko-interior-design-ladies-room-poster-2x.webp" logo="/projects/belenko-interior-design-ladies-room-logo-white.png" logoAlt="Ladies Room" />
       </section>
 
+      <section className="proposal-modules-row proposal-fitz-evening-row" aria-label="The Fitz — evening film">
+        <VideoModule src="/projects/belenko-design-fitz-bar-evening-film.mp4" alt="The Fitz bar, Odesa — evening film by Belenko Design Studio" poster="/projects/belenko-interior-design-fitz-evening-poster-2x.webp" logo="/projects/belenko-interior-design-fitz-logo-white.png" logoAlt="The Fitz" />
+      </section>
+
+      <section className="proposal-modules-row proposal-saint-evening-row proposal-pair-second" aria-label="Saint Bar — evening film">
+        <VideoModule src="/projects/belenko-design-saint-bar-evening-film.mp4" alt="Saint Bar — evening film by Belenko Design Studio" poster="/projects/belenko-interior-design-saint-evening-poster-2x.webp" logo="/projects/belenko-interior-design-saint-logo-white.png" logoAlt="Saint Bar" />
+      </section>
+
       <section id="about" className="proposal-mission-stage">
         <StudioMission more={aboutMore} setMore={setAboutMore} founder={<FounderBlock />} />
       </section>
