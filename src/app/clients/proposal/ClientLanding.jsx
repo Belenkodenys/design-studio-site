@@ -1947,6 +1947,14 @@ export default function ClientLanding() {
         <VideoModule src="/projects/belenko-design-chou-chou-restaurant-chisinau-film.mp4" alt="Belenko Design Studio showreel — restaurant, bar and hotel interiors" poster="/projects/belenko-interior-design-intro-poster-2x.webp" />
       </section>
 
+      <section className="proposal-modules-row proposal-chou-party-row proposal-pair-second" aria-label="Chou Chou party film">
+        <VideoModule src="/projects/belenko-design-chou-chou-party-film.mp4" alt="Chou Chou restaurant, Chișinău — party film by Belenko Design Studio" poster="/projects/belenko-interior-design-chou-chou-party-poster-2x.webp" logo="/projects/belenko-interior-design-chou-chou-logo-white.png" logoAlt="Chou Chou" />
+      </section>
+
+      <section className="proposal-modules-row proposal-mimosa-burger-row" aria-label="Mimosa Burger film">
+        <VideoModule src="/projects/belenko-design-mimosa-burger-kyiv-film.mp4" alt="Mimosa Burger, Kyiv — interior film by Belenko Design Studio" poster="/projects/belenko-interior-design-mimosa-burger-poster-2x.webp" logo="/projects/belenko-interior-design-mimosa-burger-logo-white.png" logoAlt="Mimosa Burger" />
+      </section>
+
       <section className="proposal-statement" aria-label="Studio positioning">
         <WarpedStatement data={cdsType} label="Creative Design Studio for Hospitality Business" />
         <div className="cds-fallback"><FlyInStatement lines={['Creative Design Studio', 'for Hospitality Business']} /></div>
