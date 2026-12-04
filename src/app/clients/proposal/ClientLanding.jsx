@@ -1647,6 +1647,33 @@ export default function ClientLanding() {
     return () => document.documentElement.classList.remove('client-proposal-bg')
   }, [])
 
+  // Phones: no browser pinch-zoom on the home page. iOS reports the zoomed
+  // visual viewport as window.innerWidth/innerHeight and fires resize, which
+  // flipped the phone/laptop layout branches and re-ran every scroll-stack
+  // measurement mid-gesture — the page fell apart. Photos are zoomable in the
+  // project galleries' lightbox instead.
+  useEffect(() => {
+    if (typeof window === 'undefined') return
+    if (!window.matchMedia('(pointer: coarse)').matches) return
+    const opts = { passive: false }
+    const multi = (e) => { if (e.touches && e.touches.length > 1) e.preventDefault() }
+    const gesture = (e) => e.preventDefault()
+    document.addEventListener('touchstart', multi, opts)
+    document.addEventListener('touchmove', multi, opts)
+    document.addEventListener('gesturestart', gesture, opts)
+    document.addEventListener('gesturechange', gesture, opts)
+    const meta = document.querySelector('meta[name="viewport"]')
+    const prev = meta && meta.getAttribute('content')
+    if (meta) meta.setAttribute('content', 'width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover')
+    return () => {
+      document.removeEventListener('touchstart', multi, opts)
+      document.removeEventListener('touchmove', multi, opts)
+      document.removeEventListener('gesturestart', gesture, opts)
+      document.removeEventListener('gesturechange', gesture, opts)
+      if (meta && prev) meta.setAttribute('content', prev)
+    }
+  }, [])
+
   // Track viewport to swap horizontal/vertical slide sets
   useEffect(() => {
     if (typeof window === 'undefined') return
