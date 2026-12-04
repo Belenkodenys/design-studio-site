@@ -2580,48 +2580,48 @@ html .proposal-statement-text--bold {
   .proposal-stack > .proposal-pixi-stage .proposal-pixi-frame { --ry: 0.5; }   /* every card vertically centred */
   .proposal-stack > .proposal-pair-second { background: transparent; }
 
-  /* Pair — Burlesque 16:9 + Fitz 9:16 — both cards share one height --ph, as tall as fits in 90svh or 94vw */
-  .proposal-stack > .proposal-burlesque-stage .vmod-frame, .proposal-stack > .proposal-fitz-row .vmod-frame { --ph: min(90svh, calc((94vw - 3vw) / 2.3403)); --h: var(--ph); --w: calc(var(--h) * var(--ar)); }
-  .proposal-stack > .proposal-burlesque-stage .vmod-frame { --ar: 1.7778; left: calc(50vw - (2.3403 * var(--ph) + 3vw) / 2); }
-  .proposal-stack > .proposal-fitz-row .vmod-frame { --ar: 0.5625; left: calc(calc(50vw - (2.3403 * var(--ph) + 3vw) / 2) + 1.7778 * var(--ph) + 3vw); }
-  /* Pair — Chou Chou film 4:3 + Chou Chou party 9:16 — both cards share one height --ph, as tall as fits in 90svh or 94vw */
-  .proposal-stack > .proposal-intro-video-stage:not(.proposal-burlesque-stage) .vmod-frame, .proposal-stack > .proposal-chou-party-row .vmod-frame { --ph: min(90svh, calc((94vw - 3vw) / 1.8958)); --h: var(--ph); --w: calc(var(--h) * var(--ar)); }
-  .proposal-stack > .proposal-intro-video-stage:not(.proposal-burlesque-stage) .vmod-frame { --ar: 1.3333; left: calc(50vw - (1.8958 * var(--ph) + 3vw) / 2); }
-  .proposal-stack > .proposal-chou-party-row .vmod-frame { --ar: 0.5625; left: calc(calc(50vw - (1.8958 * var(--ph) + 3vw) / 2) + 1.3333 * var(--ph) + 3vw); }
-  /* Pair — Mimosa Burger + COCO, both 9:16 — both cards share one height --ph, as tall as fits in 90svh or 94vw */
-  .proposal-stack > .proposal-mimosa-burger-row .vmod-frame, .proposal-stack > .proposal-coco-row .vmod-frame { --ph: min(90svh, calc((94vw - 3vw) / 1.125)); --h: var(--ph); --w: calc(var(--h) * var(--ar)); }
-  .proposal-stack > .proposal-mimosa-burger-row .vmod-frame { --ar: 0.5625; left: calc(50vw - (1.125 * var(--ph) + 3vw) / 2); }
-  .proposal-stack > .proposal-coco-row .vmod-frame { --ar: 0.5625; left: calc(calc(50vw - (1.125 * var(--ph) + 3vw) / 2) + 0.5625 * var(--ph) + 3vw); }
-  /* Pair — Mamaliga + Bella, both 9:16 — both cards share one height --ph, as tall as fits in 90svh or 94vw */
-  .proposal-stack > .proposal-mamaliga-row .vmod-frame, .proposal-stack > .proposal-bella-film-row .vmod-frame { --ph: min(90svh, calc((94vw - 3vw) / 1.125)); --h: var(--ph); --w: calc(var(--h) * var(--ar)); }
-  .proposal-stack > .proposal-mamaliga-row .vmod-frame { --ar: 0.5625; left: calc(50vw - (1.125 * var(--ph) + 3vw) / 2); }
-  .proposal-stack > .proposal-bella-film-row .vmod-frame { --ar: 0.5625; left: calc(calc(50vw - (1.125 * var(--ph) + 3vw) / 2) + 0.5625 * var(--ph) + 3vw); }
-  /* Pixi — 16:9, single */
-  .proposal-stack > .proposal-pixi-stage .proposal-pixi-frame { --ar: 1.7778; --hmax: 90svh; --rx: 0.5; }
-  /* Pair — Mimosa 2:3 (left) + Agatha 9:16 (right) — both cards share one height --ph, as tall as fits in 90svh or 94vw */
-  .proposal-stack > .proposal-mimosa-row .vmod-frame, .proposal-stack > .proposal-agata-row .vmod-frame { --ph: min(90svh, calc((94vw - 3vw) / 1.2292)); --h: var(--ph); --w: calc(var(--h) * var(--ar)); }
-  .proposal-stack > .proposal-mimosa-row .vmod-frame { --ar: 0.6667; left: calc(50vw - (1.2292 * var(--ph) + 3vw) / 2); }
-  .proposal-stack > .proposal-agata-row .vmod-frame { --ar: 0.5625; left: calc(calc(50vw - (1.2292 * var(--ph) + 3vw) / 2) + 0.6667 * var(--ph) + 3vw); }
-  /* Pair — Saint Bar 16:9 + Pixi film 9:16 — both cards share one height --ph, as tall as fits in 90svh or 94vw */
-  .proposal-stack > .proposal-saint-stage .vmod-frame, .proposal-stack > .proposal-pixi-film-row .vmod-frame { --ph: min(90svh, calc((94vw - 3vw) / 2.3403)); --h: var(--ph); --w: calc(var(--h) * var(--ar)); }
-  .proposal-stack > .proposal-saint-stage .vmod-frame { --ar: 1.7778; left: calc(50vw - (2.3403 * var(--ph) + 3vw) / 2); }
-  .proposal-stack > .proposal-pixi-film-row .vmod-frame { --ar: 0.5625; left: calc(calc(50vw - (2.3403 * var(--ph) + 3vw) / 2) + 1.7778 * var(--ph) + 3vw); }
-  /* Pair — 12 Monkeys + Cent Aura, both 9:16 — both cards share one height --ph, as tall as fits in 90svh or 94vw */
-  .proposal-stack > .proposal-monkeys-row.tl-stmt-3 .vmod-frame, .proposal-stack > .proposal-final-row:not(.proposal-final-row--2) .vmod-frame { --ph: min(90svh, calc((94vw - 3vw) / 1.125)); --h: var(--ph); --w: calc(var(--h) * var(--ar)); }
-  .proposal-stack > .proposal-monkeys-row.tl-stmt-3 .vmod-frame { --ar: 0.5625; left: calc(50vw - (1.125 * var(--ph) + 3vw) / 2); }
-  .proposal-stack > .proposal-final-row:not(.proposal-final-row--2) .vmod-frame { --ar: 0.5625; left: calc(calc(50vw - (1.125 * var(--ph) + 3vw) / 2) + 0.5625 * var(--ph) + 3vw); }
-  /* Pair — Monica (left) + Nikos (right), both 9:16 — both cards share one height --ph, as tall as fits in 90svh or 94vw */
-  .proposal-stack > .proposal-monica-row .vmod-frame, .proposal-stack > .proposal-final-row--2 .vmod-frame { --ph: min(90svh, calc((94vw - 3vw) / 1.125)); --h: var(--ph); --w: calc(var(--h) * var(--ar)); }
-  .proposal-stack > .proposal-monica-row .vmod-frame { --ar: 0.5625; left: calc(50vw - (1.125 * var(--ph) + 3vw) / 2); }
-  .proposal-stack > .proposal-final-row--2 .vmod-frame { --ar: 0.5625; left: calc(calc(50vw - (1.125 * var(--ph) + 3vw) / 2) + 0.5625 * var(--ph) + 3vw); }
-  /* Pair — 12 Monkeys cocktails 16:9 + Ladies Room 9:16 — both cards share one height --ph, as tall as fits in 90svh or 94vw */
-  .proposal-stack > .proposal-monkeys-cocktails-row .vmod-frame, .proposal-stack > .proposal-ladies-row .vmod-frame { --ph: min(90svh, calc((94vw - 3vw) / 2.3403)); --h: var(--ph); --w: calc(var(--h) * var(--ar)); }
-  .proposal-stack > .proposal-monkeys-cocktails-row .vmod-frame { --ar: 1.7778; left: calc(50vw - (2.3403 * var(--ph) + 3vw) / 2); }
-  .proposal-stack > .proposal-ladies-row .vmod-frame { --ar: 0.5625; left: calc(calc(50vw - (2.3403 * var(--ph) + 3vw) / 2) + 1.7778 * var(--ph) + 3vw); }
-  /* Pair — The Fitz + Saint Bar evening films, both 9:16 — both cards share one height --ph, as tall as fits in 90svh or 94vw */
-  .proposal-stack > .proposal-fitz-evening-row .vmod-frame, .proposal-stack > .proposal-saint-evening-row .vmod-frame { --ph: min(90svh, calc((94vw - 3vw) / 1.125)); --h: var(--ph); --w: calc(var(--h) * var(--ar)); }
-  .proposal-stack > .proposal-fitz-evening-row .vmod-frame { --ar: 0.5625; left: calc(50vw - (1.125 * var(--ph) + 3vw) / 2); }
-  .proposal-stack > .proposal-saint-evening-row .vmod-frame { --ar: 0.5625; left: calc(calc(50vw - (1.125 * var(--ph) + 3vw) / 2) + 0.5625 * var(--ph) + 3vw); }
+  /* Pair — Burlesque + Fitz: the pair always spans 94vw; each card takes its share of the width by aspect ratio; height 90svh, clip inside */
+  .proposal-stack > .proposal-burlesque-stage .vmod-frame, .proposal-stack > .proposal-fitz-row .vmod-frame { --h: 90svh; height: 90svh; }
+  .proposal-stack > .proposal-burlesque-stage .vmod-frame { --w: calc((94vw - 3vw) * 0.7596); width: var(--w); left: 3vw; }
+  .proposal-stack > .proposal-fitz-row .vmod-frame { --w: calc((94vw - 3vw) * 0.2404); width: var(--w); left: calc(3vw + (94vw - 3vw) * 0.7596 + 3vw); }
+  /* Pair — Chou Chou film + party: the pair always spans 94vw; each card takes its share of the width by aspect ratio; height 90svh, clip inside */
+  .proposal-stack > .proposal-intro-video-stage:not(.proposal-burlesque-stage) .vmod-frame, .proposal-stack > .proposal-chou-party-row .vmod-frame { --h: 90svh; height: 90svh; }
+  .proposal-stack > .proposal-intro-video-stage:not(.proposal-burlesque-stage) .vmod-frame { --w: calc((94vw - 3vw) * 0.7033); width: var(--w); left: 3vw; }
+  .proposal-stack > .proposal-chou-party-row .vmod-frame { --w: calc((94vw - 3vw) * 0.2967); width: var(--w); left: calc(3vw + (94vw - 3vw) * 0.7033 + 3vw); }
+  /* Pair — Mimosa Burger + COCO: the pair always spans 94vw; each card takes its share of the width by aspect ratio; height 90svh, clip inside */
+  .proposal-stack > .proposal-mimosa-burger-row .vmod-frame, .proposal-stack > .proposal-coco-row .vmod-frame { --h: 90svh; height: 90svh; }
+  .proposal-stack > .proposal-mimosa-burger-row .vmod-frame { --w: calc((94vw - 3vw) * 0.5); width: var(--w); left: 3vw; }
+  .proposal-stack > .proposal-coco-row .vmod-frame { --w: calc((94vw - 3vw) * 0.5); width: var(--w); left: calc(3vw + (94vw - 3vw) * 0.5 + 3vw); }
+  /* Pair — Mamaliga + Bella: the pair always spans 94vw; each card takes its share of the width by aspect ratio; height 90svh, clip inside */
+  .proposal-stack > .proposal-mamaliga-row .vmod-frame, .proposal-stack > .proposal-bella-film-row .vmod-frame { --h: 90svh; height: 90svh; }
+  .proposal-stack > .proposal-mamaliga-row .vmod-frame { --w: calc((94vw - 3vw) * 0.5); width: var(--w); left: 3vw; }
+  .proposal-stack > .proposal-bella-film-row .vmod-frame { --w: calc((94vw - 3vw) * 0.5); width: var(--w); left: calc(3vw + (94vw - 3vw) * 0.5 + 3vw); }
+  /* Pixi: full width */
+  .proposal-stack > .proposal-pixi-stage .proposal-pixi-frame { --h: 90svh; height: 90svh; --w: 94vw; width: 94vw; left: 3vw; }
+  /* Pair — Mimosa + Agatha: the pair always spans 94vw; each card takes its share of the width by aspect ratio; height 90svh, clip inside */
+  .proposal-stack > .proposal-mimosa-row .vmod-frame, .proposal-stack > .proposal-agata-row .vmod-frame { --h: 90svh; height: 90svh; }
+  .proposal-stack > .proposal-mimosa-row .vmod-frame { --w: calc((94vw - 3vw) * 0.55); width: var(--w); left: 3vw; }
+  .proposal-stack > .proposal-agata-row .vmod-frame { --w: calc((94vw - 3vw) * 0.45); width: var(--w); left: calc(3vw + (94vw - 3vw) * 0.55 + 3vw); }
+  /* Pair — Saint Bar + Pixi film: the pair always spans 94vw; each card takes its share of the width by aspect ratio; height 90svh, clip inside */
+  .proposal-stack > .proposal-saint-stage .vmod-frame, .proposal-stack > .proposal-pixi-film-row .vmod-frame { --h: 90svh; height: 90svh; }
+  .proposal-stack > .proposal-saint-stage .vmod-frame { --w: calc((94vw - 3vw) * 0.7596); width: var(--w); left: 3vw; }
+  .proposal-stack > .proposal-pixi-film-row .vmod-frame { --w: calc((94vw - 3vw) * 0.2404); width: var(--w); left: calc(3vw + (94vw - 3vw) * 0.7596 + 3vw); }
+  /* Pair — 12 Monkeys + Cent Aura: the pair always spans 94vw; each card takes its share of the width by aspect ratio; height 90svh, clip inside */
+  .proposal-stack > .proposal-monkeys-row.tl-stmt-3 .vmod-frame, .proposal-stack > .proposal-final-row:not(.proposal-final-row--2) .vmod-frame { --h: 90svh; height: 90svh; }
+  .proposal-stack > .proposal-monkeys-row.tl-stmt-3 .vmod-frame { --w: calc((94vw - 3vw) * 0.5); width: var(--w); left: 3vw; }
+  .proposal-stack > .proposal-final-row:not(.proposal-final-row--2) .vmod-frame { --w: calc((94vw - 3vw) * 0.5); width: var(--w); left: calc(3vw + (94vw - 3vw) * 0.5 + 3vw); }
+  /* Pair — Monica + Nikos: the pair always spans 94vw; each card takes its share of the width by aspect ratio; height 90svh, clip inside */
+  .proposal-stack > .proposal-monica-row .vmod-frame, .proposal-stack > .proposal-final-row--2 .vmod-frame { --h: 90svh; height: 90svh; }
+  .proposal-stack > .proposal-monica-row .vmod-frame { --w: calc((94vw - 3vw) * 0.5); width: var(--w); left: 3vw; }
+  .proposal-stack > .proposal-final-row--2 .vmod-frame { --w: calc((94vw - 3vw) * 0.5); width: var(--w); left: calc(3vw + (94vw - 3vw) * 0.5 + 3vw); }
+  /* Pair — 12 Monkeys cocktails + Ladies Room: the pair always spans 94vw; each card takes its share of the width by aspect ratio; height 90svh, clip inside */
+  .proposal-stack > .proposal-monkeys-cocktails-row .vmod-frame, .proposal-stack > .proposal-ladies-row .vmod-frame { --h: 90svh; height: 90svh; }
+  .proposal-stack > .proposal-monkeys-cocktails-row .vmod-frame { --w: calc((94vw - 3vw) * 0.7596); width: var(--w); left: 3vw; }
+  .proposal-stack > .proposal-ladies-row .vmod-frame { --w: calc((94vw - 3vw) * 0.2404); width: var(--w); left: calc(3vw + (94vw - 3vw) * 0.7596 + 3vw); }
+  /* Pair — The Fitz + Saint Bar evening: the pair always spans 94vw; each card takes its share of the width by aspect ratio; height 90svh, clip inside */
+  .proposal-stack > .proposal-fitz-evening-row .vmod-frame, .proposal-stack > .proposal-saint-evening-row .vmod-frame { --h: 90svh; height: 90svh; }
+  .proposal-stack > .proposal-fitz-evening-row .vmod-frame { --w: calc((94vw - 3vw) * 0.5); width: var(--w); left: 3vw; }
+  .proposal-stack > .proposal-saint-evening-row .vmod-frame { --w: calc((94vw - 3vw) * 0.5); width: var(--w); left: calc(3vw + (94vw - 3vw) * 0.5 + 3vw); }
 
   /* The clip and its cover fill the card exactly. */
   .proposal-stack > .proposal-modules-row .vmod-video,
