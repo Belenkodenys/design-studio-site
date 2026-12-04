@@ -1097,7 +1097,7 @@ const MAP_PINS = [
   { city: 'Tbilisi, Georgia', x: 58.7, y: 36.3 },
   { city: 'Baku, Azerbaijan', x: 61.1, y: 38.3 },
   { city: 'Dubai, UAE', x: 62.3, y: 47.3 },
-  { city: 'Almaty, Kazakhstan', x: 66.3, y: 35.3 },
+  { city: 'Tashkent, Uzbekistan', x: 66.3, y: 35.3 },
 ]
 
 // World map before the footer: fades/scales in once it scrolls into view and
