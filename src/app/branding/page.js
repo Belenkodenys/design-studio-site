@@ -1,5 +1,6 @@
 import SubpageShell from '../../components/subpage/SubpageShell'
 import './branding.css'
+import BrandingStack from './BrandingStack'
 import { gallery } from './gallery'
 
 export const metadata = {
@@ -16,10 +17,8 @@ export const metadata = {
   }
 }
 
-// Gallery: add images in gallery.js (transparent cut-outs). Each picture is a
-// full-screen panel; panels roll in one over the other as the page scrolls
-// (CSS scroll-driven animations), each with its own entrance, cycled.
-const FX = ['slide-l', 'rise', 'slide-r', 'zoom', 'tilt', 'slide-r', 'drop', 'slide-l', 'zoom', 'tilt']
+// Gallery: add images in gallery.js (transparent cut-outs, with their aspect
+// ratio `ar`). Layout and motion live in BrandingStack.jsx.
 
 export default function BrandingPage() {
   return (
@@ -46,24 +45,7 @@ export default function BrandingPage() {
         }}
       />
 
-      <div className="brs" aria-label="Branding gallery">
-        {gallery.map((g, i) => (
-          <div key={g.src} className={`brs-item brs-fx-${FX[i % FX.length]}${g.size === 'small' ? ' brs-item--small' : ''}`}>
-            <div className="brs-panel">
-              <img
-                src={g.src}
-                srcSet={g.src.endsWith('.svg') ? undefined : `${g.src.replace('-cut.webp', '-cut-m.webp')} 1000w, ${g.src} 2200w`}
-                sizes="(max-width: 600px) 96vw, 84vw"
-                alt={g.alt}
-                loading={i < 2 ? 'eager' : 'lazy'}
-                decoding="async"
-                fetchPriority={i < 2 ? 'high' : 'low'}
-                draggable={false}
-              />
-            </div>
-          </div>
-        ))}
-      </div>
+      <BrandingStack items={gallery} />
     </SubpageShell>
   )
 }

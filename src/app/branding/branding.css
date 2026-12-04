@@ -1,64 +1,34 @@
-/* Branding page — every picture is a full-screen panel. Panels are sticky, so
-   each next one rolls up over the previous (the home-page card mechanic); the
-   picture inside animates in with a CSS scroll-driven animation bound to the
-   panel's own wrapper entering the viewport — no JavaScript. */
+html.sticky-page, html.sticky-page body { overflow-x: clip; overflow-y: visible; }
 
-.brs { margin: 0 calc(50% - 50vw); }
+/* Branding page — the home-page card mechanic (see BrandingStack.jsx):
+   sticky full-screen panels, pictures in rows of 3 / 4 / 5 that keep their own
+   proportions; the first picture of a row owns the white panel, the rest roll
+   up over it on transparent panels. Sizes/positions are set inline by the
+   script; everything here is the frame. */
+
+.brs { position: relative; margin: 0 calc(50% - 50vw); }
 .brs-item {
-  height: 150svh;                 /* 100svh pinned + 50svh of "hold" while the next rolls in */
-  view-timeline: --brs block;
-}
-.brs-item:last-child { height: 100svh; }
-.brs-panel {
   position: sticky; top: 0;
   height: 100svh;
-  display: flex; align-items: center; justify-content: center;
   background: #fff;
-  overflow: hidden;
 }
-.brs-panel img {
+.brs-item.brs-second { background: transparent; pointer-events: none; }
+.brs-item.brs-second .brs-frame { pointer-events: auto; }
+.brs-frame {
+  position: absolute;
+  display: flex; align-items: center; justify-content: center;
+  /* fallback before the script runs */
+  left: 10vw; top: 15svh; width: 80vw; height: 70svh;
+}
+.brs-frame img {
   display: block;
-  max-width: 84vw; max-height: 82svh;
+  max-width: 100%; max-height: 100%;
   width: auto; height: auto;
   filter: drop-shadow(0 24px 40px rgba(0, 0, 0, 0.12));
-  will-change: transform, opacity;
 }
-.brs-item--small .brs-panel img { max-width: 48vw; }
 
-/* entrance animations: progress = the wrapper entering the viewport */
-@supports (animation-timeline: view()) {
-  .brs-panel img {
-    animation: brs-rise linear both;
-    animation-timeline: --brs;
-    animation-range: entry 0% entry 100%;
-  }
-  .brs-fx-slide-l .brs-panel img { animation-name: brs-slide-l; }
-  .brs-fx-slide-r .brs-panel img { animation-name: brs-slide-r; }
-  .brs-fx-rise    .brs-panel img { animation-name: brs-rise; }
-  .brs-fx-zoom    .brs-panel img { animation-name: brs-zoom; }
-  .brs-fx-tilt    .brs-panel img { animation-name: brs-tilt; }
-  .brs-fx-drop    .brs-panel img { animation-name: brs-drop; }
-}
-@keyframes brs-slide-l { from { transform: translateX(-120vw) rotate(-8deg); } 60% { transform: translateX(4vw) rotate(1deg); } to { transform: none; } }
-@keyframes brs-slide-r { from { transform: translateX(120vw) rotate(8deg); } 60% { transform: translateX(-4vw) rotate(-1deg); } to { transform: none; } }
-@keyframes brs-rise    { from { transform: translateY(70svh) scale(0.7); opacity: 0; } 40% { opacity: 1; } to { transform: none; opacity: 1; } }
-@keyframes brs-zoom    { from { transform: scale(2.6); opacity: 0; } 50% { opacity: 1; } to { transform: none; opacity: 1; } }
-@keyframes brs-tilt    { from { transform: translate(-50vw, 30svh) rotate(-30deg) scale(0.6); opacity: 0; } 35% { opacity: 1; } to { transform: none; opacity: 1; } }
-@keyframes brs-drop    { from { transform: translateY(-110svh) rotate(12deg); } 70% { transform: translateY(3svh) rotate(-2deg); } to { transform: none; } }
-
-/* tighter page head above the stack */
 .subpage-main:has(.brs) { padding-bottom: 0; }
 @media (min-width: 601px) {
   .subpage-main:has(.brs) { padding-top: clamp(32px, 4vw, 56px); }
   .subpage-main:has(.brs) .subpage-head { margin-bottom: clamp(16px, 2vw, 28px); }
-}
-
-/* Phones: picture fills the width of the screen */
-@media (max-width: 600px) {
-  .brs-item { height: 130svh; }
-  .brs-panel img { max-width: 96vw; max-height: 74svh; }
-  .brs-item--small .brs-panel img { max-width: 70vw; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .brs-panel img { animation: none !important; }
 }
