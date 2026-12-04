@@ -1109,13 +1109,15 @@ html.is-glitching .proposal-glitch-btn {
    the showreel, so it must sit at their z-level, not the modules' default). */
 .proposal-stack > .proposal-fitz-row,
 .proposal-stack > .proposal-chou-party-row,
-.proposal-stack > .proposal-mimosa-burger-row {
+.proposal-stack > .proposal-mimosa-burger-row,
+.proposal-stack > .proposal-coco-row {
   z-index: 2;
 }
 @media (max-width: 720px) {
   .proposal-fitz-row .vmod-frame:nth-of-type(1),
   .proposal-chou-party-row .vmod-frame:nth-of-type(1),
-  .proposal-mimosa-burger-row .vmod-frame:nth-of-type(1) { z-index: 2; }
+  .proposal-mimosa-burger-row .vmod-frame:nth-of-type(1),
+  .proposal-coco-row .vmod-frame:nth-of-type(1) { z-index: 2; }
 }
 
 /* Ladies Room (portrait film right after the Portfolio grid; the About panel
@@ -1149,7 +1151,10 @@ html.is-glitching .proposal-glitch-btn {
    absolutely positioned images inside sticky frames). */
 .vmod-logo-wrap {
   position: absolute;
-  inset: 0;
+  left: 0;
+  right: 0;
+  top: 8%;
+  height: 46%;            /* every logo centred at 31% of the card and never below 54% — clear of the Play button at 66.7% */
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1158,8 +1163,10 @@ html.is-glitching .proposal-glitch-btn {
 }
 .vmod-logo {
   display: block;
-  width: clamp(290px, 77%, 610px);
+  width: auto;
   height: auto;
+  max-width: clamp(290px, 77%, 610px);
+  max-height: 100%;
 }
 
 /* Mobile separators + Saint Bar cover fit. Cards play inline with native
@@ -2566,8 +2573,9 @@ html .proposal-statement-text--bold {
   /* Pair — Chou Chou film 4:3 (left) + Chou Chou party 9:16 (right, rolls up to meet it); both 66svh; total = 88svh + 37.1svh + 4vw */
   .proposal-stack > .proposal-intro-video-stage:not(.proposal-burlesque-stage) .vmod-frame { --ar: 1.3333; --hmax: 66svh; left: calc(50vw - (125.1svh + 4vw) / 2); }
   .proposal-stack > .proposal-chou-party-row .vmod-frame { --ar: 0.5625; --hmax: 66svh; left: calc(50vw - (125.1svh + 4vw) / 2 + 88svh + 4vw); }
-  /* Mimosa Burger — 9:16, single, a little left */
-  .proposal-stack > .proposal-mimosa-burger-row .vmod-frame { --ar: 0.5625; --hmax: 72svh; --rx: 0.34; }
+  /* Pair — Mimosa Burger 9:16 (left) + COCO 9:16 (right, rolls up to meet it); both 72svh */
+  .proposal-stack > .proposal-mimosa-burger-row .vmod-frame { --ar: 0.5625; --hmax: 72svh; left: calc(50vw - (81svh + 4vw) / 2); }
+  .proposal-stack > .proposal-coco-row .vmod-frame          { --ar: 0.5625; --hmax: 72svh; left: calc(50vw - (81svh + 4vw) / 2 + 40.5svh + 4vw); }
   /* Pixi — 16:9, single, a little right */
   .proposal-stack > .proposal-pixi-stage .proposal-pixi-frame { --ar: 1.7778; --hmax: 66svh; --rx: 0.72; }
   /* Pair — Agatha 9:16 (right slot, comes first) + Mimosa 2:3 (left slot, rolls up to meet it); both 70svh;
@@ -2822,7 +2830,6 @@ html .proposal-statement-text--bold {
 
 /* Mimosa Burger: the round badge logo sits in the upper part of the cover,
    clear of the Play button in the lower third. */
-.proposal-mimosa-burger-row .vmod-logo-wrap { align-items: flex-start; padding-top: 14%; }
-.proposal-mimosa-burger-row .vmod-logo { width: clamp(200px, 56%, 440px); }
+.proposal-mimosa-burger-row .vmod-logo { max-width: clamp(200px, 56%, 440px); }
 
 .proposal-process-frame--tall .proposal-process-title { font-size: clamp(14px, 1.4vw, 19px); left: clamp(14px, 1.8vw, 22px); bottom: clamp(12px, 1.6vw, 20px); }

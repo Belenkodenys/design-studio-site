@@ -1955,6 +1955,10 @@ export default function ClientLanding() {
         <VideoModule src="/projects/belenko-design-mimosa-burger-kyiv-film.mp4" alt="Mimosa Burger, Kyiv — interior film by Belenko Design Studio" poster="/projects/belenko-interior-design-mimosa-burger-poster-2x.webp" logo="/projects/belenko-interior-design-mimosa-burger-logo-white.png" logoAlt="Mimosa Burger" />
       </section>
 
+      <section className="proposal-modules-row proposal-coco-row proposal-pair-second" aria-label="COCO New Japanese film">
+        <VideoModule src="/projects/belenko-design-coco-new-japanese-film.mp4" alt="COCO New Japanese restaurant — interior film by Belenko Design Studio" poster="/projects/belenko-interior-design-coco-poster-2x.webp" logo="/projects/belenko-interior-design-coco-logo-white.png" logoAlt="COCO New Japanese" />
+      </section>
+
       <section className="proposal-statement" aria-label="Studio positioning">
         <WarpedStatement data={cdsType} label="Creative Design Studio for Hospitality Business" />
         <div className="cds-fallback"><FlyInStatement lines={['Creative Design Studio', 'for Hospitality Business']} /></div>
