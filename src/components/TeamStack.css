@@ -18,7 +18,6 @@
   outline: none;
   overflow: visible;
 }
-.team-stage.is-dragging { cursor: grabbing; }
 
 .team-card {
   position: absolute;
@@ -50,15 +49,17 @@
 
 .team-caption { display: none; }
 
-.team-nav { display: flex; align-items: center; justify-content: center; gap: 22px; margin-top: 56px; }
-.team-arrow {
-  width: 44px; height: 44px; border-radius: 50%; border: 1px solid #ccc; background: #fff; color: #111;
-  font-size: 18px; cursor: pointer; transition: background .25s, color .25s;
+/* arrow cursor following the mouse; flips on the left half */
+.team-cursor {
+  position: absolute; z-index: 200; pointer-events: none; color: #111; line-height: 0;
+  margin: -11px 0 0 -11px; opacity: 0;
+  transform: rotate(0deg); transform-origin: center center;
+  transition: transform .3s ease-in-out, opacity .3s ease-in-out;
 }
-.team-arrow:hover { background: #111; color: #fff; }
-.team-dots { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; max-width: 60vw; }
-.team-dot { width: 7px; height: 7px; border-radius: 50%; border: 0; padding: 0; background: #cfcdc8; cursor: pointer; transition: transform .3s, background .3s; }
-.team-dot.is-on { background: #111; transform: scale(1.5); }
+.team-cursor.is-on { opacity: 1; }
+.team-cursor.is-left { transform: rotate(180deg); }
+@media (hover: hover) and (pointer: fine) { .team-stage, .team-stage * { cursor: none; } }
+@media (hover: none), (pointer: coarse) { .team-cursor { display: none; } }
 
 @media (max-width: 720px) {
   .team-stage { height: 84vw; }
@@ -67,5 +68,4 @@
   .team-caption { display: flex; flex-direction: column; align-items: center; gap: 2px; margin-top: 14px; text-align: center; }
   .team-caption-name { font-family: 'Oswald', sans-serif; font-size: 17px; letter-spacing: .04em; text-transform: uppercase; color: #111; }
   .team-caption-role { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #666; }
-  .team-dots { display: none; }
 }

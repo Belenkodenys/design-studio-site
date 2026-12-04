@@ -14,6 +14,7 @@ export default function TeamStack({ people = [], interval = 3200 }) {
   const [drag, setDrag] = useState(0)
   const [paused, setPaused] = useState(false)
   const dragging = useRef(null)
+  const [cur, setCur] = useState({ x: 0, y: 0, left: false, on: false })
   const go = useCallback((k) => setI(((k % n) + n) % n), [n])
 
   useEffect(() => {
@@ -24,13 +25,18 @@ export default function TeamStack({ people = [], interval = 3200 }) {
 
   const onDown = (e) => { dragging.current = { x: e.clientX }; setPaused(true); e.currentTarget.setPointerCapture?.(e.pointerId) }
   const onMove = (e) => { if (!dragging.current) return; setDrag(e.clientX - dragging.current.x) }
-  const onUp = () => {
+  const onUp = (e) => {
     if (!dragging.current) return
     const d = drag
     dragging.current = null
     setDrag(0)
     if (d < -50) go(i + 1)
     else if (d > 50) go(i - 1)
+    else if (Math.abs(d) < 6 && e && e.pointerType === 'mouse') {
+      // a plain click: left half → previous, right half → next (as in the galleries)
+      const r = e.currentTarget.getBoundingClientRect()
+      if (e.clientX - r.left < r.width / 2) go(i - 1); else go(i + 1)
+    }
     setTimeout(() => setPaused(false), 1500)
   }
   const onKey = (e) => { if (e.key === 'ArrowRight') go(i + 1); if (e.key === 'ArrowLeft') go(i - 1) }
@@ -48,17 +54,20 @@ export default function TeamStack({ people = [], interval = 3200 }) {
       <div
         className={`team-stage${dragging.current ? ' is-dragging' : ''}`}
         onPointerDown={onDown}
-        onPointerMove={onMove}
+        onPointerMove={(e) => { onMove(e); if (e.pointerType === 'mouse') { const r = e.currentTarget.getBoundingClientRect(); setCur({ x: e.clientX - r.left, y: e.clientY - r.top, left: e.clientX - r.left < r.width / 2, on: true }) } }}
         onPointerUp={onUp}
         onPointerCancel={onUp}
         onMouseEnter={() => setPaused(true)}
-        onMouseLeave={() => { if (!dragging.current) setPaused(false) }}
+        onMouseLeave={() => { if (!dragging.current) setPaused(false); setCur((c) => ({ ...c, on: false })) }}
         onKeyDown={onKey}
         tabIndex={0}
         role="group"
         aria-roledescription="carousel"
         aria-label="Team members"
       >
+        <div className={`team-cursor${cur.on ? ' is-on' : ''}${cur.left ? ' is-left' : ''}`} style={{ left: cur.x, top: cur.y }} aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 12 12" fill="currentColor"><path d="M8.8 3.7L12 6.2 8.8 8.8v-2H0V5.6h8.8z" /></svg>
+        </div>
         {people.map((p, k) => {
           // signed distance from the active card, wrapped so the deck is a ring
           let d = k - i
@@ -100,15 +109,6 @@ export default function TeamStack({ people = [], interval = 3200 }) {
         {active.role && <span className="team-caption-role">{active.role}</span>}
       </div>
 
-      <div className="team-nav">
-        <button type="button" className="team-arrow" onClick={() => go(i - 1)} aria-label="Previous">&larr;</button>
-        <div className="team-dots">
-          {people.map((p, k) => (
-            <button key={p.name} type="button" className={`team-dot${k === i ? ' is-on' : ''}`} onClick={() => go(k)} aria-label={p.name} />
-          ))}
-        </div>
-        <button type="button" className="team-arrow" onClick={() => go(i + 1)} aria-label="Next">&rarr;</button>
-      </div>
     </section>
   )
 }
