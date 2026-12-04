@@ -2070,10 +2070,6 @@ export default function ClientLanding() {
         <VideoModule src="/projects/belenko-design-monica-pinza-pasta-bar-film.mp4" alt="Monica pinza pasta bar interior — film by Belenko Design Studio" poster="/projects/belenko-interior-design-monica-poster-2x.webp" logo="/projects/belenko-interior-design-monica-logo-white.png" logoAlt="Monica — pinza pasta bar" />
       </section>
 
-      <section className="proposal-modules-row proposal-pixi-night-row" aria-label="Pixi Istanbul — night film">
-        <VideoModule src="/projects/belenko-design-pixi-istanbul-night-film.mp4" alt="Pixi, Istanbul — night film by Belenko Design Studio" poster="/projects/belenko-interior-design-pixi-night-poster-2x.webp" logo="/projects/belenko-interior-design-pixi-logo-white.png" logoAlt="Pixi" />
-      </section>
-
       <Sections servicesOpen={servicesOpen} setServicesOpen={setServicesOpen} />
 
       <PortfolioSection open={portfolioOpen} setOpen={setPortfolioOpen} />
