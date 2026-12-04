@@ -11,7 +11,8 @@ export const metadata = {
     title: 'Our Works — Belenko Design Studio',
     description: 'Restaurant, bar, café and hotel interiors by a Barcelona hospitality design studio.',
     url: 'https://www.belenko.design/projects',
-    type: 'website'
+    type: 'website',
+    images: [{ url: 'https://www.belenko.design/og-belenko-logo.jpg', width: 1200, height: 630 }]
   }
 }
 

@@ -56,3 +56,11 @@ html.sticky-page, html.sticky-page body { overflow-x: clip; overflow-y: visible;
 .brl-cursor.is-left { transform: rotate(180deg); }
 @media (hover: hover) and (pointer: fine) { .brl { cursor: none; } .brl-close { cursor: pointer; } }
 @media (hover: none), (pointer: coarse) { .brl-cursor { display: none; } }
+
+/* small credit line under pictures that carry one */
+.brs-frame { flex-direction: column; }
+.brs-credit, .brl-credit {
+  font-family: 'Oswald', sans-serif; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: #8a8884;
+  margin-top: 8px; white-space: nowrap;
+}
+.brl-credit { position: absolute; bottom: 18px; right: 24px; margin: 0; }

@@ -51,7 +51,7 @@ export const metadata = {
     'дизайн бару',
     'дизайн кафе'
   ],
-  authors: [{ name: 'Denys Belenko', url: 'https://belenko.design' }],
+  authors: [{ name: 'Denys Belenko', url: 'https://www.belenko.design' }],
   creator: 'Belenko Design Studio',
   publisher: 'Belenko Design Studio',
   openGraph: {
@@ -125,9 +125,9 @@ export default function RootLayout({ children }) {
                 "height": 100
               },
               "image": [
-                "https://belenko.design/projects/belenko-design-barcelona-restaurant-interior-design-wine-love-kyiv-01.webp",
-                "https://belenko.design/projects/belenko-design-barcelona-restaurant-interior-design-agatha-kyiv-01.webp",
-                "https://belenko.design/projects/belenko-design-barcelona-cafe-interior-design-milk-bar-kyiv-01.webp"
+                "https://www.belenko.design/projects/belenko-design-barcelona-restaurant-interior-design-wine-love-kyiv-01.webp",
+                "https://www.belenko.design/projects/belenko-design-barcelona-restaurant-interior-design-agatha-kyiv-01.webp",
+                "https://www.belenko.design/projects/belenko-design-barcelona-cafe-interior-design-milk-bar-kyiv-01.webp"
               ],
               "telephone": "+34671825489",
               "email": "office@belenko.design",
@@ -305,7 +305,7 @@ export default function RootLayout({ children }) {
               "jobTitle": "Founder & Creative Director",
               "description": "Award-winning interior designer and founder of Belenko Design Studio, specializing in restaurant and hospitality design with 27 years of experience.",
               "url": "https://www.belenko.design",
-              "image": "https://belenko.design/about-founder.jpg",
+              "image": "https://www.belenko.design/belenko-design-founder-denys-belenko-studio.webp",
               "worksFor": {
                 "@id": "https://www.belenko.design/#organization"
               },

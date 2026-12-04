@@ -48,7 +48,7 @@ export default async function sitemap() {
   // the pictures are indexed with the page context — venue type, city, studio.
   const projectPages = projects.map((p) => ({
     url: `${BASE}/project/${p.id}`,
-    lastModified: p.year ? new Date(`${p.year}-01-01`) : undefined,
+    lastModified: now, // galleries are revised regularly; the project year is not a modification date
     changeFrequency: 'yearly',
     priority: 0.8,
     images: (p.images || [p.image]).filter(Boolean).map((i) => `${BASE}${i}`)

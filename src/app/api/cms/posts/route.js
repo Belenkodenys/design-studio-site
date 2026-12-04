@@ -1,19 +1,8 @@
-import { cookies } from 'next/headers'
 import { NextResponse } from 'next/server'
 import { kv } from '@vercel/kv'
 
-// Check authentication
-async function isAuthenticated() {
-  const cookieStore = await cookies()
-  const session = cookieStore.get('admin_session')
-  if (!session?.value) return false
-  try {
-    const decoded = Buffer.from(session.value, 'base64').toString()
-    return decoded.startsWith('admin:')
-  } catch {
-    return false
-  }
-}
+import { verifySession } from '@/lib/auth'
+const isAuthenticated = verifySession
 
 // GET all posts
 export async function GET() {

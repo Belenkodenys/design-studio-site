@@ -14,7 +14,8 @@ export const metadata = {
     title: 'About Us — Belenko Design Studio',
     description: 'Hospitality interior design studio in Barcelona — founded 2000, 250 venues in 11 countries.',
     url: 'https://www.belenko.design/about',
-    type: 'website'
+    type: 'website',
+    images: [{ url: 'https://www.belenko.design/og-belenko-about-team.jpg', width: 1200, height: 630 }]
   }
 }
 

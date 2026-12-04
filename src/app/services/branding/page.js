@@ -8,7 +8,7 @@ export const metadata = {
   openGraph: {
     title: 'Branding & Graphic Design | Belenko Design Studio',
     description: 'Creating cohesive brand identities for hospitality venues. From logo to menu to signage.',
-    images: [{ url: 'https://belenko.design/service-5.png', width: 1200, height: 630 }],
+    images: [{ url: 'https://www.belenko.design/service-5.png', width: 1200, height: 630 }],
   },
   alternates: { canonical: 'https://www.belenko.design/services/branding' },
 }

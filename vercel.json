@@ -2,6 +2,51 @@
   "framework": "nextjs",
   "redirects": [
     {
+      "source": "/projects/belenko-design-bruno-restaurant-video.mov",
+      "destination": "/projects/belenko-design-bruno-restaurant-video.mp4",
+      "permanent": true
+    },
+    {
+      "source": "/projects/belenko-design-sereia-restaurant-video.mov",
+      "destination": "/projects/belenko-design-sereia-restaurant-video.mp4",
+      "permanent": true
+    },
+    {
+      "source": "/projects/belenko-design-nikos-restaurant-video.mov",
+      "destination": "/projects/belenko-design-nikos-restaurant-video.mp4",
+      "permanent": true
+    },
+    {
+      "source": "/projects/belenko-design-mamaliga-restaurant-video.mov",
+      "destination": "/projects/belenko-design-mamaliga-restaurant-video.mp4",
+      "permanent": true
+    },
+    {
+      "source": "/projects/belenko-design-coco-restaurant-video.mov",
+      "destination": "/projects/belenko-design-coco-restaurant-video.mp4",
+      "permanent": true
+    },
+    {
+      "source": "/projects/belenko-design-cent-aura-restaurant-video.mov",
+      "destination": "/projects/belenko-design-cent-aura-restaurant-video.mp4",
+      "permanent": true
+    },
+    {
+      "source": "/projects/belenko-design-bella-restaurant-video.mov",
+      "destination": "/projects/belenko-design-bella-restaurant-video.mp4",
+      "permanent": true
+    },
+    {
+      "source": "/projects/belenko-design-agatha-restaurant-video.mov",
+      "destination": "/projects/belenko-design-agatha-restaurant-video.mp4",
+      "permanent": true
+    },
+    {
+      "source": "/projects/belenko-design-12-monkeys-bar-video.mov",
+      "destination": "/projects/belenko-design-12-monkeys-bar-video.mp4",
+      "permanent": true
+    },
+    {
       "source": "/projects/intro.mp4",
       "destination": "/projects/belenko-design-chou-chou-restaurant-chisinau-film.mp4",
       "permanent": true
@@ -946,8 +991,20 @@
           "value": "DENY"
         },
         {
-          "key": "X-XSS-Protection",
-          "value": "1; mode=block"
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains; preload"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+        },
+        {
+          "key": "X-DNS-Prefetch-Control",
+          "value": "on"
         }
       ]
     },
@@ -984,6 +1041,63 @@
         {
           "key": "X-Robots-Tag",
           "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/admin/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    },
+    {
+      "source": "/admin",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    },
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    },
+    {
+      "source": "/projects/(.*)\\.(webp|jpg|jpeg|png|mp4|mov)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(type|team|gallery)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
         }
       ]
     }

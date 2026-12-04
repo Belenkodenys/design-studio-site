@@ -1,28 +1,25 @@
-import { cookies } from 'next/headers'
 import { NextResponse } from 'next/server'
+import { createSession, verifySession, SESSION_COOKIE_NAME, checkPassword, loginAllowed, recordFailure, clientIp } from '@/lib/auth'
 
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'belenko2024'
-
-// POST - Login
+// POST - Login (same HMAC session as /api/panel; no default password)
 export async function POST(request) {
+  const ip = clientIp(request)
+  if (!loginAllowed(ip)) return NextResponse.json({ error: 'Too many attempts, try again in 15 minutes' }, { status: 429 })
   try {
     const { password } = await request.json()
-
-    if (password === ADMIN_PASSWORD) {
-      const sessionToken = Buffer.from(`admin:${Date.now()}`).toString('base64')
-
-      const cookieStore = await cookies()
-      cookieStore.set('admin_session', sessionToken, {
+    if (checkPassword(password)) {
+      const token = await createSession()
+      const res = NextResponse.json({ success: true })
+      res.cookies.set(SESSION_COOKIE_NAME, token, {
         httpOnly: true,
         secure: process.env.NODE_ENV === 'production',
         sameSite: 'lax',
-        maxAge: 60 * 60 * 24 * 7,
+        maxAge: 60 * 60 * 24,
         path: '/'
       })
-
-      return NextResponse.json({ success: true })
+      return res
     }
-
+    recordFailure(ip)
     return NextResponse.json({ error: 'Invalid password' }, { status: 401 })
   } catch (error) {
     return NextResponse.json({ error: 'Server error' }, { status: 500 })
@@ -31,26 +28,12 @@ export async function POST(request) {
 
 // DELETE - Logout
 export async function DELETE() {
-  const cookieStore = await cookies()
-  cookieStore.delete('admin_session')
-  return NextResponse.json({ success: true })
+  const res = NextResponse.json({ success: true })
+  res.cookies.delete(SESSION_COOKIE_NAME)
+  return res
 }
 
-// GET - Verify session
+// GET - Check session
 export async function GET() {
-  const cookieStore = await cookies()
-  const session = cookieStore.get('admin_session')
-
-  if (session?.value) {
-    try {
-      const decoded = Buffer.from(session.value, 'base64').toString()
-      if (decoded.startsWith('admin:')) {
-        return NextResponse.json({ authenticated: true })
-      }
-    } catch {
-      // Invalid session
-    }
-  }
-
-  return NextResponse.json({ authenticated: false }, { status: 401 })
+  return NextResponse.json({ authenticated: await verifySession() })
 }

@@ -8,7 +8,7 @@ export const metadata = {
   openGraph: {
     title: 'Author Supervision | Belenko Design Studio',
     description: 'Ensuring design intent is realized on site. Expert supervision from construction to opening.',
-    images: [{ url: 'https://belenko.design/service-7.png', width: 1200, height: 630 }],
+    images: [{ url: 'https://www.belenko.design/service-7.png', width: 1200, height: 630 }],
   },
   alternates: { canonical: 'https://www.belenko.design/services/author-supervision' },
 }

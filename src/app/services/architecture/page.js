@@ -8,7 +8,7 @@ export const metadata = {
   openGraph: {
     title: 'Hospitality Architecture | Belenko Design Studio',
     description: 'Architectural solutions for hospitality venues. Creating spaces that function beautifully and inspire emotionally.',
-    images: [{ url: 'https://belenko.design/service-2.png', width: 1200, height: 630 }],
+    images: [{ url: 'https://www.belenko.design/service-2.png', width: 1200, height: 630 }],
   },
   alternates: { canonical: 'https://www.belenko.design/services/architecture' },
 }

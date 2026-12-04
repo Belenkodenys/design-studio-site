@@ -8,7 +8,7 @@ export const metadata = {
   openGraph: {
     title: 'Bar Interior Design | Belenko Design Studio',
     description: 'Create an unforgettable bar experience with expert interior design. Cocktail bars, wine bars, lounges — we design spaces that become destinations.',
-    images: [{ url: 'https://belenko.design/projects/belenko-design-barcelona-bar-interior-design-saint-bar-kyiv-01.webp', width: 1200, height: 630 }],
+    images: [{ url: 'https://www.belenko.design/projects/belenko-design-barcelona-bar-interior-design-saint-bar-kyiv-01.webp', width: 1200, height: 630 }],
     type: 'website',
   },
   twitter: {

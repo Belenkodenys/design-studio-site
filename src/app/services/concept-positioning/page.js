@@ -8,7 +8,7 @@ export const metadata = {
   openGraph: {
     title: 'Concept & Positioning | Belenko Design Studio',
     description: 'Strategic concept development for hospitality venues. Creating unique identities that resonate with your target audience.',
-    images: [{ url: 'https://belenko.design/service-1.png', width: 1200, height: 630 }],
+    images: [{ url: 'https://www.belenko.design/service-1.png', width: 1200, height: 630 }],
   },
   alternates: { canonical: 'https://www.belenko.design/services/concept-positioning' },
 }

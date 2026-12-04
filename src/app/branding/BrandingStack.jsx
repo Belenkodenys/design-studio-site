@@ -108,6 +108,7 @@ export default function BrandingStack({ items }) {
               decoding="async"
               draggable={false}
             />
+            {g.credit && <span className="brs-credit">{g.credit}</span>}
           </div>
         </div>
       ))}
@@ -126,6 +127,7 @@ export default function BrandingStack({ items }) {
           }}
         >
           <img src={items[open].src} alt={items[open].alt} draggable={false} />
+          {items[open].credit && <span className="brl-credit">{items[open].credit}</span>}
           <button type="button" className="brl-close" aria-label="Close" onClick={() => setOpen(-1)}>×</button>
           <div className="brl-counter">{open + 1} / {items.length}</div>
           <div className={`brl-cursor${cur.on ? ' is-on' : ''}${cur.left ? ' is-left' : ''}`} style={{ left: cur.x, top: cur.y }} aria-hidden="true">

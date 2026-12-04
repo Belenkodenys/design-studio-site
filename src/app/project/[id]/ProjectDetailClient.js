@@ -441,7 +441,7 @@ export default function ProjectDetailClient({ project, prevProject, nextProject 
             ref={videoRef}
             src={project.video}
             poster={project.videoPoster}
-            preload="auto"
+            preload="metadata"
             autoPlay
             muted
             loop

@@ -8,7 +8,7 @@ export const metadata = {
   openGraph: {
     title: 'Decor & Furniture | Belenko Design Studio',
     description: 'Custom furniture and curated decor for hospitality spaces. Creating unique pieces that define your venue.',
-    images: [{ url: 'https://belenko.design/service-4.png', width: 1200, height: 630 }],
+    images: [{ url: 'https://www.belenko.design/service-4.png', width: 1200, height: 630 }],
   },
   alternates: { canonical: 'https://www.belenko.design/services/decor-furniture' },
 }

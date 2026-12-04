@@ -2147,6 +2147,7 @@ export default function ClientLanding() {
           })}
           </div>
         </div>
+        <h1 className="sr-only">Belenko Design Studio — hospitality interior design in Barcelona: restaurants, bars, cafés and hotels</h1>
         <img
           className="proposal-hero-title"
           src="/custom-hospitality.png"

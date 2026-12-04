@@ -2,7 +2,9 @@
 export const gallery = [
   { src: '/projects/belenko-interior-design-roya-menu-gold-v2-cut.webp', alt: 'Roya restaurant — gold menu cover', ar: 1.428 },
   { src: '/projects/belenko-interior-design-roya-menu-black-v2-cut.webp', alt: 'Roya restaurant — black floral menu cover', ar: 1.464 },
+  { src: '/projects/belenko-branding-design-mimosa-brooklyn-burgers-logo-cut.webp', alt: 'Mimosa Brooklyn Burgers — logotype', ar: 1.414, credit: 'Copyright Barbaleys' },
   { src: '/projects/belenko-branding-design-chou-chou-logo-cut.webp', alt: 'Chou Chou — gold foil logo with two hearts', ar: 1.614 },
+  { src: '/projects/belenko-branding-design-mimosa-brooklyn-burgers-menu-cut.webp', alt: 'Mimosa Brooklyn Burgers — menu', ar: 1.414, credit: 'Copyright Barbaleys' },
   { src: '/projects/belenko-branding-design-sixth-key-miami-logo.svg', alt: 'Sixth Key Miami — logo', gap: true, ar: 0.864 },
   { src: '/projects/belenko-interior-design-filosofia-restaurant-dnipro-14-cut.webp', alt: 'Filosofia — logo in Greek capitals', ar: 6.304 },
   { src: '/projects/belenko-interior-design-filosofia-restaurant-dnipro-15-cut.webp', alt: 'Filosofia — coaster and menu board', ar: 0.994 },
@@ -10,6 +12,7 @@ export const gallery = [
   { src: '/projects/belenko-branding-design-12monkeys-logo-cut.webp', alt: '12 Monkeys — logotype', ar: 2.428 },
   { src: '/projects/belenko-branding-design-atelier-coffee-illustration-cut.webp', alt: 'Atelier Design & Coffee — illustrated coffee characters', ar: 0.834 },
   { src: '/projects/belenko-branding-design-food-couture-lettering-cut.webp', alt: 'Food Couture — hand lettering', ar: 1.741 },
+  { src: '/projects/belenko-branding-design-mimosa-brooklyn-burgers-burger-boxes-cut.webp', alt: 'Mimosa Brooklyn Burgers — burger boxes', ar: 1.414, credit: 'Copyright Barbaleys' },
   { src: '/projects/belenko-branding-design-3-legs-pub-logo-cut.webp', alt: '3 Legs Pub — emblem, English and Ukrainian versions', gap: true, ar: 2.206 },
   { src: '/projects/belenko-branding-design-ladies-room-lollipop-cut.webp', alt: 'Ladies Room bar — lollipop in a foil wrapper with the logo', ar: 0.555 },
   { src: '/projects/belenko-branding-design-roya-gold-bag-cut.webp', alt: 'Roya restaurant — gold foil bag with the R monogram', ar: 0.85 },
@@ -21,11 +24,13 @@ export const gallery = [
   { src: '/projects/belenko-branding-design-bella-pizza-box-cut.webp', alt: 'Bella — navy pizza box with gold “La Vita è Bella!” lettering', ar: 1.751 },
   { src: '/projects/belenko-branding-design-bella-reservation-stands-cut.webp', alt: 'Bella — marble reservation card holders', ar: 1.264 },
   { src: '/projects/belenko-branding-design-veselka-bar-logo-cut.webp', alt: 'Veselka Bar — logo with beer glass', ar: 1.185 },
+  { src: '/projects/belenko-branding-design-mimosa-brooklyn-burgers-fries-box-cut.webp', alt: 'Mimosa Brooklyn Burgers — fries box', ar: 1.414, credit: 'Copyright Barbaleys' },
   { src: '/projects/belenko-branding-design-mimosa-pizza-box-red-cut.webp', alt: 'Mimosa Brooklyn Pizza — box, red edition', ar: 1.002 },
   { src: '/projects/belenko-branding-design-smorrebrod-tshirt-cut.webp', alt: 'Smørrebrød — staff T-shirt', ar: 0.55 },
   { src: '/projects/belenko-branding-design-smorrebrod-deer-illustration-cut.webp', alt: 'Smørrebrød — tattooed deer illustration', ar: 0.735 },
   { src: '/projects/belenko-branding-design-smorrebrod-beer-bottle-cut.webp', alt: 'Smørrebrød — beer bottle label', ar: 0.383 },
   { src: '/projects/belenko-branding-design-smorrebrod-box-cut.webp', alt: 'Smørrebrød — takeaway box', ar: 2.129 },
+  { src: '/projects/belenko-branding-design-mimosa-brooklyn-burgers-paper-bag-cut.webp', alt: 'Mimosa Brooklyn Burgers — paper bag', ar: 1.414, credit: 'Copyright Barbaleys' },
   { src: '/projects/belenko-branding-design-roya-mosaic-floor-cut.webp', alt: 'Roya restaurant — R monogram on the mosaic floor', ar: 1.159 },
   { src: '/projects/belenko-branding-design-smorrebrod-cups-cut.webp', alt: 'Smørrebrød — coffee cups', ar: 2.156 },
   { src: '/projects/belenko-branding-design-ladies-room-lettering-cut.webp', alt: 'Ladies Room — brush lettering sign', ar: 1.301 },
@@ -34,5 +39,6 @@ export const gallery = [
   { src: '/projects/belenko-branding-design-kinoshniki-logo-cut.webp', alt: 'Kinoshniki — logo and wordmark', ar: 1.8 },
   { src: '/projects/belenko-branding-design-pixi-sketch-girl-cut.webp', alt: 'Pixi — sketch of a running girl with fork and spoon', ar: 1.116 },
   { src: '/projects/belenko-branding-design-steakhouse-logo-cut.webp', alt: 'Steakhouse — wordmark', size: 'small', ar: 4.512 },
+  { src: '/projects/belenko-branding-design-mimosa-brooklyn-burgers-plate-cut.webp', alt: 'Mimosa Brooklyn Burgers — plate with the rooster', ar: 1.414, credit: 'Copyright Barbaleys' },
   { src: '/projects/belenko-branding-design-kinoshniki-plates-cut.webp', alt: 'Kinoshniki — branded plates, front and back', ar: 1.887 }
 ]

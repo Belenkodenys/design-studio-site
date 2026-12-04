@@ -8,7 +8,7 @@ export const metadata = {
   openGraph: {
     title: 'Cafe Interior Design | Belenko Design Studio',
     description: 'Design a cafe that becomes your neighborhood\'s favorite spot. Expert interior design for coffee shops, bakeries, and concept cafes.',
-    images: [{ url: 'https://belenko.design/projects/belenko-design-barcelona-cafe-interior-design-milk-bar-kyiv-01.webp', width: 1200, height: 630 }],
+    images: [{ url: 'https://www.belenko.design/projects/belenko-design-barcelona-cafe-interior-design-milk-bar-kyiv-01.webp', width: 1200, height: 630 }],
     type: 'website',
   },
   twitter: {

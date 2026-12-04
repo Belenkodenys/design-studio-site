@@ -10,7 +10,7 @@ export const metadata = {
   openGraph: {
     title: 'Belenko Design Studio — Hospitality Interior Design',
     description: 'Belenko Design Studio — hospitality interior design studio in Barcelona, founded 2000. Restaurants, bars, hotels and beach clubs designed as business products: concept, interior, brand, FF&E and opening. 250 venues in 11 countries, projects in Europe and the U.S.',
-    url: 'https://belenko.design/',
+    url: 'https://www.belenko.design/',
     siteName: 'Belenko Design Studio',
     type: 'website',
     images: [

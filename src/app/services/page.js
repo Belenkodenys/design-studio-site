@@ -11,7 +11,8 @@ export const metadata = {
     title: 'Services — Belenko Design Studio',
     description: 'Concept & Interior · Full-Service · Brand & Guest Experience · Consulting / Audit.',
     url: 'https://www.belenko.design/services',
-    type: 'website'
+    type: 'website',
+    images: [{ url: 'https://www.belenko.design/og-belenko-logo.jpg', width: 1200, height: 630 }]
   }
 }
 

@@ -11,7 +11,8 @@ export const metadata = {
     title: 'Contacts — Belenko Design Studio',
     description: 'Tell us about your venue — we reply within one business day.',
     url: 'https://www.belenko.design/contact',
-    type: 'website'
+    type: 'website',
+    images: [{ url: 'https://www.belenko.design/og-belenko-logo.jpg', width: 1200, height: 630 }]
   }
 }
 

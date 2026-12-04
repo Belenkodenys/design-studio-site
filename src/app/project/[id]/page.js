@@ -33,7 +33,7 @@ export async function generateMetadata({ params }) {
     seoDescription = seoDescription.substring(0, 157) + '...'
   }
 
-  const imageUrl = image?.startsWith('http') ? image : `https://belenko.design${image}`
+  const imageUrl = image?.startsWith('http') ? image : `https://www.belenko.design${image}`
 
   return {
     title: seoTitle,

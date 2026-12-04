@@ -18,7 +18,7 @@ export const metadata = {
   openGraph: {
     title: 'Restaurant Interior Design Barcelona | Belenko Design Studio',
     description: 'Award-winning restaurant interior design studio in Barcelona. Transform your restaurant with 27 years of hospitality design expertise. Free consultation.',
-    images: [{ url: 'https://belenko.design/projects/belenko-design-barcelona-restaurant-interior-design-wine-love-kyiv-01.webp', width: 1200, height: 630 }],
+    images: [{ url: 'https://www.belenko.design/projects/belenko-design-barcelona-restaurant-interior-design-wine-love-kyiv-01.webp', width: 1200, height: 630 }],
     type: 'website',
     locale: 'en_US',
     alternateLocale: ['es_ES'],
@@ -41,7 +41,7 @@ const pageSchema = {
   "provider": {
     "@type": "ProfessionalService",
     "name": "Belenko Design Studio",
-    "url": "https://belenko.design",
+    "url": "https://www.belenko.design",
     "address": {
       "@type": "PostalAddress",
       "addressLocality": "Barcelona",
