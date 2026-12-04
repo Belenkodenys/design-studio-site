@@ -23,7 +23,7 @@ export default function AboutPage() {
     <SubpageShell
       current="/about"
       title="About the Studio"
-      lead="Belenko Design Studio is a Barcelona-based hospitality interior design studio founded by architect Denys Belenko in 2000. We design restaurants, bars, cafés, hotels and beach clubs as complete business products — concept, interior, brand, FF&E and opening — 250 venues in 11 countries."
+      lead="BELENKO DESIGN is an award-winning international hospitality design studio based in Barcelona, founded by architect Denys Belenko in 2000. With 250 venues across 11 countries, we create restaurants, bars, cafés, hotels and beach clubs as complete business concepts — from the initial idea, interior design, branding and FF&E to opening. Through a holistic approach to the guest journey, we create distinctive destinations where design, identity and experience come together to make people fall in love — and come back."
       wide
     >
       <div className="about-wrap about-page">
