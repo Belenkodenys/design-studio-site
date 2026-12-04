@@ -2081,12 +2081,13 @@ export default function ClientLanding() {
             <p>Hospitality concepts built around commercial performance.</p>
           </article>
         </div>
+        <div className="proposal-process-stage" aria-label="The process of space creation">
+          <div className="proposal-process-frame">
+            <VideoModule src="/projects/belenko-design-space-creation-process-film.mp4" alt="The process of space creation — 3D model walkthrough by Belenko Design Studio" poster="/projects/belenko-interior-design-process-poster-2x.webp" landscape />
+            <h2 className="proposal-process-title">The process of space creation</h2>
+          </div>
         </div>
-      </section>
-
-      <section className="proposal-process-stage" aria-label="The process of space creation">
-        <h2 className="proposal-process-title">The process of space creation</h2>
-        <VideoModule src="/projects/belenko-design-space-creation-process-film.mp4" alt="The process of space creation — 3D model walkthrough by Belenko Design Studio" poster="/projects/belenko-interior-design-process-poster-2x.webp" landscape />
+        </div>
       </section>
 
       <HomeAwards />
