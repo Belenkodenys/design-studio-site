@@ -65,11 +65,11 @@ export default function TeamStack({ people = [], interval = 3200 }) {
           if (d > n / 2) d -= n
           if (d < -n / 2) d += n
           const ad = Math.abs(d)
-          const vis = ad <= 3
+          const vis = ad <= 4
           const side = d === 0 ? 0 : d > 0 ? 1 : -1
-          const dx = d * 54 + (d === 0 ? drag * 0.9 : drag * 0.35)
-          const rot = d * 6 + (d === 0 ? drag * 0.04 : 0)
-          const sc = 1 - ad * 0.08
+          const dx = d * 64 + (d === 0 ? drag * 0.9 : drag * 0.35)
+          const rot = d * 4 + (d === 0 ? drag * 0.04 : 0)
+          const sc = 1 - ad * 0.09
           const z = 100 - ad
           return (
             <figure
@@ -78,7 +78,7 @@ export default function TeamStack({ people = [], interval = 3200 }) {
               style={{
                 transform: `translate(-50%, -50%) translateX(${dx}%) rotate(${rot}deg) scale(${sc})`,
                 zIndex: z,
-                opacity: vis ? 1 - ad * 0.22 : 0,
+                opacity: vis ? 1 - ad * 0.18 : 0,
                 pointerEvents: vis ? 'auto' : 'none',
                 transition: dragging.current ? 'none' : undefined
               }}

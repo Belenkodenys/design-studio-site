@@ -9,7 +9,9 @@
 
 .team-stage {
   position: relative;
-  height: clamp(380px, 56vw, 620px);
+  /* full-bleed: the deck spans the whole screen, not the text column */
+  width: 100vw; margin-left: calc(50% - 50vw);
+  height: clamp(380px, 48vw, 680px);
   touch-action: pan-y;
   user-select: none; -webkit-user-select: none;
   cursor: grab;
@@ -21,34 +23,34 @@
 .team-card {
   position: absolute;
   left: 50%; top: 50%;
-  width: clamp(230px, 32vw, 360px);
+  width: clamp(230px, 24vw, 400px);
   aspect-ratio: 3 / 4;
   margin: 0;
-  border-radius: 6px;
-  overflow: hidden;
-  background: #e9e7e2;
-  box-shadow: 0 30px 60px -30px rgba(0,0,0,.45), 0 8px 18px -10px rgba(0,0,0,.25);
-  transform-origin: 50% 85%;
+  border-radius: 0;
+  overflow: visible;
+  background: transparent;
+  box-shadow: none;
+  transform-origin: 50% 90%;
   transition: transform .9s cubic-bezier(.16,1,.3,1), opacity .6s ease, filter .6s ease;
   will-change: transform, opacity;
   filter: saturate(.35);
 }
 .team-card.is-active { filter: saturate(1); }
-.team-card img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; background: #fff; }
+.team-card img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center bottom; filter: drop-shadow(0 24px 30px rgba(0,0,0,.18)); }
 .team-card figcaption {
   position: absolute; left: 0; right: 0; bottom: 0;
-  padding: 44px 16px 14px;
-  background: linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.55));
-  color: #fff; display: flex; flex-direction: column; gap: 2px;
+  padding: 0 0 0;
+  transform: translateY(100%);
+  color: #111; display: flex; flex-direction: column; gap: 2px; align-items: center; text-align: center; padding-top: 14px;
   opacity: 0; transition: opacity .5s ease;
 }
 .team-card.is-active figcaption { opacity: 1; }
-.team-name { font-family: 'Oswald', sans-serif; font-weight: 400; font-size: 18px; letter-spacing: .04em; text-transform: uppercase; }
-.team-role { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; opacity: .85; }
+.team-name { font-family: 'Oswald', sans-serif; font-weight: 400; font-size: 20px; letter-spacing: .04em; text-transform: uppercase; }
+.team-role { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #666; }
 
 .team-caption { display: none; }
 
-.team-nav { display: flex; align-items: center; justify-content: center; gap: 22px; margin-top: 10px; }
+.team-nav { display: flex; align-items: center; justify-content: center; gap: 22px; margin-top: 56px; }
 .team-arrow {
   width: 44px; height: 44px; border-radius: 50%; border: 1px solid #ccc; background: #fff; color: #111;
   font-size: 18px; cursor: pointer; transition: background .25s, color .25s;
@@ -59,8 +61,8 @@
 .team-dot.is-on { background: #111; transform: scale(1.5); }
 
 @media (max-width: 720px) {
-  .team-stage { height: 78vw; }
-  .team-card { width: 58vw; }
+  .team-stage { height: 84vw; }
+  .team-card { width: 56vw; }
   .team-card figcaption { display: none; }
   .team-caption { display: flex; flex-direction: column; align-items: center; gap: 2px; margin-top: 14px; text-align: center; }
   .team-caption-name { font-family: 'Oswald', sans-serif; font-size: 17px; letter-spacing: .04em; text-transform: uppercase; color: #111; }
