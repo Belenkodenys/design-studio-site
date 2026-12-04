@@ -153,6 +153,33 @@ export default function ProjectDetailClient({ project, prevProject, nextProject 
 
   useEffect(() => { resetZoom() }, [lightboxIndex, lightboxOpen]) // eslint-disable-line react-hooks/exhaustive-deps
 
+  // While the lightbox is open, keep the BROWSER from zooming the whole page.
+  // React registers touch listeners as passive, so preventDefault() inside the
+  // JSX handlers never reaches Safari/Chrome; a two-finger pinch then zoomed the
+  // page itself (fixed lightbox, sticky panels and all) instead of the photo.
+  // Native non-passive listeners + iOS gesture events block that; our own
+  // pinch-to-zoom of the photo keeps working through the React handlers.
+  useEffect(() => {
+    if (!lightboxOpen) return
+    const block = (e) => { if (e.touches && e.touches.length < 2 && zoomRef.current.s <= 1) return; e.preventDefault() }
+    const blockGesture = (e) => e.preventDefault()
+    const opts = { passive: false }
+    document.addEventListener('touchmove', block, opts)
+    document.addEventListener('gesturestart', blockGesture, opts)
+    document.addEventListener('gesturechange', blockGesture, opts)
+    document.addEventListener('gestureend', blockGesture, opts)
+    const meta = document.querySelector('meta[name="viewport"]')
+    const prev = meta && meta.getAttribute('content')
+    if (meta) meta.setAttribute('content', 'width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no')
+    return () => {
+      document.removeEventListener('touchmove', block, opts)
+      document.removeEventListener('gesturestart', blockGesture, opts)
+      document.removeEventListener('gesturechange', blockGesture, opts)
+      document.removeEventListener('gestureend', blockGesture, opts)
+      if (meta && prev) meta.setAttribute('content', prev)
+    }
+  }, [lightboxOpen])
+
   const closeLightbox = () => {
     setLightboxOpen(false)
     document.body.style.overflow = ''
