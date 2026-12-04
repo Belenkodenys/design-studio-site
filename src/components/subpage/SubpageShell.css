@@ -206,7 +206,7 @@
 .about-page .proposal-who.proposal-mission-fold.is-open > .proposal-mission-fold-inner { padding-top: 0; }
 .about-page .proposal-process-stage { padding-top: clamp(32px, 5vw, 64px); }
 /* awards + FAQ at the foot of About, full-bleed dark like on the home page */
-.about-dark { margin: clamp(48px, 7vw, 96px) calc(50% - 50vw) 0; }
+.about-dark { margin: clamp(48px, 7vw, 96px) calc(50% - 50vw) calc(-1 * clamp(64px, 8vw, 120px)); }
 .about-dark .proposal-faq { background: #171719; color: #F1F0EC; padding: clamp(60px, 7vw, 110px) var(--page-x, clamp(24px, 9vw, 130px)); }
 .about-dark .proposal-faq-list { border-color: #2A2A2C; }
 .about-dark .proposal-faq-item { border-color: #2A2A2C; }
