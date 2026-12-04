@@ -1329,9 +1329,8 @@ function PixiVideo() {
   const start = () => {
     const v = videoRef.current
     if (!v || startedRef.current) return
-    // Phones: one video at a time (full screen). Laptop/desktop: the cards play
-    // independently, so a paired card keeps running when its neighbour starts.
-    if (activeVideoReset && activeVideoReset !== reset && typeof window !== 'undefined' && window.innerWidth <= 720) activeVideoReset()
+    // One film at a time everywhere: starting a card stops whichever was playing.
+    if (activeVideoReset && activeVideoReset !== reset) activeVideoReset()
     startedRef.current = true
     activeVideoReset = reset
     v.muted = false
@@ -1488,9 +1487,8 @@ function VideoModule({ src, poster, posterMobile, logo, logoAlt = '', landscape 
   const start = () => {
     const v = videoRef.current
     if (!v || startedRef.current) return
-    // Phones: one video at a time (full screen). Laptop/desktop: the cards play
-    // independently, so a paired card keeps running when its neighbour starts.
-    if (activeVideoReset && activeVideoReset !== reset && typeof window !== 'undefined' && window.innerWidth <= 720) activeVideoReset()
+    // One film at a time everywhere: starting a card stops whichever was playing.
+    if (activeVideoReset && activeVideoReset !== reset) activeVideoReset()
     startedRef.current = true
     activeVideoReset = reset
     v.muted = false
@@ -1943,7 +1941,13 @@ export default function ClientLanding() {
         <VideoModule src="/projects/belenko-design-fitz-bar-interior-film.mp4" alt="Fitz bar interior — film by Belenko Design Studio" poster="/projects/belenko-interior-design-fitz-poster-2x.webp" logo="/projects/belenko-interior-design-fitz-logo-white.png" logoAlt="The Fitz" />
       </section>
 
-      <section className="proposal-intro-video-stage" aria-label="Intro film">
+      <section className="proposal-statement proposal-statement--cds" aria-label="Studio positioning">
+        <WarpedStatement data={cdsType} label="Creative Design Studio for Hospitality Business" />
+        <div className="cds-fallback"><FlyInStatement lines={['Creative Design Studio', 'for Hospitality Business']} /></div>
+      </section>
+      <div className="proposal-statement-hold" aria-hidden="true" />
+
+      <section className="proposal-intro-video-stage tl-stmt-1" aria-label="Intro film">
         <VideoModule src="/projects/belenko-design-chou-chou-restaurant-chisinau-film.mp4" alt="Belenko Design Studio showreel — restaurant, bar and hotel interiors" poster="/projects/belenko-interior-design-intro-poster-2x.webp" />
       </section>
 
@@ -1967,13 +1971,7 @@ export default function ClientLanding() {
         <VideoModule src="/projects/belenko-design-bella-restaurant-film.mp4" alt="Bella restaurant, Dnipro — interior film by Belenko Design Studio" poster="/projects/belenko-interior-design-bella-film-poster-2x.webp" logo="/projects/belenko-interior-design-bella-logo-white.png" logoAlt="Bella" />
       </section>
 
-      <section className="proposal-statement" aria-label="Studio positioning">
-        <WarpedStatement data={cdsType} label="Creative Design Studio for Hospitality Business" />
-        <div className="cds-fallback"><FlyInStatement lines={['Creative Design Studio', 'for Hospitality Business']} /></div>
-      </section>
-      <div className="proposal-statement-hold" aria-hidden="true" />
-
-      <div className="studio-gallery-pin proposal-galleries-row tl-stmt-1">
+      <div className="studio-gallery-pin proposal-galleries-row">
         <StudioGallery
           bare
           slides={[
@@ -2015,16 +2013,8 @@ export default function ClientLanding() {
         <VideoModule src="/projects/belenko-design-12-monkeys-bar-odesa-film.mp4" alt="12 Monkeys bar, Odesa — film by Belenko Design Studio" poster="/projects/belenko-interior-design-12-monkeys-poster-2x.webp" logo="/projects/belenko-interior-design-12-monkeys-logo-white.png" logoAlt="12 Monkeys" />
       </section>
 
-      <section className="proposal-modules-row proposal-pixi-film-row" aria-label="Pixi Istanbul — film">
-        <VideoModule src="/projects/belenko-design-pixi-istanbul-film.mp4" alt="Pixi, Istanbul — interior film by Belenko Design Studio" poster="/projects/belenko-interior-design-pixi-film-poster-2x.webp" logo="/projects/belenko-interior-design-pixi-logo-white.png" logoAlt="Pixi" />
-      </section>
-
-      <section className="proposal-pixi-stage proposal-pair-second" aria-label="Pixi Istanbul">
+      <section className="proposal-pixi-stage" aria-label="Pixi Istanbul">
         <PixiVideo />
-      </section>
-
-      <section className="proposal-modules-row proposal-pixi-night-row" aria-label="Pixi Istanbul — night film">
-        <VideoModule src="/projects/belenko-design-pixi-istanbul-night-film.mp4" alt="Pixi, Istanbul — night film by Belenko Design Studio" poster="/projects/belenko-interior-design-pixi-night-poster-2x.webp" logo="/projects/belenko-interior-design-pixi-logo-white.png" logoAlt="Pixi" />
       </section>
 
       <section className="proposal-statement proposal-statement--concept" aria-label="Our approach">
@@ -2044,6 +2034,10 @@ export default function ClientLanding() {
 
       <section className="proposal-saint-stage" aria-label="Saint Bar">
         <VideoModule src="/projects/belenko-design-saint-bar-interior-film.mp4" alt="Saint Bar interior — film by Belenko Design Studio" poster="/projects/belenko-interior-design-saint-poster2-2x.webp" posterMobile="/projects/belenko-interior-design-saint-poster-mobile-2x.webp" logo="/projects/belenko-interior-design-saint-logo-white.png" logoAlt="Saint Bar" landscape />
+      </section>
+
+      <section className="proposal-modules-row proposal-pixi-film-row proposal-pair-second" aria-label="Pixi Istanbul — film">
+        <VideoModule src="/projects/belenko-design-pixi-istanbul-film.mp4" alt="Pixi, Istanbul — interior film by Belenko Design Studio" poster="/projects/belenko-interior-design-pixi-film-poster-2x.webp" logo="/projects/belenko-interior-design-pixi-logo-white.png" logoAlt="Pixi" />
       </section>
 
       <section className="proposal-statement proposal-statement--branding" aria-label="Branding">
@@ -2074,6 +2068,10 @@ export default function ClientLanding() {
 
       <section className="proposal-modules-row proposal-monkeys-row proposal-monica-row proposal-pair-second" aria-label="Monica pinza pasta bar">
         <VideoModule src="/projects/belenko-design-monica-pinza-pasta-bar-film.mp4" alt="Monica pinza pasta bar interior — film by Belenko Design Studio" poster="/projects/belenko-interior-design-monica-poster-2x.webp" logo="/projects/belenko-interior-design-monica-logo-white.png" logoAlt="Monica — pinza pasta bar" />
+      </section>
+
+      <section className="proposal-modules-row proposal-pixi-night-row" aria-label="Pixi Istanbul — night film">
+        <VideoModule src="/projects/belenko-design-pixi-istanbul-night-film.mp4" alt="Pixi, Istanbul — night film by Belenko Design Studio" poster="/projects/belenko-interior-design-pixi-night-poster-2x.webp" logo="/projects/belenko-interior-design-pixi-logo-white.png" logoAlt="Pixi" />
       </section>
 
       <Sections servicesOpen={servicesOpen} setServicesOpen={setServicesOpen} />

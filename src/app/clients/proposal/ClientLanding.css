@@ -503,6 +503,7 @@ html.is-glitching .proposal-glitch-btn {
   letter-spacing: -0.045em;
   text-transform: uppercase;
 }
+.proposal-stack > .proposal-statement--cds { z-index: 2; }
 .proposal-stack > .proposal-statement--concept { z-index: 6; }
 .proposal-stack > .proposal-statement--branding { z-index: 9; flex-direction: column; gap: clamp(20px, 3vw, 40px); }
 .proposal-statement-link {
@@ -821,12 +822,8 @@ html.is-glitching .proposal-glitch-btn {
    before the services texts, at the combined width of the two sliders. A
    white full-viewport panel (z-index 4) that scrolls up over the pinned
    galleries; the texts then scroll over it. Click-to-play with sound. */
-.proposal-stack > .proposal-pixi-film-row,
-.proposal-stack > .proposal-pixi-night-row { z-index: 5; }
-@media (max-width: 720px) {
-  .proposal-pixi-film-row .vmod-frame:nth-of-type(1),
-  .proposal-pixi-night-row .vmod-frame:nth-of-type(1) { z-index: 5; }
-}
+.proposal-stack > .proposal-pixi-film-row { z-index: 8; }
+.proposal-stack > .proposal-pixi-night-row { z-index: 13; }
 .proposal-pixi-stage {
   position: sticky;
   top: 0;
@@ -2500,14 +2497,15 @@ html .proposal-statement-text--bold {
    pinned text. */
 @supports (animation-timeline: view()) {
   .proposal-stack { timeline-scope: --stmt-1, --stmt-2, --stmt-3, --stmt-4; }
-  .tl-stmt-1 { view-timeline: --stmt-1 block; }
+  .tl-stmt-1 > .vmod-frame:first-child { view-timeline: --stmt-1 block; }
   .tl-stmt-2 > .vmod-frame:first-child { view-timeline: --stmt-2 block; }
   .tl-stmt-3 > .vmod-frame:first-child { view-timeline: --stmt-3 block; }
   .tl-stmt-4 > .vmod-frame:first-child { view-timeline: --stmt-4 block; }
   /* Laptop/desktop: the cards are absolutely placed inside their panel, so the
      panel itself must drive the timeline. */
   @media (min-width: 721px) {
-    .tl-stmt-2 > .vmod-frame:first-child, .tl-stmt-3 > .vmod-frame:first-child, .tl-stmt-4 > .vmod-frame:first-child { view-timeline: none; }
+    .tl-stmt-1 > .vmod-frame:first-child, .tl-stmt-2 > .vmod-frame:first-child, .tl-stmt-3 > .vmod-frame:first-child, .tl-stmt-4 > .vmod-frame:first-child { view-timeline: none; }
+    .tl-stmt-1 { view-timeline: --stmt-1 block; }
     .tl-stmt-2 { view-timeline: --stmt-2 block; }
     .tl-stmt-3 { view-timeline: --stmt-3 block; }
     .tl-stmt-4 { view-timeline: --stmt-4 block; }
@@ -2596,17 +2594,18 @@ html .proposal-statement-text--bold {
   .proposal-stack > .proposal-mamaliga-row .vmod-frame   { --ar: 0.5625; --hmax: 72svh; left: calc(50vw - (81svh + 4vw) / 2); }
   .proposal-stack > .proposal-bella-film-row .vmod-frame { --ar: 0.5625; --hmax: 72svh; left: calc(50vw - (81svh + 4vw) / 2 + 40.5svh + 4vw); }
   /* Pixi — 16:9, single, a little right */
-  /* Pair — Pixi film 9:16 (left) + Pixi 16:9 (right, rolls up to meet it); both 62svh; total = 34.9svh + 110.2svh + 4vw */
-  .proposal-stack > .proposal-pixi-film-row .vmod-frame        { --ar: 0.5625; --hmax: 62svh; left: calc(50vw - (145.1svh + 4vw) / 2); }
-  .proposal-stack > .proposal-pixi-stage .proposal-pixi-frame { --ar: 1.7778; --hmax: 62svh; left: calc(50vw - (145.1svh + 4vw) / 2 + 34.9svh + 4vw); }
-  /* Pixi night — 9:16, single, a little left */
+  /* Pixi — 16:9, single, a little right */
+  .proposal-stack > .proposal-pixi-stage .proposal-pixi-frame { --ar: 1.7778; --hmax: 66svh; --rx: 0.72; }
+  /* Pixi night — 9:16, single after Nikos/Monica, a little left */
   .proposal-stack > .proposal-pixi-night-row .vmod-frame { --ar: 0.5625; --hmax: 72svh; --rx: 0.3; }
   /* Pair — Agatha 9:16 (right slot, comes first) + Mimosa 2:3 (left slot, rolls up to meet it); both 70svh;
      total = 46.7 + 39.4 svh + 4vw */
   .proposal-stack > .proposal-agata-row .vmod-frame  { --ar: 0.5625; --hmax: 70svh; left: calc(50vw - (86.1svh + 4vw) / 2 + 46.7svh + 4vw); }
   .proposal-stack > .proposal-mimosa-row .vmod-frame { --ar: 0.6667; --hmax: 70svh; left: calc(50vw - (86.1svh + 4vw) / 2); }
   /* Saint Bar — 16:9, single */
-  .proposal-stack > .proposal-saint-stage .vmod-frame { --ar: 1.7778; --hmax: 66svh; --rx: 0.5; }
+  /* Pair — Saint Bar 16:9 (left) + Pixi film 9:16 (right, rolls up to meet it); both 62svh; total = 110.2svh + 34.9svh + 4vw */
+  .proposal-stack > .proposal-saint-stage .vmod-frame     { --ar: 1.7778; --hmax: 62svh; left: calc(50vw - (145.1svh + 4vw) / 2); }
+  .proposal-stack > .proposal-pixi-film-row .vmod-frame  { --ar: 0.5625; --hmax: 62svh; left: calc(50vw - (145.1svh + 4vw) / 2 + 110.2svh + 4vw); }
   /* Pair — 12 Monkeys 9:16 + Cent Aura 9:16, both 72svh; total = 40.5*2 svh + 4vw */
   .proposal-stack > .proposal-monkeys-row.tl-stmt-3 .vmod-frame { --ar: 0.5625; --hmax: 72svh; left: calc(50vw - (81svh + 4vw) / 2); }
   .proposal-stack > .proposal-final-row:not(.proposal-final-row--2) .vmod-frame { --ar: 0.5625; --hmax: 72svh; left: calc(50vw - (81svh + 4vw) / 2 + 40.5svh + 4vw); }
@@ -2860,3 +2859,10 @@ html .proposal-statement-text--bold {
 .proposal-mimosa-burger-row .vmod-logo { max-width: clamp(200px, 56%, 440px); }
 
 .proposal-process-frame--tall .proposal-process-title { font-size: clamp(14px, 1.4vw, 19px); left: clamp(14px, 1.8vw, 22px); bottom: clamp(12px, 1.6vw, 20px); }
+
+/* Phones: the two Pixi films sit at the level of the panel before them
+   (Saint Bar: 8, Monica: 13), declared after the generic module z-levels. */
+@media (max-width: 720px) {
+  .proposal-pixi-film-row .vmod-frame:nth-of-type(1) { z-index: 8; }
+  .proposal-pixi-night-row .vmod-frame:nth-of-type(1) { z-index: 13; }
+}
