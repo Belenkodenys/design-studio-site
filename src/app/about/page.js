@@ -27,11 +27,10 @@ export default function AboutPage() {
       wide
     >
       <div className="about-wrap about-page">
-        <StudioMission alwaysOpen founder={<FounderBlock />} />
+        <StudioMission alwaysOpen founder={<><FounderBlock /><TeamStack people={team} /></>} />
         <WhoWeWorkWith>
           <ProcessFilms />
         </WhoWeWorkWith>
-        <TeamStack people={team} />
       </div>
       <div className="about-dark">
         <HomeAwards />

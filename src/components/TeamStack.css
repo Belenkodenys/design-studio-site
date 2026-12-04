@@ -34,7 +34,7 @@
   filter: saturate(.35);
 }
 .team-card.is-active { filter: saturate(1); }
-.team-card img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.team-card img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; background: #fff; }
 .team-card figcaption {
   position: absolute; left: 0; right: 0; bottom: 0;
   padding: 44px 16px 14px;

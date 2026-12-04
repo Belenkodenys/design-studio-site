@@ -42,7 +42,7 @@ export default function TeamStack({ people = [], interval = 3200 }) {
     <section className="team" aria-labelledby="team-title">
       <div className="team-head">
         <h2 id="team-title" className="team-title">The Team</h2>
-        <p className="team-sub">{n} people — architects, designers, brand strategists and producers in Barcelona and on site.</p>
+        <p className="team-sub">Architects, designers, brand strategists and producers — in Barcelona and on site.</p>
       </div>
 
       <div
@@ -88,7 +88,7 @@ export default function TeamStack({ people = [], interval = 3200 }) {
               <img src={p.photo} alt={`${p.name} — ${p.role}, Belenko Design Studio`} loading="lazy" draggable={false} />
               <figcaption>
                 <span className="team-name">{p.name}</span>
-                <span className="team-role">{p.role}</span>
+                {p.role && <span className="team-role">{p.role}</span>}
               </figcaption>
             </figure>
           )
@@ -97,7 +97,7 @@ export default function TeamStack({ people = [], interval = 3200 }) {
 
       <div className="team-caption" aria-live="polite">
         <span className="team-caption-name">{active.name}</span>
-        <span className="team-caption-role">{active.role}</span>
+        {active.role && <span className="team-caption-role">{active.role}</span>}
       </div>
 
       <div className="team-nav">
