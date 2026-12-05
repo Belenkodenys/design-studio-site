@@ -1630,6 +1630,24 @@ function PixiVideo() {
     const onScroll = () => { if (Date.now() >= suppressScrollResetUntil) reset() }
     const onResize = () => { suppressScrollResetUntil = Date.now() + 700 }
     const onFsChange = () => { if (!document.fullscreenElement) reset() }
+    // Fullscreen on a phone: a vertical swipe closes the film (like stories).
+    let ty = null, tx = null
+    const f = frameRef.current
+    const onTS = (e) => { if (!inFs() || e.touches.length !== 1) { ty = null; return } ty = e.touches[0].clientY; tx = e.touches[0].clientX }
+    const onTE = (e) => {
+      if (ty == null) return
+      const t = e.changedTouches[0]
+      const dy = t.clientY - ty, dx = t.clientX - tx
+      ty = null
+      if (Math.abs(dy) > 70 && Math.abs(dy) > Math.abs(dx) * 1.5) {
+        try {
+          if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen()
+          else if (document.webkitFullscreenElement && document.webkitExitFullscreen) document.webkitExitFullscreen()
+        } catch (_) {}
+        reset()
+      }
+    }
+    if (f) { f.addEventListener('touchstart', onTS, { passive: true }); f.addEventListener('touchend', onTE, { passive: true }) }
     v.addEventListener('ended', reset)
     v.addEventListener('pause', onPause)
     v.addEventListener('webkitendfullscreen', reset)
@@ -1789,6 +1807,24 @@ function VideoModule({ src, poster, posterMobile, logo, logoAlt = '', landscape 
     const onScroll = () => { if (Date.now() >= suppressScrollResetUntil) reset() }
     const onResize = () => { suppressScrollResetUntil = Date.now() + 700 }
     const onFsChange = () => { if (!document.fullscreenElement) reset() }
+    // Fullscreen on a phone: a vertical swipe closes the film (like stories).
+    let ty = null, tx = null
+    const f = frameRef.current
+    const onTS = (e) => { if (!inFs() || e.touches.length !== 1) { ty = null; return } ty = e.touches[0].clientY; tx = e.touches[0].clientX }
+    const onTE = (e) => {
+      if (ty == null) return
+      const t = e.changedTouches[0]
+      const dy = t.clientY - ty, dx = t.clientX - tx
+      ty = null
+      if (Math.abs(dy) > 70 && Math.abs(dy) > Math.abs(dx) * 1.5) {
+        try {
+          if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen()
+          else if (document.webkitFullscreenElement && document.webkitExitFullscreen) document.webkitExitFullscreen()
+        } catch (_) {}
+        reset()
+      }
+    }
+    if (f) { f.addEventListener('touchstart', onTS, { passive: true }); f.addEventListener('touchend', onTE, { passive: true }) }
     v.addEventListener('ended', reset)
     v.addEventListener('pause', onPause)
     v.addEventListener('webkitendfullscreen', reset)
@@ -1804,6 +1840,7 @@ function VideoModule({ src, poster, posterMobile, logo, logoAlt = '', landscape 
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onResize)
       window.removeEventListener('orientationchange', onResize)
+      if (f) { f.removeEventListener('touchstart', onTS); f.removeEventListener('touchend', onTE) }
     }
   }, [reset])
 
@@ -2210,7 +2247,7 @@ export default function ClientLanding() {
         </a>
       </header>
 
-      <section className="proposal-intro-video-stage proposal-burlesque-stage" aria-label="Burlesque dance show">
+      <section className="proposal-intro-video-stage proposal-burlesque-stage proposal-hero-film" aria-label="Burlesque dance show">
         <VideoModule src="/projects/belenko-design-chou-chou-burlesque-dance-show.mp4" alt="Burlesque dance show in a restaurant interior by Belenko Design Studio" poster="/projects/belenko-interior-design-burlesque-poster-2x.webp" posterMobile="/projects/belenko-interior-design-burlesque-poster-mobile-2x.webp" logo="/projects/belenko-interior-design-burlesque-logo-white.png" logoAlt="Burlesque" landscape />
       </section>
 
@@ -2227,23 +2264,23 @@ export default function ClientLanding() {
         <VideoModule src="/projects/belenko-design-chou-chou-restaurant-chisinau-film.mp4" alt="Belenko Design Studio showreel — restaurant, bar and hotel interiors" poster="/projects/belenko-interior-design-intro-poster-2x.webp" />
       </section>
 
-      <section className="proposal-modules-row proposal-chou-party-row proposal-pair-second" aria-label="Chou Chou party film">
+      <section className="proposal-modules-row proposal-hero-film proposal-chou-party-row proposal-pair-second" aria-label="Chou Chou party film">
         <VideoModule src="/projects/belenko-design-chou-chou-party-film.mp4" alt="Chou Chou restaurant, Chișinău — party film by Belenko Design Studio" poster="/projects/belenko-interior-design-chou-chou-party-poster-2x.webp" logo="/projects/belenko-interior-design-chou-chou-logo-white.png" logoAlt="Chou Chou" />
       </section>
 
-      <section className="proposal-modules-row proposal-mimosa-burger-row" aria-label="Mimosa Burger film">
+      <section className="proposal-modules-row proposal-hero-film proposal-mimosa-burger-row" aria-label="Mimosa Burger film">
         <VideoModule src="/projects/belenko-design-mimosa-burger-kyiv-film.mp4" alt="Mimosa Burger, Kyiv — interior film by Belenko Design Studio" poster="/projects/belenko-interior-design-mimosa-burger-poster-2x.webp" logo="/projects/belenko-interior-design-mimosa-burger-logo-white.png" logoAlt="Mimosa Burger" />
       </section>
 
-      <section className="proposal-modules-row proposal-coco-row proposal-pair-second" aria-label="COCO New Japanese film">
+      <section className="proposal-modules-row proposal-hero-film proposal-coco-row proposal-pair-second" aria-label="COCO New Japanese film">
         <VideoModule src="/projects/belenko-design-coco-new-japanese-film.mp4" alt="COCO New Japanese restaurant — interior film by Belenko Design Studio" poster="/projects/belenko-interior-design-coco-poster-2x.webp" logo="/projects/belenko-interior-design-coco-logo-white.png" logoAlt="COCO New Japanese" />
       </section>
 
-      <section className="proposal-modules-row proposal-mamaliga-row" aria-label="Mamaliga restaurant film">
+      <section className="proposal-modules-row proposal-hero-film proposal-mamaliga-row" aria-label="Mamaliga restaurant film">
         <VideoModule src="/projects/belenko-design-mamaliga-restaurant-film.mp4" alt="Mamaliga restaurant — interior film by Belenko Design Studio" poster="/projects/belenko-interior-design-mamaliga-poster-2x.webp" logo="/projects/belenko-interior-design-mamaliga-logo-white.png" logoAlt="Mamaliga" />
       </section>
 
-      <section className="proposal-modules-row proposal-bella-film-row proposal-pair-second" aria-label="Bella restaurant film">
+      <section className="proposal-modules-row proposal-hero-film proposal-bella-film-row proposal-pair-second" aria-label="Bella restaurant film">
         <VideoModule src="/projects/belenko-design-bella-restaurant-film.mp4" alt="Bella restaurant, Dnipro — interior film by Belenko Design Studio" poster="/projects/belenko-interior-design-bella-film-poster-3x.webp" logo="/projects/belenko-interior-design-bella-logo-white.png" logoAlt="Bella" />
       </section>
 

@@ -2913,3 +2913,10 @@ html .proposal-statement-text--bold {
 .proposal-mission-block.is-compact .proposal-mission-details,
 .proposal-mission-block.is-compact .proposal-mission-details-inner,
 .proposal-mission-block.is-compact .proposal-mission-photo { border: 0 !important; }
+
+/* First-screen film cards: bigger Play than the rest of the page */
+.proposal-hero-film .vmod-play {
+  width: clamp(56px, 6vw, 80px);
+  height: clamp(56px, 6vw, 80px);
+  margin: calc(clamp(56px, 6vw, 80px) / -2) 0 0 calc(clamp(56px, 6vw, 80px) / -2);
+}
