@@ -160,7 +160,7 @@ export default function BrandingStack({ items }) {
             if (!t) return
             const dx = e.touches[0].clientX - t.x, dy = e.touches[0].clientY - t.y
             if (!t.axis && (Math.abs(dx) > 6 || Math.abs(dy) > 6)) t.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y'
-            if (t.axis === 'x') setDrag({ on: true, dx })
+            if (t.axis === 'x') setDrag({ on: true, dx: dx * 0.85 })
           }}
           onTouchEnd={(e) => {
             const t = touch.current
