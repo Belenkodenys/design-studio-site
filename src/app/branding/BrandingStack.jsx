@@ -21,15 +21,27 @@ export default function BrandingStack({ items }) {
     let raf = 0
     const tick = () => {
       raf = 0
-      const y = window.scrollY
-      const imgs = root.querySelectorAll('.brs-frame img')
-      imgs.forEach((img, i) => {
-        const r = img.getBoundingClientRect()
-        if (r.bottom < -100 || r.top > window.innerHeight + 100) return
+      const y = window.scrollY, vh = window.innerHeight
+      const panels = root.querySelectorAll('.brs-item')
+      panels.forEach((p, i) => {
+        const img = p.querySelector('.brs-frame img')
+        if (!img) return
+        const r = p.getBoundingClientRect()
+        if (r.bottom < -100 || r.top > vh + 100) return
+        // t: 1 when the panel is just entering from below, 0 once it is stuck
+        const t = Math.min(1, Math.max(0, r.top / vh))
+        const e = t * t
+        const solo = p.classList.contains('brs-solo')
+        const dir = i % 2 ? 1 : -1
         const ph = i * 0.9
-        const dy = Math.sin(y / 140 + ph) * 10
-        const rot = Math.sin(y / 220 + ph) * 1.6
-        img.style.transform = `translateY(${dy.toFixed(2)}px) rotate(${rot.toFixed(2)}deg)`
+        const wy = Math.sin(y / 140 + ph) * 14
+        const wr = Math.sin(y / 220 + ph) * 2.4
+        const scale = 1 - (solo ? 0.28 : 0.16) * e
+        const rot = wr + dir * (solo ? 5 : 9) * e
+        const dx = dir * (solo ? 0 : 80) * e
+        const dy = wy + (solo ? 120 : 60) * e
+        img.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px) rotate(${rot.toFixed(2)}deg) scale(${scale.toFixed(3)})`
+        img.style.opacity = (1 - 0.6 * e).toFixed(3)
       })
     }
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(tick) }
@@ -70,12 +82,19 @@ export default function BrandingStack({ items }) {
       const perRow = phone ? 1 : vw < 1200 ? 3 : vw < 1800 ? 4 : 5
       const W = vw * (phone ? 1 : 0.94), G = vw * (phone ? 0 : 0.03), HMAX = vh * (phone ? 0.9 : 0.78)
       const panels = Array.from(root.children)
-      for (let s = 0; s < panels.length; s += perRow) {
-        const row = panels.slice(s, s + perRow)
+      // rhythm: two ordinary rows, then one picture alone on a full screen
+      const groups = []
+      for (let s = 0, k = 0; s < panels.length; k++) {
+        const n = phone ? 1 : (k % 3 === 2 ? 1 : perRow)
+        groups.push(panels.slice(s, s + n)); s += n
+      }
+      groups.forEach((row) => {
+        const solo = !phone && row.length === 1
+        const hmax = solo ? vh * 0.9 : HMAX
         // slot ratio capped: very wide logotypes are letter-boxed inside a 2.2:1 slot
         const ars = row.map((p) => Math.min(2.2, Math.max(0.6, parseFloat(p.dataset.ar) || 1)))
         const sum = ars.reduce((a, b) => a + b, 0)
-        const h = Math.min(HMAX, (W - G * (row.length - 1)) / sum)
+        const h = Math.min(hmax, (W - G * (row.length - 1)) / sum)
         const total = sum * h + G * (row.length - 1)
         let x = (vw - total) / 2
         const top = (vh - h) / 2
@@ -84,9 +103,10 @@ export default function BrandingStack({ items }) {
           const f = p.firstElementChild
           f.style.cssText = `width:${w}px;height:${h}px;left:${x}px;top:${top}px;`
           p.classList.toggle('brs-second', i > 0)
+          p.classList.toggle('brs-solo', solo)
           x += w + G
         })
-      }
+      })
     }
     const run = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(layout) }
     run()
@@ -102,7 +122,7 @@ export default function BrandingStack({ items }) {
             <img
               src={g.src}
               srcSet={g.src.endsWith('.svg') ? undefined : `${g.src.replace('-cut.webp', '-cut-m.webp')} 1000w, ${g.src} 2200w`}
-              sizes="(max-width: 600px) 92vw, 30vw"
+              sizes="(max-width: 600px) 100vw, 94vw"
               alt={g.alt}
               loading={i < 3 ? 'eager' : 'lazy'}
               decoding="async"
