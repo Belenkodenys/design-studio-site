@@ -2920,3 +2920,16 @@ html .proposal-statement-text--bold {
   height: clamp(56px, 6vw, 80px);
   margin: calc(clamp(56px, 6vw, 80px) / -2) 0 0 calc(clamp(56px, 6vw, 80px) / -2);
 }
+
+/* iPhone "fullscreen": the frame pinned over the viewport, our own gestures */
+.vmod-frame.is-fakefs, .proposal-pixi-frame.is-fakefs {
+  position: fixed !important; inset: 0 !important;
+  width: 100vw !important; height: 100vh !important; height: 100dvh !important;
+  max-width: none !important; max-height: none !important; margin: 0 !important;
+  aspect-ratio: auto !important; border-radius: 0 !important;
+  z-index: 100000 !important; background: #000;
+}
+.vmod-frame.is-fakefs .vmod-video, .proposal-pixi-frame.is-fakefs .proposal-pixi-video { width: 100%; height: 100%; object-fit: contain; }
+html.vmod-fakefs-lock, html.vmod-fakefs-lock body { overflow: hidden !important; overscroll-behavior: none; }
+html.vmod-fakefs-lock .cookie-consent, html.vmod-fakefs-lock .cookie-manage { display: none !important; }
+.is-fakefs .vmod-fs-btn { display: none !important; }

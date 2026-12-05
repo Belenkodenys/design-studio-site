@@ -1536,6 +1536,8 @@ function PixiVideo() {
   const videoRef = useRef(null)
   const frameRef = useRef(null)
   const startedRef = useRef(false)
+  const fakeFsRef = useRef(false)
+  const [fakeFs, setFakeFs] = useState(false)
   const [started, setStarted] = useState(false)
 
   const playEl = (v) => {
@@ -1550,6 +1552,9 @@ function PixiVideo() {
     startedRef.current = false
     if (activeVideoReset === reset) activeVideoReset = null
     setStarted(false)
+    fakeFsRef.current = false
+    setFakeFs(false)
+    document.documentElement.classList.remove('vmod-fakefs-lock')
     const v = videoRef.current
     if (v) {
       v.pause()
@@ -1594,13 +1599,11 @@ function PixiVideo() {
       if (f && f.requestFullscreen) { f.requestFullscreen().catch(() => {}); return }
       if (f && f.webkitRequestFullscreen) { f.webkitRequestFullscreen(); return }
     } catch (_) {}
-    const go = () => {
-      try {
-        if (v.webkitEnterFullscreen) v.webkitEnterFullscreen()
-      } catch (_) {}
-    }
-    if (v.readyState >= 1) go()
-    else v.addEventListener('loadedmetadata', go, { once: true })
+    // iPhone: no element fullscreen. Instead of the native player (whose
+    // gestures we cannot see) we pin the frame over the whole viewport.
+    fakeFsRef.current = true
+    setFakeFs(true)
+    document.documentElement.classList.add('vmod-fakefs-lock')
   }
 
   const onFullScreenClick = (e) => {
@@ -1625,12 +1628,12 @@ function PixiVideo() {
     // Pause + return to cover on stop, scroll, end, or fullscreen exit. The
     // pause handler is skipped while the native fullscreen player is up (so
     // pausing there doesn't kick back); the exit event handles that.
-    const inFs = () => v.webkitDisplayingFullscreen || (document.fullscreenElement && (document.fullscreenElement === v || document.fullscreenElement.contains(v)))
+    const inFs = () => fakeFsRef.current || v.webkitDisplayingFullscreen || (document.fullscreenElement && (document.fullscreenElement === v || document.fullscreenElement.contains(v)))
     const onPause = () => { if (!inFs()) reset() }
     const onScroll = () => { if (Date.now() >= suppressScrollResetUntil) reset() }
     const onResize = () => { suppressScrollResetUntil = Date.now() + 700 }
-    const onFsChange = () => { if (!document.fullscreenElement) reset() }
-    // Fullscreen on a phone: a vertical swipe closes the film (like stories).
+    const onFsChange = () => { if (!document.fullscreenElement && !fakeFsRef.current) reset() }
+    // Fullscreen on a phone: a swipe in any direction (70px+) closes the film.
     let ty = null, tx = null
     const f = frameRef.current
     const onTS = (e) => { if (!inFs() || e.touches.length !== 1) { ty = null; return } ty = e.touches[0].clientY; tx = e.touches[0].clientX }
@@ -1639,7 +1642,7 @@ function PixiVideo() {
       const t = e.changedTouches[0]
       const dy = t.clientY - ty, dx = t.clientX - tx
       ty = null
-      if (Math.abs(dy) > 70 && Math.abs(dy) > Math.abs(dx) * 1.5) {
+      if (Math.hypot(dx, dy) > 70) {
         try {
           if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen()
           else if (document.webkitFullscreenElement && document.webkitExitFullscreen) document.webkitExitFullscreen()
@@ -1669,7 +1672,7 @@ function PixiVideo() {
   return (
     <div
       ref={frameRef}
-      className={`proposal-pixi-frame${started ? ' is-playing' : ' is-idle'}`}
+      className={`proposal-pixi-frame${started ? ' is-playing' : ' is-idle'}${fakeFs ? ' is-fakefs' : ''}`}
       onClick={onFrameClick}
     >
       <video
@@ -1722,6 +1725,8 @@ function VideoModule({ src, poster, posterMobile, logo, logoAlt = '', landscape 
   const videoRef = useRef(null)
   const frameRef = useRef(null)
   const startedRef = useRef(false)
+  const fakeFsRef = useRef(false)
+  const [fakeFs, setFakeFs] = useState(false)
   const [started, setStarted] = useState(false)
 
   const reset = useCallback(() => {
@@ -1729,6 +1734,9 @@ function VideoModule({ src, poster, posterMobile, logo, logoAlt = '', landscape 
     startedRef.current = false
     if (activeVideoReset === reset) activeVideoReset = null
     setStarted(false)
+    fakeFsRef.current = false
+    setFakeFs(false)
+    document.documentElement.classList.remove('vmod-fakefs-lock')
     const v = videoRef.current
     if (v) {
       v.pause()
@@ -1774,13 +1782,11 @@ function VideoModule({ src, poster, posterMobile, logo, logoAlt = '', landscape 
       if (f && f.requestFullscreen) { f.requestFullscreen().catch(() => {}); return }
       if (f && f.webkitRequestFullscreen) { f.webkitRequestFullscreen(); return }
     } catch (_) {}
-    const go = () => {
-      try {
-        if (v.webkitEnterFullscreen) v.webkitEnterFullscreen()
-      } catch (_) {}
-    }
-    if (v.readyState >= 1) go()
-    else v.addEventListener('loadedmetadata', go, { once: true })
+    // iPhone: no element fullscreen. Instead of the native player (whose
+    // gestures we cannot see) we pin the frame over the whole viewport.
+    fakeFsRef.current = true
+    setFakeFs(true)
+    document.documentElement.classList.add('vmod-fakefs-lock')
   }
 
   const onFullScreenClick = (e) => {
@@ -1802,12 +1808,12 @@ function VideoModule({ src, poster, posterMobile, logo, logoAlt = '', landscape 
   useEffect(() => {
     const v = videoRef.current
     if (!v) return
-    const inFs = () => v.webkitDisplayingFullscreen || (document.fullscreenElement && (document.fullscreenElement === v || document.fullscreenElement.contains(v)))
+    const inFs = () => fakeFsRef.current || v.webkitDisplayingFullscreen || (document.fullscreenElement && (document.fullscreenElement === v || document.fullscreenElement.contains(v)))
     const onPause = () => { if (!inFs()) reset() }
     const onScroll = () => { if (Date.now() >= suppressScrollResetUntil) reset() }
     const onResize = () => { suppressScrollResetUntil = Date.now() + 700 }
-    const onFsChange = () => { if (!document.fullscreenElement) reset() }
-    // Fullscreen on a phone: a vertical swipe closes the film (like stories).
+    const onFsChange = () => { if (!document.fullscreenElement && !fakeFsRef.current) reset() }
+    // Fullscreen on a phone: a swipe in any direction (70px+) closes the film.
     let ty = null, tx = null
     const f = frameRef.current
     const onTS = (e) => { if (!inFs() || e.touches.length !== 1) { ty = null; return } ty = e.touches[0].clientY; tx = e.touches[0].clientX }
@@ -1816,7 +1822,7 @@ function VideoModule({ src, poster, posterMobile, logo, logoAlt = '', landscape 
       const t = e.changedTouches[0]
       const dy = t.clientY - ty, dx = t.clientX - tx
       ty = null
-      if (Math.abs(dy) > 70 && Math.abs(dy) > Math.abs(dx) * 1.5) {
+      if (Math.hypot(dx, dy) > 70) {
         try {
           if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen()
           else if (document.webkitFullscreenElement && document.webkitExitFullscreen) document.webkitExitFullscreen()
@@ -1847,7 +1853,7 @@ function VideoModule({ src, poster, posterMobile, logo, logoAlt = '', landscape 
   return (
     <div
       ref={frameRef}
-      className={`vmod-frame${started ? ' is-playing' : ' is-idle'}${landscape ? ' is-landscape' : ''}`}
+      className={`vmod-frame${started ? ' is-playing' : ' is-idle'}${landscape ? ' is-landscape' : ''}${fakeFs ? ' is-fakefs' : ''}`}
       onClick={onFrameClick}
     >
       <video
