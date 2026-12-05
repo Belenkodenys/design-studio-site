@@ -461,7 +461,7 @@ export function StudioMission({ more = false, setMore = () => {}, founder = null
       const p = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height))) - 0.5
       // photo races up and shrinks slightly; text lags behind and drifts right
       photo.style.transform = `translate3d(0, ${(-p * 620).toFixed(1)}px, 0) scale(${(1 - Math.abs(p) * 0.1).toFixed(3)})`
-      text.style.transform = `translate3d(${(p * 120).toFixed(1)}px, ${(p * 160).toFixed(1)}px, 0)`
+      text.style.transform = `translate3d(${(40 + p * 420).toFixed(1)}px, ${(p * 200).toFixed(1)}px, 0)`
     }
     const run = () => { if (!raf) raf = requestAnimationFrame(tick) }
     window.addEventListener('scroll', run, { passive: true })
