@@ -459,8 +459,9 @@ export function StudioMission({ more = false, setMore = () => {}, founder = null
       const r = el.getBoundingClientRect(), vh = window.innerHeight
       if (r.bottom < -200 || r.top > vh + 200) return
       const p = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height))) - 0.5
-      photo.style.transform = `translate3d(0, ${(-p * 180).toFixed(1)}px, 0)`
-      text.style.transform = `translate3d(0, ${(-p * 40).toFixed(1)}px, 0)`
+      // photo races up and shrinks slightly; text lags behind and drifts right
+      photo.style.transform = `translate3d(0, ${(-p * 420).toFixed(1)}px, 0) scale(${(1 - Math.abs(p) * 0.08).toFixed(3)})`
+      text.style.transform = `translate3d(${(p * 60).toFixed(1)}px, ${(p * 90).toFixed(1)}px, 0)`
     }
     const run = () => { if (!raf) raf = requestAnimationFrame(tick) }
     window.addEventListener('scroll', run, { passive: true })

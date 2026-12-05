@@ -2842,8 +2842,8 @@ html .proposal-statement-text--bold {
 .proposal-mission-stats--compact { margin: 28px 0 24px; padding-top: 0; border-top: 0; }
 .proposal-mission-about-link {
   display: inline-block; margin-top: 8px;
-  font-family: 'Oswald', sans-serif; font-weight: 300; font-size: clamp(20px, 1.8vw, 28px); letter-spacing: .1em; text-transform: uppercase;
-  color: #111; text-decoration: none;
+  font-family: 'Oswald', sans-serif; font-weight: 300; font-size: clamp(26px, 2.6vw, 40px); letter-spacing: .08em; text-transform: uppercase;
+  color: #111; text-decoration: none !important; border: 0 !important;
 }
 .proposal-mission-about-link:hover { opacity: .6; }
 
@@ -2883,7 +2883,6 @@ html .proposal-statement-text--bold {
     margin-left: -18%;
     padding: clamp(24px, 3vw, 44px) clamp(24px, 3vw, 44px) clamp(24px, 3vw, 44px) clamp(28px, 3.4vw, 52px);
     background: #fff;
-    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.08);
     will-change: transform;
   }
 }
@@ -2892,3 +2891,9 @@ html .proposal-statement-text--bold {
   .proposal-mission-hero { display: flex; flex-direction: column-reverse; }
   .proposal-mission-hero .proposal-mission-photo { margin: 26px 0 40px; }
 }
+
+/* no rules anywhere inside the home About card */
+.proposal-mission-block.is-compact .proposal-mission-stats,
+.proposal-mission-block.is-compact .proposal-mission-details,
+.proposal-mission-block.is-compact .proposal-mission-details-inner,
+.proposal-mission-block.is-compact .proposal-mission-photo { border: 0 !important; }
