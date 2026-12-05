@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { projects } from '../data/projects'
 import { useLanguage } from '../i18n/LanguageContext'
@@ -27,11 +27,31 @@ function Card({ project }) {
 function Portfolio() {
   const { t } = useLanguage()
   const [open, setOpen] = useState(false)
+  const ref = useRef(null)
+  // Desktop: cards rise and fade in as they scroll into view, staggered by column.
+  useEffect(() => {
+    const root = ref.current
+    if (!root || window.innerWidth < 721 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const cards = Array.from(root.querySelectorAll('.portfolio-card'))
+    cards.forEach((c) => c.classList.add('is-reveal'))
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return
+        const el = e.target
+        const col = Math.round((el.getBoundingClientRect().left - root.getBoundingClientRect().left) / Math.max(1, el.offsetWidth + 24))
+        el.style.transitionDelay = `${col * 90}ms`
+        el.classList.add('is-in')
+        io.unobserve(el)
+      })
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.15 })
+    cards.forEach((c) => io.observe(c))
+    return () => io.disconnect()
+  }, [])
   const head = projects.slice(0, MOBILE_PREVIEW)
   const rest = projects.slice(MOBILE_PREVIEW)
 
   return (
-    <section className="portfolio">
+    <section className="portfolio" ref={ref}>
       <div className="portfolio-grid">
         {head.map((project) => (
           <Card key={project.id} project={project} />

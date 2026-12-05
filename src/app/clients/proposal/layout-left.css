@@ -23,7 +23,24 @@ html .proposal-portfolio-head {
   box-sizing: border-box;
 }
 html .proposal-portfolio-head .proposal-accordion-title,
+html .proposal-services-head .proposal-accordion-title,
 html .proposal-about-title { text-align: left; }
+/* Services heading on the same vertical line as Portfolio / About / Awards:
+   break out of the centred 1100px column to the page edge, then indent by --page-x. */
+html .proposal-services-head {
+  align-items: flex-start;
+  justify-content: flex-start;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  padding-left: var(--page-x);
+  padding-right: var(--page-x);
+  box-sizing: border-box;
+}
+html .proposal-sections.is-wide .proposal-services-head {
+  width: auto;
+  margin-left: calc(var(--page-x) - clamp(24px, 3vw, 48px));
+  padding-left: 0;
+}
 html .proposal-portfolio-head .proposal-accordion-arrow { margin-left: 0.1em; }
 
 /* Who we work with */
@@ -39,9 +56,6 @@ html .proposal-faq-list { margin: 0; max-width: 960px; }
 /* Inline-video / gallery stages keep their padding on the same edge */
 html .proposal-stack > .proposal-about-title { padding-left: var(--page-x); padding-right: var(--page-x); }
 
-/* Services keeps its original centred slide (user request). */
-html .proposal-services-head { align-items: center; justify-content: center; }
-html .proposal-services-head .proposal-accordion-title { text-align: center; }
 
 /* Services rows drift right by up to 80px on scroll; keep that much room to the
    right of the chevron so it always stays inside the white panel. */

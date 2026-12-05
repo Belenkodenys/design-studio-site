@@ -1128,7 +1128,7 @@ function cardAspect(el) {
   for (const [cls, ar] of CARD_AR) if (el.classList.contains(cls)) return ar
   return null
 }
-const PW_HOLD = 240 // px of extra scroll after a card row is complete (≈ two wheel notches)
+const PW_HOLD = 600 // px of extra scroll after a card row is complete (≈ five wheel notches)
 function layoutPatchwork() {
   const stack = document.querySelector('.proposal-stack')
   if (!stack) return
