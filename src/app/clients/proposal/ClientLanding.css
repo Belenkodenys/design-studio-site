@@ -2823,3 +2823,12 @@ html .proposal-statement-text--bold {
 .proposal-sections.is-wide .proposal-section-illustration { order: -1; margin: 0 0 20px; max-width: none; }
 .proposal-sections.is-wide .proposal-section-illustration img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
 .proposal-sections.is-wide .proposal-section-cta { margin-top: auto; padding-top: 24px; justify-self: start; align-self: flex-start; font-size: clamp(18px, 1.3vw, 24px); }
+
+/* Desktop: cards bob with the wheel (--bob set by script); the tall "hold"
+   panels keep their frame at the top of the panel, where the sticky screen is. */
+@media (min-width: 721px) {
+  .proposal-stack .vmod-frame, .proposal-stack .proposal-pixi-frame {
+    translate: 0 var(--bob, 0px);
+    transition: translate .45s cubic-bezier(.34,1.56,.64,1);
+  }
+}

@@ -1128,6 +1128,7 @@ function cardAspect(el) {
   for (const [cls, ar] of CARD_AR) if (el.classList.contains(cls)) return ar
   return null
 }
+const PW_HOLD = 240 // px of extra scroll after a card row is complete (≈ two wheel notches)
 function layoutPatchwork() {
   const stack = document.querySelector('.proposal-stack')
   if (!stack) return
@@ -1139,11 +1140,13 @@ function layoutPatchwork() {
     return frame && ar && getComputedStyle(el).display !== 'none' ? { el, frame, ar } : null
   })
   if (!desktop) {
+    kids.forEach((el) => { el.style.marginTop = '' })
     cards.forEach((c) => { if (!c) return; c.frame.style.cssText = ''; if (c.el.dataset.pw === '1') c.el.classList.remove('proposal-pair-second'); else if (c.el.dataset.pw === '0') c.el.classList.add('proposal-pair-second') })
     return
   }
   const vw = window.innerWidth, vh = window.innerHeight
   const W = vw * 0.94, G = vw * 0.03, HMAX = vh * 0.9, HMIN = vh * 0.5
+  const holdAfter = new Set()
   // consecutive runs of cards
   const runs = []
   let run = []
@@ -1188,6 +1191,14 @@ function layoutPatchwork() {
     const rows = []
     for (let e = n; e > 0; e = cut[e]) rows.unshift(r.slice(cut[e], e))
     rows.forEach(place)
+    rows.forEach((row) => holdAfter.add(row[row.length - 1].el))
+  })
+  // Hold: after a row's last card has arrived, whatever comes next is pushed
+  // down by PW_HOLD, so the complete row stays on screen for ~two wheel
+  // notches before the next panel rolls over it.
+  kids.forEach((el) => {
+    const prev = el.previousElementSibling
+    el.style.marginTop = prev && holdAfter.has(prev) ? `${PW_HOLD}px` : ''
   })
 }
 
@@ -1793,6 +1804,39 @@ export default function ClientLanding() {
   useEffect(() => {
     document.documentElement.classList.add('client-proposal-bg')
     return () => document.documentElement.classList.remove('client-proposal-bg')
+  }, [])
+
+  // Laptop/desktop: the cards bob with the mouse wheel — each visible card
+  // springs up/down a little on every scroll step, with its own phase, and
+  // settles back when the scrolling stops.
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    let raf = 0, lastY = window.scrollY, vel = 0, idle = 0, running = false
+    const frames = () => Array.from(document.querySelectorAll('.proposal-stack .vmod-frame, .proposal-stack .proposal-pixi-frame'))
+    const tick = () => {
+      raf = 0
+      if (window.innerWidth < 721) return
+      const vh = window.innerHeight
+      vel *= 0.86
+      const list = frames()
+      list.forEach((f, i) => {
+        const r = f.getBoundingClientRect()
+        if (r.bottom < -80 || r.top > vh + 80) { if (f.style.getPropertyValue('--bob')) f.style.setProperty('--bob', '0px'); return }
+        const ph = (i % 5) * 0.7
+        const dy = Math.max(-26, Math.min(26, vel * 0.22)) * (1 + 0.35 * Math.sin(ph))
+        f.style.setProperty('--bob', `${dy.toFixed(1)}px`)
+      })
+      if (Math.abs(vel) > 0.3) raf = requestAnimationFrame(tick)
+      else { list.forEach((f) => f.style.setProperty('--bob', '0px')); running = false }
+    }
+    const onScroll = () => {
+      const y = window.scrollY
+      vel = Math.max(-240, Math.min(240, vel + (y - lastY)))
+      lastY = y
+      if (!raf) raf = requestAnimationFrame(tick)
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => { window.removeEventListener('scroll', onScroll); cancelAnimationFrame(raf) }
   }, [])
 
   // Laptop/desktop: patchwork layout of the film cards, recomputed on resize.

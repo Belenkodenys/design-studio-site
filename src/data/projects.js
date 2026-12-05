@@ -9,7 +9,6 @@ export const projects = [
     services: ['Concept', 'Interior Design', 'Lighting Design', 'FF&E'],
     image: '/projects/belenko-design-barcelona-hotel-interior-design-hotel-on-the-costa-brava-01.webp',
     video: '/projects/belenko-design-costa-brava-hotel-video.mp4',
-    videoFit: 'width', // show the whole frame full-width (no vertical crop)
     videoPoster: '/projects/belenko-interior-design-costa-brava-hotel-video-poster.webp',
     images: [
       '/projects/belenko-design-barcelona-hotel-interior-design-hotel-on-the-costa-brava-01.webp',
@@ -43,11 +42,7 @@ export const projects = [
       '/projects/belenko-design-barcelona-restaurant-interior-design-filosofia-dnipro-08.webp',
       '/projects/belenko-design-barcelona-restaurant-interior-design-filosofia-dnipro-09.webp',
       '/projects/belenko-design-barcelona-restaurant-interior-design-filosofia-dnipro-10.webp',
-      '/projects/belenko-design-barcelona-restaurant-interior-design-filosofia-dnipro-11.webp',
-      '/projects/belenko-design-barcelona-restaurant-interior-design-filosofia-dnipro-12.webp',
-      '/projects/belenko-design-barcelona-restaurant-interior-design-filosofia-dnipro-13.webp',
-      '/projects/belenko-design-barcelona-restaurant-interior-design-filosofia-dnipro-14.webp',
-      '/projects/belenko-design-barcelona-restaurant-interior-design-filosofia-dnipro-15.webp'
+      '/projects/belenko-design-barcelona-restaurant-interior-design-filosofia-dnipro-11.webp'
     ]
   },
   {
