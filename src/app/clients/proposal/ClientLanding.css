@@ -2864,3 +2864,31 @@ html .proposal-statement-text--bold {
 @media (prefers-reduced-motion: reduce) { .mwarp-letter { opacity: 1; transform: none; transition: none; } }
 
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+/* Home About card: photo left, statement overlapping from the right (desktop) */
+.proposal-mission-hero { display: block; }
+.proposal-mission-hero .proposal-mission-photo { margin: 0 0 24px; }
+@media (min-width: 721px) {
+  .proposal-mission-block.is-compact { max-width: 1240px; }
+  .proposal-mission-hero {
+    display: grid;
+    grid-template-columns: 60% 1fr;
+    align-items: center;
+    margin-bottom: 48px;
+  }
+  .proposal-mission-hero .proposal-mission-photo { margin: 0; will-change: transform; }
+  .proposal-mission-hero .proposal-mission-photo img { max-height: 82vh; }
+  .proposal-mission-hero .proposal-mission {
+    position: relative; z-index: 2;
+    margin-left: -18%;
+    padding: clamp(24px, 3vw, 44px) clamp(24px, 3vw, 44px) clamp(24px, 3vw, 44px) clamp(28px, 3.4vw, 52px);
+    background: #fff;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.08);
+    will-change: transform;
+  }
+}
+@media (max-width: 720px) {
+  /* phones keep the old order: statement, then the photo */
+  .proposal-mission-hero { display: flex; flex-direction: column-reverse; }
+  .proposal-mission-hero .proposal-mission-photo { margin: 26px 0 40px; }
+}

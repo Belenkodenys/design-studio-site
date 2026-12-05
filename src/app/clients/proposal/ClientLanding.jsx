@@ -443,29 +443,60 @@ function ExpandIcon() {
 // principles and stats from the earlier site) — always expanded, no toggle.
 export function StudioMission({ more = false, setMore = () => {}, founder = null, compact = false, alwaysOpen = false }) {
   const open = alwaysOpen || more
+  const heroRef = useRef(null)
+  // Home card (desktop): text sits to the right, overlapping the team photo;
+  // on scroll the photo drifts up faster than the text (simple parallax).
+  useEffect(() => {
+    if (!compact) return
+    const el = heroRef.current
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const photo = el.querySelector('.proposal-mission-photo')
+    const text = el.querySelector('.proposal-mission')
+    let raf = 0
+    const tick = () => {
+      raf = 0
+      if (window.innerWidth < 721) { photo.style.transform = ''; text.style.transform = ''; return }
+      const r = el.getBoundingClientRect(), vh = window.innerHeight
+      if (r.bottom < -200 || r.top > vh + 200) return
+      const p = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height))) - 0.5
+      photo.style.transform = `translate3d(0, ${(-p * 180).toFixed(1)}px, 0)`
+      text.style.transform = `translate3d(0, ${(-p * 40).toFixed(1)}px, 0)`
+    }
+    const run = () => { if (!raf) raf = requestAnimationFrame(tick) }
+    window.addEventListener('scroll', run, { passive: true })
+    window.addEventListener('resize', run)
+    tick()
+    return () => { window.removeEventListener('scroll', run); window.removeEventListener('resize', run); cancelAnimationFrame(raf) }
+  }, [compact])
+  const photo = (
+    <figure className="proposal-mission-photo">
+      <img
+        src="/belenko-design-barcelona-interior-design-studio-team-office.webp"
+        srcSet="/belenko-design-barcelona-interior-design-studio-team-office-m.webp 800w, /belenko-design-barcelona-interior-design-studio-team-office.webp 1122w"
+        sizes="(max-width: 720px) 100vw, 1100px"
+        width="1122"
+        height="1402"
+        alt="Belenko Design Studio team in the Barcelona office"
+        loading="lazy"
+      />
+    </figure>
+  )
+  const text = (
+    <p className="proposal-mission" lang="en">
+      Barcelona-based, award-winning international hospitality studio. Through guest journey design, we create venues worldwide where interior, brand, and customer experience come together to make people fall in love — and come back
+    </p>
+  )
   return (
     <div className={`proposal-mission-block is-open${compact ? ' is-compact' : ''}`}>
       <h2 className="proposal-accordion-title proposal-about-title">About</h2>
-      <p className="proposal-mission" lang="en">
-        Barcelona-based, award-winning international hospitality studio. Through guest journey design, we create venues worldwide where interior, brand, and customer experience come together to make people fall in love — and come back
-      </p>
+      {compact ? <div className="proposal-mission-hero" ref={heroRef}>{photo}{text}</div> : text}
 
       <div
         id="proposal-mission-details"
         className="proposal-mission-details is-open"
       >
         <div className="proposal-mission-details-inner">
-          <figure className="proposal-mission-photo">
-            <img
-              src="/belenko-design-barcelona-interior-design-studio-team-office.webp"
-              srcSet="/belenko-design-barcelona-interior-design-studio-team-office-m.webp 800w, /belenko-design-barcelona-interior-design-studio-team-office.webp 1122w"
-              sizes="(max-width: 720px) 100vw, 1100px"
-              width="1122"
-              height="1402"
-              alt="Belenko Design Studio team in the Barcelona office"
-              loading="lazy"
-            />
-          </figure>
+          {!compact && photo}
           {founder}
           {compact && (
             <div className="proposal-mission-stats proposal-mission-stats--compact">
