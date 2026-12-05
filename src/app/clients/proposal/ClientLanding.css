@@ -2822,7 +2822,9 @@ html .proposal-statement-text--bold {
 .proposal-sections.is-wide .proposal-section-bullets li { font-size: clamp(13px, 0.95vw, 16px); }
 .proposal-sections.is-wide .proposal-section-illustration { order: -1; margin: 0 0 20px; max-width: none; }
 .proposal-sections.is-wide .proposal-section-illustration img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
-.proposal-sections.is-wide .proposal-section-cta { margin-top: auto; padding-top: 24px; justify-self: start; align-self: flex-start; font-size: clamp(18px, 1.3vw, 24px); }
+.proposal-sections.is-wide .proposal-section-cta { margin-top: 0; padding-top: 28px; justify-self: start; align-self: flex-start; font-size: clamp(18px, 1.3vw, 24px); }
+.proposal-sections.is-wide .proposal-section-link, .proposal-sections.is-wide .proposal-section-link::after, .proposal-sections.is-wide .proposal-section-link > .proposal-section, .proposal-sections.is-wide .proposal-section-panel { border: 0 !important; box-shadow: none !important; }
+.proposal-sections.is-wide .proposal-section-link::before { display: none !important; }
 
 /* Desktop: cards bob with the wheel (--bob set by script); the tall "hold"
    panels keep their frame at the top of the panel, where the sticky screen is. */
