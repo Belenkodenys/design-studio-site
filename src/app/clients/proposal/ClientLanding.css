@@ -2764,3 +2764,7 @@ html .proposal-statement-text--bold {
   height: clamp(56px, 6vw, 80px);
   margin: calc(clamp(56px, 6vw, 80px) / -2) 0 0 calc(clamp(56px, 6vw, 80px) / -2);
 }
+/* Seal the Awards → Contact seam: on fractional layouts Safari leaves a 1px
+   anti-aliasing gap through which the pinned film card beneath shows. */
+.proposal-stack > .proposal-awards { box-shadow: 0 1px 0 #171719; }
+.proposal-stack > .rcon { margin-top: -1px; border-top: 1px solid #171719; }
