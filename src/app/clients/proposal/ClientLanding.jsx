@@ -1584,8 +1584,8 @@ function PixiVideo() {
   const onFrameClick = () => {
     if (startedRef.current) return
     start()
-    // Laptop/desktop: play inside the card; the Full Screen button is still there.
-    if (typeof window !== 'undefined' && window.innerWidth <= 720) enterFullscreen()
+    // Everywhere: a tap on the cover opens the film full screen straight away.
+    enterFullscreen()
   }
 
   // Fullscreen the whole frame (not the <video>) so our own controls — the
@@ -1767,8 +1767,8 @@ function VideoModule({ src, poster, posterMobile, logo, logoAlt = '', landscape 
   const onFrameClick = () => {
     if (startedRef.current) return
     start()
-    // Laptop/desktop: play inside the card; the Full Screen button is still there.
-    if (typeof window !== 'undefined' && window.innerWidth <= 720) enterFullscreen()
+    // Everywhere: a tap on the cover opens the film full screen straight away.
+    enterFullscreen()
   }
 
   // Fullscreen the whole frame (not the <video>) so our own controls — the
