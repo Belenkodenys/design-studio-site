@@ -460,8 +460,8 @@ export function StudioMission({ more = false, setMore = () => {}, founder = null
       if (r.bottom < -200 || r.top > vh + 200) return
       const p = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height))) - 0.5
       // photo races up and shrinks slightly; text lags behind and drifts right
-      photo.style.transform = `translate3d(0, ${(-p * 420).toFixed(1)}px, 0) scale(${(1 - Math.abs(p) * 0.08).toFixed(3)})`
-      text.style.transform = `translate3d(${(p * 60).toFixed(1)}px, ${(p * 90).toFixed(1)}px, 0)`
+      photo.style.transform = `translate3d(0, ${(-p * 620).toFixed(1)}px, 0) scale(${(1 - Math.abs(p) * 0.1).toFixed(3)})`
+      text.style.transform = `translate3d(${(p * 120).toFixed(1)}px, ${(p * 160).toFixed(1)}px, 0)`
     }
     const run = () => { if (!raf) raf = requestAnimationFrame(tick) }
     window.addEventListener('scroll', run, { passive: true })
@@ -490,7 +490,18 @@ export function StudioMission({ more = false, setMore = () => {}, founder = null
   return (
     <div className={`proposal-mission-block is-open${compact ? ' is-compact' : ''}`}>
       <h2 className="proposal-accordion-title proposal-about-title">About</h2>
-      {compact ? <div className="proposal-mission-hero" ref={heroRef}>{photo}{text}</div> : text}
+      {compact ? (
+        <div className="proposal-mission-hero" ref={heroRef}>
+          {photo}
+          {text}
+          <div className="proposal-mission-stats proposal-mission-stats--compact">
+            <div className="proposal-mission-stat"><span className="num">2000</span><span className="lbl">Founded in Barcelona</span></div>
+            <div className="proposal-mission-stat"><span className="num">250</span><span className="lbl">Restaurants, bars &amp; hotels</span></div>
+            <div className="proposal-mission-stat"><span className="num">11</span><span className="lbl">Countries</span></div>
+          </div>
+          <Link href="/about" className="proposal-mission-about-link">About the studio &rarr;</Link>
+        </div>
+      ) : text}
 
       <div
         id="proposal-mission-details"
@@ -499,14 +510,6 @@ export function StudioMission({ more = false, setMore = () => {}, founder = null
         <div className="proposal-mission-details-inner">
           {!compact && photo}
           {founder}
-          {compact && (
-            <div className="proposal-mission-stats proposal-mission-stats--compact">
-              <div className="proposal-mission-stat"><span className="num">2000</span><span className="lbl">Founded in Barcelona</span></div>
-              <div className="proposal-mission-stat"><span className="num">250</span><span className="lbl">Restaurants, bars &amp; hotels</span></div>
-              <div className="proposal-mission-stat"><span className="num">11</span><span className="lbl">Countries</span></div>
-            </div>
-          )}
-          {compact && <Link href="/about" className="proposal-mission-about-link">About the studio &rarr;</Link>}
           {!compact && !alwaysOpen && (
             <button
               type="button"
