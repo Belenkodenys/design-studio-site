@@ -21,18 +21,19 @@ export default function BrandingStack({ items }) {
   const [settle, setSettle] = useState(0)        // -1 | 0 | 1 : where the track is heading
   const [snap, setSnap] = useState(false)        // true while repositioning without transition
   const busy = useRef(false)
+  const SLIDE_MS = 600
   const step = (d) => {
     if (busy.current) return
     busy.current = true
     setSettle(d)
-  }
-  const onTrackEnd = (e) => {
-    if (e.target !== e.currentTarget || !settle) return
-    const d = settle
-    setSnap(true)
-    setOpen((v) => (v + d + items.length) % items.length)
-    setSettle(0)
-    requestAnimationFrame(() => requestAnimationFrame(() => { setSnap(false); busy.current = false }))
+    // Finalise on a timer (not transitionend): a touch during the slide, or a
+    // slide that ends exactly where it started, must never leave us stuck.
+    setTimeout(() => {
+      setSnap(true)
+      setOpen((v) => (v + d + items.length) % items.length)
+      setSettle(0)
+      requestAnimationFrame(() => requestAnimationFrame(() => { setSnap(false); busy.current = false }))
+    }, SLIDE_MS + 30)
   }
 
   // Gentle wave while scrolling: every picture bobs and tilts a little, each
@@ -169,7 +170,7 @@ export default function BrandingStack({ items }) {
             else step(1)
           }}
           onTouchStart={(e) => {
-            if (e.touches.length !== 1) return
+            if (e.touches.length !== 1 || busy.current) return
             touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now(), axis: null }
             setDrag({ on: true, dx: 0 })
           }}
@@ -185,6 +186,7 @@ export default function BrandingStack({ items }) {
             const t = touch.current
             touch.current = null
             if (!t) { setDrag({ on: false, dx: 0 }); return }
+            if (busy.current) { setDrag({ on: false, dx: 0 }); return }
             const dx = e.changedTouches[0].clientX - t.x
             const fast = Math.abs(dx) / Math.max(1, Date.now() - t.t) > 0.5
             if (t.axis === 'x' && (Math.abs(dx) > 60 || (fast && Math.abs(dx) > 20))) {
@@ -196,7 +198,7 @@ export default function BrandingStack({ items }) {
             setDrag({ on: false, dx: 0 })
           }}
         >
-          <div className={`brl-track${snap ? ' is-snap' : ''}`} onTransitionEnd={onTrackEnd} style={{ transform: `translate3d(calc(${-100 - settle * 100}vw + ${drag.dx}px), 0, 0)` }}>
+          <div className={`brl-track${snap ? ' is-snap' : ''}`} style={{ transform: `translate3d(calc(${-100 - settle * 100}vw + ${drag.dx}px), 0, 0)` }}>
             {[-1, 0, 1].map((k) => {
               const it = items[(open + k + items.length) % items.length]
               return (
