@@ -127,7 +127,7 @@ export default function RootLayout({ children }) {
               "image": [
                 "https://www.belenko.design/projects/belenko-design-barcelona-restaurant-interior-design-wine-love-kyiv-01.webp",
                 "https://www.belenko.design/projects/belenko-design-barcelona-restaurant-interior-design-agatha-kyiv-01.webp",
-                "https://www.belenko.design/projects/belenko-design-barcelona-cafe-interior-design-milk-bar-kyiv-01.webp"
+                "https://www.belenko.design/projects/belenko-design-barcelona-cafe-interior-design-milk-bar-kyiv-v2-01.webp"
               ],
               "telephone": "+34671825489",
               "email": "office@belenko.design",

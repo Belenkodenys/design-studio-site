@@ -1131,7 +1131,8 @@ html.is-glitching .proposal-glitch-btn {
 .proposal-stack > .proposal-ladies-row,
 .proposal-stack > .proposal-monkeys-cocktails-row,
 .proposal-stack > .proposal-fitz-evening-row,
-.proposal-stack > .proposal-saint-evening-row {
+.proposal-stack > .proposal-saint-evening-row,
+.proposal-stack > .proposal-steakhouse-row {
   z-index: 15;
 }
 @media (max-width: 720px) {
@@ -1139,7 +1140,8 @@ html.is-glitching .proposal-glitch-btn {
   .proposal-stack > .proposal-ladies-row,
   .proposal-stack > .proposal-monkeys-cocktails-row,
   .proposal-stack > .proposal-fitz-evening-row,
-  .proposal-stack > .proposal-saint-evening-row { display: none; }
+  .proposal-stack > .proposal-saint-evening-row,
+  .proposal-stack > .proposal-steakhouse-row { display: none; }
 }
 
 /* "All ideas in one place" statement between Cent Aura and Nikos; the two

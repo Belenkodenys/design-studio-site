@@ -426,21 +426,18 @@ export const projects = [
     year: '2014',
     description: 'A restaurant design project showcasing interior and exterior spaces with rustic-modern aesthetics, featuring wooden elements, decorative signage, and a welcoming cafe atmosphere.',
     services: ['Concept', 'Interior Design', 'Branding'],
-    image: '/projects/belenko-design-barcelona-cafe-interior-design-milk-bar-kyiv-01.webp',
+    image: '/projects/belenko-design-barcelona-cafe-interior-design-milk-bar-kyiv-v2-01.webp',
     images: [
-      '/projects/belenko-design-barcelona-cafe-interior-design-milk-bar-kyiv-01.webp',
-      '/projects/belenko-design-barcelona-cafe-interior-design-milk-bar-kyiv-02.webp',
-      '/projects/belenko-design-barcelona-cafe-interior-design-milk-bar-kyiv-03.webp',
-      '/projects/belenko-design-barcelona-cafe-interior-design-milk-bar-kyiv-04.webp',
-      '/projects/belenko-design-barcelona-cafe-interior-design-milk-bar-kyiv-06.webp',
-      '/projects/belenko-design-barcelona-cafe-interior-design-milk-bar-kyiv-07.webp',
-      '/projects/belenko-design-barcelona-cafe-interior-design-milk-bar-kyiv-08.webp',
-      '/projects/belenko-design-barcelona-cafe-interior-design-milk-bar-kyiv-09.webp',
-      '/projects/belenko-design-barcelona-cafe-interior-design-milk-bar-kyiv-10.webp',
-      '/projects/belenko-design-barcelona-cafe-interior-design-milk-bar-kyiv-11.webp',
-      '/projects/belenko-design-barcelona-cafe-interior-design-milk-bar-kyiv-12.webp',
-      '/projects/belenko-design-barcelona-cafe-interior-design-milk-bar-kyiv-13.webp',
-      '/projects/belenko-design-barcelona-cafe-interior-design-milk-bar-kyiv-14.webp'
+      '/projects/belenko-design-barcelona-cafe-interior-design-milk-bar-kyiv-v2-01.webp',
+      '/projects/belenko-design-barcelona-cafe-interior-design-milk-bar-kyiv-v2-02.webp',
+      '/projects/belenko-design-barcelona-cafe-interior-design-milk-bar-kyiv-v2-03.webp',
+      '/projects/belenko-design-barcelona-cafe-interior-design-milk-bar-kyiv-v2-04.webp',
+      '/projects/belenko-design-barcelona-cafe-interior-design-milk-bar-kyiv-v2-05.webp',
+      '/projects/belenko-design-barcelona-cafe-interior-design-milk-bar-kyiv-v2-06.webp',
+      '/projects/belenko-design-barcelona-cafe-interior-design-milk-bar-kyiv-v2-07.webp',
+      '/projects/belenko-design-barcelona-cafe-interior-design-milk-bar-kyiv-v2-08.webp',
+      '/projects/belenko-design-barcelona-cafe-interior-design-milk-bar-kyiv-v2-09.webp',
+      '/projects/belenko-design-barcelona-cafe-interior-design-milk-bar-kyiv-v2-10.webp'
     ]
   },
   {
