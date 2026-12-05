@@ -1266,6 +1266,14 @@ function PortfolioSection() {
 
 function Sections() {
   const [openSlug, setOpenSlug] = useState(null)
+  // Wide monitors: all four services side by side, fully unfolded — no accordion.
+  const [wide, setWide] = useState(false)
+  useEffect(() => {
+    const mql = window.matchMedia('(min-width: 1400px)')
+    const upd = () => setWide(mql.matches)
+    upd(); mql.addEventListener('change', upd)
+    return () => mql.removeEventListener('change', upd)
+  }, [])
   const switchTimerRef = useRef(null)
 
   const handleToggle = useCallback((slug) => {
@@ -1287,7 +1295,7 @@ function Sections() {
   }, [])
 
   return (
-    <section id="services" className="proposal-sections tl-stmt-4">
+    <section id="services" className={`proposal-sections tl-stmt-4${wide ? ' is-wide' : ''}`}>
       <div className="proposal-services-head is-static">
         <span className="proposal-accordion-title">Services</span>
       </div>
@@ -1295,7 +1303,7 @@ function Sections() {
       <div id="proposal-services-list" className="proposal-services-list is-open">
         <div className="proposal-services-list-inner">
           {sections.map((s, i) => {
-            const isOpen = openSlug === s.slug
+            const isOpen = wide || openSlug === s.slug
             return (
               <article
                 key={s.slug}
@@ -1307,7 +1315,8 @@ function Sections() {
                   className="proposal-section"
                   aria-expanded={isOpen}
                   aria-controls={`section-panel-${s.slug}`}
-                  onClick={() => handleToggle(s.slug)}
+                  onClick={wide ? undefined : () => handleToggle(s.slug)}
+                  tabIndex={wide ? -1 : 0}
                 >
                   <div className="proposal-section-num">
                     {String(i + 1).padStart(2, '0')}
@@ -1979,7 +1988,7 @@ export default function ClientLanding() {
       // layout per row (the main source of scroll jank here on phones).
       const vCenter = vh / 2
       const links = sectionLinksRef.current || (sectionLinksRef.current = Array.from(document.querySelectorAll('.proposal-section-link')))
-      if (links.length) {
+      if (links.length && !document.querySelector('.proposal-sections.is-wide')) {
         const vw = window.innerWidth
         const reads = links.map((el) => {
           const rect = el.getBoundingClientRect()
