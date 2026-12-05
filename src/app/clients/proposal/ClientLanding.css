@@ -2839,11 +2839,11 @@ html .proposal-statement-text--bold {
 
 /* Home: compact About card — mission, team photo, three figures, link. */
 .proposal-mission-block.is-compact .proposal-mission-photo img { max-height: 56vh; }
-.proposal-mission-stats--compact { margin: 28px 0 24px; }
+.proposal-mission-stats--compact { margin: 28px 0 24px; padding-top: 0; border-top: 0; }
 .proposal-mission-about-link {
-  display: inline-block; margin-top: 4px;
-  font-family: 'Oswald', sans-serif; font-size: 14px; letter-spacing: .14em; text-transform: uppercase;
-  color: #111; text-decoration: none; border-bottom: 1px solid #111; padding-bottom: 2px;
+  display: inline-block; margin-top: 8px;
+  font-family: 'Oswald', sans-serif; font-weight: 300; font-size: clamp(20px, 1.8vw, 28px); letter-spacing: .1em; text-transform: uppercase;
+  color: #111; text-decoration: none;
 }
 .proposal-mission-about-link:hover { opacity: .6; }
 
