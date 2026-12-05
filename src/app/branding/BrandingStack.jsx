@@ -12,6 +12,10 @@ export default function BrandingStack({ items }) {
   const ref = useRef(null)
   const [open, setOpen] = useState(-1)
   const [cur, setCur] = useState({ x: 0, y: 0, left: false, on: false })
+  const [drag, setDrag] = useState({ on: false, dx: 0 })
+  const touch = useRef(null)
+  const swiped = useRef(false)
+  const step = (d) => setOpen((v) => (v + d + items.length) % items.length)
 
   // Gentle wave while scrolling: every picture bobs and tilts a little, each
   // with its own phase, driven by the scroll position (still when you stop).
@@ -134,7 +138,7 @@ export default function BrandingStack({ items }) {
       ))}
       {open >= 0 && (
         <div
-          className="brl"
+          className={`brl${drag.on ? ' is-dragging' : ''}`}
           role="dialog"
           aria-modal="true"
           aria-label={items[open].alt}
@@ -142,11 +146,47 @@ export default function BrandingStack({ items }) {
           onMouseLeave={() => setCur((c) => ({ ...c, on: false }))}
           onClick={(e) => {
             if (e.target.closest('.brl-close')) return
-            if (e.clientX < window.innerWidth / 2) setOpen((v) => (v - 1 + items.length) % items.length)
-            else setOpen((v) => (v + 1) % items.length)
+            if (swiped.current) { swiped.current = false; return }
+            if (e.clientX < window.innerWidth / 2) step(-1)
+            else step(1)
+          }}
+          onTouchStart={(e) => {
+            if (e.touches.length !== 1) return
+            touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now(), axis: null }
+            setDrag({ on: true, dx: 0 })
+          }}
+          onTouchMove={(e) => {
+            const t = touch.current
+            if (!t) return
+            const dx = e.touches[0].clientX - t.x, dy = e.touches[0].clientY - t.y
+            if (!t.axis && (Math.abs(dx) > 6 || Math.abs(dy) > 6)) t.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y'
+            if (t.axis === 'x') setDrag({ on: true, dx })
+          }}
+          onTouchEnd={(e) => {
+            const t = touch.current
+            touch.current = null
+            if (!t) { setDrag({ on: false, dx: 0 }); return }
+            const dx = e.changedTouches[0].clientX - t.x
+            const fast = Math.abs(dx) / Math.max(1, Date.now() - t.t) > 0.5
+            if (t.axis === 'x' && (Math.abs(dx) > 60 || (fast && Math.abs(dx) > 20))) {
+              swiped.current = true
+              step(dx < 0 ? 1 : -1)
+            } else if (t.axis === 'x' && Math.abs(dx) > 6) {
+              swiped.current = true
+            }
+            setDrag({ on: false, dx: 0 })
           }}
         >
-          <img src={items[open].src} alt={items[open].alt} draggable={false} />
+          <div className="brl-track" style={{ transform: `translate3d(calc(-100vw + ${drag.dx}px), 0, 0)` }}>
+            {[-1, 0, 1].map((k) => {
+              const it = items[(open + k + items.length) % items.length]
+              return (
+                <figure key={k} className="brl-slide" aria-hidden={k !== 0}>
+                  <img src={it.src} alt={k === 0 ? it.alt : ''} draggable={false} />
+                </figure>
+              )
+            })}
+          </div>
           {items[open].credit && <span className="brl-credit">{items[open].credit}</span>}
           <button type="button" className="brl-close" aria-label="Close" onClick={() => setOpen(-1)}>×</button>
           <div className="brl-counter">{open + 1} / {items.length}</div>
