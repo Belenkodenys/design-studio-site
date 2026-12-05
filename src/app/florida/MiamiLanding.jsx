@@ -25,7 +25,7 @@ const moreProjects = [
   { id: 37, name: 'Chou Chou', place: 'Restaurant · Chișinău', img: '/projects/belenko-design-barcelona-restaurant-interior-design-chou-chou-chisinau-01.webp' },
   { id: 1, name: 'Bella', place: 'Restaurant · Dnipro', img: '/projects/belenko-design-barcelona-restaurant-interior-design-bella-dnipro-01.webp' },
   { id: 32, name: 'Coco', place: 'Restaurant · Kyiv', img: '/projects/belenko-design-barcelona-restaurant-interior-design-coco-japanese-kyiv-07.webp' },
-  { id: 3, name: 'Mamaliga', place: 'Restaurant · Odesa', img: '/projects/belenko-design-barcelona-restaurant-interior-design-mamaliga-odesa-01.webp' }
+  { id: 3, name: 'Mamaliga', place: 'Restaurant · Odesa', img: '/projects/belenko-design-barcelona-restaurant-interior-design-mamaliga-odesa-v2-12.webp' }
 ]
 
 const services = [

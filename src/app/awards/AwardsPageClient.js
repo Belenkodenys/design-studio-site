@@ -12,7 +12,7 @@ const WINS = [
     note: 'Two categories, two projects',
     entries: [
       { project: 'Pixi', city: 'Istanbul, Turkey', category: 'Club', href: '/project/4', image: '/projects/belenko-design-barcelona-restaurant-interior-design-pixi-istanbul-01.webp' },
-      { project: 'Mamaliga', city: 'Odesa, Ukraine', category: 'Ethnic', href: '/project/3', image: '/projects/belenko-design-barcelona-restaurant-interior-design-mamaliga-odesa-01.webp' }
+      { project: 'Mamaliga', city: 'Odesa, Ukraine', category: 'Ethnic', href: '/project/3', image: '/projects/belenko-design-barcelona-restaurant-interior-design-mamaliga-odesa-v2-12.webp' }
     ]
   },
   {
