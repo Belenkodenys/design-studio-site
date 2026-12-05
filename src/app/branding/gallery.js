@@ -40,7 +40,7 @@ export const gallery = [
   { src: '/projects/belenko-branding-design-pixi-sketch-girl-cut.webp', alt: 'Pixi — sketch of a running girl with fork and spoon', ar: 1.116 },
   { src: '/projects/belenko-branding-design-steakhouse-logo-cut.webp', alt: 'Steakhouse — wordmark', size: 'small', ar: 4.512 },
   { src: '/projects/belenko-branding-design-mimosa-brooklyn-burgers-plate-cut.webp', alt: 'Mimosa Brooklyn Burgers — plate with the rooster', ar: 1.414, credit: 'Copyright Barbaleys' },
-  { src: '/projects/belenko-branding-design-kinoshniki-plates-cut.webp', alt: 'Kinoshniki — branded plates, front and back', ar: 1.887 }
+  { src: '/projects/belenko-branding-design-kinoshniki-plates-cut.webp', alt: 'Kinoshniki — branded plates, front and back', ar: 1.887 },
   { src: '/projects/belenko-branding-design-babo-gardens-logo-cut.webp', alt: 'Babo Gardens — logotype', ar: 1.415, credit: 'Copyright Barbaleys' },
   { src: '/projects/belenko-branding-design-babo-gardens-mark-green-cut.webp', alt: 'Babo Gardens — B.G. dragonfly mark on green', ar: 1.415, credit: 'Copyright Barbaleys' },
   { src: '/projects/belenko-branding-design-babo-gardens-menu-covers-cut.webp', alt: 'Babo Gardens — menu covers', ar: 1.415, credit: 'Copyright Barbaleys' },
