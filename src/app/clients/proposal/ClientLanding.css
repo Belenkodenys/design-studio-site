@@ -1095,6 +1095,8 @@ html.is-glitching .proposal-glitch-btn {
   /* Final videos sit after the services texts — stack above them. */
   .proposal-final-row .vmod-frame:nth-of-type(1) { z-index: 12; }
   .proposal-final-row .vmod-frame:nth-of-type(2) { z-index: 13; }
+  /* Steakhouse film comes after the Portfolio grid — above the services texts. */
+  .proposal-steakhouse-row .vmod-frame:nth-of-type(1) { z-index: 15; }
 }
 
 /* 12 Monkeys row (desktop sticky panel) sits above the Saint Bar pin. */
