@@ -1295,7 +1295,7 @@ function Sections() {
     cols.forEach((c) => c.classList.add('is-col-reveal'))
     const io = new IntersectionObserver((entries) => {
       if (!entries.some((e) => e.isIntersecting)) return
-      cols.forEach((c, i) => { c.style.transitionDelay = `${i * 160}ms`; c.classList.add('is-col-in') })
+      cols.forEach((c, i) => { c.style.transitionDelay = `${i * 180}ms`; c.classList.add('is-col-in'); setTimeout(() => { c.style.transitionDelay = '' }, 1400 + i * 180) })
       io.disconnect()
     }, { threshold: 0.12 })
     io.observe(root)
@@ -1828,7 +1828,7 @@ export default function ClientLanding() {
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     let raf = 0, lastY = window.scrollY, vel = 0, idle = 0, running = false
-    const frames = () => Array.from(document.querySelectorAll('.proposal-stack .vmod-frame, .proposal-stack .proposal-pixi-frame'))
+    const frames = () => Array.from(document.querySelectorAll('.proposal-stack .vmod-frame, .proposal-stack .proposal-pixi-frame, .portfolio-card.is-in, .proposal-sections.is-wide .proposal-section-link.is-col-in'))
     const tick = () => {
       raf = 0
       if (window.innerWidth < 721) return

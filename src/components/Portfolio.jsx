@@ -39,8 +39,9 @@ function Portfolio() {
         if (!e.isIntersecting) return
         const el = e.target
         const col = Math.round((el.getBoundingClientRect().left - root.getBoundingClientRect().left) / Math.max(1, el.offsetWidth + 24))
-        el.style.transitionDelay = `${col * 90}ms`
+        el.style.transitionDelay = `${col * 120}ms`
         el.classList.add('is-in')
+        setTimeout(() => { el.style.transitionDelay = '' }, 1300 + col * 120)
         io.unobserve(el)
       })
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.15 })
