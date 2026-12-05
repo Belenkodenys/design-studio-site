@@ -2244,7 +2244,7 @@ export default function ClientLanding() {
       </section>
 
       <section className="proposal-modules-row proposal-bella-film-row proposal-pair-second" aria-label="Bella restaurant film">
-        <VideoModule src="/projects/belenko-design-bella-restaurant-film.mp4" alt="Bella restaurant, Dnipro — interior film by Belenko Design Studio" poster="/projects/belenko-interior-design-bella-film-poster-2x.webp" logo="/projects/belenko-interior-design-bella-logo-white.png" logoAlt="Bella" />
+        <VideoModule src="/projects/belenko-design-bella-restaurant-film.mp4" alt="Bella restaurant, Dnipro — interior film by Belenko Design Studio" poster="/projects/belenko-interior-design-bella-film-poster-3x.webp" logo="/projects/belenko-interior-design-bella-logo-white.png" logoAlt="Bella" />
       </section>
 
       <div className="studio-gallery-pin proposal-galleries-row">
