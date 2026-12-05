@@ -336,13 +336,13 @@ export const projects = [
     services: ['Concept', 'Interior Design', 'Architecture'],
     image: '/projects/belenko-design-barcelona-restaurant-interior-design-steakhouse-kyiv-olive-07.webp',
     images: [
+      '/projects/belenko-design-barcelona-restaurant-interior-design-steakhouse-kyiv-olive-07.webp',
       '/projects/belenko-design-barcelona-restaurant-interior-design-steakhouse-kyiv-olive-01.webp',
       '/projects/belenko-design-barcelona-restaurant-interior-design-steakhouse-kyiv-olive-02.webp',
       '/projects/belenko-design-barcelona-restaurant-interior-design-steakhouse-kyiv-olive-03.webp',
       '/projects/belenko-design-barcelona-restaurant-interior-design-steakhouse-kyiv-olive-04.webp',
       '/projects/belenko-design-barcelona-restaurant-interior-design-steakhouse-kyiv-olive-05.webp',
       '/projects/belenko-design-barcelona-restaurant-interior-design-steakhouse-kyiv-olive-06.webp',
-      '/projects/belenko-design-barcelona-restaurant-interior-design-steakhouse-kyiv-olive-07.webp',
       '/projects/belenko-design-barcelona-restaurant-interior-design-steakhouse-kyiv-olive-08.webp',
       '/projects/belenko-design-barcelona-restaurant-interior-design-steakhouse-kyiv-olive-09.webp'
     ]
