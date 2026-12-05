@@ -2264,16 +2264,21 @@ html.is-glitching .proposal-glitch-btn {
   display: inline-block;
   margin-top: var(--sp-para, 20px);
   font-family: var(--font-text, inherit);
-  font-size: var(--t-ui, 18px);
-  font-weight: 500;
+  font-family: 'Oswald', sans-serif;
+  font-size: clamp(22px, 2.1vw, 32px);
+  font-weight: 300;
   text-transform: uppercase;
-  letter-spacing: 0;
+  letter-spacing: 0.08em;
   color: #111;
   text-decoration: none;
-  border-bottom: 1px solid #111;
-  padding-bottom: 2px;
+  border: 0;
+  padding-bottom: 0;
+  justify-self: end;
+  white-space: nowrap;
   transition: opacity 0.2s ease;
 }
+.proposal-section-illustration { margin: clamp(20px, 3vw, 40px) 0 clamp(8px, 1.5vw, 16px); max-width: 1000px; }
+.proposal-section-illustration img { display: block; width: 100%; height: auto; }
 .proposal-section-cta:hover { opacity: 0.6; }
 
 /* 12 Monkeys row now holds a single portrait module: centre it on dark. */

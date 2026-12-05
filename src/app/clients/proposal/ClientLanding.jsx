@@ -1471,6 +1471,11 @@ function Sections() {
                   {s.longDescription && (
                     <p className="proposal-section-long">{s.longDescription}</p>
                   )}
+                  {s.illustration && (
+                    <figure className="proposal-section-illustration">
+                      <img src={s.illustration.src} srcSet={`${s.illustration.srcM} 900w, ${s.illustration.src} ${s.illustration.w}w`} sizes="(max-width: 720px) 100vw, 1000px" width={s.illustration.w} height={s.illustration.h} alt={s.illustration.alt} loading="lazy" decoding="async" />
+                    </figure>
+                  )}
                   {s.bullets && s.bullets.length > 0 && (
                     <ul className="proposal-section-bullets">
                       {s.bullets.map((b, j) => (

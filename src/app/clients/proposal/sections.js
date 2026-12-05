@@ -5,6 +5,7 @@ export const sections = [
   {
     slug: 'concept-interior',
     title: 'Concept & Interior',
+    illustration: { src: '/belenko-design-concept-interior-moodboard.webp', srcM: '/belenko-design-concept-interior-moodboard-m.webp', w: 1674, h: 940, alt: 'Concept moodboard — a contemporary bistro with a Mediterranean soul: references, materials and colour palette' },
     body: 'Positioning, space planning and interior design for a restaurant, bar or hotel venue — a room that earns from every square foot and stays relevant for years.',
     longDescription: 'We start with the business, not the mood board: who the guest is, what the average check should be, how many seats the room needs, how fast tables should turn. From that we build the concept, the layout and the interior — seating, flow, light, material, detail.\n\nEvery interior eventually goes silent. At first it speaks — loud and confident. Then guests get used to it and stop seeing it. We design against that: ideas driven by positioning rather than trends, and details that keep bringing the guest back.\n\nDeliverables run from concept presentation and 3D visualisation to full construction drawings, finish schedules and lighting design.',
     bullets: [
