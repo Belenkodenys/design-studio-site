@@ -7,6 +7,7 @@ import { useLanguage } from '../../i18n/LanguageContext'
 import LanguageSwitcher from '../../components/LanguageSwitcher'
 import SocialFloat from '../../components/SocialFloat'
 import '../../page-components/CareerPage.css'
+import SiteTopBar from '@/components/SiteTopBar'
 
 const positionsData = [
   { id: 1, location: 'Barcelona / Remote' },
@@ -80,20 +81,7 @@ export default function CareerPageClient() {
 
   return (
     <div className="career-page">
-      <header className="career-page-header">
-        <a href="/" className="back-button" onClick={handleBackClick}>
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-            <path d="M19 12H5M5 12L12 19M5 12L12 5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-          </svg>
-          {t('project.back')}
-        </a>
-        <a href="/" className="logo" onClick={handleBackClick}>
-          <img src="/belenko-logo.png" alt="Belenko" />
-        </a>
-        <div className="header-actions">
-          <LanguageSwitcher />
-        </div>
-      </header>
+      <SiteTopBar />
 
       <div className="career-page-content">
         <div className="career-page-intro">

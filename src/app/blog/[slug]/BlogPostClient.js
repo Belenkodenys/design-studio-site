@@ -7,6 +7,7 @@ import LanguageSwitcher from '../../../components/LanguageSwitcher'
 import ProposalFooter from '../../clients/proposal/ProposalFooter'
 import SocialFloat from '../../../components/SocialFloat'
 import './BlogPost.css'
+import SiteTopBar from '@/components/SiteTopBar'
 
 export default function BlogPostClient({ post, relatedProjects }) {
   const { language, t } = useLanguage()
@@ -88,21 +89,7 @@ export default function BlogPostClient({ post, relatedProjects }) {
 
   return (
     <div className="blog-post-page">
-      <header className="blog-post-header">
-        <Link href="/blog/" className="back-button">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-            <path d="M19 12H5M5 12L12 19M5 12L12 5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-          </svg>
-          {t('project.back')}
-        </Link>
-        <Link href="/" className="logo">
-          <img src="/belenko-logo.png" alt="Belenko" />
-        </Link>
-        <div className="header-actions">
-          <LanguageSwitcher />
-          <Link href="/#contact" className="header-contact-btn">{t('nav.contact')}</Link>
-        </div>
-      </header>
+      <SiteTopBar />
 
       <article className="blog-post-content">
         <div className="blog-post-hero">

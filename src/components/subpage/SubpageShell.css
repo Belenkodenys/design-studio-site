@@ -2,7 +2,7 @@
   background: #fff;
   color: #111;
   min-height: 100vh;
-  padding-top: var(--subpage-header-h, 64px);
+  padding-top: 84px;
   display: flex;
   flex-direction: column;
   overflow-x: clip;

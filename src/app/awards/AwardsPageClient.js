@@ -2,6 +2,7 @@
 
 import ProposalFooter from '../clients/proposal/ProposalFooter'
 import './awards.css'
+import SiteTopBar from '@/components/SiteTopBar'
 
 // Verified international wins (research as of 21 Nov 2026).
 const WINS = [
@@ -80,10 +81,7 @@ function Badge({ award, status, year }) {
 export default function AwardsPageClient() {
   return (
     <div className="aw">
-      <header className="aw-top">
-        <a href="/" className="aw-logo" aria-label="Belenko — home"><img src="/residential/belenko-logo-white.png" alt="Belenko" /></a>
-        <a href="/" className="aw-back">← Back to site</a>
-      </header>
+      <SiteTopBar />
 
       <section className="aw-hero">
         <div className="aw-kicker">Belenko Design Studio</div>

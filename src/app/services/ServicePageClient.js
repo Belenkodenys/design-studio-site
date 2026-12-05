@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 import { useLanguage } from '../../i18n/LanguageContext'
 import LanguageSwitcher from '../../components/LanguageSwitcher'
 import './ServicePage.css'
+import SiteTopBar from '@/components/SiteTopBar'
 
 export default function ServicePageClient({
   serviceKey,
@@ -154,21 +155,7 @@ export default function ServicePageClient({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
         />
       )}
-      <header className="service-header">
-        <a href="/" className="back-button" onClick={handleBackClick}>
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-            <path d="M19 12H5M5 12L12 19M5 12L12 5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-          </svg>
-          {t('project.back')}
-        </a>
-        <Link href="/" className="logo">
-          <img src="/belenko-logo.png" alt="Belenko" />
-        </Link>
-        <div className="header-actions">
-          <LanguageSwitcher />
-          <Link href="/#contact" className="contact-btn">{t('nav.contact')}</Link>
-        </div>
-      </header>
+      <SiteTopBar />
 
       {/* Hero */}
       <section className="service-hero">

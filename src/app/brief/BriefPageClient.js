@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { useLanguage } from '../../i18n/LanguageContext'
 import LanguageSwitcher from '../../components/LanguageSwitcher'
 import './Brief.css'
+import SiteTopBar from '@/components/SiteTopBar'
 
 export default function BriefPageClient() {
   const { language } = useLanguage()
@@ -284,14 +285,9 @@ export default function BriefPageClient() {
 
   return (
     <div className="brief-page">
+      <SiteTopBar />
       <div className="brief-container">
         <header className="brief-header">
-          <div className="brief-header-top">
-            <Link href="/" className="brief-logo">
-              <img src="/belenko-logo.png" alt="Belenko" />
-            </Link>
-            <LanguageSwitcher />
-          </div>
           <h1>{t.title}</h1>
           <p>{t.subtitle}</p>
         </header>
