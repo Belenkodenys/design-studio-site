@@ -336,7 +336,7 @@ export const projects = [
     year: '2019',
     description: 'A fine dining steakhouse featuring modern interior design with contemporary architectural elements, including a geometric glass ceiling, multiple dining levels, wine tasting areas, and upscale hospitality spaces.',
     services: ['Concept', 'Interior Design', 'Architecture'],
-    image: '/projects/belenko-design-barcelona-restaurant-interior-design-steakhouse-kyiv-01.webp',
+    image: '/projects/belenko-design-barcelona-restaurant-interior-design-steakhouse-kyiv-10.webp',
     images: [
       '/projects/belenko-design-barcelona-restaurant-interior-design-steakhouse-kyiv-01.webp',
       '/projects/belenko-design-barcelona-restaurant-interior-design-steakhouse-kyiv-02.webp',
