@@ -2933,3 +2933,9 @@ html .proposal-statement-text--bold {
 html.vmod-fakefs-lock, html.vmod-fakefs-lock body { overflow: hidden !important; overscroll-behavior: none; }
 html.vmod-fakefs-lock .cookie-consent, html.vmod-fakefs-lock .cookie-manage { display: none !important; }
 .is-fakefs .vmod-fs-btn { display: none !important; }
+/* Phones: no × in the expanded player — a swipe closes it */
+@media (max-width: 720px) {
+  .is-fakefs .vmod-close-btn, .is-fakefs .vmod-controls,
+  .vmod-frame:fullscreen .vmod-close-btn, .proposal-pixi-frame:fullscreen .vmod-close-btn,
+  .vmod-frame:fullscreen .vmod-controls, .proposal-pixi-frame:fullscreen .vmod-controls { display: none !important; }
+}
