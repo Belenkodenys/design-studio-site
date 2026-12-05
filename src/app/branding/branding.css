@@ -64,3 +64,25 @@ html.sticky-page, html.sticky-page body { overflow-x: clip; overflow-y: visible;
   margin-top: 8px; white-space: nowrap;
 }
 .brl-credit { position: absolute; bottom: 18px; right: 24px; margin: 0; }
+
+/* Hand-written "Wow" next to the page title */
+.subpage-title { position: relative; display: inline-block; }
+.brand-wow {
+  position: absolute;
+  left: 92%;
+  top: 0.18em;
+  font-family: 'Caveat', cursive;
+  font-weight: 500;
+  text-transform: none;
+  font-size: 1.55em;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  color: #a7301f;
+  transform: rotate(-14deg);
+  transform-origin: left bottom;
+  white-space: nowrap;
+  pointer-events: none;
+}
+@media (max-width: 720px) {
+  .brand-wow { font-size: 1.3em; left: 94%; top: 0.1em; }
+}

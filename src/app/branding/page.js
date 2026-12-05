@@ -1,4 +1,5 @@
 import SubpageShell from '../../components/subpage/SubpageShell'
+import '@fontsource/caveat/500.css'
 import './branding.css'
 import BrandingStack from './BrandingStack'
 import { gallery } from './gallery'
@@ -25,7 +26,7 @@ export default function BrandingPage() {
     <SubpageShell
       current="/branding"
       wide
-      title="Branding"
+      title={<>Branding<span className="brand-wow" aria-hidden="true">Wow</span></>}
       lead="Branding that reinforces the concept: the name, the mark, the menu in the guest’s hands, the sign above the door and the uniform of the person who serves them — designed as one system with the interior."
     >
       <script
