@@ -86,3 +86,8 @@ html.sticky-page, html.sticky-page body { overflow-x: clip; overflow-y: visible;
 @media (max-width: 720px) {
   .brand-wow { font-size: 1.3em; left: 94%; top: 0.1em; }
 }
+@media (max-width: 600px) {
+  /* full-bleed boards on phones; leave room for the credit line under the picture */
+  .brs-frame img { max-height: calc(100% - 26px); }
+  .brs-frame img { filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.12)); }
+}

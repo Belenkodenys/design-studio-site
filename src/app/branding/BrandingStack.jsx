@@ -68,7 +68,7 @@ export default function BrandingStack({ items }) {
       const vw = window.innerWidth, vh = window.innerHeight
       const phone = vw <= 600
       const perRow = phone ? 1 : vw < 1200 ? 3 : vw < 1800 ? 4 : 5
-      const W = vw * (phone ? 0.92 : 0.94), G = vw * (phone ? 0 : 0.03), HMAX = vh * (phone ? 0.72 : 0.78)
+      const W = vw * (phone ? 1 : 0.94), G = vw * (phone ? 0 : 0.03), HMAX = vh * (phone ? 0.9 : 0.78)
       const panels = Array.from(root.children)
       for (let s = 0; s < panels.length; s += perRow) {
         const row = panels.slice(s, s + perRow)
