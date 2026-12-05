@@ -15,7 +15,25 @@ export default function BrandingStack({ items }) {
   const [drag, setDrag] = useState({ on: false, dx: 0 })
   const touch = useRef(null)
   const swiped = useRef(false)
-  const step = (d) => setOpen((v) => (v + d + items.length) % items.length)
+  // Sliding: first animate the track one screen over (settle), then — once the
+  // transition has finished — swap the index and snap the track back without
+  // animation. That is what makes the move read as a real slide and not a jump.
+  const [settle, setSettle] = useState(0)        // -1 | 0 | 1 : where the track is heading
+  const [snap, setSnap] = useState(false)        // true while repositioning without transition
+  const busy = useRef(false)
+  const step = (d) => {
+    if (busy.current) return
+    busy.current = true
+    setSettle(d)
+  }
+  const onTrackEnd = (e) => {
+    if (e.target !== e.currentTarget || !settle) return
+    const d = settle
+    setSnap(true)
+    setOpen((v) => (v + d + items.length) % items.length)
+    setSettle(0)
+    requestAnimationFrame(() => requestAnimationFrame(() => { setSnap(false); busy.current = false }))
+  }
 
   // Gentle wave while scrolling: every picture bobs and tilts a little, each
   // with its own phase, driven by the scroll position (still when you stop).
@@ -158,6 +176,7 @@ export default function BrandingStack({ items }) {
           onTouchMove={(e) => {
             const t = touch.current
             if (!t) return
+            if (busy.current) return
             const dx = e.touches[0].clientX - t.x, dy = e.touches[0].clientY - t.y
             if (!t.axis && (Math.abs(dx) > 6 || Math.abs(dy) > 6)) t.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y'
             if (t.axis === 'x') setDrag({ on: true, dx: dx * 0.85 })
@@ -177,7 +196,7 @@ export default function BrandingStack({ items }) {
             setDrag({ on: false, dx: 0 })
           }}
         >
-          <div className="brl-track" style={{ transform: `translate3d(calc(-100vw + ${drag.dx}px), 0, 0)` }}>
+          <div className={`brl-track${snap ? ' is-snap' : ''}`} onTransitionEnd={onTrackEnd} style={{ transform: `translate3d(calc(${-100 - settle * 100}vw + ${drag.dx}px), 0, 0)` }}>
             {[-1, 0, 1].map((k) => {
               const it = items[(open + k + items.length) % items.length]
               return (
