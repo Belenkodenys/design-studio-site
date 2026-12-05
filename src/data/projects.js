@@ -336,18 +336,18 @@ export const projects = [
     year: '2019',
     description: 'A fine dining steakhouse featuring modern interior design with contemporary architectural elements, including a geometric glass ceiling, multiple dining levels, wine tasting areas, and upscale hospitality spaces.',
     services: ['Concept', 'Interior Design', 'Architecture'],
-    image: '/projects/belenko-design-barcelona-restaurant-interior-design-steakhouse-kyiv-10.webp',
+    image: '/projects/belenko-design-barcelona-restaurant-interior-design-steakhouse-kyiv-olive-10.webp',
     images: [
-      '/projects/belenko-design-barcelona-restaurant-interior-design-steakhouse-kyiv-01.webp',
-      '/projects/belenko-design-barcelona-restaurant-interior-design-steakhouse-kyiv-02.webp',
-      '/projects/belenko-design-barcelona-restaurant-interior-design-steakhouse-kyiv-03.webp',
-      '/projects/belenko-design-barcelona-restaurant-interior-design-steakhouse-kyiv-04.webp',
-      '/projects/belenko-design-barcelona-restaurant-interior-design-steakhouse-kyiv-05.webp',
-      '/projects/belenko-design-barcelona-restaurant-interior-design-steakhouse-kyiv-06.webp',
-      '/projects/belenko-design-barcelona-restaurant-interior-design-steakhouse-kyiv-07.webp',
-      '/projects/belenko-design-barcelona-restaurant-interior-design-steakhouse-kyiv-08.webp',
-      '/projects/belenko-design-barcelona-restaurant-interior-design-steakhouse-kyiv-09.webp',
-      '/projects/belenko-design-barcelona-restaurant-interior-design-steakhouse-kyiv-10.webp'
+      '/projects/belenko-design-barcelona-restaurant-interior-design-steakhouse-kyiv-olive-01.webp',
+      '/projects/belenko-design-barcelona-restaurant-interior-design-steakhouse-kyiv-olive-02.webp',
+      '/projects/belenko-design-barcelona-restaurant-interior-design-steakhouse-kyiv-olive-03.webp',
+      '/projects/belenko-design-barcelona-restaurant-interior-design-steakhouse-kyiv-olive-04.webp',
+      '/projects/belenko-design-barcelona-restaurant-interior-design-steakhouse-kyiv-olive-05.webp',
+      '/projects/belenko-design-barcelona-restaurant-interior-design-steakhouse-kyiv-olive-06.webp',
+      '/projects/belenko-design-barcelona-restaurant-interior-design-steakhouse-kyiv-olive-07.webp',
+      '/projects/belenko-design-barcelona-restaurant-interior-design-steakhouse-kyiv-olive-08.webp',
+      '/projects/belenko-design-barcelona-restaurant-interior-design-steakhouse-kyiv-olive-09.webp',
+      '/projects/belenko-design-barcelona-restaurant-interior-design-steakhouse-kyiv-olive-10.webp'
     ]
   },
   {
