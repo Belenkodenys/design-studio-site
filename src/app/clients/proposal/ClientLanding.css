@@ -915,9 +915,9 @@ html.is-glitching .proposal-glitch-btn {
   position: absolute;
   left: 50%;
   top: 66.666%; /* lower third of the cover — clear of the centred logos */
-  width: clamp(64px, 7vw, 92px);
-  height: clamp(64px, 7vw, 92px);
-  margin: calc(clamp(64px, 7vw, 92px) / -2) 0 0 calc(clamp(64px, 7vw, 92px) / -2);
+  width: clamp(32px, 3.5vw, 46px);
+  height: clamp(32px, 3.5vw, 46px);
+  margin: calc(clamp(32px, 3.5vw, 46px) / -2) 0 0 calc(clamp(32px, 3.5vw, 46px) / -2);
   border-radius: 50%;
   display: flex;
   align-items: center;
