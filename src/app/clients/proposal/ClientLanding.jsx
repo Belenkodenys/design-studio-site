@@ -472,8 +472,8 @@ export function StudioMission({ more = false, setMore = () => {}, founder = null
   const photo = (
     <figure className="proposal-mission-photo">
       <img
-        src="/belenko-design-barcelona-interior-design-studio-team-office.webp"
-        srcSet="/belenko-design-barcelona-interior-design-studio-team-office-m.webp 800w, /belenko-design-barcelona-interior-design-studio-team-office.webp 1122w"
+        src="/belenko-design-barcelona-interior-design-studio-team-meeting.webp"
+        srcSet="/belenko-design-barcelona-interior-design-studio-team-meeting-m.webp 800w, /belenko-design-barcelona-interior-design-studio-team-meeting.webp 1122w"
         sizes="(max-width: 720px) 100vw, 1100px"
         width="1122"
         height="1402"

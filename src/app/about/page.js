@@ -28,7 +28,7 @@ export default function AboutPage() {
       wide
       headMedia={
         <img
-          src="/belenko-design-barcelona-interior-design-studio-team-office-m.webp"
+          src="/belenko-design-barcelona-interior-design-studio-team-meeting-m.webp"
           width="800"
           height="1000"
           alt="Belenko Design Studio team in the Barcelona office"
