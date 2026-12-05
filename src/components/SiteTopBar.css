@@ -162,3 +162,20 @@
 .proposal-topbar.is-solid .proposal-topbar-bar { padding-top: 20px; }
 .proposal-topbar.is-solid .proposal-topbar-bar::before { opacity: 0.92; margin: 0; }
 .proposal-topbar-spacer { height: 84px; }
+
+/* First-load intro (desktop, home): links fly in from the right one by one
+   with a rubber-band overshoot, then the logo flies in from the left. */
+@media (min-width: 900px) {
+  .proposal-topbar.is-intro .proposal-topbar-link,
+  .proposal-topbar.is-intro .proposal-topbar-wa {
+    animation: tbFromRight .9s cubic-bezier(.34,1.56,.64,1) both;
+    animation-delay: calc(.25s + var(--i, 7) * .11s);
+  }
+  .proposal-topbar.is-intro .proposal-topbar-wa { --i: 7; }
+  .proposal-topbar.is-intro .proposal-topbar-logo {
+    animation: tbFromLeft 1s cubic-bezier(.34,1.56,.64,1) both;
+    animation-delay: 1.35s;
+  }
+}
+@keyframes tbFromRight { from { opacity: 0; transform: translateX(60vw); } to { opacity: 1; transform: none; } }
+@keyframes tbFromLeft { from { opacity: 0; transform: translateX(-40vw); } to { opacity: 1; transform: none; } }

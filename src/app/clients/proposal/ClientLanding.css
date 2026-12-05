@@ -2836,3 +2836,7 @@ html .proposal-statement-text--bold {
     transition: translate .45s cubic-bezier(.34,1.56,.64,1);
   }
 }
+
+/* Services board: columns rise in one after another */
+.proposal-sections.is-wide .proposal-section-link.is-col-reveal { opacity: 0; transform: translateY(56px) scale(.97) !important; transition: opacity .9s cubic-bezier(.16,1,.3,1), transform 1s cubic-bezier(.16,1,.3,1); }
+.proposal-sections.is-wide .proposal-section-link.is-col-reveal.is-col-in { opacity: 1; transform: none !important; }

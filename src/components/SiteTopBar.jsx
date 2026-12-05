@@ -13,6 +13,15 @@ export default function SiteTopBar({ home = false, setServicesOpen = () => {}, s
   // scrolling up; the mobile menu is a dropdown panel under the bar.
   const [mode, setMode] = useState('top') // 'top' | 'compact' | 'hidden'
   const [menuOpen, setMenuOpen] = useState(false)
+  // Desktop, home page: on first paint the links spring in from the right one
+  // after another, then the logo springs in from the left.
+  const [intro, setIntro] = useState(home)
+  useEffect(() => {
+    if (!home) return
+    if (window.innerWidth < 900 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setIntro(false); return }
+    const t = setTimeout(() => setIntro(false), 3200)
+    return () => clearTimeout(t)
+  }, [home])
   useEffect(() => {
     let lastY = window.scrollY || 0
     let cur = 'top'
@@ -81,7 +90,7 @@ export default function SiteTopBar({ home = false, setServicesOpen = () => {}, s
     })
   }
 
-  const cls = `proposal-topbar${home ? '' : ' is-solid'}${menuOpen ? ' is-compact is-menu-open' : mode === 'hidden' ? ' is-hidden' : mode === 'compact' ? ' is-compact' : ''}`
+  const cls = `proposal-topbar${home ? '' : ' is-solid'}${intro ? ' is-intro' : ''}${menuOpen ? ' is-compact is-menu-open' : mode === 'hidden' ? ' is-hidden' : mode === 'compact' ? ' is-compact' : ''}`
   const links = [
     ['/projects', 'portfolio', 'Our Works'],
     ['/services', 'services', 'Services'],
@@ -109,8 +118,8 @@ export default function SiteTopBar({ home = false, setServicesOpen = () => {}, s
             <img src="/belenko-logo-footer.png" alt="Belenko" />
           </a>
           <div className="proposal-topbar-right">
-            {links.map(([href, id, label]) => (
-              <a key={label} className="proposal-topbar-link" href={href} onClick={id ? (e) => go(e, id) : undefined}>{label}</a>
+            {links.map(([href, id, label], i) => (
+              <a key={label} className="proposal-topbar-link" style={{ '--i': i }} href={href} onClick={id ? (e) => go(e, id) : undefined}>{label}</a>
             ))}
             <div className="proposal-topbar-icons">
               <button

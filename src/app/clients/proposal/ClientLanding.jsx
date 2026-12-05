@@ -1285,6 +1285,22 @@ function Sections() {
     upd(); mql.addEventListener('change', upd)
     return () => mql.removeEventListener('change', upd)
   }, [])
+  // Wide board: the four columns rise in one after another when scrolled into view.
+  const boardRef = useRef(null)
+  useEffect(() => {
+    if (!wide) return
+    const root = boardRef.current
+    if (!root || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const cols = Array.from(root.querySelectorAll('.proposal-section-link'))
+    cols.forEach((c) => c.classList.add('is-col-reveal'))
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return
+      cols.forEach((c, i) => { c.style.transitionDelay = `${i * 160}ms`; c.classList.add('is-col-in') })
+      io.disconnect()
+    }, { threshold: 0.12 })
+    io.observe(root)
+    return () => io.disconnect()
+  }, [wide])
   const switchTimerRef = useRef(null)
 
   const handleToggle = useCallback((slug) => {
@@ -1312,7 +1328,7 @@ function Sections() {
       </div>
 
       <div id="proposal-services-list" className="proposal-services-list is-open">
-        <div className="proposal-services-list-inner">
+        <div className="proposal-services-list-inner" ref={boardRef}>
           {sections.map((s, i) => {
             const isOpen = wide || openSlug === s.slug
             return (
