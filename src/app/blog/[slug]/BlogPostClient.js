@@ -120,7 +120,7 @@ export default function BlogPostClient({ post, relatedProjects }) {
               rel="noopener noreferrer"
               aria-label="Share on LinkedIn"
             >
-              LinkedIn
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M8 11v6M8 7.500v.01M12 17v-6M12 13.500c0-3.500 4.500-3.500 4.500 0V17" /></svg>
             </a>
             <a
               href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(`https://www.belenko.design/blog/${post.slug}`)}&text=${encodeURIComponent(title)}`}
@@ -128,7 +128,7 @@ export default function BlogPostClient({ post, relatedProjects }) {
               rel="noopener noreferrer"
               aria-label="Share on X (Twitter)"
             >
-              X / Twitter
+              <span aria-hidden="true" className="blog-post-share-x">X</span>
             </a>
           </div>
 
