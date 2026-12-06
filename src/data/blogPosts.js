@@ -1,4 +1,7 @@
+import { seoPosts } from './blogPostsSeo'
+
 export const blogPosts = [
+  ...seoPosts,
   {
     id: 'silver-and-time-the-art-of-mirror-making',
     slug: 'silver-and-time-the-art-of-mirror-making',
