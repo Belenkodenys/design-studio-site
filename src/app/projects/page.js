@@ -17,13 +17,12 @@ export const metadata = {
 }
 
 export default function ProjectsPage() {
-  const countries = [...new Set(projects.map((p) => p.location.split(', ').pop()))]
   return (
     <SubpageShell
       current="/projects"
       full
+      dark
       title="Our Works"
-      lead={`${projects.length} selected venues — restaurants, bars, cafés, hotels and beach clubs in ${countries.join(', ')}. Each project page shows the concept, the scope of work and the finished interior.`}
     >
       <script
         type="application/ld+json"

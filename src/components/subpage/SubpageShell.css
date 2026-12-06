@@ -62,6 +62,15 @@
   max-width: 1400px;
 }
 
+/* Dark page (Our Works): black from top to bottom, no white bands. */
+.subpage.is-dark {
+  background: #0a0a0a;
+  color: #fff;
+}
+.subpage.is-dark .subpage-lead { color: rgba(255, 255, 255, 0.7); }
+.subpage.is-dark .subpage-head { margin-bottom: 0; }
+.subpage.is-dark .subpage-main { padding-bottom: 0; }
+
 /* Full-bleed page (Our Works): the content runs the whole width of the screen, like the home page,
    so the project grid shows as many columns as the monitor fits. */
 .subpage-main.is-full {
