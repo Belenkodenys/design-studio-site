@@ -93,11 +93,36 @@ export default async function BlogPostPage({ params }) {
     ]
   }
 
+  const pick = (v) => (typeof v === 'string' ? v : (v && (v.en || Object.values(v)[0])) || '')
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": postTitle,
+    "description": pick(post.excerpt),
+    "image": post.image ? `https://www.belenko.design${post.image}` : undefined,
+    "datePublished": post.date,
+    "dateModified": post.updatedAt || post.date,
+    "inLanguage": ["en", "es", "ru", "uk"],
+    "articleSection": post.category,
+    "author": { "@type": "Organization", "name": "Belenko Design Studio", "url": "https://www.belenko.design" },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Belenko Design Studio",
+      "logo": { "@type": "ImageObject", "url": "https://www.belenko.design/belenko-logo.png" }
+    },
+    "mainEntityOfPage": `https://www.belenko.design/blog/${slug}`,
+    "about": ["restaurant interior design studio", "hospitality design studio Europe", "luxury interior design Barcelona", "cocktail bar interior design", "boutique hotel interior design", "international restaurant architects"]
+  }
+
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
       />
       <BlogPostClient post={post} relatedProjects={relatedProjectsData} />
     </>
