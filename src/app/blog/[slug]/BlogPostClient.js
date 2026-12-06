@@ -152,12 +152,6 @@ export default function BlogPostClient({ post, relatedProjects }) {
               </div>
             </div>
           )}
-
-          <div className="blog-post-cta">
-            <h3>Ready to transform your space?</h3>
-            <p>Let's discuss your restaurant, bar, or hospitality project.</p>
-            <Link href="/#contact" className="cta-button">Get in Touch</Link>
-          </div>
         </div>
       </article>
 
