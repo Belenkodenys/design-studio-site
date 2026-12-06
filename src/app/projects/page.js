@@ -5,14 +5,14 @@ import { projects } from '../../data/projects'
 export const metadata = {
   title: 'Our Works',
   description:
-    'Portfolio of Belenko Design Studio: restaurant, bar, café, hotel and beach club interiors in Spain, the United States, Turkey, Azerbaijan, Moldova and Ukraine. Concept, interior design, branding and FF&E by a Barcelona hospitality studio.',
+    'Portfolio of Belenko Design, restaurant interior design studio in Barcelona: luxury restaurant, cocktail bar, café, boutique hotel and beach club interiors in Spain, the United States, Turkey, Azerbaijan, Moldova and Ukraine. Concept, interior design, branding and FF&E by international restaurant architects.',
   alternates: { canonical: 'https://www.belenko.design/projects' },
   openGraph: {
     title: 'Our Works — Belenko Design Studio',
     description: 'Restaurant, bar, café and hotel interiors by a Barcelona hospitality design studio.',
     url: 'https://www.belenko.design/projects',
     type: 'website',
-    images: [{ url: 'https://www.belenko.design/og-belenko-logo.jpg', width: 1200, height: 630 }]
+    images: [{ url: 'https://www.belenko.design/og-belenko-logo.jpg', width: 1200, height: 630, alt: 'Belenko Design portfolio — restaurant interior design studio, luxury interiors of restaurants, cocktail bars and boutique hotels' }]
   }
 }
 

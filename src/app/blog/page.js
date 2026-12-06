@@ -7,7 +7,7 @@ export const dynamic = 'force-dynamic'
 
 export const metadata = {
   title: 'Journal — Interior Design Insights | Belenko Design',
-  description: 'Expert insights on restaurant, bar, and hospitality interior design. Tips on lighting, materials, color psychology, and trends from Belenko Design Studio.',
+  description: 'Journal of a restaurant interior design studio: insights on luxury interior design, cocktail bar and boutique hotel interiors from a hospitality design studio in Europe. Tips on lighting, materials, color psychology, and trends from Belenko Design Studio.',
   keywords: ['interior design blog', 'restaurant design tips', 'bar design', 'hospitality design', 'lighting design', 'color psychology'],
   authors: [{ name: 'Denis Belenko' }],
   creator: 'Belenko Design Studio',

@@ -2,7 +2,7 @@ import { projects } from '../../../data/projects'
 import ServicePageClient from '../ServicePageClient'
 
 export const metadata = {
-  title: 'Restaurant Interior Design Barcelona | Award-Winning Studio | Belenko',
+  title: 'Restaurant Interior Design Studio Barcelona | Luxury Interior Design | Belenko',
   description: 'Best restaurant interior design studio in Barcelona, Spain. 27 years experience, 250 hospitality projects worldwide. Specializing in fine dining, casual restaurants, and bars. Free consultation available.',
   keywords: [
     'restaurant interior design Barcelona',

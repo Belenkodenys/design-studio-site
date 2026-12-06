@@ -2,7 +2,7 @@ import { projects } from '../../../data/projects'
 import ServicePageClient from '../ServicePageClient'
 
 export const metadata = {
-  title: 'Bar Interior Design | Cocktail & Wine Bar Design | Belenko Design',
+  title: 'Cocktail Bar Interior Design | Bar & Wine Bar Design | Belenko Design',
   description: 'Specialized bar interior design services. We create atmospheric cocktail bars, wine bars, and nightlife venues that attract customers and drive revenue. Award-winning studio.',
   keywords: 'bar interior design, cocktail bar design, wine bar interior, nightclub design, lounge design, bar renovation',
   openGraph: {

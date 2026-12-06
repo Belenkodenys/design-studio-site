@@ -2,7 +2,7 @@ import { projects } from '../../../data/projects'
 import ServicePageClient from '../ServicePageClient'
 
 export const metadata = {
-  title: 'Hotel Interior Design | Boutique & Luxury Hotels | Belenko Design',
+  title: 'Boutique Hotel Interior Design | Luxury Hotels | Belenko Design',
   description: 'Award-winning hotel interior design services. We create memorable guest experiences through innovative lobby, room, and F&B venue design. Boutique hotels, luxury resorts, and hospitality spaces.',
   keywords: 'hotel interior design, boutique hotel design, luxury hotel interior, hotel lobby design, hotel room design, hospitality design',
   openGraph: {

@@ -478,7 +478,7 @@ export function StudioMission({ more = false, setMore = () => {}, founder = null
         sizes="(max-width: 720px) 100vw, 1100px"
         width="1122"
         height="1402"
-        alt="Belenko Design Studio team in the Barcelona office"
+        alt="Belenko Design Studio team — international restaurant architects and hospitality designers in the Barcelona office"
         loading="lazy"
       />
     </figure>
@@ -2157,11 +2157,11 @@ export default function ClientLanding() {
           })}
           </div>
         </div>
-        <h1 className="sr-only">Belenko Design Studio — hospitality interior design in Barcelona: restaurants, bars, cafés and hotels</h1>
+        <h1 className="sr-only">Belenko Design — restaurant interior design studio and hospitality design studio in Europe: luxury interior design in Barcelona for restaurants, cocktail bars and boutique hotels, by international restaurant architects</h1>
         <img
           className="proposal-hero-title"
-          src="/custom-hospitality.png"
-          alt="Custom Hospitality"
+          src="/belenko-restaurant-interior-design-studio-barcelona-custom-hospitality.png"
+          alt="Custom Hospitality — Belenko, restaurant interior design studio and hospitality design studio in Europe"
           draggable={false}
         />
         <a

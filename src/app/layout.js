@@ -11,8 +11,16 @@ export const metadata = {
     default: 'Restaurant Interior Design Barcelona | Belenko Design Studio',
     template: '%s | Belenko Design'
   },
-  description: 'Award-winning restaurant, bar, cafe & hotel interior design studio in Barcelona. Leading hospitality designers in Europe with 27 years experience and 250 projects in Spain, Portugal, France, Italy, Germany, UK. Free consultation.',
+  description: 'Belenko Design — restaurant interior design studio and hospitality design studio in Europe, based in Barcelona. Luxury interior design for restaurants, cocktail bars and boutique hotels; international restaurant architects with 27 years of experience and 250 projects in Spain, Portugal, France, Italy, Germany, the UK and the US.',
   keywords: [
+    // Core positioning
+    'restaurant interior design studio',
+    'hospitality design studio Europe',
+    'luxury interior design Barcelona',
+    'cocktail bar interior design',
+    'boutique hotel interior design',
+    'international restaurant architects',
+
     // Barcelona & Spain
     'restaurant interior design Barcelona',
     'diseño de restaurantes Barcelona',
@@ -61,7 +69,7 @@ export const metadata = {
     url: 'https://www.belenko.design',
     siteName: 'Belenko Design Studio',
     title: 'Restaurant Interior Design Barcelona | Belenko Design Studio',
-    description: 'Award-winning restaurant, bar, cafe & hotel interior design studio in Barcelona. Leading hospitality designers in Europe with 250 projects.',
+    description: 'Restaurant interior design studio in Barcelona — a hospitality design studio for Europe: luxury restaurants, cocktail bars and boutique hotels. 250 projects, 27 years.',
     images: [
       {
         url: '/og-belenko-logo.jpg',
@@ -74,7 +82,7 @@ export const metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Restaurant Interior Design Barcelona | Belenko Design Studio',
-    description: 'Award-winning restaurant interior design studio in Barcelona. 27 years experience, 250 hospitality projects worldwide.',
+    description: 'Restaurant interior design studio in Barcelona. International restaurant architects — 27 years, 250 hospitality projects.',
     images: ['/og-belenko-logo.jpg'],
     creator: '@belenko_studio'
   },
@@ -241,6 +249,12 @@ export default function RootLayout({ children }) {
               },
               "slogan": "We design feelings, not just spaces",
               "knowsAbout": [
+                "Restaurant interior design studio",
+                "Hospitality design studio Europe",
+                "Luxury interior design Barcelona",
+                "Cocktail bar interior design",
+                "Boutique hotel interior design",
+                "International restaurant architects",
                 "Restaurant Interior Design",
                 "Bar Design",
                 "Cafe Design",
@@ -303,7 +317,7 @@ export default function RootLayout({ children }) {
               "name": "Denys Belenko",
               "alternateName": ["Denis Belenko", "Денис Беленко"],
               "jobTitle": "Founder & Creative Director",
-              "description": "Award-winning interior designer and founder of Belenko Design Studio, specializing in restaurant and hospitality design with 27 years of experience.",
+              "description": "Architect and founder of Belenko Design — a restaurant interior design studio and hospitality design studio in Europe. One of the international restaurant architects behind 250 restaurants, cocktail bars and boutique hotels; luxury interior design in Barcelona since 2000.",
               "url": "https://www.belenko.design",
               "image": "https://www.belenko.design/belenko-design-founder-denys-belenko-studio.webp",
               "worksFor": {
