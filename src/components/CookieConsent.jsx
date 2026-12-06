@@ -5,8 +5,10 @@ import { usePathname } from 'next/navigation'
 import { useLanguage } from '../i18n/LanguageContext'
 import './CookieConsent.css'
 
-const GA_MEASUREMENT_ID = 'G-MHRT379CY9'
-const META_PIXEL_ID = '404907462596504'
+// Override in Vercel → Settings → Environment Variables (then redeploy);
+// the defaults are the IDs that have been live on belenko.design.
+const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_ID || 'G-MHRT379CY9'
+const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID || '404907462596504'
 const COOKIE_CONSENT_KEY = 'cookieConsent'
 const CONSENT_ACCEPTED = 'accepted'
 const CONSENT_DECLINED = 'declined'
