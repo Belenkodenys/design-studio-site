@@ -1,4 +1,5 @@
-import ClientLanding, { homeFaq } from './clients/proposal/ClientLanding'
+import ClientLanding from './clients/proposal/ClientLanding'
+import { homeFaq } from './clients/proposal/homeFaq'
 import './clients/proposal/layout.css'
 
 export const metadata = {
