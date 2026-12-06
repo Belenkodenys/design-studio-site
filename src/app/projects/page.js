@@ -21,7 +21,7 @@ export default function ProjectsPage() {
   return (
     <SubpageShell
       current="/projects"
-      wide
+      full
       title="Our Works"
       lead={`${projects.length} selected venues — restaurants, bars, cafés, hotels and beach clubs in ${countries.join(', ')}. Each project page shows the concept, the scope of work and the finished interior.`}
     >

@@ -8,12 +8,12 @@ import SiteTopBar from '@/components/SiteTopBar'
 // Shared frame for the standalone pages (/services, /projects, /about,
 // /contact): light header with real links, page title, content, footer.
 // `headMedia` is shown on phones only, between the title and the lead.
-export default function SubpageShell({ title, lead, current, children, wide = false, headMedia = null }) {
+export default function SubpageShell({ title, lead, current, children, wide = false, full = false, headMedia = null }) {
   return (
     <div className="subpage">
       <SiteTopBar spacer={false} />
 
-      <main className={`subpage-main${wide ? ' is-wide' : ''}`}>
+      <main className={`subpage-main${wide ? ' is-wide' : ''}${full ? ' is-full' : ''}`}>
         {title && (
           <div className="subpage-head">
             <h1 className="subpage-title">{title}</h1>
