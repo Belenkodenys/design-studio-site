@@ -34,6 +34,7 @@ export default function ServicesPage() {
   return (
     <SubpageShell
       current="/services"
+      full
       title="Services"
       lead="Four ways to work with the studio — from a concept-and-interior package to a full-service project with one point of accountability from the first sketch to opening night."
     >
