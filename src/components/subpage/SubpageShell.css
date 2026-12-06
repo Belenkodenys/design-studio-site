@@ -207,12 +207,29 @@
 .contact-details dd { margin: 0; }
 .contact-details a { color: #111; }
 
+/* Contacts: the whole page is white, the form included. */
 .contact-form-wrap .proposal-contact {
-  background: #0a0a0a;
-  color: #fff;
-  padding: clamp(28px, 4vw, 48px);
-  border-radius: 16px;
+  background: #fff;
+  color: #111;
+  padding: 0;
+  border-radius: 0;
 }
+.contact-form-wrap .proposal-contact-inner { max-width: none; margin: 0; text-align: left; }
+.contact-form-wrap .proposal-contact-sub { color: #555; }
+.contact-form-wrap .proposal-contact-form input,
+.contact-form-wrap .proposal-contact-form textarea {
+  background: #fff;
+  border-color: #cfcfcf;
+  color: #111;
+}
+.contact-form-wrap .proposal-contact-form input::placeholder,
+.contact-form-wrap .proposal-contact-form textarea::placeholder { color: #8a8a8a; }
+.contact-form-wrap .proposal-contact-form input:focus,
+.contact-form-wrap .proposal-contact-form textarea:focus { border-color: #111; }
+.contact-form-wrap .proposal-contact-form button { background: #111; color: #fff; }
+.contact-form-wrap .proposal-contact-form button:hover { background: #333; }
+.contact-form-wrap .proposal-cf-error { color: #b00020; }
+.contact-form-wrap .proposal-contact-thanks { color: #111; }
 
 /* About page uses the homepage About block */
 .about-wrap .proposal-mission-block {

@@ -20,6 +20,7 @@ export default function ContactPage() {
   return (
     <SubpageShell
       current="/contact"
+      full
       title="Contacts"
       lead="Tell us about your venue — a new concept, a renovation, a location you are about to lease. We reply within one business day."
     >
@@ -37,8 +38,6 @@ export default function ContactPage() {
               <a href="https://instagram.com/belenko" target="_blank" rel="noopener noreferrer">Instagram</a> ·{' '}
               <a href="https://www.linkedin.com/in/denisbelenko/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
             </dd>
-            <dt>Regions</dt>
-            <dd>Spain &amp; Europe · United States (Florida, California, Texas, New York) · Turkey · Caucasus · Ukraine</dd>
           </dl>
         </div>
         <div className="contact-form-wrap">
