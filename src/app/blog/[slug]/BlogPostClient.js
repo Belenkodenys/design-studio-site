@@ -112,6 +112,26 @@ export default function BlogPostClient({ post, relatedProjects }) {
               : renderContent(content)}
           </div>
 
+          <div className="blog-post-share">
+            <span className="blog-post-share-label">Share</span>
+            <a
+              href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(`https://www.belenko.design/blog/${post.slug}`)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Share on LinkedIn"
+            >
+              LinkedIn
+            </a>
+            <a
+              href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(`https://www.belenko.design/blog/${post.slug}`)}&text=${encodeURIComponent(title)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Share on X (Twitter)"
+            >
+              X / Twitter
+            </a>
+          </div>
+
           {relatedProjects && relatedProjects.length > 0 && (
             <div className="blog-post-related">
               <h3>Related Projects</h3>
