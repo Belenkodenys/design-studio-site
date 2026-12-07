@@ -32,7 +32,7 @@ export default function ContactPage() {
             <dt>Phone</dt>
             <dd><a href="tel:+34671825489">+34 671 825 489</a> · <a href="https://wa.me/34671825489" target="_blank" rel="noopener noreferrer">WhatsApp</a></dd>
             <dt>Studio</dt>
-            <dd>Pl. de Lesseps, 6-7, Gràcia, 08023 Barcelona, Spain (CET). Calls with U.S. clients: 9am–1pm ET.</dd>
+            <dd>Pl. de Lesseps, 6-7, Gràcia, 08023 Barcelona, Spain</dd>
             <dt>Social</dt>
             <dd>
               <a href="https://instagram.com/belenko" target="_blank" rel="noopener noreferrer">Instagram</a> ·{' '}

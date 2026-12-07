@@ -365,5 +365,11 @@
 /* Services on a full-width page: the cards fill the screen (as many per row as fit). */
 @media (min-width: 821px) {
   .subpage-main.is-full .svc-packages { grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); }
-  .subpage-main.is-full .svc-types-grid { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+}
+
+/* Services: venue types and disciplines as one compact column. */
+.subpage-main.is-full .svc-types-grid {
+  grid-template-columns: 1fr;
+  max-width: 460px;
+  gap: 2px 0;
 }
