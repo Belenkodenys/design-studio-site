@@ -31,3 +31,18 @@
   display: flex; align-items: center; justify-content: center; color: #F1F0EC;
 }
 .rfoot-visits { flex: 1 1 100%; text-align: right; font-size: 11px; letter-spacing: 0.12em; color: #8E8E8A; }
+
+/* Legal links: one small row under the company details, exactly as in the Residential footer. */
+.rfoot-legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 22px;
+  margin-top: -14px;
+  font-family: 'Oswald', sans-serif;
+  font-weight: 300;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #8E8E8A;
+}
+.rfoot-legal a { text-decoration: none; padding: 8px 0; }

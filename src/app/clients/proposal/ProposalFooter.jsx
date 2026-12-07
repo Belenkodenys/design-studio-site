@@ -39,12 +39,13 @@ export default function ProposalFooter() {
           <div>VAT B21779202 / © Belenko Design S.L. 2026</div>
           <address>Sq. Lesseps, 6<br />08023, Barcelona, Catalonia, Spain</address>
         </div>
-      </div>
-      <div className="rfoot-col rfoot-col--links">
-        <a href="/residential/legal">Legal notice</a>
-        <a href="/residential/credits">Credits</a>
-        <a href="/residential/privacy">Privacy</a>
-        <a href="/residential/cookies">Cookies</a>
+        <nav aria-label="Legal" className="rfoot-legal">
+          <a href="/residential">Residential</a>
+          <a href="/residential/legal">Legal notice</a>
+          <a href="/residential/credits">Credits</a>
+          <a href="/residential/privacy">Privacy</a>
+          <a href="/residential/cookies">Cookies</a>
+        </nav>
       </div>
       <div className="rfoot-socials">
         {circle('https://instagram.com/belenko', 'Instagram', <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" {...stroke}><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.2" cy="6.8" r="0.6" /></svg>)}
