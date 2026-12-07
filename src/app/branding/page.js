@@ -25,7 +25,7 @@ export default function BrandingPage() {
   return (
     <SubpageShell
       current="/branding"
-      wide
+      full
       title={<>Branding<span className="brand-wow" aria-hidden="true">Wow</span></>}
       lead="Branding that reinforces the concept: the name, the mark, the menu in the guest’s hands, the sign above the door and the uniform of the person who serves them — designed as one system with the interior."
     >

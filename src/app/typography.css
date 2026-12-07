@@ -544,3 +544,92 @@ html body:not(:has(.mol-page)) label { text-transform: uppercase; }
 html .mol-page, html .mol-page * { text-transform: inherit; }
 html .mol-page { text-transform: none; }
 html input, html textarea { text-transform: none; }
+
+
+/* =====================================================================================
+   ONE PAGE TEMPLATE (taken from Services): every inner page runs the full width of the
+   screen with the same side fields, the same top offset, a left-aligned giant title and
+   the same intro line under it. Colours stay per page (Our Works / Journal / Career /
+   Awards are black, the rest white).
+   ===================================================================================== */
+:root {
+  --page-pad: clamp(16px, 3vw, 48px);
+  --page-top: clamp(48px, 7vw, 110px);
+}
+
+/* pages built on SubpageShell */
+html .subpage-main,
+html .subpage-main.is-wide,
+html .subpage-main.is-full {
+  max-width: none;
+  padding-left: var(--page-pad);
+  padding-right: var(--page-pad);
+  padding-top: var(--page-top);
+}
+html .subpage-main .about-page { max-width: none; margin: 0; }
+
+/* Journal (list of articles) */
+html .blog-listing-content {
+  max-width: none;
+  margin: 0;
+  padding: var(--page-top) var(--page-pad) clamp(64px, 8vw, 120px);
+}
+html .blog-listing-intro { text-align: left; margin-bottom: var(--sp-section); }
+html .blog-listing-title {
+  margin: 0 0 var(--sp-block);
+  font-family: var(--font-display);
+  font-size: var(--t-giant);
+  font-weight: var(--w-giant);
+  line-height: 1;
+  letter-spacing: var(--track-giant);
+  text-transform: uppercase;
+}
+html .blog-listing-subtitle {
+  margin: 0;
+  max-width: 44ch;
+  font-family: var(--font-label);
+  font-size: var(--t-intro);
+  font-weight: var(--w-intro);
+  line-height: 1.5;
+  letter-spacing: var(--track-intro);
+  text-transform: uppercase;
+}
+
+/* Career */
+html .career-page-content {
+  max-width: none;
+  margin: 0;
+  padding: var(--page-top) var(--page-pad) clamp(64px, 8vw, 120px);
+}
+html .career-page-intro { text-align: left; margin-bottom: var(--sp-section); }
+html .career-page-title { margin: 0 0 var(--sp-block); }
+html body .career-page .career-page-subtitle {
+  margin: 0;
+  max-width: 44ch;
+  font-family: var(--font-label);
+  font-size: var(--t-intro);
+  font-weight: var(--w-intro);
+  line-height: 1.5;
+  letter-spacing: var(--track-intro);
+  text-transform: uppercase;
+}
+html .career-page-description { margin: 18px 0 0; max-width: 60ch; }
+
+/* Awards */
+html .aw { --x: var(--page-pad); }
+html .aw-hero { padding-top: var(--page-top); }
+html .aw-hero h1 {
+  margin: 0 0 var(--sp-block);
+  font-family: var(--font-display);
+  font-size: var(--t-giant);
+  font-weight: var(--w-giant);
+  line-height: 1;
+  letter-spacing: var(--track-giant);
+}
+html .aw-lead {
+  max-width: 44ch;
+  font-family: var(--font-label);
+  font-size: var(--t-intro);
+  font-weight: var(--w-intro);
+  letter-spacing: var(--track-intro);
+}

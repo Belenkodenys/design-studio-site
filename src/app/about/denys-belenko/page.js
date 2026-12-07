@@ -39,7 +39,7 @@ const personLd = {
 
 export default function FounderPage() {
   return (
-    <SubpageShell current="/about" title={FOUNDER.name} lead={FOUNDER.role}>
+    <SubpageShell current="/about" full title={FOUNDER.name} lead={FOUNDER.role}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personLd) }} />
       <article className="founder-page">
         <div className="founder-page-hero">

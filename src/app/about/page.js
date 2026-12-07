@@ -25,7 +25,7 @@ export default function AboutPage() {
       current="/about"
       title="About the Studio"
       lead="BELENKO DESIGN is an award-winning international hospitality design studio based in Barcelona, founded by architect Denys Belenko in 2000. With 250 venues across 11 countries, we create restaurants, bars, cafés, hotels and beach clubs as complete business concepts — from the initial idea, interior design, branding and FF&E to opening. Through a holistic approach to the guest journey, we create distinctive destinations where design, identity and experience come together to make people fall in love — and come back."
-      wide
+      full
       headMedia={
         <img
           src="/belenko-design-barcelona-interior-design-studio-team-meeting-m.webp"
