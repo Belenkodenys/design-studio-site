@@ -2741,6 +2741,7 @@ html .proposal-statement-text--bold {
   .proposal-mission-hero .proposal-mission { grid-column: 2; grid-row: 1; }
   .proposal-mission-hero .proposal-mission-stats--compact { grid-column: 1; grid-row: 2; margin: 28px 0 0; }
   .proposal-mission-hero .proposal-mission-about-link { grid-column: 2; grid-row: 2; justify-self: end; align-self: end; margin: 28px 0 0; }
+  .proposal-mission-hero { grid-template-rows: auto auto; }
 }
 
 @media (max-width: 720px) {

@@ -496,11 +496,6 @@ export function StudioMission({ more = false, setMore = () => {}, founder = null
         <div className="proposal-mission-hero" ref={heroRef}>
           {photo}
           {text}
-          <div className="proposal-mission-stats proposal-mission-stats--compact">
-            <div className="proposal-mission-stat"><span className="num">2000</span><span className="lbl">Founded in Barcelona</span></div>
-            <div className="proposal-mission-stat"><span className="num">250</span><span className="lbl">Restaurants, bars &amp; hotels</span></div>
-            <div className="proposal-mission-stat"><span className="num">11</span><span className="lbl">Countries</span></div>
-          </div>
           <Link href="/about" className="proposal-mission-about-link">About the studio &rarr;</Link>
         </div>
       ) : text}
