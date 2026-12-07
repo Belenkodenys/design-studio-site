@@ -627,6 +627,21 @@ export const projects = [
       '/projects/belenko-design-barcelona-restaurant-interior-design-babo-gardens-lviv-31.webp',
       '/projects/belenko-design-barcelona-restaurant-interior-design-babo-gardens-lviv-32.webp',
       '/projects/belenko-design-barcelona-restaurant-interior-design-babo-gardens-lviv-33.webp'
+    ],
+    imageAlts: [
+      'Babo Gardens restaurant, Lviv — salon with emerald velvet curtains, a marbled column and a crystal chandelier — interior design by Belenko Design Studio, Barcelona',
+      'Babo Gardens restaurant, Lviv — dining room seen through dark velvet curtains, round walnut table and brocade chairs — interior design by Belenko Design Studio, Barcelona',
+      'Babo Gardens restaurant, Lviv — dining hall with crystal chandeliers, a marble fireplace and a built-in library — interior design by Belenko Design Studio, Barcelona',
+      'Babo Gardens restaurant, Lviv — private dining room under a plaster arch with a tiered silk chandelier — interior design by Belenko Design Studio, Barcelona',
+      'Babo Gardens restaurant, Lviv — round table set for dinner by the fireplace and bookshelves — interior design by Belenko Design Studio, Barcelona',
+      'Babo Gardens restaurant, Lviv — private dining room with a tiered fringe chandelier and patterned tile floor — interior design by Belenko Design Studio, Barcelona',
+      'Babo Gardens restaurant, Lviv — sunlit dining room with cane-back chairs and tall windows — interior design by Belenko Design Studio, Barcelona',
+      'Babo Gardens restaurant, Lviv — round dining table with a bronze chandelier and a mirror on a patinated wall — interior design by Belenko Design Studio, Barcelona',
+      'Babo Gardens restaurant, Lviv — crystal chandelier and a gilded mirror above a painted console — interior design by Belenko Design Studio, Barcelona',
+      'Babo Gardens restaurant, Lviv — antique mirror on floral wallpaper reflecting a crystal chandelier — interior design by Belenko Design Studio, Barcelona',
+      'Babo Gardens restaurant, Lviv — bar counter with dark marble top, brass shelf and stained-glass panels — interior design by Belenko Design Studio, Barcelona',
+      'Babo Gardens restaurant, Lviv — washroom with brass basins, Venetian mirrors and a checkerboard marble floor — interior design by Belenko Design Studio, Barcelona',
+      'Babo Gardens restaurant, Lviv — washroom vanity in marble and cast iron with crystal chandeliers — interior design by Belenko Design Studio, Barcelona'
     ]
   },
   {

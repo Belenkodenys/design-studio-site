@@ -541,7 +541,7 @@ export default function ProjectDetailClient({ project, prevProject, nextProject 
           >
             <img
               src={image}
-              alt={`${project.title} — ${project.category.toLowerCase()} interior design, ${project.location}, Belenko Design Studio (photo ${index + 1})`}
+              alt={project.imageAlts?.[index] || `${project.title} — ${project.category.toLowerCase()} interior design, ${project.location}, Belenko Design Studio (photo ${index + 1})`}
               width="2000"
               height="1338"
               loading="lazy"
@@ -621,7 +621,7 @@ export default function ProjectDetailClient({ project, prevProject, nextProject 
               >
                 <img
                   src={image}
-                  alt={`${project.title} — ${project.category.toLowerCase()} interior design, ${project.location}, Belenko Design Studio (photo ${index + 1})`}
+                  alt={project.imageAlts?.[index] || `${project.title} — ${project.category.toLowerCase()} interior design, ${project.location}, Belenko Design Studio (photo ${index + 1})`}
                   width="2000"
                   height="1338"
                   loading="lazy"
