@@ -2228,7 +2228,7 @@ html .rcon-send {
   .rcon-left { display: contents; }
   .rcon-left h2 { order: 1; width: 100%; margin-bottom: 8px; }
   .rcon-form { order: 2; max-width: none; }
-  .rcon-info { order: 3; width: 100%; padding-top: 16px; border-top: 1px solid #2A2A2C; }
+  .rcon-info { display: none; }
   .rcon-row { gap: 40px 0; }
 }
 
