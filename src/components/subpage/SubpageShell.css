@@ -377,3 +377,9 @@
   max-width: 460px;
   gap: 2px 0;
 }
+
+/* Contacts: the form block alone, the full width of the page, a little closer to the intro. */
+.contact-grid.contact-grid--form {
+  grid-template-columns: 1fr;
+  margin-top: calc(-0.5 * var(--sp-section, 48px));
+}

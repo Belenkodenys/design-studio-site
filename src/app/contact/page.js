@@ -24,22 +24,7 @@ export default function ContactPage() {
       title="Contacts"
       lead="Tell us about your venue — a new concept, a renovation, a location you are about to lease. We reply within one business day."
     >
-      <div className="contact-grid">
-        <div className="contact-details">
-          <dl>
-            <dt>Email</dt>
-            <dd><a href="mailto:office@belenko.design">office@belenko.design</a></dd>
-            <dt>Phone</dt>
-            <dd><a href="tel:+34671825489">+34 671 825 489</a> · <a href="https://wa.me/34671825489" target="_blank" rel="noopener noreferrer">WhatsApp</a></dd>
-            <dt>Studio</dt>
-            <dd>Pl. de Lesseps, 6-7, Gràcia, 08023 Barcelona, Spain</dd>
-            <dt>Social</dt>
-            <dd>
-              <a href="https://instagram.com/belenko" target="_blank" rel="noopener noreferrer">Instagram</a> ·{' '}
-              <a href="https://www.linkedin.com/in/denisbelenko/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            </dd>
-          </dl>
-        </div>
+      <div className="contact-grid contact-grid--form">
         <div className="contact-form-wrap">
           <HomeContactForm />
         </div>
