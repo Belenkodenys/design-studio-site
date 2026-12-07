@@ -633,3 +633,6 @@ html .aw-lead {
   font-weight: var(--w-intro);
   letter-spacing: var(--track-intro);
 }
+
+/* Awards: no kicker above the title, so the title starts at the same height as on the other pages */
+html .aw-kicker { display: none; }
