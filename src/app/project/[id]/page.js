@@ -76,7 +76,7 @@ export default async function ProjectPage({ params }) {
     return (
       <div className="project-not-found">
         <h1>Project not found</h1>
-        <a href="/#portfolio">Back to Portfolio</a>
+        <a href="/projects">Back to Portfolio</a>
       </div>
     )
   }
@@ -94,7 +94,7 @@ export default async function ProjectPage({ params }) {
     "@type": "BreadcrumbList",
     "itemListElement": [
       { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.belenko.design/" },
-      { "@type": "ListItem", "position": 2, "name": "Portfolio", "item": "https://www.belenko.design/#portfolio" },
+      { "@type": "ListItem", "position": 2, "name": "Portfolio", "item": "https://www.belenko.design/projects" },
       { "@type": "ListItem", "position": 3, "name": project.title, "item": `https://www.belenko.design/project/${id}` }
     ]
   }

@@ -491,7 +491,7 @@ export default function ProjectDetailClient({ project, prevProject, nextProject 
         <Breadcrumbs
           items={[
             { label: t('nav.home'), href: '/' },
-            { label: t('nav.portfolio'), href: '/#portfolio' },
+            { label: t('nav.portfolio'), href: '/projects' },
             { label: projectTrans?.title || project.title }
           ]}
         />

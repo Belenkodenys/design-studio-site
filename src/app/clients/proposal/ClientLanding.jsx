@@ -2284,9 +2284,7 @@ export default function ClientLanding() {
       </section>
       <div className="proposal-statement-hold" aria-hidden="true" />
 
-      <Sections servicesOpen={servicesOpen} setServicesOpen={setServicesOpen} />
-
-      <PortfolioSection open={portfolioOpen} setOpen={setPortfolioOpen} />
+      {/* The Services and Portfolio blocks live on their own pages now: /services and /projects. */}
 
       <section className="proposal-modules-row proposal-monkeys-cocktails-row" aria-label="12 Monkeys bar — cocktails film">
         <VideoModule src="/projects/belenko-design-12-monkeys-bar-cocktails-film.mp4" alt="12 Monkeys bar, Odesa — bartender film by Belenko Design Studio" poster="/projects/belenko-interior-design-12-monkeys-cocktails-poster-2x.webp" logo="/projects/belenko-interior-design-12-monkeys-logo-white.png" logoAlt="12 Monkeys" landscape />

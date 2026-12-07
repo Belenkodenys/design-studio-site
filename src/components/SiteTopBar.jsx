@@ -92,8 +92,8 @@ export default function SiteTopBar({ home = false, setServicesOpen = () => {}, s
 
   const cls = `proposal-topbar${home ? '' : ' is-solid'}${intro ? ' is-intro' : ''}${menuOpen ? ' is-compact is-menu-open' : mode === 'hidden' ? ' is-hidden' : mode === 'compact' ? ' is-compact' : ''}`
   const links = [
-    ['/projects', 'portfolio', 'Our Works'],
-    ['/services', 'services', 'Services'],
+    ['/projects', null, 'Our Works'],
+    ['/services', null, 'Services'],
     ['/about', 'about', 'About Us'],
     ['/awards', null, 'Awards'],
     ['/blog', null, 'Journal'],

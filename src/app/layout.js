@@ -349,7 +349,7 @@ export default function RootLayout({ children }) {
               "@type": "ImageGallery",
               "name": "Belenko Design Studio Portfolio",
               "description": "Portfolio of 250 restaurant, bar, cafe and hotel interior design projects by Belenko Design Studio",
-              "url": "https://www.belenko.design/#portfolio",
+              "url": "https://www.belenko.design/projects",
               "numberOfItems": 200,
               "author": {
                 "@id": "https://www.belenko.design/#organization"
