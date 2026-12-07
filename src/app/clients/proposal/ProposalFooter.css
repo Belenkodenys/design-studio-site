@@ -8,10 +8,13 @@
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 40px;
-  font-family: 'Inter', sans-serif;
-  font-weight: 300;
+  /* the same type as the Residential footer: Oswald 200, uppercase */
+  font-family: 'Oswald', sans-serif;
+  font-weight: 200;
   font-size: 16px;
-  line-height: 1.6;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
   position: relative;
   z-index: 20;
 }
@@ -38,11 +41,14 @@
   flex-wrap: wrap;
   gap: 0 22px;
   margin-top: -14px;
-  font-family: 'Oswald', sans-serif;
-  font-weight: 300;
   font-size: 11px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: #8E8E8A;
 }
 .rfoot-legal a { text-decoration: none; padding: 8px 0; }
+html .rfoot, html .rfoot address, html .rfoot-meta, html .rfoot-legal a, html .rfoot-visits {
+  font-family: 'Oswald', sans-serif;
+  font-weight: 200;
+  text-transform: uppercase;
+}
