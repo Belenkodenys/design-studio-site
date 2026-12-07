@@ -1,4 +1,5 @@
 import './sixth-key.css'
+import SixthKeyFilm from './SixthKeyFilm'
 
 export const metadata = {
   title: 'Sixth Key — Miami',
@@ -16,19 +17,18 @@ const MAP_URL = 'https://www.google.com/maps/search/?api=1&query=Sixth+Key+Miami
 export default function SixthKeyPage() {
   return (
     <main className="sk">
-      <header className="sk-top">
+      <section className="sk-hero">
+        <SixthKeyFilm />
         <img
           className="sk-logo"
-          src="/sixth-key/sixth-key-miami-logo.webp"
+          src="/sixth-key/sixth-key-miami-logo-white.webp"
           alt="Sixth Key Miami"
           width="720"
           height="766"
         />
-      </header>
-      {/* full-screen film for phones goes here */}
-      <section className="sk-film" aria-label="Sixth Key film" />
+      </section>
 
-      {/* phones: two buttons fixed at the bottom of the screen */}
+      {/* two buttons over the film, at the bottom of the screen */}
       <nav className="sk-actions" aria-label="Sixth Key">
         {/* TODO: put the reservation link here when it is known */}
         <a className="sk-btn sk-btn--book" href={BOOKING_URL}>Book a table</a>
