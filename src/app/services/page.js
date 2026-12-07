@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import SubpageShell from '../../components/subpage/SubpageShell'
+import WheelBob from '../../components/subpage/WheelBob'
 import { sections } from '../clients/proposal/sections'
 
 export const metadata = {
@@ -60,6 +61,7 @@ export default function ServicesPage() {
           })
         }}
       />
+      <WheelBob selector=".svc-package, .svc-types" />
       <div className="svc-packages">
         {sections.map((s, i) => (
           <div key={s.slug} className="svc-package">
