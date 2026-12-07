@@ -664,8 +664,39 @@ export const projects = [
     year: '2018',
     description: 'A sushi bar interior and exterior design project featuring vintage and modern design elements combined with rustic aesthetics.',
     services: ['Concept', 'Interior Design', 'Branding'],
-    image: '/projects/belenko-design-barcelona-restaurant-interior-design-fish-pussycat-kyiv-01.webp',
-    images: ['/projects/belenko-design-barcelona-restaurant-interior-design-fish-pussycat-kyiv-01.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-fish-pussycat-kyiv-02.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-fish-pussycat-kyiv-03.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-fish-pussycat-kyiv-04.webp', '/projects/belenko-design-barcelona-restaurant-interior-design-fish-pussycat-kyiv-05.webp']
+    image: '/projects/belenko-design-barcelona-restaurant-interior-design-fish-pussycat-kyiv-21.webp',
+    images: [
+      '/projects/belenko-design-barcelona-restaurant-interior-design-fish-pussycat-kyiv-21.webp',
+      '/projects/belenko-design-barcelona-restaurant-interior-design-fish-pussycat-kyiv-22.webp',
+      '/projects/belenko-design-barcelona-restaurant-interior-design-fish-pussycat-kyiv-23.webp',
+      '/projects/belenko-design-barcelona-restaurant-interior-design-fish-pussycat-kyiv-24.webp',
+      '/projects/belenko-design-barcelona-restaurant-interior-design-fish-pussycat-kyiv-25.webp',
+      '/projects/belenko-design-barcelona-restaurant-interior-design-fish-pussycat-kyiv-26.webp',
+      '/projects/belenko-design-barcelona-restaurant-interior-design-fish-pussycat-kyiv-27.webp',
+      '/projects/belenko-design-barcelona-restaurant-interior-design-fish-pussycat-kyiv-28.webp',
+      '/projects/belenko-design-barcelona-restaurant-interior-design-fish-pussycat-kyiv-29.webp',
+      '/projects/belenko-design-barcelona-restaurant-interior-design-fish-pussycat-kyiv-30.webp',
+      '/projects/belenko-design-barcelona-restaurant-interior-design-fish-pussycat-kyiv-31.webp',
+      '/projects/belenko-design-barcelona-restaurant-interior-design-fish-pussycat-kyiv-32.webp',
+      '/projects/belenko-design-barcelona-restaurant-interior-design-fish-pussycat-kyiv-33.webp',
+      '/projects/belenko-design-barcelona-restaurant-interior-design-fish-pussycat-kyiv-34.webp'
+    ],
+    imageAlts: [
+      'Fish & Pussycat restaurant, Kyiv — dining room with a ceiling of metal pendant lamps, wooden booths with green velvet seats and tall arched windows — interior design by Belenko Design Studio, Barcelona',
+      'Fish & Pussycat restaurant, Kyiv — facade with a painted awning, wooden arched windows and a terrace bench — interior design by Belenko Design Studio, Barcelona',
+      'Fish & Pussycat restaurant, Kyiv — open bar counter in concrete and wood under a cluster of metal pendant lamps — interior design by Belenko Design Studio, Barcelona',
+      'Fish & Pussycat restaurant, Kyiv — "Catch me if you cat" gilded mural between velvet curtains and fringed floor lamps — interior design by Belenko Design Studio, Barcelona',
+      'Fish & Pussycat restaurant, Kyiv — table by the gilded mural with green velvet curtains and sake barrels on the shelf — interior design by Belenko Design Studio, Barcelona',
+      'Fish & Pussycat restaurant, Kyiv — rustic oak table set for dinner beside a floral fringed floor lamp — interior design by Belenko Design Studio, Barcelona',
+      'Fish & Pussycat restaurant, Kyiv — wall of vintage porcelain plates above wooden tables — interior design by Belenko Design Studio, Barcelona',
+      'Fish & Pussycat restaurant, Kyiv — booth with green velvet seats against a wall painted with rococo panelling — interior design by Belenko Design Studio, Barcelona',
+      'Fish & Pussycat restaurant, Kyiv — ceiling installation of spun-metal pendant lamps with cage bulbs — interior design by Belenko Design Studio, Barcelona',
+      'Fish & Pussycat restaurant, Kyiv — coat hooks with oval floral miniatures and wooden hangers — interior design by Belenko Design Studio, Barcelona',
+      'Fish & Pussycat restaurant, Kyiv — antique bronze cherub candle sconce on a weathered wooden panel — interior design by Belenko Design Studio, Barcelona',
+      'Fish & Pussycat restaurant, Kyiv — terrace corner with a bench, a bistro table and plants in oak barrels — interior design by Belenko Design Studio, Barcelona',
+      'Fish & Pussycat restaurant, Kyiv — Fish & Pussycat name inlaid in a hexagonal mosaic floor panel — interior design by Belenko Design Studio, Barcelona',
+      'Fish & Pussycat restaurant, Kyiv — Fish & Pussycat lettering burnt into an oak panel — interior design by Belenko Design Studio, Barcelona'
+    ]
   },
   {
     id: 25,
