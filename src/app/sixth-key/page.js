@@ -16,8 +16,8 @@ export default function SixthKeyPage() {
           className="sk-logo"
           src="/sixth-key/sixth-key-miami-logo.webp"
           alt="Sixth Key Miami"
-          width="1272"
-          height="1354"
+          width="720"
+          height="766"
         />
       </header>
       {/* full-screen film for phones goes here */}
