@@ -892,10 +892,6 @@ export function HomeContactForm() {
 
   return (
     <section id="contact" className="rcon" aria-label="Contact">
-      <div className="rcon-head">
-        <img src="/residential/belenko-mark-white.png" alt="" />
-        <div>Contact</div>
-      </div>
       <div className="rcon-row">
         <div className="rcon-left">
           <h2>Drop us a line</h2>
