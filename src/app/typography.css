@@ -639,3 +639,41 @@ html .aw-kicker { display: none; }
 
 /* Journal: the article grid is the last block of the page */
 html .blog-cards-grid { margin-bottom: 0; }
+
+
+/* Project pages: previous / next under the gallery — plain text at the left and right edges
+   of the gallery, a larger arrow on the line of the project name, no frames or labels. */
+html .project-navigation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 28px 40px 48px;
+  border: 0;
+}
+html .project-nav-link,
+html .project-nav-link.prev,
+html .project-nav-link.next {
+  flex: 0 1 auto;
+  max-width: 48%;
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+html .project-nav-link.next { text-align: right; }
+html .project-nav-link:hover { background: none; }
+html .project-nav-title { margin: 0; }
+html .project-nav-arrow { flex: 0 0 auto; width: 34px; height: 34px; transition: transform 0.3s ease; }
+html .project-nav-link.prev:hover .project-nav-arrow { transform: translateX(-6px); }
+html .project-nav-link.next:hover .project-nav-arrow { transform: translateX(6px); }
+@media (max-width: 768px) {
+  html .project-navigation { padding: 20px 16px 40px; gap: 12px; }
+  html .project-nav-link { gap: 10px; }
+  html .project-nav-arrow { width: 26px; height: 26px; }
+}
