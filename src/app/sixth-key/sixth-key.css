@@ -53,21 +53,21 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 54px;
-  border: 1.5px solid #fff;
-  border-radius: 999px;
+  min-height: 56px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
   font-family: 'Oswald', sans-serif;
   font-weight: 400;
-  font-size: 15px;
-  letter-spacing: 0.12em;
+  font-size: clamp(22px, 6.2vw, 30px);
+  line-height: 1.1;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   text-decoration: none;
+  text-align: center;
   color: #fff;
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
+  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.6);
 }
-.sk-btn--book { background: #861814; border-color: #861814; }
-.sk-btn--map { background: rgba(0, 0, 0, 0.25); }
 
 /* computer: the vertical film is shown whole, centred on black */
 @media (min-width: 769px) {
