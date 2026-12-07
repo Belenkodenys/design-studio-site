@@ -6,6 +6,7 @@ import { useLanguage } from '../../i18n/LanguageContext'
 import LanguageSwitcher from '../../components/LanguageSwitcher'
 import './ServicePage.css'
 import SiteTopBar from '@/components/SiteTopBar'
+import ProposalFooter from '../clients/proposal/ProposalFooter'
 
 export default function ServicePageClient({
   serviceKey,
@@ -307,6 +308,7 @@ export default function ServicePageClient({
           </Link>
         </section>
       )}
+      <ProposalFooter />
     </div>
   )
 }

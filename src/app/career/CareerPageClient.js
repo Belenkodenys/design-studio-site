@@ -8,6 +8,7 @@ import LanguageSwitcher from '../../components/LanguageSwitcher'
 import SocialFloat from '../../components/SocialFloat'
 import '../../page-components/CareerPage.css'
 import SiteTopBar from '@/components/SiteTopBar'
+import ProposalFooter from '../clients/proposal/ProposalFooter'
 
 const positionsData = [
   { id: 1, location: 'Barcelona / Remote' },
@@ -97,6 +98,7 @@ export default function CareerPageClient() {
         </div>
       </div>
       <SocialFloat />
+      <ProposalFooter />
     </div>
   )
 }

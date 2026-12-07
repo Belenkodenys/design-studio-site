@@ -8,7 +8,7 @@ import Portfolio from '../../components/Portfolio'
 import Blog from '../../components/Blog'
 import Career from '../../components/Career'
 import Contact from '../../components/Contact'
-import Footer from '../../components/Footer'
+import ProposalFooter from '../clients/proposal/ProposalFooter'
 import SocialFloat from '../../components/SocialFloat'
 import AccordionSection from '../../components/AccordionSection'
 import { useLanguage } from '../../i18n/LanguageContext'
@@ -77,7 +77,7 @@ export default function StudioPage() {
         </AccordionSection>
       </div>
 
-      <Footer />
+      <ProposalFooter />
       <SocialFloat />
     </>
   )
