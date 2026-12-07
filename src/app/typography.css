@@ -636,3 +636,6 @@ html .aw-lead {
 
 /* Awards: no kicker above the title, so the title starts at the same height as on the other pages */
 html .aw-kicker { display: none; }
+
+/* Journal: the article grid is the last block of the page */
+html .blog-cards-grid { margin-bottom: 0; }

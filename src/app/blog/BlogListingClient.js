@@ -86,12 +86,6 @@ export default function BlogListingClient({ posts }) {
             <BlogPostCard key={post.id} post={post} index={index} />
           ))}
         </div>
-
-        <div className="blog-cta-section">
-          <h2>Have a project in mind?</h2>
-          <p>Let's create something extraordinary together.</p>
-          <Link href="/#contact" className="cta-button">Start a Conversation</Link>
-        </div>
       </div>
 
       <SocialFloat />
