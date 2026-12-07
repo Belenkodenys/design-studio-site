@@ -942,7 +942,6 @@ export function HomeAwards() {
     <section className="proposal-awards" id="awards" aria-label="Awards">
       <div className="proposal-awards-head">
         <h2 className="proposal-awards-title">Awards &amp; Recognition</h2>
-        <a href="/awards" className="proposal-awards-link">All awards →</a>
       </div>
       <div className="proposal-awards-grid">
         {wins.map((w) => (
@@ -954,6 +953,7 @@ export function HomeAwards() {
           </a>
         ))}
       </div>
+      <a href="/awards" className="proposal-awards-link">All awards →</a>
     </section>
   )
 }
