@@ -715,7 +715,6 @@ function WordsStatement({ desktop, phone, fit = true, logo = false }) {
   const ref = useRef(null)
   const [isPhone, setIsPhone] = useState(false)
   const [shown, setShown] = useState(0)
-  const [fast, setFast] = useState(false)
   const lines = isPhone ? phone : desktop
   const total = lines.reduce((n, l) => n + l.length, 0)
 
@@ -793,17 +792,14 @@ function WordsStatement({ desktop, phone, fit = true, logo = false }) {
     let touchY = null
     let safety = 0
     let leaving = false     // the words are flying apart; gestures wait
-    // A visitor who scrolls fast is not stopped: the words rush in from all sides, form the
-    // statement and fly apart again as the page goes on. A slow scroll gets the word-by-word version.
-    let speed = 0, lastT = performance.now()   // scroll speed, px per ms
-    let fastMode = false
-    const isFast = () => speed > Math.max(1.4, window.innerHeight * 0.0022)
-    const flyIn = () => {
-      fastMode = true
-      done = true
-      setFast(true)
-      requestAnimationFrame(() => requestAnimationFrame(() => { if (fastMode && !locked) show(total) }))
-    }
+    // A visitor who scrolls fast (looking for something further down) is simply let through:
+    // no stop, the statement is just there. Someone who scrolls slowly, looking around, gets the
+    // word-by-word play.
+    let speed = 0, lastT = performance.now()   // recent peak scroll speed, px per ms
+    let flick = false                          // phones: the last swipe was a quick flick (its momentum counts as fast)
+    let touchT = 0, lastTouchEnd = 0
+    let skipUp = false                         // passing back up in a hurry: no stop either
+    const fastNow = () => flick || speed > Math.max(1.4, window.innerHeight * 0.0022)
     const root = document.documentElement
     const coarse = window.matchMedia('(pointer: coarse)').matches
     const show = (n) => { cur = n; setShown((s) => (s === n ? s : n)) }
@@ -822,7 +818,6 @@ function WordsStatement({ desktop, phone, fit = true, logo = false }) {
     const lock = () => {
       if (locked) return
       locked = true
-      fastMode = false; setFast(false)
       dir = 0
       // touch screens: stop the page itself (and its momentum); with a mouse the wheel is simply swallowed
       if (coarse) root.style.overflow = 'hidden'
@@ -874,13 +869,15 @@ function WordsStatement({ desktop, phone, fit = true, logo = false }) {
       const vh = window.innerHeight
       const pr = panel.getBoundingClientRect()
       const hr = hold.getBoundingClientRect()
-      if (pr.top > vh * 0.6 && !locked) { done = false; show(0); if (fastMode) { fastMode = false; setFast(false) } }      // back above the section: start over
-      else if (!locked && !done && dir > 0 && pr.top < vh * 0.55 && hr.top > vh * 0.35 && isFast()) flyIn()            // fast scroll down: no stop, the words rush in
-      else if (!locked && done && dir < 0 && cur !== total && hr.top >= vh * 0.6 && pr.top < vh * 0.4 && isFast()) flyIn()   // fast scroll back up: the same
-      else if (!locked && fastMode && dir > 0 && cur === total && hr.bottom < vh * 0.8) show(END)                      // …and fly apart as the next screen comes
-      else if (!locked && !done && dir > 0 && pr.top <= 1 && hr.top > vh * 0.35) { lock(); if (cur < 1) show(1) }   // arrived from above: hold the page, first word
-      else if (!locked && done && dir < 0 && hr.top >= vh - 2 && !(fastMode && cur === total)) { lock(); if (cur >= total) show(total) }                               // came back from below: hold it again, words leave one by one
-      else if (!locked && !done && dir > 0 && hr.top <= vh * 0.35) { done = true; if (cur < total) show(total) }                    // carried past without stopping
+      if (dir > 0) skipUp = false
+      if (pr.top > vh * 0.6 && !locked) { done = false; skipUp = false; show(0) }                                        // back above the section: start over
+      else if (!locked && !done && dir > 0 && pr.top < vh * 0.55 && hr.top > vh * 0.35 && fastNow()) { done = true; show(total) }   // fast scroll down: let through, the statement is simply there
+      else if (!locked && !done && dir > 0 && pr.top <= 1 && hr.top > vh * 0.35) { lock(); if (cur < 1) show(1) }       // slow arrival from above: hold the page, first word
+      else if (!locked && done && !skipUp && dir < 0 && hr.top >= vh - 2) {                                             // back from below
+        if (fastNow() || pr.top > vh * 0.2) { skipUp = true; show(total) }                                              // in a hurry: let through
+        else { lock(); if (cur >= total) show(total) }                                                                  // slowly: hold it again, words leave one by one
+      }
+      else if (!locked && !done && dir > 0 && hr.top <= vh * 0.35) { done = true; if (cur < total) show(total) }        // carried past without stopping
       // the page was moved some other way (keyboard, scrollbar): let go, keep the words as they are
       if (locked && !coarse && Math.abs(window.scrollY - pinY()) > vh * 0.25) {
         const below = window.scrollY > pinY()
@@ -905,7 +902,7 @@ function WordsStatement({ desktop, phone, fit = true, logo = false }) {
       vel = Math.max(-260, Math.min(260, vel + (y - lastY)))
       const now = performance.now()
       const dt = Math.max(4, now - lastT)
-      speed = dt > 250 ? 0 : speed * 0.5 + (Math.abs(y - lastY) / dt) * 0.5
+      speed = dt > 250 ? 0 : Math.max(Math.abs(y - lastY) / dt, speed * 0.8)
       lastT = now
       if (y !== lastY && !locked) dir = y > lastY ? 1 : -1
       lastY = y
@@ -921,7 +918,7 @@ function WordsStatement({ desktop, phone, fit = true, logo = false }) {
       gestureAt = now
       step(e.deltaY > 0)
     }
-    const onTouchStart = (e) => { touchY = e.touches[0].clientY }
+    const onTouchStart = (e) => { touchY = e.touches[0].clientY; touchT = performance.now(); flick = false }
     const onTouchMove = (e) => {
       if (!locked || touchY === null) return
       if (e.cancelable) e.preventDefault()                  // the page does not move under the finger
@@ -931,6 +928,11 @@ function WordsStatement({ desktop, phone, fit = true, logo = false }) {
       const t0 = e.changedTouches && e.changedTouches[0]
       const dy = t0 ? touchY - t0.clientY : 0               // > 0: swipe up (page would go down)
       touchY = null
+      // a quick flick, or swipes coming one right after another: the visitor is in a hurry
+      const now = performance.now()
+      const v = Math.abs(dy) / Math.max(30, now - touchT)
+      flick = !locked && Math.abs(dy) > 30 && (v > 1.2 || (v > 0.5 && now - lastTouchEnd < 600))
+      lastTouchEnd = now
       if (!locked) return
       if (dy > 24) step(true)                               // swipe up — the next word
       else if (dy < -24) step(false)                        // swipe down — the last word flies away
@@ -959,7 +961,7 @@ function WordsStatement({ desktop, phone, fit = true, logo = false }) {
   let i = 0
   return (
     <>
-    <h2 ref={ref} className={`wstmt${fit ? '' : ' wstmt--center'}${shown > total + WSTMT_HOLD ? ' is-scatter' : ''}${fast ? ' is-fast' : ''}`} aria-label={desktop.map((l) => l.join(' ')).join(' ')}>
+    <h2 ref={ref} className={`wstmt${fit ? '' : ' wstmt--center'}${shown > total + WSTMT_HOLD ? ' is-scatter' : ''}`} aria-label={desktop.map((l) => l.join(' ')).join(' ')}>
       {lines.map((line, li) => (
         <span className="wstmt-line" key={`${isPhone ? 'p' : 'd'}${li}`} aria-hidden="true">
           <span className="wstmt-fit">
