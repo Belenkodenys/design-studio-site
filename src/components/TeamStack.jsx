@@ -16,6 +16,26 @@ export default function TeamStack({ people = [], interval = 3200 }) {
   const dragging = useRef(null)
   const [cur, setCur] = useState({ x: 0, y: 0, left: false, on: false })
   const go = useCallback((k) => setI(((k % n) + n) % n), [n])
+  // The stage is stretched exactly from the left edge of the screen to the right one, wherever
+  // the text column it sits in happens to be.
+  const stageRef = useRef(null)
+  useEffect(() => {
+    const st = stageRef.current
+    if (!st) return
+    const fit = () => {
+      st.style.marginLeft = '0px'
+      const left = st.getBoundingClientRect().left
+      const vw = document.documentElement.clientWidth
+      st.style.width = `${vw}px`
+      st.style.marginLeft = `${-left}px`
+      st.style.setProperty('--team-vw', `${vw}px`)
+    }
+    fit()
+    window.addEventListener('resize', fit)
+    const ro = new ResizeObserver(fit)
+    if (st.parentElement) ro.observe(st.parentElement)
+    return () => { window.removeEventListener('resize', fit); ro.disconnect() }
+  }, [])
 
   useEffect(() => {
     if (n < 2 || paused) return
@@ -52,6 +72,7 @@ export default function TeamStack({ people = [], interval = 3200 }) {
       </div>
 
       <div
+        ref={stageRef}
         className={`team-stage${dragging.current ? ' is-dragging' : ''}`}
         onPointerDown={onDown}
         onPointerMove={(e) => { onMove(e); if (e.pointerType === 'mouse') { const r = e.currentTarget.getBoundingClientRect(); setCur({ x: e.clientX - r.left, y: e.clientY - r.top, left: e.clientX - r.left < r.width / 2, on: true }) } }}
@@ -76,13 +97,13 @@ export default function TeamStack({ people = [], interval = 3200 }) {
           const ad = Math.abs(d)
           const narrow = typeof window !== 'undefined' && window.innerWidth <= 720
           // wide screens: the deck fans out to both edges of the screen
-          const far = narrow ? 4 : Math.max(1, Math.min(6, Math.floor((n - 1) / 2)))
+          const far = narrow ? 4 : Math.max(1, Math.min(4, Math.floor((n - 1) / 2)))   // fewer in view, further apart
           const vis = ad <= far
           const side = d === 0 ? 0 : d > 0 ? 1 : -1
           const dragPart = d === 0 ? drag * 0.9 : drag * 0.35
           const shift = narrow
             ? `translateX(${d * 70 + dragPart}%)`
-            : `translateX(calc(${d} * (100vw - var(--team-cw)) / ${2 * far})) translateX(${dragPart}%)`
+            : `translateX(calc(${d} * (var(--team-vw, 100vw) - var(--team-cw)) / ${2 * far})) translateX(${dragPart}%)`
           const rot = d * (narrow ? 4 : 3) + (d === 0 ? drag * 0.04 : 0)
           const sc = 1 - ad * (narrow ? 0.09 : 0.055)
           const z = 100 - ad
