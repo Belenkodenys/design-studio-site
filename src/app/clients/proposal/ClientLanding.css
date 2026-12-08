@@ -2935,7 +2935,9 @@ html .wstmt {
 /* falling down, the letters are shown by copies in a fixed layer above the page (see WordsStatement),
    so they shower over the next section; the originals step aside at once */
 .wstmt.is-scatter:not(.is-up) .wstmt-word.is-out { opacity: 0; transition: opacity 0s, visibility 0s linear 1.4s; }
-.wstmt-fall { position: fixed; inset: 0; z-index: 900; pointer-events: none; overflow: hidden; }
+/* white glyphs in difference mode: black over a white background, white over a dark one — the falling
+   letters stay visible whatever section they cross (white letters used to vanish over a white panel) */
+.wstmt-fall { position: fixed; inset: 0; z-index: 900; pointer-events: none; overflow: hidden; mix-blend-mode: difference; color: #fff; }
 .wstmt-fall > span { position: absolute; display: block; will-change: transform; transition: transform 1s cubic-bezier(0.55, 0, 1, 0.45) var(--od, 0ms); }
 .wstmt-fall.is-go > span { transform: translate(var(--ox, 0), var(--oy, 120vh)) rotate(var(--or, 0deg)); }
 .wstmt-fall > span > i { display: block; font-style: normal; white-space: pre; transform-origin: 0 0; }

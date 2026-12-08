@@ -1012,7 +1012,6 @@ function WordsStatement({ desktop, phone, fit = true, logo = false, byLine = fal
       g.style.fontWeight = cs.fontWeight
       g.style.lineHeight = cs.lineHeight
       g.style.textTransform = cs.textTransform
-      g.style.color = cs.color
       g.style.transform = `scaleX(${sx.toFixed(4)})`
       box.appendChild(g)
       layer.appendChild(box)
