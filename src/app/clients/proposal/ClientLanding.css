@@ -984,6 +984,10 @@ html .proposal-hero-note {
   height: 42%;
   margin-left: 6%;
 }
+/* computers: the badge is twice the size */
+@media (min-width: 721px) {
+  .vmod-play { width: 88px; height: 88px; margin: -44px 0 0 -44px; border-width: 2px; }
+}
 .vmod-frame.is-idle:hover .vmod-play,
 .proposal-pixi-frame.is-idle:hover .vmod-play {
   transform: scale(1.08);
