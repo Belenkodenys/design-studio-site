@@ -1453,7 +1453,7 @@ const CARD_AR = [
   ['proposal-mimosa-row', 2 / 3], ['proposal-saint-stage', 16 / 9], ['proposal-olive-stage', 16 / 9], ['proposal-pixi-film-row', 9 / 16],
   ['proposal-final-row--2', 9 / 16], ['proposal-final-row', 9 / 16], ['proposal-monica-row', 9 / 16],
   ['proposal-monkeys-cocktails-row', 16 / 9], ['proposal-ladies-row', 9 / 16], ['proposal-fitz-evening-row', 9 / 16],
-  ['proposal-saint-evening-row', 9 / 16], ['proposal-steakhouse-row', 9 / 16], ['tl-stmt-3', 9 / 16], ['proposal-intro-video-stage', 4 / 3]
+  ['proposal-saint-evening-row', 9 / 16], ['tl-stmt-3', 9 / 16], ['proposal-intro-video-stage', 4 / 3]
 ]
 function cardAspect(el) {
   for (const [cls, ar] of CARD_AR) if (el.classList.contains(cls)) return ar
@@ -2669,9 +2669,6 @@ export default function ClientLanding() {
 
       <section className="proposal-modules-row proposal-saint-evening-row proposal-pair-second" aria-label="Saint Bar — evening film">
         <VideoModule src="/projects/belenko-design-saint-bar-evening-film.mp4" alt="Saint Bar — evening film by Belenko Design Studio" poster="/projects/belenko-interior-design-saint-evening-poster-2x.webp" logo="/projects/belenko-interior-design-saint-logo-white.png" logoAlt="Saint Bar" />
-      </section>
-      <section className="proposal-modules-row proposal-steakhouse-row proposal-pair-second" aria-label="Steakhouse Kyiv film">
-        <VideoModule src="/projects/belenko-design-steakhouse-kyiv-restaurant-film.mp4" alt="Steakhouse, Kyiv — restaurant interior film by Belenko Design Studio" poster="/projects/belenko-interior-design-steakhouse-film-poster-2x.webp" logo="/projects/belenko-interior-design-steakhouse-logo-white.png" logoAlt="Steakhouse" />
       </section>
       <section className="proposal-saint-stage proposal-olive-stage" aria-label="Steakhouse Kyiv — atmosphere film">
         <VideoModule src="/projects/belenko-design-steakhouse-kyiv-restaurant-atmosphere-film.mp4" alt="Steakhouse, Kyiv — restaurant atmosphere film by Belenko Design Studio" poster="/projects/belenko-interior-design-steakhouse-atmosphere-poster-3x.webp" logo="/projects/belenko-interior-design-steakhouse-logo-white.png" logoAlt="Steakhouse" landscape />
