@@ -9,7 +9,7 @@ export const team = [
   { name: 'Elene Bokeria', role: 'Project Manager', photo: p('elene') },
   { name: 'Irene Vallés-Luna', role: 'Project Manager', photo: p('irenes') },
   { name: 'Yevheniia Parkhomenko', role: 'Project Manager Support', photo: p('evgenia') },
-  { name: 'Lolina Rozina', role: 'Architect', photo: p('lolita') },
+  { name: 'Lolita Rozina', role: 'Interior Architect', photo: p('lolita') },
   { name: 'Vitalii Kovalchuk', role: 'Architect', photo: p('vitaliy') },
   { name: '', role: '', photo: p('member-08') },
   { name: '', role: '', photo: p('member-09') },
