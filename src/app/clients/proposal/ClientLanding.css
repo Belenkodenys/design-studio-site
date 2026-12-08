@@ -2845,7 +2845,7 @@ html .proposal-statement-text--bold {
   overflow: hidden;
 }
 /* the scroll distance over which the five words come up (also on phones) */
-.proposal-stack > .proposal-statement-hold--words { display: block; height: 260svh; pointer-events: none; }
+.proposal-stack > .proposal-statement-hold--words { display: block; height: 130svh; pointer-events: none; }
 html .wstmt {
   margin: 0;
   width: 100%;

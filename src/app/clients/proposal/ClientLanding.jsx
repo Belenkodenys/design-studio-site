@@ -770,18 +770,25 @@ function WordsStatement({ desktop, phone }) {
     if (!panel || !hold) { setShown(total); return }
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setShown(total); return }
     let raf = 0, lastY = window.scrollY, vel = 0
+    let manual = 0          // words brought up by separate gestures
+    let cur = 0             // words currently shown
+    let coolUntil = 0       // a gesture counts once: the wheel's inertia is ignored until then
+    let touchY = null, touchUsed = false
+    const show = (n) => { cur = n; setShown((s) => (s === n ? s : n)) }
     const sync = () => {
       raf = 0
       const vh = window.innerHeight
       const pr = panel.getBoundingClientRect()
       const hr = hold.getBoundingClientRect()
       let n = 0
+      if (pr.top > vh * 0.6) manual = 0                 // scrolled back above the section: start over
       if (pr.top <= vh * 0.35) {
-        // 0 → 1 while the hold block travels up through the screen
+        // fallback by distance (if a fling carries the page on): 0 → 1 while the hold block travels up
         const p = Math.max(0, Math.min(1, (vh - hr.top) / Math.max(1, hr.height)))
         n = Math.min(total, 1 + Math.floor(p * total * 1.02))
+        if (manual < 1) manual = 1
       }
-      setShown((s) => (s === n ? s : n))
+      show(Math.max(n, Math.min(total, manual)))
       // rubber band: while the page is moving the whole statement is dragged a little
       // against the scroll and stretched, then springs back when the scrolling stops
       vel *= 0.84
@@ -799,10 +806,49 @@ function WordsStatement({ desktop, phone }) {
       lastY = y
       if (!raf) raf = requestAnimationFrame(sync)
     }
+    // One gesture = one word. While the section is pinned and words are still hidden, a
+    // downward wheel turn or swipe does not move the page: it brings up the next word.
+    const pinned = () => {
+      const pr = panel.getBoundingClientRect()
+      return Math.abs(pr.top) <= 2 && hold.getBoundingClientRect().bottom > window.innerHeight * 0.5
+    }
+    const step = () => {
+      manual = Math.min(total, Math.max(manual, cur) + 1)
+      show(manual)
+      vel = 150                                           // a kick for the rubber band
+      if (!raf) raf = requestAnimationFrame(sync)
+    }
+    const onWheel = (e) => {
+      if (e.deltaY <= 0 || cur >= total || !pinned()) return
+      if (e.cancelable) e.preventDefault()
+      const now = performance.now()
+      if (now < coolUntil) { coolUntil = Math.max(coolUntil, now + 140); return }   // same gesture still rolling
+      coolUntil = now + 420
+      step()
+    }
+    const onTouchStart = (e) => { touchY = e.touches[0].clientY; touchUsed = false }
+    const onTouchMove = (e) => {
+      if (touchY === null) return
+      const dy = touchY - e.touches[0].clientY           // > 0: finger moves up, page would go down
+      if (dy <= 0 || !pinned()) return
+      if (cur >= total && !touchUsed) return
+      if (e.cancelable) e.preventDefault()
+      if (!touchUsed && dy > 28) { touchUsed = true; step() }
+    }
+    const onTouchEnd = () => { touchY = null }
     sync()
     window.addEventListener('scroll', on, { passive: true })
     window.addEventListener('resize', on)
-    return () => { window.removeEventListener('scroll', on); window.removeEventListener('resize', on); cancelAnimationFrame(raf) }
+    window.addEventListener('wheel', onWheel, { passive: false })
+    window.addEventListener('touchstart', onTouchStart, { passive: true })
+    window.addEventListener('touchmove', onTouchMove, { passive: false })
+    window.addEventListener('touchend', onTouchEnd, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', on); window.removeEventListener('resize', on)
+      window.removeEventListener('wheel', onWheel); window.removeEventListener('touchstart', onTouchStart)
+      window.removeEventListener('touchmove', onTouchMove); window.removeEventListener('touchend', onTouchEnd)
+      cancelAnimationFrame(raf)
+    }
   }, [total])
 
   let i = 0
