@@ -553,7 +553,7 @@ html input, html textarea { text-transform: none; }
    Awards are black, the rest white).
    ===================================================================================== */
 :root {
-  --page-pad: clamp(16px, 3vw, 48px);
+  --page-pad: clamp(24px, 9vw, 130px);   /* the left edge of the logo in the menu bar: no text block starts further left */
   --page-top: clamp(48px, 7vw, 110px);
 }
 
