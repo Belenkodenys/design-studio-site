@@ -716,7 +716,7 @@ function WordsStatement({ lines }) {
     const hold = panel && panel.nextElementSibling
     if (!panel || !hold) { setShown(total); return }
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setShown(total); return }
-    let raf = 0
+    let raf = 0, lastY = window.scrollY, vel = 0
     const sync = () => {
       raf = 0
       const vh = window.innerHeight
@@ -729,8 +729,23 @@ function WordsStatement({ lines }) {
         n = Math.min(total, 1 + Math.floor(p * total * 1.02))
       }
       setShown((s) => (s === n ? s : n))
+      // rubber band: while the page is moving the whole statement is dragged a little
+      // against the scroll and stretched, then springs back when the scrolling stops
+      vel *= 0.84
+      const on = pr.top < vh && pr.bottom > 0
+      const v = on ? Math.max(-1, Math.min(1, vel / 160)) : 0
+      el.style.setProperty('--wb', `${(v * 34).toFixed(1)}px`)
+      el.style.setProperty('--ws', (1 + Math.abs(v) * 0.09).toFixed(3))
+      el.style.setProperty('--wk', `${(v * -3).toFixed(2)}deg`)
+      if (Math.abs(vel) > 0.4) raf = requestAnimationFrame(sync)
+      else { el.style.setProperty('--wb', '0px'); el.style.setProperty('--ws', '1'); el.style.setProperty('--wk', '0deg') }
     }
-    const on = () => { if (!raf) raf = requestAnimationFrame(sync) }
+    const on = () => {
+      const y = window.scrollY
+      vel = Math.max(-260, Math.min(260, vel + (y - lastY)))
+      lastY = y
+      if (!raf) raf = requestAnimationFrame(sync)
+    }
     sync()
     window.addEventListener('scroll', on, { passive: true })
     window.addEventListener('resize', on)
