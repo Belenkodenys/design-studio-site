@@ -707,7 +707,7 @@ function MobileWarped({ data, label }) {
 // step of that scroll (one turn of the wheel, one swipe) brings the next word up from
 // below. Scrolling back takes them away again. Each line is fitted to the full width and
 // to its share of the height, so the letters reach all four edges of the screen.
-function WordsStatement({ desktop, phone }) {
+function WordsStatement({ desktop, phone, fit = true }) {
   const ref = useRef(null)
   const [isPhone, setIsPhone] = useState(false)
   const [shown, setShown] = useState(0)
@@ -725,10 +725,10 @@ function WordsStatement({ desktop, phone }) {
   // stretched or squeezed horizontally to the exact width of the screen
   useEffect(() => {
     const el = ref.current
-    if (!el) return
+    if (!el || !fit) return
     const panel = el.closest('.proposal-statement')
     let dead = false
-    const fit = () => {
+    const fitNow = () => {
       if (dead) return
       const W = panel.clientWidth, H = panel.clientHeight
       const rows = Array.from(el.querySelectorAll('.wstmt-line'))
@@ -754,13 +754,13 @@ function WordsStatement({ desktop, phone }) {
         inner.style.transform = `translateY(${shift.toFixed(2)}px) scaleX(${(W / w).toFixed(4)})`
       })
     }
-    fit()
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit)
-    if (document.fonts && document.fonts.load) document.fonts.load("400 100px Anton").then(fit).catch(() => {})
-    const ro = new ResizeObserver(fit)
+    fitNow()
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitNow)
+    if (document.fonts && document.fonts.load) document.fonts.load("400 100px Anton").then(fitNow).catch(() => {})
+    const ro = new ResizeObserver(fitNow)
     ro.observe(panel)
     return () => { dead = true; ro.disconnect() }
-  }, [isPhone])
+  }, [isPhone, fit])
 
   useEffect(() => {
     const el = ref.current
@@ -853,7 +853,7 @@ function WordsStatement({ desktop, phone }) {
 
   let i = 0
   return (
-    <h2 ref={ref} className="wstmt" aria-label={desktop.map((l) => l.join(' ')).join(' ')}>
+    <h2 ref={ref} className={`wstmt${fit ? '' : ' wstmt--center'}`} aria-label={desktop.map((l) => l.join(' ')).join(' ')}>
       {lines.map((line, li) => (
         <span className="wstmt-line" key={`${isPhone ? 'p' : 'd'}${li}`} aria-hidden="true">
           <span className="wstmt-fit">
@@ -2322,8 +2322,8 @@ export default function ClientLanding() {
       </section>
       <div className="proposal-statement-hold proposal-statement-hold--words" aria-hidden="true" />
 
-      <section className="proposal-statement proposal-statement--cds proposal-statement--words proposal-statement--words-dark" aria-label="Creative Design Studio">
-        <WordsStatement desktop={[['Creative'], ['design'], ['studio']]} phone={[['Creative'], ['design'], ['studio']]} />
+      <section className="proposal-statement proposal-statement--cds proposal-statement--words proposal-statement--words-dark proposal-statement--words-center" aria-label="Creative Design Studio">
+        <WordsStatement fit={false} desktop={[['Creative', 'design', 'studio']]} phone={[['Creative'], ['design'], ['studio']]} />
       </section>
       <div className="proposal-statement-hold proposal-statement-hold--words" aria-hidden="true" />
 
