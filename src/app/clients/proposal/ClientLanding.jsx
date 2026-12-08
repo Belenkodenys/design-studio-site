@@ -736,10 +736,13 @@ function WordsStatement({ desktop, phone, fit = true }) {
       if (dead) return
       // a margin around the statement: the letters stop short of the edges of the screen
       const padX = Math.round(Math.max(18, panel.clientWidth * 0.05))
-      const padY = Math.round(Math.max(18, panel.clientHeight * 0.06))
+      const padY = Math.round(Math.max(18, Math.min(panel.clientHeight, window.innerHeight || panel.clientHeight) * 0.06))
       el.style.boxSizing = 'border-box'
       el.style.padding = `${padY}px ${padX}px`
-      const W = panel.clientWidth - padX * 2, H = panel.clientHeight - padY * 2
+      // the panel is as tall as the largest phone viewport; the text keeps to the part that is visible now
+      const visH = Math.min(panel.clientHeight, window.innerHeight || panel.clientHeight)
+      el.style.height = `${visH}px`
+      const W = panel.clientWidth - padX * 2, H = visH - padY * 2
       const rows = Array.from(el.querySelectorAll('.wstmt-line'))
       if (!W || !H || !rows.length) return
       const gap = Math.round(H * 0.012)
@@ -768,7 +771,8 @@ function WordsStatement({ desktop, phone, fit = true }) {
     if (document.fonts && document.fonts.load) document.fonts.load("400 100px Anton").then(fitNow).catch(() => {})
     const ro = new ResizeObserver(fitNow)
     ro.observe(panel)
-    return () => { dead = true; ro.disconnect() }
+    window.addEventListener('resize', fitNow)
+    return () => { dead = true; ro.disconnect(); window.removeEventListener('resize', fitNow) }
   }, [isPhone, fit])
 
   useEffect(() => {
@@ -802,7 +806,7 @@ function WordsStatement({ desktop, phone, fit = true }) {
     // The page stops on the statement: while it is locked nothing scrolls, and every separate
     // wheel turn or swipe brings up exactly one word. After the last word a few more gestures
     // only make the text spring, then the page is released.
-    const pinY = () => Math.round(hold.getBoundingClientRect().top + window.scrollY - window.innerHeight)
+    const pinY = () => Math.round(hold.getBoundingClientRect().top + window.scrollY - panel.offsetHeight)   // the panel exactly at the top of the screen
     const lock = () => {
       if (locked) return
       locked = true

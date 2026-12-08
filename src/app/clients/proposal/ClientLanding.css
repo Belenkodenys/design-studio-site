@@ -2840,7 +2840,8 @@ html .proposal-statement-text--bold {
   display: block;
   padding: 0;
   height: 100vh;
-  height: 100svh;
+  /* the largest viewport: on phones the panel covers the screen whether the browser bar is shown or folded */
+  height: 100lvh;
   min-height: 0;
   overflow: hidden;
 }
