@@ -21,4 +21,5 @@ export const team = [
   { name: 'Yevheniia Shapovalova', role: 'Architect', photo: p('member-15') },
   { name: 'Mykola Pozhar', role: 'Senior Architect', photo: p('member-16') },
   { name: 'Oleksandr Kalinov', role: 'Architect', photo: p('member-17') },
+  { name: 'Anastasiia Hurska', role: 'Architect', photo: p('anastasiia-hurska') },
 ]
