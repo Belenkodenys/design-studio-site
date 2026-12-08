@@ -2729,7 +2729,7 @@ html .proposal-statement-text--bold {
   .proposal-mission-hero .proposal-mission-photo img { max-height: 82vh; }
   .proposal-mission-hero .proposal-mission {
     position: relative; z-index: 2;
-    margin-left: -18%;
+    margin-left: 0;
     padding: clamp(24px, 3vw, 44px) clamp(24px, 3vw, 44px) clamp(24px, 3vw, 44px) clamp(28px, 3.4vw, 52px);
     background: transparent;
     font-size: clamp(42px, 3.6vw, 52px);   /* twice the former size */
