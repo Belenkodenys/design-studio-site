@@ -857,7 +857,7 @@ function WordsStatement({ desktop, phone, fit = true, logo = false, byLine = fal
             if (cur < END) return
             const y = Math.round(hold.getBoundingClientRect().bottom + window.scrollY)
             if (window.scrollY < y - 4) window.scrollTo({ top: y, behavior: 'smooth' })
-          }, 1300)
+          }, 320)
         }
       } else {
         clearTimeout(safety)
@@ -979,6 +979,46 @@ function WordsStatement({ desktop, phone, fit = true, logo = false, byLine = fal
       cancelAnimationFrame(raf)
     }
   }, [total, stopsKey])
+
+  // Falling down, the letters leave the card: copies of them drop in a fixed layer above the page,
+  // so they shower over the next section as it comes in.
+  useEffect(() => {
+    const el = ref.current
+    if (!el || !(shown > total + WSTMT_HOLD)) return
+    const src = Array.from(el.querySelectorAll('.wstmt-ch'))
+    const shots = src.map((ch) => {
+      const r = ch.getBoundingClientRect()
+      const cs = getComputedStyle(ch)
+      return { r, cs, ch, sx: ch.offsetWidth ? r.width / ch.offsetWidth : 1 }
+    })
+    const layer = document.createElement('div')
+    layer.className = 'wstmt-fall'
+    layer.setAttribute('aria-hidden', 'true')
+    shots.forEach(({ r, cs, ch, sx }) => {
+      if (!r.width || !r.height) return
+      const box = document.createElement('span')
+      box.style.left = `${r.left}px`
+      box.style.top = `${r.top}px`
+      box.style.width = `${r.width}px`
+      box.style.height = `${r.height}px`
+      ;['--ox', '--oy', '--or', '--od'].forEach((v) => box.style.setProperty(v, ch.style.getPropertyValue(v)))
+      const g = document.createElement('i')
+      g.textContent = ch.textContent
+      g.style.fontFamily = cs.fontFamily
+      g.style.fontSize = cs.fontSize
+      g.style.fontWeight = cs.fontWeight
+      g.style.lineHeight = cs.lineHeight
+      g.style.textTransform = cs.textTransform
+      g.style.color = cs.color
+      g.style.transform = `scaleX(${sx.toFixed(4)})`
+      box.appendChild(g)
+      layer.appendChild(box)
+    })
+    document.body.appendChild(layer)
+    const raf1 = requestAnimationFrame(() => requestAnimationFrame(() => layer.classList.add('is-go')))
+    const gone = setTimeout(() => layer.remove(), 2000)
+    return () => { cancelAnimationFrame(raf1); clearTimeout(gone); layer.remove() }
+  }, [shown, total])
 
   let i = 0
   let j = 0

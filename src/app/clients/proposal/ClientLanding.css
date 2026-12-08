@@ -2932,6 +2932,13 @@ html .wstmt {
   transform: translate(var(--ox, 0), var(--oy, 120vh)) rotate(var(--or, 0deg));
   transition: transform 0.9s cubic-bezier(0.55, 0, 1, 0.45) var(--od, 0ms);
 }
+/* falling down, the letters are shown by copies in a fixed layer above the page (see WordsStatement),
+   so they shower over the next section; the originals step aside at once */
+.wstmt.is-scatter:not(.is-up) .wstmt-word.is-out { opacity: 0; transition: opacity 0s, visibility 0s linear 1.4s; }
+.wstmt-fall { position: fixed; inset: 0; z-index: 900; pointer-events: none; overflow: hidden; }
+.wstmt-fall > span { position: absolute; display: block; will-change: transform; transition: transform 1s cubic-bezier(0.55, 0, 1, 0.45) var(--od, 0ms); }
+.wstmt-fall.is-go > span { transform: translate(var(--ox, 0), var(--oy, 120vh)) rotate(var(--or, 0deg)); }
+.wstmt-fall > span > i { display: block; font-style: normal; white-space: pre; transform-origin: 0 0; }
 /* scrolling back up: the letters leave through the top instead */
 .wstmt.is-scatter.is-up .wstmt-ch { transform: translate(var(--ox, 0), calc(var(--oy, 120vh) * -1)) rotate(var(--or, 0deg)); }
 .wstmt-word.is-out {
