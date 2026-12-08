@@ -1450,7 +1450,7 @@ const CARD_AR = [
   ['proposal-burlesque-stage', 16 / 9], ['proposal-fitz-row', 9 / 16], ['proposal-chou-party-row', 9 / 16],
   ['proposal-mimosa-burger-row', 9 / 16], ['proposal-coco-row', 9 / 16], ['proposal-mamaliga-row', 9 / 16],
   ['proposal-bella-film-row', 9 / 16], ['proposal-pixi-stage', 16 / 9], ['proposal-agata-row', 9 / 16],
-  ['proposal-mimosa-row', 2 / 3], ['proposal-saint-stage', 16 / 9], ['proposal-pixi-film-row', 9 / 16],
+  ['proposal-mimosa-row', 2 / 3], ['proposal-saint-stage', 16 / 9], ['proposal-olive-stage', 16 / 9], ['proposal-pixi-film-row', 9 / 16],
   ['proposal-final-row--2', 9 / 16], ['proposal-final-row', 9 / 16], ['proposal-monica-row', 9 / 16],
   ['proposal-monkeys-cocktails-row', 16 / 9], ['proposal-ladies-row', 9 / 16], ['proposal-fitz-evening-row', 9 / 16],
   ['proposal-saint-evening-row', 9 / 16], ['proposal-steakhouse-row', 9 / 16], ['tl-stmt-3', 9 / 16], ['proposal-intro-video-stage', 4 / 3]
@@ -2672,6 +2672,9 @@ export default function ClientLanding() {
       </section>
       <section className="proposal-modules-row proposal-steakhouse-row proposal-pair-second" aria-label="Steakhouse Kyiv film">
         <VideoModule src="/projects/belenko-design-steakhouse-kyiv-restaurant-film.mp4" alt="Steakhouse, Kyiv — restaurant interior film by Belenko Design Studio" poster="/projects/belenko-interior-design-steakhouse-film-poster-2x.webp" logo="/projects/belenko-interior-design-steakhouse-logo-white.png" logoAlt="Steakhouse" />
+      </section>
+      <section className="proposal-saint-stage proposal-olive-stage" aria-label="Restaurant atmosphere film">
+        <VideoModule src="/projects/belenko-design-restaurant-olive-atmosphere-film.mp4" alt="Restaurant with olive trees — atmosphere film by Belenko Design Studio" poster="/projects/belenko-interior-design-olive-film-poster-2x.webp" landscape />
       </section>
 
       <section id="about" className="proposal-mission-stage">
