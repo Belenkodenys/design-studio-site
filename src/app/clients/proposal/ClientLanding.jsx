@@ -779,6 +779,7 @@ function WordsStatement({ desktop, phone, fit = true }) {
     let touchY = null
     let safety = 0
     const root = document.documentElement
+    const coarse = window.matchMedia('(pointer: coarse)').matches
     const show = (n) => { cur = n; setShown((s) => (s === n ? s : n)) }
     const kick = () => { vel = 150; if (!raf) raf = requestAnimationFrame(sync) }
 
@@ -790,7 +791,8 @@ function WordsStatement({ desktop, phone, fit = true }) {
     const lock = () => {
       if (locked) return
       locked = true
-      root.style.overflow = 'hidden'
+      // touch screens: stop the page itself (and its momentum); with a mouse the wheel is simply swallowed
+      if (coarse) root.style.overflow = 'hidden'
       window.scrollTo(0, pinY())
       if (cur < 1) show(1)
       arm()
