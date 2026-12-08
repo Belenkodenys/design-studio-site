@@ -26,6 +26,17 @@ export default function SixthKeyPage() {
           width="720"
           height="766"
         />
+
+        {/* drop-down menu: three bars, top right */}
+        <details className="sk-menu">
+          <summary aria-label="Menu">
+            <span /><span /><span />
+          </summary>
+          <nav className="sk-menu-list" aria-label="Menu">
+            <a href={BOOKING_URL}>Book Table</a>
+            <a href={MAP_URL} target="_blank" rel="noopener noreferrer">Get Direction</a>
+          </nav>
+        </details>
       </section>
 
       {/* two buttons over the film, at the bottom of the screen */}
