@@ -1,5 +1,4 @@
 'use client'
-import cdsType from '@/data/cdsType.json'
 import ideasType from '@/data/ideasType.json'
 import conceptsType from '@/data/conceptsType.json'
 import brandingType from '@/data/brandingType.json'
@@ -700,6 +699,59 @@ function MobileWarped({ data, label }) {
         />
       ))}
     </div>
+  )
+}
+
+// Giant statement revealed word by word: the panel stays pinned while the empty "hold"
+// block after it scrolls past, and every step of that scroll (one turn of the wheel,
+// one swipe) brings the next word up from below. Scrolling back takes them away again.
+function WordsStatement({ lines }) {
+  const ref = useRef(null)
+  const total = lines.reduce((n, l) => n + l.length, 0)
+  const [shown, setShown] = useState(0)
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const panel = el.closest('.proposal-statement')
+    const hold = panel && panel.nextElementSibling
+    if (!panel || !hold) { setShown(total); return }
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setShown(total); return }
+    let raf = 0
+    const sync = () => {
+      raf = 0
+      const vh = window.innerHeight
+      const pr = panel.getBoundingClientRect()
+      const hr = hold.getBoundingClientRect()
+      let n = 0
+      if (pr.top <= vh * 0.35) {
+        // 0 → 1 while the hold block travels up through the screen
+        const p = Math.max(0, Math.min(1, (vh - hr.top) / Math.max(1, hr.height)))
+        n = Math.min(total, 1 + Math.floor(p * total * 1.02))
+      }
+      setShown((s) => (s === n ? s : n))
+    }
+    const on = () => { if (!raf) raf = requestAnimationFrame(sync) }
+    sync()
+    window.addEventListener('scroll', on, { passive: true })
+    window.addEventListener('resize', on)
+    return () => { window.removeEventListener('scroll', on); window.removeEventListener('resize', on); cancelAnimationFrame(raf) }
+  }, [total])
+  let i = 0
+  return (
+    <h2 ref={ref} className="wstmt" aria-label={lines.map((l) => l.join(' ')).join(' ')}>
+      {lines.map((line, li) => (
+        <span className="wstmt-line" key={li} aria-hidden="true">
+          {line.map((w) => {
+            const k = i++
+            return (
+              <span className="wstmt-clip" key={k}>
+                <span className={`wstmt-word${k < shown ? ' is-on' : ''}`}>{w}</span>
+              </span>
+            )
+          })}
+        </span>
+      ))}
+    </h2>
   )
 }
 
@@ -2150,10 +2202,10 @@ export default function ClientLanding() {
         <VideoModule src="/projects/belenko-design-fitz-bar-interior-film.mp4" alt="Fitz bar interior — film by Belenko Design Studio" poster="/projects/belenko-interior-design-fitz-poster-2x.webp" logo="/projects/belenko-interior-design-fitz-logo-white.png" logoAlt="The Fitz" />
       </section>
 
-      <section className="proposal-statement proposal-statement--cds" aria-label="Studio positioning">
-        <WarpedStatement data={cdsType} label="Creative Design Studio for Hospitality Business" />
+      <section className="proposal-statement proposal-statement--cds proposal-statement--words" aria-label="Studio positioning">
+        <WordsStatement lines={[['We', 'create'], ['design', 'for'], ['your', 'business']]} />
       </section>
-      <div className="proposal-statement-hold" aria-hidden="true" />
+      <div className="proposal-statement-hold proposal-statement-hold--words" aria-hidden="true" />
 
       <section className="proposal-intro-video-stage tl-stmt-1" aria-label="Intro film">
         <VideoModule src="/projects/belenko-design-chou-chou-restaurant-chisinau-film.mp4" alt="Belenko Design Studio showreel — restaurant, bar and hotel interiors" poster="/projects/belenko-interior-design-intro-poster-2x.webp" />
