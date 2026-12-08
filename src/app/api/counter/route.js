@@ -34,9 +34,8 @@ export async function GET(request) {
     try { await recordVisit(r, request, params.get("p") || (page === "residential" ? "/residential" : "/")); } catch {}
     const isResidential = page === "residential";
     const key = isResidential ? "visitors:unique:residential" : "visitors:unique";
-    const member = isResidential
-      ? createHash("sha256").update("residential:" + ip).digest("hex").slice(0, 32)
-      : ip;
+    // Members are salted hashes of the address: no raw IPs are stored anywhere.
+    const member = createHash("sha256").update((isResidential ? "residential:" : "main:") + ip).digest("hex").slice(0, 32);
     await r.sadd(key, member);
     const count = await r.scard(key);
 

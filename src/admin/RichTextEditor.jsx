@@ -6,9 +6,8 @@ import { useCallback } from 'react';
 import './Admin.css';
 
 const MenuBar = ({ editor, onImageUpload }) => {
-  if (!editor) return null;
-
   const addImage = useCallback(() => {
+    if (!editor) return;
     if (onImageUpload) {
       onImageUpload((url) => {
         if (url) {
@@ -19,6 +18,7 @@ const MenuBar = ({ editor, onImageUpload }) => {
   }, [editor, onImageUpload]);
 
   const setLink = useCallback(() => {
+    if (!editor) return;
     const previousUrl = editor.getAttributes('link').href;
     const url = window.prompt('URL', previousUrl);
 
@@ -31,6 +31,8 @@ const MenuBar = ({ editor, onImageUpload }) => {
 
     editor.chain().focus().extendMarkRange('link').setLink({ href: url }).run();
   }, [editor]);
+
+  if (!editor) return null;
 
   return (
     <div className="editor-menu">
@@ -99,7 +101,7 @@ const MenuBar = ({ editor, onImageUpload }) => {
         className={editor.isActive('blockquote') ? 'active' : ''}
         title="Quote"
       >
-        "
+        &quot;
       </button>
       <button
         type="button"

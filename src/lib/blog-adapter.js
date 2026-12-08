@@ -1,3 +1,4 @@
+import DOMPurify from 'isomorphic-dompurify'
 const LANGUAGES = ['en', 'ru', 'uk', 'es']
 
 function extractFirstImage(html) {
@@ -25,7 +26,8 @@ export function adaptAdminPost(post) {
   for (const lang of LANGUAGES) {
     const tr = post.translations?.[lang]
     title[lang] = tr?.title || baseTitle
-    content[lang] = tr?.content || baseContent
+    // Admin-authored HTML is sanitised before it is ever rendered with dangerouslySetInnerHTML.
+    content[lang] = DOMPurify.sanitize(tr?.content || baseContent, { ADD_ATTR: ['target', 'rel'] })
     excerpt[lang] = tr?.metaDescription || (tr?.content ? htmlToText(tr.content).slice(0, 160) : baseExcerpt)
   }
 
