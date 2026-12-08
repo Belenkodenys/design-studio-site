@@ -730,7 +730,12 @@ function WordsStatement({ desktop, phone, fit = true }) {
     let dead = false
     const fitNow = () => {
       if (dead) return
-      const W = panel.clientWidth, H = panel.clientHeight
+      // a margin around the statement: the letters stop short of the edges of the screen
+      const padX = Math.round(Math.max(18, panel.clientWidth * 0.05))
+      const padY = Math.round(Math.max(18, panel.clientHeight * 0.06))
+      el.style.boxSizing = 'border-box'
+      el.style.padding = `${padY}px ${padX}px`
+      const W = panel.clientWidth - padX * 2, H = panel.clientHeight - padY * 2
       const rows = Array.from(el.querySelectorAll('.wstmt-line'))
       if (!W || !H || !rows.length) return
       const gap = Math.round(H * 0.012)
@@ -769,10 +774,9 @@ function WordsStatement({ desktop, phone, fit = true }) {
     const hold = panel && panel.nextElementSibling
     if (!panel || !hold) { setShown(total); return }
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setShown(total); return }
+    const END = total * 2   // 0…total: words come up one by one; total…END: they leave upwards, the first one first
     let raf = 0, lastY = window.scrollY, vel = 0
-    let cur = 0             // words currently shown
-    let held = 0            // gestures spent reading the finished statement
-    const HOLD = 1          // one more turn / swipe on the finished statement, then the page moves on
+    let cur = 0             // position in the sequence, 0…END
     let dir = 0             // direction of the last real scroll: 1 down, -1 up
     let locked = false      // the page is held on this statement
     let done = false        // this statement has been passed (until the visitor scrolls back above it)
@@ -793,7 +797,6 @@ function WordsStatement({ desktop, phone, fit = true }) {
       if (locked) return
       locked = true
       dir = 0
-      held = 0
       // touch screens: stop the page itself (and its momentum); with a mouse the wheel is simply swallowed
       if (coarse) root.style.overflow = 'hidden'
       window.scrollTo(0, pinY())
@@ -805,19 +808,18 @@ function WordsStatement({ desktop, phone, fit = true }) {
       clearTimeout(safety)
       root.style.overflow = ''
       dir = 0
-      if (finished) { done = true; show(total) }
+      if (finished) { done = true; show(END) }
     }
-    // forward: the next word comes up; on the finished statement HOLD more gestures, then on.
-    // back: the last word flies away; when none is left the page is free to go back up.
+    // forward: the next word comes up; when all are there, every further gesture sends one word
+    // off the top, the first one first; when the screen is empty the page moves on.
+    // back: exactly the reverse, one word per gesture.
     const step = (fwd) => {
       if (fwd) {
-        if (cur < total) show(cur + 1)
-        else held += 1
+        if (cur < END) show(cur + 1)
         kick()
         arm()
-        if (cur >= total && held >= HOLD) unlock(true)
+        if (cur >= END) unlock(true)
       } else {
-        held = 0
         if (cur > 0) show(cur - 1)
         vel = -150; if (!raf) raf = requestAnimationFrame(sync)
         arm()
@@ -830,10 +832,12 @@ function WordsStatement({ desktop, phone, fit = true }) {
       const vh = window.innerHeight
       const pr = panel.getBoundingClientRect()
       const hr = hold.getBoundingClientRect()
-      if (pr.top > vh * 0.6 && !locked) { done = false; held = 0; show(0) }      // back above the section: start over
+      if (pr.top > vh * 0.6 && !locked) { done = false; show(0) }      // back above the section: start over
       else if (!locked && !done && dir > 0 && pr.top <= 1 && hr.top > vh * 0.35) { lock(); if (cur < 1) show(1) }   // arrived from above: hold the page, first word
-      else if (!locked && done && dir < 0 && hr.top >= vh - 2) { lock(); show(total) }                             // came back from below: hold it again, words leave one by one
-      else if (!locked && !done && dir > 0 && hr.top <= vh * 0.35) { done = true; show(total) }                    // carried past without stopping
+      else if (!locked && done && dir < 0 && hr.top >= vh - 2) { lock(); show(END) }                               // came back from below: hold it again, words leave one by one
+      else if (!locked && !done && dir > 0 && hr.top <= vh * 0.35) { done = true; show(END) }                    // carried past without stopping
+      // the menu bar stays away while this statement is on the screen
+      panel.classList.toggle('is-front', pr.top <= vh * 0.5 && hr.bottom > vh * 0.5)
       // rubber band: while the page is moving (or on every gesture) the statement is dragged
       // a little and stretched, then springs back
       vel *= 0.84
@@ -886,6 +890,7 @@ function WordsStatement({ desktop, phone, fit = true }) {
     window.addEventListener('touchcancel', onTouchEnd, { passive: true })
     return () => {
       unlock(false)
+      panel.classList.remove('is-front')
       window.removeEventListener('scroll', on); window.removeEventListener('resize', on)
       window.removeEventListener('wheel', onWheel); window.removeEventListener('touchstart', onTouchStart)
       window.removeEventListener('touchmove', onTouchMove); window.removeEventListener('touchend', onTouchEnd)
@@ -903,7 +908,7 @@ function WordsStatement({ desktop, phone, fit = true }) {
             {line.map((w, wi) => {
               const k = i++
               return (
-                <span className={`wstmt-word${k < shown ? ' is-on' : ''}`} key={k}>{wi > 0 ? '\u00a0' : ''}{w}</span>
+                <span className={`wstmt-word${k < shown - total ? ' is-out' : k < shown ? ' is-on' : ''}`} key={k}>{wi > 0 ? '\u00a0' : ''}{w}</span>
               )
             })}
           </span>

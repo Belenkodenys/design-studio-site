@@ -2846,7 +2846,7 @@ html .proposal-statement-text--bold {
 }
 /* the scroll distance over which the five words come up (also on phones) */
 /* after the last word the statement stays for about two more turns of the wheel before the next screen comes */
-.proposal-stack > .proposal-statement-hold--words { display: block; height: 75svh; pointer-events: none; }
+.proposal-stack > .proposal-statement-hold--words { display: block; height: 35svh; pointer-events: none; }
 /* second statement: white letters on black */
 .proposal-stack > .proposal-statement--words-dark { background: #0a0a0a; }
 html .proposal-statement--words-dark .wstmt { color: #fff; }
@@ -2889,6 +2889,15 @@ html .wstmt {
   visibility: visible;
   transition: transform 0.85s cubic-bezier(0.3, 1.75, 0.5, 1), opacity 0.12s linear, visibility 0s;
 }
+/* leaving forwards: the word shoots off the top */
+.wstmt-word.is-out {
+  transform: translateY(-260%) scaleY(1.6) rotate(-5deg);
+  opacity: 0;
+  visibility: hidden;
+  transition: transform 0.55s cubic-bezier(0.6, 0, 0.9, 0.5), opacity 0.12s linear 0.4s, visibility 0s linear 0.55s;
+}
+/* no menu bar over the statements */
+html:has(.proposal-statement--words.is-front) .proposal-topbar:not(.is-menu-open) { transform: translateY(-100%) !important; }
 
 /* smaller statement set in the middle of the screen (Creative Design Studio) */
 .proposal-stack > .proposal-statement--words-center {
