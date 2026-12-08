@@ -2898,6 +2898,14 @@ html .wstmt {
   visibility: hidden;
   transition: transform 0.75s cubic-bezier(0.5, 0, 0.85, 0.4), opacity 0.2s linear 0.5s, visibility 0s linear 0.75s;
 }
+/* fast scroll: the words rush in from all sides and fly apart just as quickly */
+.wstmt.is-fast .wstmt-line { overflow: visible; }
+.wstmt.is-fast .wstmt-word:not(.is-on):not(.is-out) {
+  transform: translate(var(--ox, 0), var(--oy, -100vh)) rotate(var(--or, 0deg)) scale(1.25);
+  transition: none;
+}
+.wstmt.is-fast .wstmt-word.is-on { transition: transform 0.5s cubic-bezier(0.2, 1.35, 0.4, 1), opacity 0.1s linear, visibility 0s; }
+.wstmt.is-fast .wstmt-word.is-out { transition: transform 0.45s cubic-bezier(0.5, 0, 0.85, 0.4), opacity 0.15s linear 0.28s, visibility 0s linear 0.45s; }
 /* no menu bar over the statements */
 html:has(.proposal-statement--words.is-front) .proposal-topbar:not(.is-menu-open) { transform: translateY(-100%) !important; }
 
