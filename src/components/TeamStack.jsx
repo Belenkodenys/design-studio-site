@@ -83,7 +83,7 @@ export default function TeamStack({ people = [], interval = 3200 }) {
           const z = 100 - ad
           return (
             <figure
-              key={p.name}
+              key={p.photo}
               className={`team-card${d === 0 ? ' is-active' : ''}${side < 0 ? ' is-past' : ''}`}
               style={{
                 transform: `translate(-50%, -50%) translateX(${dx}%) rotate(${rot}deg) scale(${sc})`,
@@ -95,18 +95,20 @@ export default function TeamStack({ people = [], interval = 3200 }) {
               aria-hidden={d !== 0}
               onClick={() => { if (d !== 0 && Math.abs(drag) < 4) go(k) }}
             >
-              <img src={p.photo} alt={`${p.name} — ${p.role}, Belenko Design Studio`} loading="lazy" draggable={false} />
-              <figcaption>
-                <span className="team-name">{p.name}</span>
-                {p.role && <span className="team-role">{p.role}</span>}
-              </figcaption>
+              <img src={p.photo} alt={p.name ? `${p.name} — ${p.role}, Belenko Design Studio` : 'Belenko Design Studio team member, Barcelona'} loading="lazy" draggable={false} />
+              {p.name && (
+                <figcaption>
+                  <span className="team-name">{p.name}</span>
+                  {p.role && <span className="team-role">{p.role}</span>}
+                </figcaption>
+              )}
             </figure>
           )
         })}
       </div>
 
       <div className="team-caption" aria-live="polite">
-        <span className="team-caption-name">{active.name}</span>
+        <span className="team-caption-name">{active.name || '\u00a0'}</span>
         {active.role && <span className="team-caption-role">{active.role}</span>}
       </div>
 
