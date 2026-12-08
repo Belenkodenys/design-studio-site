@@ -828,7 +828,7 @@ function WordsStatement({ desktop, phone, fit = true, logo = false, byLine = fal
       dir = 0
       // touch screens: stop the page itself (and its momentum); with a mouse the wheel is simply swallowed
       if (coarse) root.style.overflow = 'hidden'
-      window.scrollTo(0, pinY())
+      window.scrollTo({ top: pinY(), behavior: 'instant' })   // at once: the page's CSS smooth scrolling must not turn the stop into a glide
     }
     function unlock(finished) {
       if (!locked) return
