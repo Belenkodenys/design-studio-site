@@ -19,6 +19,7 @@
    "/residential/belenko-design-barcelona-hotel-interior-design-costa-brava-staircase-corridor.webp",
    "/residential/belenko-design-barcelona-hotel-interior-design-costa-brava-library-alabaster-pendant.webp",
    "/residential/belenko-design-barcelona-hotel-interior-design-costa-brava-garden-fire-pit.webp",
+   "/residential/belenko-design-barcelona-rooftop-v-interior-design-film-mobile-poster.webp",
    "/residential/belenko-design-barcelona-rooftop-apartment-interior-design-living-room-fireplace.webp",
    "/residential/belenko-design-barcelona-rooftop-apartment-interior-design-kitchen-dining.webp",
    "/residential/belenko-design-barcelona-rooftop-apartment-interior-design-bedroom.webp",
@@ -59,7 +60,7 @@
    "/residential/belenko-design-barcelona-residential-interiors-book-spread-2.webp",
    "/residential/belenko-design-barcelona-villa-v-interior-design-film-poster.webp"
   ],
-  "lastModified": "2026-12-01"
+  "lastModified": "2026-12-04"
  },
  {
   "path": "/residential/approach",
@@ -74,12 +75,12 @@
  {
   "path": "/residential/expertise",
   "images": [],
-  "lastModified": "2026-12-01"
+  "lastModified": "2026-12-06"
  },
  {
   "path": "/residential/expertise/process",
   "images": [],
-  "lastModified": "2026-12-01"
+  "lastModified": "2026-12-06"
  },
  {
   "path": "/residential/journal",
@@ -87,7 +88,7 @@
    "/residential/belenko-design-barcelona-journal-handmade-silvered-antique-mirror.webp",
    "/residential/belenko-design-barcelona-journal-refined-interior-parisian-salon-marble-fireplace-chandelier.webp"
   ],
-  "lastModified": "2026-12-01"
+  "lastModified": "2026-12-06"
  },
  {
   "path": "/residential/locations",
@@ -232,15 +233,16 @@
    "/residential/belenko-design-barcelona-rooftop-apartment-interior-design-bedroom.webp",
    "/residential/belenko-design-barcelona-rooftop-apartment-interior-design-living-room-fireplace.webp",
    "/residential/belenko-design-barcelona-rooftop-apartment-interior-design-kitchen-dining.webp",
-   "/residential/belenko-design-barcelona-rooftop-apartment-interior-design-bathroom-burgundy-marble.webp"
+   "/residential/belenko-design-barcelona-rooftop-apartment-interior-design-bathroom-burgundy-marble.webp",
+   "/residential/belenko-design-barcelona-rooftop-apartment-interior-design-dining-room-marble-table.webp"
   ],
-  "lastModified": "2026-12-01"
+  "lastModified": "2026-12-08"
  },
  {
   "path": "/residential/studio",
   "images": [
    "/residential/belenko-design-barcelona-interior-design-studio-team-office.webp"
   ],
-  "lastModified": "2026-12-01"
+  "lastModified": "2026-12-06"
  }
 ]
