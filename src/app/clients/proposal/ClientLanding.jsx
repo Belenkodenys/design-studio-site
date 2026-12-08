@@ -792,7 +792,7 @@ function WordsStatement({ desktop, phone, fit = true }) {
     // wheel turn or swipe brings up exactly one word. After the last word a few more gestures
     // only make the text spring, then the page is released.
     const pinY = () => Math.round(hold.getBoundingClientRect().top + window.scrollY - window.innerHeight)
-    const arm = () => { clearTimeout(safety); safety = setTimeout(() => unlock(true), 15000) }   // never trap a visitor
+    const arm = () => {}   // no timer: the statement stays exactly as the visitor left it
     const lock = () => {
       if (locked) return
       locked = true
@@ -808,7 +808,7 @@ function WordsStatement({ desktop, phone, fit = true }) {
       clearTimeout(safety)
       root.style.overflow = ''
       dir = 0
-      if (finished) { done = true; show(END) }
+      if (finished) done = true
     }
     // forward: the next word comes up; when all are there, every further gesture sends one word
     // off the top, the first one first; when the screen is empty the page moves on.
@@ -834,8 +834,14 @@ function WordsStatement({ desktop, phone, fit = true }) {
       const hr = hold.getBoundingClientRect()
       if (pr.top > vh * 0.6 && !locked) { done = false; show(0) }      // back above the section: start over
       else if (!locked && !done && dir > 0 && pr.top <= 1 && hr.top > vh * 0.35) { lock(); if (cur < 1) show(1) }   // arrived from above: hold the page, first word
-      else if (!locked && done && dir < 0 && hr.top >= vh - 2) { lock(); show(END) }                               // came back from below: hold it again, words leave one by one
-      else if (!locked && !done && dir > 0 && hr.top <= vh * 0.35) { done = true; show(END) }                    // carried past without stopping
+      else if (!locked && done && dir < 0 && hr.top >= vh - 2) { lock(); if (cur >= END) show(END - 1) }                               // came back from below: hold it again, words leave one by one
+      else if (!locked && !done && dir > 0 && hr.top <= vh * 0.35) { done = true; if (cur < total) show(total) }                    // carried past without stopping
+      // the page was moved some other way (keyboard, scrollbar): let go, keep the words as they are
+      if (locked && !coarse && Math.abs(window.scrollY - pinY()) > vh * 0.25) {
+        const below = window.scrollY > pinY()
+        unlock(false)
+        done = below
+      }
       // the menu bar stays away while this statement is on the screen
       panel.classList.toggle('is-front', pr.top <= vh * 0.5 && hr.bottom > vh * 0.5)
       // rubber band: while the page is moving (or on every gesture) the statement is dragged
