@@ -823,6 +823,8 @@ function WordsStatement({ desktop, phone, fit = true, logo = false, byLine = fal
     const lock = () => {
       if (locked) return
       locked = true
+      // the scroll that brought the visitor here (and its inertia) is spent on stopping
+      gestureAt = performance.now(); coolUntil = gestureAt + 450
       dir = 0
       // touch screens: stop the page itself (and its momentum); with a mouse the wheel is simply swallowed
       if (coarse) root.style.overflow = 'hidden'
@@ -842,10 +844,11 @@ function WordsStatement({ desktop, phone, fit = true, logo = false, byLine = fal
     const step = (fwd) => {
       if (leaving) return
       // still reading: the text only hops, nothing leaves yet
-      if (fwd && cur >= total && performance.now() < fullAt + READ) { nudge(1); return }
+      if (coarse && fwd && cur >= total && performance.now() < fullAt + READ) { nudge(1); return }
       if (fwd) {
         const was = cur
         if (cur < total) show(nextStop(cur))
+        else if (!coarse) show(END)            // computer: the statement is there, the very next scroll sends it away
         else if (cur < END) show(cur + 1)
         // the statement is complete but not leaving yet: it hops up (higher each time) and falls
         // back — a hint to keep scrolling
@@ -897,7 +900,7 @@ function WordsStatement({ desktop, phone, fit = true, logo = false, byLine = fal
       else if (!locked && dir < 0 && cur === total && pr.top > vh * 0.12) show(-1)                                         // passing back up without the play: the letters fly off the top
       else if (!locked && done && dir > 0 && cur < 0 && pr.top < vh * 0.12) show(total)                                    // …and turned round again: the statement is back
       else if (coarse && !locked && !done && dir > 0 && pr.top < vh * 0.55 && hr.top > vh * 0.35 && fastNow()) { done = true; show(total) }   // fast scroll down: let through, the statement is simply there
-      else if (!locked && !done && dir > 0 && pr.top <= 1 && hr.top > vh * 0.35) { const hurry = fastNow(); lock(); if (hurry) show(total); else if (cur < 1) show(stops[0]) }       // slow arrival from above: hold the page, first word
+      else if (!locked && !done && dir > 0 && pr.top <= 1 && hr.top > vh * 0.35) { const hurry = fastNow(); lock(); if (!coarse || hurry) show(total); else if (cur < 1) show(stops[0]) }       // slow arrival from above: hold the page, first word
       else if (!locked && done && dir < 0 && cur >= END && hr.bottom > vh * 0.2 && hr.top < vh - 2) show(total)             // coming back up: the letters gather again as soon as the card shows
       else if (!locked && done && !skipUp && dir < 0 && hr.top >= vh - 2) {                                             // back from below
         if (fastNow() || pr.top > vh * 0.2) { skipUp = true; show(total) }                                              // in a hurry: let through
