@@ -94,7 +94,7 @@ export default function SiteTopBar({ home = false, setServicesOpen = () => {}, s
   const links = [
     ['/projects', null, 'Our Works'],
     ['/services', null, 'Services'],
-    ['/about', 'about', 'About Us'],
+    ['/about', null, 'About Us'],   // always the About page (on the home page it used to scroll to a section)
     ['/awards', null, 'Awards'],
     ['/blog', null, 'Journal'],
     ['/career', null, 'Career'],
