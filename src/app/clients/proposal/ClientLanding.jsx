@@ -862,6 +862,20 @@ function WordsStatement({ desktop, phone, fit = true, logo = false, byLine = fal
       } else {
         clearTimeout(safety)
         if (cur > total) show(cur - 1)
+        else if (cur === total) {
+          // going back up from the complete statement: the letters fly off the top, then the page moves up
+          show(-1)
+          leaving = true
+          safety = setTimeout(() => {
+            leaving = false
+            if (!locked) return
+            const y = Math.max(0, pinY() - window.innerHeight)
+            done = false
+            unlock(false)
+            window.scrollTo({ top: y, behavior: 'smooth' })
+          }, 1300)
+          return
+        }
         else if (cur > 0) show(prevStop(cur))
         vel = -150; if (!raf) raf = requestAnimationFrame(sync)
         if (cur <= 0) { done = false; unlock(false) }
@@ -875,6 +889,8 @@ function WordsStatement({ desktop, phone, fit = true, logo = false, byLine = fal
       const hr = hold.getBoundingClientRect()
       if (dir > 0) skipUp = false
       if (pr.top > vh * 0.6 && !locked) { done = false; skipUp = false; show(0) }                                        // back above the section: start over
+      else if (!locked && dir < 0 && cur === total && pr.top > vh * 0.12) show(-1)                                         // passing back up without the play: the letters fly off the top
+      else if (!locked && done && dir > 0 && cur < 0 && pr.top < vh * 0.12) show(total)                                    // …and turned round again: the statement is back
       else if (!locked && !done && dir > 0 && pr.top < vh * 0.55 && hr.top > vh * 0.35 && fastNow()) { done = true; show(total) }   // fast scroll down: let through, the statement is simply there
       else if (!locked && !done && dir > 0 && pr.top <= 1 && hr.top > vh * 0.35) { lock(); if (cur < 1) show(stops[0]) }       // slow arrival from above: hold the page, first word
       else if (!locked && done && dir < 0 && cur >= END && hr.bottom > vh * 0.2 && hr.top < vh - 2) show(total)             // coming back up: the letters gather again as soon as the card shows
@@ -968,14 +984,14 @@ function WordsStatement({ desktop, phone, fit = true, logo = false, byLine = fal
   let j = 0
   return (
     <>
-    <h2 ref={ref} className={`wstmt${fit ? '' : ' wstmt--center'}${shown > total + WSTMT_HOLD ? ' is-scatter' : ''}`} aria-label={desktop.map((l) => l.join(' ')).join(' ')}>
+    <h2 ref={ref} className={`wstmt${fit ? '' : ' wstmt--center'}${shown > total + WSTMT_HOLD ? ' is-scatter' : shown < 0 ? ' is-scatter is-up' : ''}`} aria-label={desktop.map((l) => l.join(' ')).join(' ')}>
       {lines.map((line, li) => (
         <span className="wstmt-line" key={`${isPhone ? 'p' : 'd'}${li}`} aria-hidden="true">
           <span className="wstmt-fit">
             {line.map((w, wi) => {
               const k = i++
               return (
-                <span className={`wstmt-word${shown > total + WSTMT_HOLD ? ' is-out' : k < shown ? ' is-on' : ''}`} key={k}>
+                <span className={`wstmt-word${shown > total + WSTMT_HOLD || shown < 0 ? ' is-out' : k < shown ? ' is-on' : ''}`} key={k}>
                   {wi > 0 ? '\u00a0' : ''}
                   {Array.from(w).map((ch, ci) => {
                     // the letters crumble: each one drops off the bottom with its own delay, drift and spin
@@ -998,7 +1014,7 @@ function WordsStatement({ desktop, phone, fit = true, logo = false, byLine = fal
     {logo && (
       // the studio logo under the statement: it swings in like a hanging sign once the text is complete
       <img
-        className={`wstmt-logo${shown > total + WSTMT_HOLD ? ' is-out' : shown >= total ? ' is-on' : ''}`}
+        className={`wstmt-logo${shown < 0 ? ' is-out is-up' : shown > total + WSTMT_HOLD ? ' is-out' : shown >= total ? ' is-on' : ''}`}
         src="/belenko-logo-white.png" alt="Belenko" width="871" height="134" decoding="async"
       />
     )}

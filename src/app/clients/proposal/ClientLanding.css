@@ -2932,6 +2932,8 @@ html .wstmt {
   transform: translate(var(--ox, 0), var(--oy, 120vh)) rotate(var(--or, 0deg));
   transition: transform 0.9s cubic-bezier(0.55, 0, 1, 0.45) var(--od, 0ms);
 }
+/* scrolling back up: the letters leave through the top instead */
+.wstmt.is-scatter.is-up .wstmt-ch { transform: translate(var(--ox, 0), calc(var(--oy, 120vh) * -1)) rotate(var(--or, 0deg)); }
 .wstmt-word.is-out {
   transform: none;
   opacity: 0;
@@ -2960,9 +2962,10 @@ html .wstmt {
 }
 .wstmt-logo.is-out {
   opacity: 0;
-  transform: translateY(-60vh) rotate(-40deg) scale(0.7);
-  transition: transform 0.8s cubic-bezier(0.5, 0, 0.85, 0.4), opacity 0.2s linear 0.55s;
+  transform: translateY(110vh) rotate(40deg) scale(0.8);
+  transition: transform 1s cubic-bezier(0.55, 0, 1, 0.45) 0.15s, opacity 0.2s linear 1s;
 }
+.wstmt-logo.is-out.is-up { transform: translateY(-70vh) rotate(-40deg) scale(0.8); }
 @keyframes wstmt-logo-in {
   0%   { opacity: 0; transform: translateY(-70vh) rotate(-28deg); }
   12%  { opacity: 1; }
