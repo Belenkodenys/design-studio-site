@@ -707,6 +707,9 @@ function MobileWarped({ data, label }) {
 // step of that scroll (one turn of the wheel, one swipe) brings the next word up from
 // below. Scrolling back takes them away again. Each line is fitted to the full width and
 // to its share of the height, so the letters reach all four edges of the screen.
+// where each word flies when the statement is thrown apart (vw, vh, degrees)
+const WSTMT_FLY = [[-85, -70, -16], [90, -60, 14], [-95, 55, 12], [85, 75, -15], [0, -110, 8], [0, 110, -9]]
+
 function WordsStatement({ desktop, phone, fit = true }) {
   const ref = useRef(null)
   const [isPhone, setIsPhone] = useState(false)
@@ -774,7 +777,7 @@ function WordsStatement({ desktop, phone, fit = true }) {
     const hold = panel && panel.nextElementSibling
     if (!panel || !hold) { setShown(total); return }
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setShown(total); return }
-    const END = total * 2   // 0…total: words come up one by one; total…END: they leave upwards, the first one first
+    const END = total + 1   // 0…total: words come up one by one; END: one more gesture scatters them all and the next screen comes
     let raf = 0, lastY = window.scrollY, vel = 0
     let cur = 0             // position in the sequence, 0…END
     let dir = 0             // direction of the last real scroll: 1 down, -1 up
@@ -792,7 +795,6 @@ function WordsStatement({ desktop, phone, fit = true }) {
     // wheel turn or swipe brings up exactly one word. After the last word a few more gestures
     // only make the text spring, then the page is released.
     const pinY = () => Math.round(hold.getBoundingClientRect().top + window.scrollY - window.innerHeight)
-    const arm = () => {}   // no timer: the statement stays exactly as the visitor left it
     const lock = () => {
       if (locked) return
       locked = true
@@ -800,7 +802,6 @@ function WordsStatement({ desktop, phone, fit = true }) {
       // touch screens: stop the page itself (and its momentum); with a mouse the wheel is simply swallowed
       if (coarse) root.style.overflow = 'hidden'
       window.scrollTo(0, pinY())
-      arm()
     }
     function unlock(finished) {
       if (!locked) return
@@ -810,19 +811,26 @@ function WordsStatement({ desktop, phone, fit = true }) {
       dir = 0
       if (finished) done = true
     }
-    // forward: the next word comes up; when all are there, every further gesture sends one word
-    // off the top, the first one first; when the screen is empty the page moves on.
-    // back: exactly the reverse, one word per gesture.
+    // forward: the next word comes up; when the whole statement has been read, one more gesture
+    // throws the words apart in all directions and the next screen slides in.
+    // back: the words fly together again, then leave one per gesture.
     const step = (fwd) => {
       if (fwd) {
         if (cur < END) show(cur + 1)
         kick()
-        arm()
-        if (cur >= END) unlock(true)
+        if (cur >= END) {
+          unlock(true)
+          clearTimeout(safety)
+          safety = setTimeout(() => {
+            if (locked || !done || cur < END) return
+            const y = Math.round(hold.getBoundingClientRect().bottom + window.scrollY)
+            if (window.scrollY < y - 4) window.scrollTo({ top: y, behavior: 'smooth' })
+          }, 320)
+        }
       } else {
+        clearTimeout(safety)
         if (cur > 0) show(cur - 1)
         vel = -150; if (!raf) raf = requestAnimationFrame(sync)
-        arm()
         if (cur <= 0) { done = false; unlock(false) }
       }
     }
@@ -896,6 +904,7 @@ function WordsStatement({ desktop, phone, fit = true }) {
     window.addEventListener('touchcancel', onTouchEnd, { passive: true })
     return () => {
       unlock(false)
+      clearTimeout(safety)
       panel.classList.remove('is-front')
       window.removeEventListener('scroll', on); window.removeEventListener('resize', on)
       window.removeEventListener('wheel', onWheel); window.removeEventListener('touchstart', onTouchStart)
@@ -907,14 +916,14 @@ function WordsStatement({ desktop, phone, fit = true }) {
 
   let i = 0
   return (
-    <h2 ref={ref} className={`wstmt${fit ? '' : ' wstmt--center'}`} aria-label={desktop.map((l) => l.join(' ')).join(' ')}>
+    <h2 ref={ref} className={`wstmt${fit ? '' : ' wstmt--center'}${shown > total ? ' is-scatter' : ''}`} aria-label={desktop.map((l) => l.join(' ')).join(' ')}>
       {lines.map((line, li) => (
         <span className="wstmt-line" key={`${isPhone ? 'p' : 'd'}${li}`} aria-hidden="true">
           <span className="wstmt-fit">
             {line.map((w, wi) => {
               const k = i++
               return (
-                <span className={`wstmt-word${k < shown - total ? ' is-out' : k < shown ? ' is-on' : ''}`} key={k}>{wi > 0 ? '\u00a0' : ''}{w}</span>
+                <span className={`wstmt-word${shown > total ? ' is-out' : k < shown ? ' is-on' : ''}`} style={{ '--ox': `${WSTMT_FLY[k % WSTMT_FLY.length][0]}vw`, '--oy': `${WSTMT_FLY[k % WSTMT_FLY.length][1]}vh`, '--or': `${WSTMT_FLY[k % WSTMT_FLY.length][2]}deg` }} key={k}>{wi > 0 ? '\u00a0' : ''}{w}</span>
               )
             })}
           </span>
@@ -2363,6 +2372,11 @@ export default function ClientLanding() {
         </a>
       </header>
 
+      <section className="proposal-statement proposal-statement--cds proposal-statement--words proposal-statement--words-dark proposal-statement--words-center" aria-label="Creative Design Studio">
+        <WordsStatement fit={false} desktop={[['Creative', 'design', 'studio']]} phone={[['Creative'], ['design'], ['studio']]} />
+      </section>
+      <div className="proposal-statement-hold proposal-statement-hold--words" aria-hidden="true" />
+
       <section className="proposal-intro-video-stage proposal-burlesque-stage proposal-hero-film" aria-label="Burlesque dance show">
         <VideoModule src="/projects/belenko-design-chou-chou-burlesque-dance-show.mp4" alt="Burlesque dance show in a restaurant interior by Belenko Design Studio" poster="/projects/belenko-interior-design-burlesque-poster-2x.webp" posterMobile="/projects/belenko-interior-design-burlesque-poster-mobile-2x.webp" logo="/projects/belenko-interior-design-burlesque-logo-white.png" logoAlt="Burlesque" landscape />
       </section>
@@ -2373,11 +2387,6 @@ export default function ClientLanding() {
 
       <section className="proposal-statement proposal-statement--cds proposal-statement--words" aria-label="Studio positioning">
         <WordsStatement desktop={[['We', 'design'], ['for', 'your'], ['business']]} phone={[['We'], ['design'], ['for'], ['your'], ['business']]} />
-      </section>
-      <div className="proposal-statement-hold proposal-statement-hold--words" aria-hidden="true" />
-
-      <section className="proposal-statement proposal-statement--cds proposal-statement--words proposal-statement--words-dark proposal-statement--words-center" aria-label="Creative Design Studio">
-        <WordsStatement fit={false} desktop={[['Creative', 'design', 'studio']]} phone={[['Creative'], ['design'], ['studio']]} />
       </section>
       <div className="proposal-statement-hold proposal-statement-hold--words" aria-hidden="true" />
 

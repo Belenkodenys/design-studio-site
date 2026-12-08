@@ -2889,12 +2889,13 @@ html .wstmt {
   visibility: visible;
   transition: transform 0.85s cubic-bezier(0.3, 1.75, 0.5, 1), opacity 0.12s linear, visibility 0s;
 }
-/* leaving forwards: the word shoots off the top */
+/* thrown apart: every word flies off in its own direction */
+.wstmt.is-scatter .wstmt-line { overflow: visible; }
 .wstmt-word.is-out {
-  transform: translateY(-260%) scaleY(1.6) rotate(-5deg);
+  transform: translate(var(--ox, 0), var(--oy, -100vh)) rotate(var(--or, 0deg)) scale(1.25);
   opacity: 0;
   visibility: hidden;
-  transition: transform 0.55s cubic-bezier(0.6, 0, 0.9, 0.5), opacity 0.12s linear 0.4s, visibility 0s linear 0.55s;
+  transition: transform 0.75s cubic-bezier(0.5, 0, 0.85, 0.4), opacity 0.2s linear 0.5s, visibility 0s linear 0.75s;
 }
 /* no menu bar over the statements */
 html:has(.proposal-statement--words.is-front) .proposal-topbar:not(.is-menu-open) { transform: translateY(-100%) !important; }
