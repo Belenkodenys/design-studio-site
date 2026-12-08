@@ -2555,7 +2555,11 @@ export default function ClientLanding() {
 
       <section className="proposal-statement proposal-statement--branding proposal-statement--words" aria-label="Branding">
         <WordsStatement byLine desktop={[['Branding', 'that'], ['reinforces'], ['the', 'concept']]} phone={[['Branding'], ['that'], ['reinforces'], ['the'], ['concept']]} />
-        <a href="/branding" className="proposal-statement-link">Check it out →</a>
+        {/* orange starburst sticker: the link to the Branding page */}
+        <a href="/branding" className="wstmt-sticker" aria-label="Check our branding work">
+          <svg className="wstmt-sticker-burst" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50.0,0.0 56.9,11.1 67.1,3.0 69.8,15.8 82.1,11.7 80.3,24.6 93.3,25.0 87.1,36.5 99.2,41.3 89.5,50.0 99.2,58.7 87.1,63.5 93.3,75.0 80.3,75.4 82.1,88.3 69.8,84.2 67.1,97.0 56.9,88.9 50.0,100.0 43.1,88.9 32.9,97.0 30.2,84.2 17.9,88.3 19.7,75.4 6.7,75.0 12.9,63.5 0.8,58.7 10.5,50.0 0.8,41.3 12.9,36.5 6.7,25.0 19.7,24.6 17.9,11.7 30.3,15.8 32.9,3.0 43.1,11.1" /></svg>
+          <span>Check</span>
+        </a>
       </section>
       <div className="proposal-statement-hold proposal-statement-hold--words" aria-hidden="true" />
 
