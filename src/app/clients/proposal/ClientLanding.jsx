@@ -772,7 +772,8 @@ function WordsStatement({ desktop, phone, fit = true }) {
     let raf = 0, lastY = window.scrollY, vel = 0
     let cur = 0             // words currently shown
     let held = 0            // gestures spent reading the finished statement
-    const HOLD = 4          // that many more turns / swipes before the page moves on
+    const HOLD = 1          // one more turn / swipe on the finished statement, then the page moves on
+    let dir = 0             // direction of the last real scroll: 1 down, -1 up
     let locked = false      // the page is held on this statement
     let done = false        // this statement has been passed (until the visitor scrolls back above it)
     let coolUntil = 0, gestureAt = 0   // a wheel gesture counts once (its inertia is ignored)
@@ -791,10 +792,11 @@ function WordsStatement({ desktop, phone, fit = true }) {
     const lock = () => {
       if (locked) return
       locked = true
+      dir = 0
+      held = 0
       // touch screens: stop the page itself (and its momentum); with a mouse the wheel is simply swallowed
       if (coarse) root.style.overflow = 'hidden'
       window.scrollTo(0, pinY())
-      if (cur < 1) show(1)
       arm()
     }
     function unlock(finished) {
@@ -802,14 +804,25 @@ function WordsStatement({ desktop, phone, fit = true }) {
       locked = false
       clearTimeout(safety)
       root.style.overflow = ''
+      dir = 0
       if (finished) { done = true; show(total) }
     }
-    const step = () => {
-      if (cur < total) show(cur + 1)
-      else held += 1
-      kick()
-      arm()
-      if (cur >= total && held >= HOLD) unlock(true)
+    // forward: the next word comes up; on the finished statement HOLD more gestures, then on.
+    // back: the last word flies away; when none is left the page is free to go back up.
+    const step = (fwd) => {
+      if (fwd) {
+        if (cur < total) show(cur + 1)
+        else held += 1
+        kick()
+        arm()
+        if (cur >= total && held >= HOLD) unlock(true)
+      } else {
+        held = 0
+        if (cur > 0) show(cur - 1)
+        vel = -150; if (!raf) raf = requestAnimationFrame(sync)
+        arm()
+        if (cur <= 0) { done = false; unlock(false) }
+      }
     }
 
     function sync() {
@@ -818,8 +831,9 @@ function WordsStatement({ desktop, phone, fit = true }) {
       const pr = panel.getBoundingClientRect()
       const hr = hold.getBoundingClientRect()
       if (pr.top > vh * 0.6 && !locked) { done = false; held = 0; show(0) }      // back above the section: start over
-      else if (!locked && !done && pr.top <= 1 && hr.top > vh * 0.35) lock()       // arrived: hold the page here
-      else if (!locked && !done && hr.top <= vh * 0.35) { done = true; show(total) } // carried past without stopping
+      else if (!locked && !done && dir > 0 && pr.top <= 1 && hr.top > vh * 0.35) { lock(); if (cur < 1) show(1) }   // arrived from above: hold the page, first word
+      else if (!locked && done && dir < 0 && hr.top >= vh - 2) { lock(); show(total) }                             // came back from below: hold it again, words leave one by one
+      else if (!locked && !done && dir > 0 && hr.top <= vh * 0.35) { done = true; show(total) }                    // carried past without stopping
       // rubber band: while the page is moving (or on every gesture) the statement is dragged
       // a little and stretched, then springs back
       vel *= 0.84
@@ -834,19 +848,19 @@ function WordsStatement({ desktop, phone, fit = true }) {
     const on = () => {
       const y = window.scrollY
       vel = Math.max(-260, Math.min(260, vel + (y - lastY)))
+      if (y !== lastY && !locked) dir = y > lastY ? 1 : -1
       lastY = y
       if (!raf) raf = requestAnimationFrame(sync)
     }
     const onWheel = (e) => {
-      if (!locked) return
-      if (e.deltaY < 0) { unlock(false); return }           // going back up is always free
+      if (!locked || !e.deltaY) return
       if (e.cancelable) e.preventDefault()
       const now = performance.now()
       // the same gesture still rolling (inertia) — an endless spin counts again every 0.9 s
       if (now < coolUntil && now - gestureAt < 900) { coolUntil = Math.max(coolUntil, now + 140); return }
       coolUntil = now + 420
       gestureAt = now
-      step()
+      step(e.deltaY > 0)
     }
     const onTouchStart = (e) => { touchY = e.touches[0].clientY }
     const onTouchMove = (e) => {
@@ -859,8 +873,8 @@ function WordsStatement({ desktop, phone, fit = true }) {
       const dy = t0 ? touchY - t0.clientY : 0               // > 0: swipe up (page would go down)
       touchY = null
       if (!locked) return
-      if (dy > 24) step()                                   // one swipe — one word
-      else if (dy < -24) unlock(false)                      // swipe down: back up the page
+      if (dy > 24) step(true)                               // swipe up — the next word
+      else if (dy < -24) step(false)                        // swipe down — the last word flies away
     }
     sync()
     window.addEventListener('scroll', on, { passive: true })
