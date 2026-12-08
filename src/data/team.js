@@ -4,7 +4,7 @@
 const p = (slug) => `/team/belenko-design-studio-team-${slug}-barcelona.webp`
 export const team = [
   { name: 'Anna', role: 'CEO', photo: p('anna') },
-  { name: 'Ivanna', role: 'FF&E', photo: p('ivanna') },
+  { name: 'Ivanna', role: 'FF&E', photo: p('ivanna-ffe') },
   { name: 'Elene', role: 'Project Manager', photo: p('elene') },
   { name: 'Irenes', role: 'Project Manager', photo: p('irenes') },
   { name: 'Evgenia', role: 'Project Manager', photo: p('evgenia') },
