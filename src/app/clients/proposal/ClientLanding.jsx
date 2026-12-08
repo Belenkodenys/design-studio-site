@@ -2489,12 +2489,8 @@ export default function ClientLanding() {
           </div>
         </div>
         <h1 className="sr-only">Belenko Design — restaurant interior design studio and hospitality design studio in Europe: luxury interior design in Barcelona for restaurants, cocktail bars and boutique hotels, by international restaurant architects</h1>
-        <img
-          className="proposal-hero-title"
-          src="/belenko-restaurant-interior-design-studio-barcelona-custom-hospitality.png"
-          alt="Custom Hospitality — Belenko, restaurant interior design studio and hospitality design studio in Europe"
-          draggable={false}
-        />
+        {/* same headline as on the Residential home page; the page's h1 (for search) is the hidden one above */}
+        <p className="proposal-hero-headline">Architecture of hospitality</p>
         <a
           className="bk-scroll"
           href="#intro-film"

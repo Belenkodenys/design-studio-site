@@ -326,6 +326,27 @@ html.is-glitching .proposal-glitch-btn {
   display: none;
 }
 
+/* Hero headline — set like the Residential one: Oswald light, uppercase, left-aligned, mid-height */
+html .proposal-hero-headline {
+  position: absolute;
+  top: 50%;
+  left: var(--page-pad, clamp(16px, 3vw, 48px));
+  right: var(--page-pad, clamp(16px, 3vw, 48px));
+  transform: translateY(-50%);
+  margin: 0;
+  z-index: 2;
+  pointer-events: none;
+  font-family: 'Oswald', sans-serif;
+  font-weight: 300;
+  font-size: clamp(48px, 8.4vw, 120px);
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  text-align: left;
+  color: #fff;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.45);
+}
+
 /* Calligraphic hero title, centered over the slideshow (white on transparent). */
 .proposal-hero-title {
   position: absolute;
