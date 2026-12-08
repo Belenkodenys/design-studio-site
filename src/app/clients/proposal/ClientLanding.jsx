@@ -791,6 +791,12 @@ function WordsStatement({ desktop, phone, fit = true }) {
     const root = document.documentElement
     const coarse = window.matchMedia('(pointer: coarse)').matches
     const show = (n) => { cur = n; setShown((s) => (s === n ? s : n)) }
+    let nudgeT = 0
+    const nudge = (n) => {
+      el.style.setProperty('--wn', `${-(3 + n * 3.5)}vh`)
+      clearTimeout(nudgeT)
+      nudgeT = setTimeout(() => el.style.setProperty('--wn', '0px'), 190)
+    }
     const kick = () => { vel = 150; if (!raf) raf = requestAnimationFrame(sync) }
 
     // The page stops on the statement: while it is locked nothing scrolls, and every separate
@@ -819,8 +825,12 @@ function WordsStatement({ desktop, phone, fit = true }) {
     const step = (fwd) => {
       if (leaving) return
       if (fwd) {
+        const was = cur
         if (cur < END) show(cur + 1)
-        kick()
+        // the statement is complete but not leaving yet: it hops up (higher each time) and falls
+        // back — a hint to keep scrolling
+        if (was >= total && cur < END) nudge(cur - total)
+        else kick()
         if (cur >= END) {
           // the page stays put while the words fly apart, and only then the next screen slides in
           leaving = true
@@ -912,6 +922,7 @@ function WordsStatement({ desktop, phone, fit = true }) {
     return () => {
       unlock(false)
       clearTimeout(safety)
+      clearTimeout(nudgeT)
       panel.classList.remove('is-front')
       window.removeEventListener('scroll', on); window.removeEventListener('resize', on)
       window.removeEventListener('wheel', onWheel); window.removeEventListener('touchstart', onTouchStart)

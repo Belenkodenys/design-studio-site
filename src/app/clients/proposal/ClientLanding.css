@@ -2864,7 +2864,7 @@ html .wstmt {
   color: #111;
   text-align: left;
   /* rubber band on scroll (values come from WordsStatement) */
-  translate: 0 var(--wb, 0px);
+  translate: 0 calc(var(--wb, 0px) + var(--wn, 0px));
   scale: 1 var(--ws, 1);
   transform: skewY(var(--wk, 0deg));
   transition: translate 0.55s cubic-bezier(0.34, 1.7, 0.64, 1), scale 0.55s cubic-bezier(0.34, 1.7, 0.64, 1), transform 0.55s cubic-bezier(0.34, 1.7, 0.64, 1);
