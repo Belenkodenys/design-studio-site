@@ -2673,8 +2673,8 @@ export default function ClientLanding() {
       <section className="proposal-modules-row proposal-steakhouse-row proposal-pair-second" aria-label="Steakhouse Kyiv film">
         <VideoModule src="/projects/belenko-design-steakhouse-kyiv-restaurant-film.mp4" alt="Steakhouse, Kyiv — restaurant interior film by Belenko Design Studio" poster="/projects/belenko-interior-design-steakhouse-film-poster-2x.webp" logo="/projects/belenko-interior-design-steakhouse-logo-white.png" logoAlt="Steakhouse" />
       </section>
-      <section className="proposal-saint-stage proposal-olive-stage" aria-label="Restaurant atmosphere film">
-        <VideoModule src="/projects/belenko-design-restaurant-olive-atmosphere-film.mp4" alt="Restaurant with olive trees — atmosphere film by Belenko Design Studio" poster="/projects/belenko-interior-design-olive-film-poster-2x.webp" landscape />
+      <section className="proposal-saint-stage proposal-olive-stage" aria-label="Steakhouse Kyiv — atmosphere film">
+        <VideoModule src="/projects/belenko-design-steakhouse-kyiv-restaurant-atmosphere-film.mp4" alt="Steakhouse, Kyiv — restaurant atmosphere film by Belenko Design Studio" poster="/projects/belenko-interior-design-steakhouse-atmosphere-poster-2x.webp" logo="/projects/belenko-interior-design-steakhouse-logo-white.png" logoAlt="Steakhouse" landscape />
       </section>
 
       <section id="about" className="proposal-mission-stage">

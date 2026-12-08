@@ -32,6 +32,20 @@ const homeVideosLd = {
   "@graph": [
     {
       "@type": "VideoObject",
+      "name": "Steakhouse, Kyiv — restaurant atmosphere film by Belenko Design",
+      "description": "Atmosphere film of the Steakhouse restaurant in Kyiv designed by Belenko Design Studio, Barcelona: olive trees, marble bar, table lamps.",
+      "thumbnailUrl": "https://www.belenko.design/projects/belenko-interior-design-steakhouse-atmosphere-poster-2x.webp",
+      "contentUrl": "https://www.belenko.design/projects/belenko-design-steakhouse-kyiv-restaurant-atmosphere-film.mp4",
+      "uploadDate": "2026-12-08",
+      "duration": "PT0M44S",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Belenko Design Studio",
+        "url": "https://www.belenko.design/"
+      }
+    },
+    {
+      "@type": "VideoObject",
       "name": "Chou Chou restaurant, Chișinău — interior design by Belenko Design",
       "description": "Film of the Chou Chou restaurant interior in Chișinău designed by Belenko Design Studio, Barcelona: chandelier, mosaic floor, dining room.",
       "thumbnailUrl": "https://www.belenko.design/projects/belenko-interior-design-intro-poster-2x.webp",
