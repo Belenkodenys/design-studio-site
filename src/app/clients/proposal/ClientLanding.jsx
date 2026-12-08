@@ -702,13 +702,66 @@ function MobileWarped({ data, label }) {
   )
 }
 
-// Giant statement revealed word by word: the panel stays pinned while the empty "hold"
-// block after it scrolls past, and every step of that scroll (one turn of the wheel,
-// one swipe) brings the next word up from below. Scrolling back takes them away again.
-function WordsStatement({ lines }) {
+// Giant statement that fills the whole screen edge to edge and is revealed word by word:
+// the panel stays pinned while the empty "hold" block after it scrolls past, and every
+// step of that scroll (one turn of the wheel, one swipe) brings the next word up from
+// below. Scrolling back takes them away again. Each line is fitted to the full width and
+// to its share of the height, so the letters reach all four edges of the screen.
+function WordsStatement({ desktop, phone }) {
   const ref = useRef(null)
-  const total = lines.reduce((n, l) => n + l.length, 0)
+  const [isPhone, setIsPhone] = useState(false)
   const [shown, setShown] = useState(0)
+  const lines = isPhone ? phone : desktop
+  const total = lines.reduce((n, l) => n + l.length, 0)
+
+  useEffect(() => {
+    const mql = window.matchMedia('(max-width: 720px)')
+    const upd = () => setIsPhone(mql.matches)
+    upd(); mql.addEventListener('change', upd)
+    return () => mql.removeEventListener('change', upd)
+  }, [])
+
+  // fit: font size from the line height (capitals fill the line), then every line is
+  // stretched or squeezed horizontally to the exact width of the screen
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const panel = el.closest('.proposal-statement')
+    let dead = false
+    const fit = () => {
+      if (dead) return
+      const W = panel.clientWidth, H = panel.clientHeight
+      const rows = Array.from(el.querySelectorAll('.wstmt-line'))
+      if (!W || !H || !rows.length) return
+      const gap = Math.round(H * 0.012)
+      const lineH = (H - gap * (rows.length - 1)) / rows.length
+      const ctx = document.createElement('canvas').getContext('2d')
+      ctx.font = "400 200px Anton, Oswald, Impact, sans-serif"
+      const m = ctx.measureText('HEB')
+      const cap = (m.actualBoundingBoxAscent || 146) / 200
+      const fa = (m.fontBoundingBoxAscent || 235) / 200
+      const fd = (m.fontBoundingBoxDescent || 66) / 200
+      const F = lineH / cap
+      el.style.fontSize = `${F.toFixed(2)}px`
+      el.style.lineHeight = `${lineH.toFixed(2)}px`
+      const shift = (cap / 2 - (fa - fd) / 2) * F
+      rows.forEach((row, i) => {
+        row.style.height = `${lineH.toFixed(2)}px`
+        row.style.marginBottom = i < rows.length - 1 ? `${gap}px` : '0'
+        const inner = row.firstElementChild
+        inner.style.transform = 'none'
+        const w = inner.getBoundingClientRect().width || 1
+        inner.style.transform = `translateY(${shift.toFixed(2)}px) scaleX(${(W / w).toFixed(4)})`
+      })
+    }
+    fit()
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit)
+    if (document.fonts && document.fonts.load) document.fonts.load("400 100px Anton").then(fit).catch(() => {})
+    const ro = new ResizeObserver(fit)
+    ro.observe(panel)
+    return () => { dead = true; ro.disconnect() }
+  }, [isPhone])
+
   useEffect(() => {
     const el = ref.current
     if (!el) return
@@ -732,8 +785,8 @@ function WordsStatement({ lines }) {
       // rubber band: while the page is moving the whole statement is dragged a little
       // against the scroll and stretched, then springs back when the scrolling stops
       vel *= 0.84
-      const on = pr.top < vh && pr.bottom > 0
-      const v = on ? Math.max(-1, Math.min(1, vel / 160)) : 0
+      const seen = pr.top < vh && pr.bottom > 0
+      const v = seen ? Math.max(-1, Math.min(1, vel / 160)) : 0
       el.style.setProperty('--wb', `${(v * 34).toFixed(1)}px`)
       el.style.setProperty('--ws', (1 + Math.abs(v) * 0.09).toFixed(3))
       el.style.setProperty('--wk', `${(v * -3).toFixed(2)}deg`)
@@ -751,19 +804,20 @@ function WordsStatement({ lines }) {
     window.addEventListener('resize', on)
     return () => { window.removeEventListener('scroll', on); window.removeEventListener('resize', on); cancelAnimationFrame(raf) }
   }, [total])
+
   let i = 0
   return (
-    <h2 ref={ref} className="wstmt" aria-label={lines.map((l) => l.join(' ')).join(' ')}>
+    <h2 ref={ref} className="wstmt" aria-label={desktop.map((l) => l.join(' ')).join(' ')}>
       {lines.map((line, li) => (
-        <span className="wstmt-line" key={li} aria-hidden="true">
-          {line.map((w) => {
-            const k = i++
-            return (
-              <span className="wstmt-clip" key={k}>
-                <span className={`wstmt-word${k < shown ? ' is-on' : ''}`}>{w}</span>
-              </span>
-            )
-          })}
+        <span className="wstmt-line" key={`${isPhone ? 'p' : 'd'}${li}`} aria-hidden="true">
+          <span className="wstmt-fit">
+            {line.map((w, wi) => {
+              const k = i++
+              return (
+                <span className={`wstmt-word${k < shown ? ' is-on' : ''}`} key={k}>{wi > 0 ? '\u00a0' : ''}{w}</span>
+              )
+            })}
+          </span>
         </span>
       ))}
     </h2>
@@ -2218,7 +2272,7 @@ export default function ClientLanding() {
       </section>
 
       <section className="proposal-statement proposal-statement--cds proposal-statement--words" aria-label="Studio positioning">
-        <WordsStatement lines={[['We', 'create'], ['design', 'for'], ['your', 'business']]} />
+        <WordsStatement desktop={[['We', 'design'], ['for', 'your'], ['business']]} phone={[['We'], ['design'], ['for'], ['your'], ['business']]} />
       </section>
       <div className="proposal-statement-hold proposal-statement-hold--words" aria-hidden="true" />
 
