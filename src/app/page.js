@@ -34,7 +34,7 @@ const homeVideosLd = {
       "@type": "VideoObject",
       "name": "Steakhouse, Kyiv — restaurant atmosphere film by Belenko Design",
       "description": "Atmosphere film of the Steakhouse restaurant in Kyiv designed by Belenko Design Studio, Barcelona: olive trees, marble bar, table lamps.",
-      "thumbnailUrl": "https://www.belenko.design/projects/belenko-interior-design-steakhouse-atmosphere-poster-2x.webp",
+      "thumbnailUrl": "https://www.belenko.design/projects/belenko-interior-design-steakhouse-atmosphere-poster-3x.webp",
       "contentUrl": "https://www.belenko.design/projects/belenko-design-steakhouse-kyiv-restaurant-atmosphere-film.mp4",
       "uploadDate": "2026-12-08",
       "duration": "PT0M44S",
