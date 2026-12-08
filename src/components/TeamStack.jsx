@@ -48,7 +48,7 @@ export default function TeamStack({ people = [], interval = 3200 }) {
     <section className="team" aria-labelledby="team-title">
       <div className="team-head">
         <h2 id="team-title" className="team-title">The Team</h2>
-        <p className="team-sub">Architects, designers, brand strategists and producers — in Barcelona and on site.</p>
+        <p className="team-sub">Architects, designers, project managers, FF&amp;E</p>
       </div>
 
       <div
