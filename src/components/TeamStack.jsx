@@ -23,12 +23,12 @@ export default function TeamStack({ people = [], interval = 3200 }) {
     const st = stageRef.current
     if (!st) return
     const fit = () => {
-      st.style.marginLeft = '0px'
-      const left = st.getBoundingClientRect().left
+      // the stage keeps the width of its column (a 100vw box inside the text column pushed the
+      // whole column wider); the cards are shifted so the deck is centred on the screen instead
+      const r = st.getBoundingClientRect()
       const vw = document.documentElement.clientWidth
-      st.style.width = `${vw}px`
-      st.style.marginLeft = `${-left}px`
       st.style.setProperty('--team-vw', `${vw}px`)
+      st.style.setProperty('--team-shift', `${(vw / 2 - (r.left + r.width / 2)).toFixed(1)}px`)
     }
     fit()
     window.addEventListener('resize', fit)

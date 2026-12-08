@@ -10,8 +10,8 @@
 .team-stage {
   position: relative;
   --team-cw: clamp(230px, 24vw, 400px);
-  /* full-bleed: the deck spans the whole screen, not the text column */
-  width: 100vw; margin-left: calc(50% - 50vw);
+  /* the stage is as wide as its column; the cards fan out across the whole screen (see --team-shift) */
+  width: 100%;
   height: clamp(380px, 48vw, 680px);
   touch-action: pan-y;
   user-select: none; -webkit-user-select: none;
@@ -22,7 +22,7 @@
 
 .team-card {
   position: absolute;
-  left: 50%; top: 50%;
+  left: calc(50% + var(--team-shift, 0px)); top: 50%;
   width: var(--team-cw);
   aspect-ratio: 3 / 4;
   margin: 0;
