@@ -2718,10 +2718,10 @@ html .proposal-statement-text--bold {
 .proposal-mission-hero { display: block; }
 .proposal-mission-hero .proposal-mission-photo { margin: 0 0 24px; }
 @media (min-width: 721px) {
-  .proposal-mission-block.is-compact { max-width: 1240px; }
+  .proposal-mission-block.is-compact { max-width: 1500px; }
   .proposal-mission-hero {
     display: grid;
-    grid-template-columns: 60% 1fr;
+    grid-template-columns: 46% 1fr;
     align-items: center;
     margin-bottom: 48px;
   }
@@ -2732,8 +2732,9 @@ html .proposal-statement-text--bold {
     margin-left: -18%;
     padding: clamp(24px, 3vw, 44px) clamp(24px, 3vw, 44px) clamp(24px, 3vw, 44px) clamp(28px, 3.4vw, 52px);
     background: transparent;
-    font-size: clamp(21px, 1.8vw, 26px);
-    line-height: 1.5;
+    font-size: clamp(42px, 3.6vw, 52px);   /* twice the former size */
+    line-height: 1.22;
+    max-width: none;
     will-change: transform;
   }
   .proposal-mission-hero { grid-template-rows: auto auto; align-items: center; }
