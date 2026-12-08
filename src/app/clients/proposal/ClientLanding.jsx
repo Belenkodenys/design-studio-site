@@ -775,7 +775,7 @@ function WordsStatement({ desktop, phone, fit = true }) {
     let coolUntil = 0       // a gesture counts once: the wheel's inertia is ignored until then
     let gestureAt = 0       // when the current wheel gesture began
     let held = 0            // gestures spent reading the finished statement
-    const HOLD = 3          // that many more turns / swipes before the page moves on
+    const HOLD = 4          // that many more turns / swipes before the page moves on
     let touchY = null, touchUsed = false
     const show = (n) => { cur = n; setShown((s) => (s === n ? s : n)) }
     const sync = () => {
