@@ -985,6 +985,9 @@ function WordsStatement({ desktop, phone, fit = true, logo = false, byLine = fal
   useEffect(() => {
     const el = ref.current
     if (!el || !(shown > total + WSTMT_HOLD)) return
+    // only when the card is really on the screen (not already covered by the sections after it)
+    const after = el.closest('.proposal-statement')?.nextElementSibling
+    if (after && after.getBoundingClientRect().bottom <= 4) return
     const src = Array.from(el.querySelectorAll('.wstmt-ch'))
     const shots = src.map((ch) => {
       const r = ch.getBoundingClientRect()
