@@ -2322,6 +2322,11 @@ export default function ClientLanding() {
       </section>
       <div className="proposal-statement-hold proposal-statement-hold--words" aria-hidden="true" />
 
+      <section className="proposal-statement proposal-statement--cds proposal-statement--words proposal-statement--words-dark" aria-label="Creative Design Studio">
+        <WordsStatement desktop={[['Creative'], ['design'], ['studio']]} phone={[['Creative'], ['design'], ['studio']]} />
+      </section>
+      <div className="proposal-statement-hold proposal-statement-hold--words" aria-hidden="true" />
+
       <section className="proposal-intro-video-stage tl-stmt-1" aria-label="Intro film">
         <VideoModule src="/projects/belenko-design-chou-chou-restaurant-chisinau-film.mp4" alt="Belenko Design Studio showreel — restaurant, bar and hotel interiors" poster="/projects/belenko-interior-design-intro-poster-2x.webp" />
       </section>

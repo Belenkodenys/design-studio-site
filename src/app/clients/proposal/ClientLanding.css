@@ -2845,7 +2845,11 @@ html .proposal-statement-text--bold {
   overflow: hidden;
 }
 /* the scroll distance over which the five words come up (also on phones) */
-.proposal-stack > .proposal-statement-hold--words { display: block; height: 130svh; pointer-events: none; }
+/* after the last word the statement stays for about two more turns of the wheel before the next screen comes */
+.proposal-stack > .proposal-statement-hold--words { display: block; height: 75svh; pointer-events: none; }
+/* second statement: white letters on black */
+.proposal-stack > .proposal-statement--words-dark { background: #0a0a0a; }
+html .proposal-statement--words-dark .wstmt { color: #fff; }
 html .wstmt {
   margin: 0;
   width: 100%;
