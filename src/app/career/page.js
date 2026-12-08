@@ -6,7 +6,7 @@ export const metadata = {
   openGraph: {
     title: 'Career | Belenko Design',
     description: 'Join Belenko Design Studio team. Open positions in Barcelona.',
-    images: ['/og-image.jpg']
+    images: ['/og-belenko-restaurant-interior-design-studio-barcelona.jpg']
   },
   alternates: { canonical: 'https://www.belenko.design/career' }
 }

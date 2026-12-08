@@ -8,7 +8,7 @@ export const metadata = {
   openGraph: {
     title: 'Author Supervision | Belenko Design Studio',
     description: 'Ensuring design intent is realized on site. Expert supervision from construction to opening.',
-    images: [{ url: 'https://www.belenko.design/service-7.png', width: 1200, height: 630 }],
+    images: [{ url: 'https://www.belenko.design/belenko-design-barcelona-hospitality-author-supervision-service.png', width: 1200, height: 630 }],
   },
   alternates: { canonical: 'https://www.belenko.design/services/author-supervision' },
 }
@@ -17,7 +17,7 @@ export default function AuthorSupervisionPage() {
   return (
     <ServicePageClient slug="author-supervision"
       serviceKey="supervision"
-      heroImage="/service-7.png"
+      heroImage="/belenko-design-barcelona-hospitality-author-supervision-service.png"
       stats={[
         { number: '150+', labelKey: 'projectsSupervised' },
         { number: '27', labelKey: 'yearsExperience' },

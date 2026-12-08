@@ -8,7 +8,7 @@ export const metadata = {
   openGraph: {
     title: 'Hospitality Architecture | Belenko Design Studio',
     description: 'Architectural solutions for hospitality venues. Creating spaces that function beautifully and inspire emotionally.',
-    images: [{ url: 'https://www.belenko.design/service-2.png', width: 1200, height: 630 }],
+    images: [{ url: 'https://www.belenko.design/belenko-design-barcelona-hospitality-hospitality-architecture-service.png', width: 1200, height: 630 }],
   },
   alternates: { canonical: 'https://www.belenko.design/services/architecture' },
 }
@@ -17,7 +17,7 @@ export default function ArchitecturePage() {
   return (
     <ServicePageClient slug="architecture"
       serviceKey="architecture"
-      heroImage="/service-2.png"
+      heroImage="/belenko-design-barcelona-hospitality-hospitality-architecture-service.png"
       stats={[
         { number: '150+', labelKey: 'projectsBuilt' },
         { number: '27', labelKey: 'yearsExperience' },

@@ -157,6 +157,12 @@
 @media (min-width: 900px) {
   .proposal-topbar-menu { display: none !important; }
 }
+/* Laptops 900–1180px: tighter links so the row never spills off the bar */
+@media (min-width: 900px) and (max-width: 1180px) {
+  .proposal-topbar-right { gap: 14px; }
+  .proposal-topbar-links { gap: 14px; }
+  .proposal-topbar-link { font-size: 13px; letter-spacing: 0.05em; }
+}
 
 /* Subpages: compact dark bar from the start, plus a spacer for the page flow */
 .proposal-topbar.is-solid .proposal-topbar-bar { padding-top: 20px; }

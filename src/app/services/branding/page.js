@@ -8,7 +8,7 @@ export const metadata = {
   openGraph: {
     title: 'Branding & Graphic Design | Belenko Design Studio',
     description: 'Creating cohesive brand identities for hospitality venues. From logo to menu to signage.',
-    images: [{ url: 'https://www.belenko.design/service-5.png', width: 1200, height: 630 }],
+    images: [{ url: 'https://www.belenko.design/belenko-design-barcelona-hospitality-restaurant-branding-service.png', width: 1200, height: 630 }],
   },
   alternates: { canonical: 'https://www.belenko.design/services/branding' },
 }
@@ -17,7 +17,7 @@ export default function BrandingPage() {
   return (
     <ServicePageClient slug="branding"
       serviceKey="branding"
-      heroImage="/service-5.png"
+      heroImage="/belenko-design-barcelona-hospitality-restaurant-branding-service.png"
       stats={[
         { number: '250', labelKey: 'brandsCreated' },
         { number: '27', labelKey: 'yearsExperience' },

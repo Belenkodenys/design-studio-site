@@ -16,7 +16,7 @@ export const metadata = {
     type: 'website',
     images: [
       {
-        url: '/og-image.jpg',
+        url: '/og-belenko-restaurant-interior-design-studio-barcelona.jpg',
         width: 1200,
         height: 630,
         alt: 'Belenko Design Studio — Hospitality Interior Design'

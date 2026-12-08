@@ -61,7 +61,7 @@ export default function SEO({
     'Award-winning interior design studio specializing in restaurants, bars, and hospitality spaces. Projects in Ukraine, Turkey, Spain, Azerbaijan.';
 
   const canonicalUrl = url ? `${BASE_URL}${url}` : BASE_URL;
-  const fullImage = image ? (image.startsWith('http') ? image : `${BASE_URL}${image}`) : `${BASE_URL}/og-image.jpg`;
+  const fullImage = image ? (image.startsWith('http') ? image : `${BASE_URL}${image}`) : `${BASE_URL}/og-belenko-restaurant-interior-design-studio-barcelona.jpg`;
 
   // Combine schemas
   const allSchemas = [organizationSchema, websiteSchema];

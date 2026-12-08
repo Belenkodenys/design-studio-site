@@ -976,6 +976,241 @@
       "source": "/projects/:file((?!belenko-)[^/]*\\.(?:webp|jpe?g|png))",
       "destination": "/projects/belenko-interior-design-:file",
       "permanent": true
+    },
+    {
+      "source": "/studio-gallery-00.jpg",
+      "destination": "/belenko-design-barcelona-restaurant-interior-design-studio-gallery-00.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/studio-gallery-01.jpg",
+      "destination": "/belenko-design-barcelona-restaurant-interior-design-studio-gallery-01.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/studio-gallery-02.jpg",
+      "destination": "/belenko-design-barcelona-restaurant-interior-design-studio-gallery-02.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/studio-gallery-03.jpg",
+      "destination": "/belenko-design-barcelona-restaurant-interior-design-studio-gallery-03.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/studio-gallery-04.jpg",
+      "destination": "/belenko-design-barcelona-restaurant-interior-design-studio-gallery-04.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/studio-gallery-05.jpg",
+      "destination": "/belenko-design-barcelona-restaurant-interior-design-studio-gallery-05.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/studio-gallery-06.jpg",
+      "destination": "/belenko-design-barcelona-restaurant-interior-design-studio-gallery-06.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/studio-gallery-07.jpg",
+      "destination": "/belenko-design-barcelona-restaurant-interior-design-studio-gallery-07.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/studio-gallery-08.jpg",
+      "destination": "/belenko-design-barcelona-restaurant-interior-design-studio-gallery-08.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/studio-gallery-09.jpg",
+      "destination": "/belenko-design-barcelona-restaurant-interior-design-studio-gallery-09.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/studio-gallery-11.jpg",
+      "destination": "/belenko-design-barcelona-restaurant-interior-design-studio-gallery-11.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/studio-gallery-12.jpg",
+      "destination": "/belenko-design-barcelona-restaurant-interior-design-studio-gallery-12.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/studio-gallery-13.jpg",
+      "destination": "/belenko-design-barcelona-restaurant-interior-design-studio-gallery-13.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/studio-gallery-14.jpg",
+      "destination": "/belenko-design-barcelona-restaurant-interior-design-studio-gallery-14.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/studio-gallery-15.jpg",
+      "destination": "/belenko-design-barcelona-restaurant-interior-design-studio-gallery-15.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/studio-gallery-16.jpg",
+      "destination": "/belenko-design-barcelona-restaurant-interior-design-studio-gallery-16.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/studio-gallery-17.jpg",
+      "destination": "/belenko-design-barcelona-restaurant-interior-design-studio-gallery-17.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/studio-gallery-18.jpg",
+      "destination": "/belenko-design-barcelona-restaurant-interior-design-studio-gallery-18.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/studio-gallery-19.jpg",
+      "destination": "/belenko-design-barcelona-restaurant-interior-design-studio-gallery-19.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/studio-gallery-20.jpg",
+      "destination": "/belenko-design-barcelona-restaurant-interior-design-studio-gallery-20.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/studio-gallery-21.jpg",
+      "destination": "/belenko-design-barcelona-restaurant-interior-design-studio-gallery-21.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/studio-gallery-22.jpg",
+      "destination": "/belenko-design-barcelona-restaurant-interior-design-studio-gallery-22.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/studio-gallery-23.jpg",
+      "destination": "/belenko-design-barcelona-restaurant-interior-design-studio-gallery-23.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/studio-gallery-24.jpg",
+      "destination": "/belenko-design-barcelona-restaurant-interior-design-studio-gallery-24.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/studio-gallery-25.jpg",
+      "destination": "/belenko-design-barcelona-restaurant-interior-design-studio-gallery-25.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/studio-gallery-26.jpg",
+      "destination": "/belenko-design-barcelona-restaurant-interior-design-studio-gallery-26.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/studio-gallery-27.jpg",
+      "destination": "/belenko-design-barcelona-restaurant-interior-design-studio-gallery-27.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/fresh-01.jpg",
+      "destination": "/belenko-design-barcelona-restaurant-interior-concept-01.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/fresh-02.jpg",
+      "destination": "/belenko-design-barcelona-restaurant-interior-concept-02.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/fresh-03.jpg",
+      "destination": "/belenko-design-barcelona-restaurant-interior-concept-03.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/fresh-04.jpg",
+      "destination": "/belenko-design-barcelona-restaurant-interior-concept-04.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/fresh-05.jpg",
+      "destination": "/belenko-design-barcelona-restaurant-interior-concept-05.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/fresh-06.jpg",
+      "destination": "/belenko-design-barcelona-restaurant-interior-concept-06.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/fresh-07.jpg",
+      "destination": "/belenko-design-barcelona-restaurant-interior-concept-07.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/fresh-08.jpg",
+      "destination": "/belenko-design-barcelona-restaurant-interior-concept-08.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/fresh-09.jpg",
+      "destination": "/belenko-design-barcelona-restaurant-interior-concept-09.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/fresh-10.jpg",
+      "destination": "/belenko-design-barcelona-restaurant-interior-concept-10.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/fresh-11.jpg",
+      "destination": "/belenko-design-barcelona-restaurant-interior-concept-11.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/fresh-12.jpg",
+      "destination": "/belenko-design-barcelona-restaurant-interior-concept-12.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/service-1.png",
+      "destination": "/belenko-design-barcelona-hospitality-concept-positioning-service.png",
+      "permanent": true
+    },
+    {
+      "source": "/service-2.png",
+      "destination": "/belenko-design-barcelona-hospitality-hospitality-architecture-service.png",
+      "permanent": true
+    },
+    {
+      "source": "/service-3.png",
+      "destination": "/belenko-design-barcelona-hospitality-interior-design-service.png",
+      "permanent": true
+    },
+    {
+      "source": "/service-4.png",
+      "destination": "/belenko-design-barcelona-hospitality-decor-furniture-ffe-service.png",
+      "permanent": true
+    },
+    {
+      "source": "/service-5.png",
+      "destination": "/belenko-design-barcelona-hospitality-restaurant-branding-service.png",
+      "permanent": true
+    },
+    {
+      "source": "/service-6.png",
+      "destination": "/belenko-design-barcelona-hospitality-creative-content-service.png",
+      "permanent": true
+    },
+    {
+      "source": "/service-7.png",
+      "destination": "/belenko-design-barcelona-hospitality-author-supervision-service.png",
+      "permanent": true
+    },
+    {
+      "source": "/og-image.jpg",
+      "destination": "/og-belenko-restaurant-interior-design-studio-barcelona.jpg",
+      "permanent": true
     }
   ],
   "headers": [

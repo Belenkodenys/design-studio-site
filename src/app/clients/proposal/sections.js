@@ -15,18 +15,18 @@ export const sections = [
       'Construction documentation and on-site design oversight'
     ],
     gallery: [
-      { src: '/fresh-01.jpg', alt: 'Vintage dining room with tapestry armchairs' },
-      { src: '/fresh-02.jpg', alt: 'Set table with glass birds suspended from the ceiling' },
-      { src: '/fresh-03.jpg', alt: 'Wine cabinet and plant branches in the dining room' },
-      { src: '/fresh-04.jpg', alt: 'Dining room with fabric ceiling and spring branches' },
-      { src: '/fresh-05.jpg', alt: 'Bar area with candles and mirrors' },
-      { src: '/fresh-06.jpg', alt: 'Wine bar with chandelier and mirrors' },
-      { src: '/fresh-07.jpg', alt: 'Facade of the Mimosa wine bar with glasses in the foreground' },
-      { src: '/fresh-08.jpg', alt: 'Dining room with floral installation and original wallpaper' },
-      { src: '/fresh-09.jpg', alt: 'Bar with a glass ceiling installation and stone counter' },
-      { src: '/fresh-10.jpg', alt: 'Lounge area with a massive chandelier and velvet furniture' },
-      { src: '/fresh-11.jpg', alt: 'Outdoor scene with two women at an autumn café' },
-      { src: '/fresh-12.jpg', alt: 'Restaurant dining room behind a painted shopfront' }
+      { src: '/belenko-design-barcelona-restaurant-interior-concept-01.jpg', alt: 'Vintage dining room with tapestry armchairs' },
+      { src: '/belenko-design-barcelona-restaurant-interior-concept-02.jpg', alt: 'Set table with glass birds suspended from the ceiling' },
+      { src: '/belenko-design-barcelona-restaurant-interior-concept-03.jpg', alt: 'Wine cabinet and plant branches in the dining room' },
+      { src: '/belenko-design-barcelona-restaurant-interior-concept-04.jpg', alt: 'Dining room with fabric ceiling and spring branches' },
+      { src: '/belenko-design-barcelona-restaurant-interior-concept-05.jpg', alt: 'Bar area with candles and mirrors' },
+      { src: '/belenko-design-barcelona-restaurant-interior-concept-06.jpg', alt: 'Wine bar with chandelier and mirrors' },
+      { src: '/belenko-design-barcelona-restaurant-interior-concept-07.jpg', alt: 'Facade of the Mimosa wine bar with glasses in the foreground' },
+      { src: '/belenko-design-barcelona-restaurant-interior-concept-08.jpg', alt: 'Dining room with floral installation and original wallpaper' },
+      { src: '/belenko-design-barcelona-restaurant-interior-concept-09.jpg', alt: 'Bar with a glass ceiling installation and stone counter' },
+      { src: '/belenko-design-barcelona-restaurant-interior-concept-10.jpg', alt: 'Lounge area with a massive chandelier and velvet furniture' },
+      { src: '/belenko-design-barcelona-restaurant-interior-concept-11.jpg', alt: 'Outdoor scene with two women at an autumn café' },
+      { src: '/belenko-design-barcelona-restaurant-interior-concept-12.jpg', alt: 'Restaurant dining room behind a painted shopfront' }
     ]
   },
   {
