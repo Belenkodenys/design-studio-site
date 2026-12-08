@@ -787,6 +787,7 @@ function WordsStatement({ desktop, phone, fit = true }) {
     let coolUntil = 0, gestureAt = 0   // a wheel gesture counts once (its inertia is ignored)
     let touchY = null
     let safety = 0
+    let leaving = false     // the words are flying apart; gestures wait
     const root = document.documentElement
     const coarse = window.matchMedia('(pointer: coarse)').matches
     const show = (n) => { cur = n; setShown((s) => (s === n ? s : n)) }
@@ -816,17 +817,22 @@ function WordsStatement({ desktop, phone, fit = true }) {
     // throws the words apart in all directions and the next screen slides in.
     // back: the words fly together again, then leave one per gesture.
     const step = (fwd) => {
+      if (leaving) return
       if (fwd) {
         if (cur < END) show(cur + 1)
         kick()
         if (cur >= END) {
-          unlock(true)
+          // the page stays put while the words fly apart, and only then the next screen slides in
+          leaving = true
           clearTimeout(safety)
           safety = setTimeout(() => {
-            if (locked || !done || cur < END) return
+            leaving = false
+            if (!locked) return
+            unlock(true)
+            if (cur < END) return
             const y = Math.round(hold.getBoundingClientRect().bottom + window.scrollY)
             if (window.scrollY < y - 4) window.scrollTo({ top: y, behavior: 'smooth' })
-          }, 320)
+          }, 950)
         }
       } else {
         clearTimeout(safety)
