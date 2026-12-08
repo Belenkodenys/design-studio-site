@@ -770,30 +770,56 @@ function WordsStatement({ desktop, phone, fit = true }) {
     if (!panel || !hold) { setShown(total); return }
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setShown(total); return }
     let raf = 0, lastY = window.scrollY, vel = 0
-    let manual = 0          // words brought up by separate gestures
     let cur = 0             // words currently shown
-    let coolUntil = 0       // a gesture counts once: the wheel's inertia is ignored until then
-    let gestureAt = 0       // when the current wheel gesture began
     let held = 0            // gestures spent reading the finished statement
     const HOLD = 4          // that many more turns / swipes before the page moves on
-    let touchY = null, touchUsed = false
+    let locked = false      // the page is held on this statement
+    let done = false        // this statement has been passed (until the visitor scrolls back above it)
+    let coolUntil = 0, gestureAt = 0   // a wheel gesture counts once (its inertia is ignored)
+    let touchY = null
+    let safety = 0
+    const root = document.documentElement
     const show = (n) => { cur = n; setShown((s) => (s === n ? s : n)) }
-    const sync = () => {
+    const kick = () => { vel = 150; if (!raf) raf = requestAnimationFrame(sync) }
+
+    // The page stops on the statement: while it is locked nothing scrolls, and every separate
+    // wheel turn or swipe brings up exactly one word. After the last word a few more gestures
+    // only make the text spring, then the page is released.
+    const pinY = () => Math.round(hold.getBoundingClientRect().top + window.scrollY - window.innerHeight)
+    const arm = () => { clearTimeout(safety); safety = setTimeout(() => unlock(true), 15000) }   // never trap a visitor
+    const lock = () => {
+      if (locked) return
+      locked = true
+      root.style.overflow = 'hidden'
+      window.scrollTo(0, pinY())
+      if (cur < 1) show(1)
+      arm()
+    }
+    function unlock(finished) {
+      if (!locked) return
+      locked = false
+      clearTimeout(safety)
+      root.style.overflow = ''
+      if (finished) { done = true; show(total) }
+    }
+    const step = () => {
+      if (cur < total) show(cur + 1)
+      else held += 1
+      kick()
+      arm()
+      if (cur >= total && held >= HOLD) unlock(true)
+    }
+
+    function sync() {
       raf = 0
       const vh = window.innerHeight
       const pr = panel.getBoundingClientRect()
       const hr = hold.getBoundingClientRect()
-      let n = 0
-      if (pr.top > vh * 0.6) { manual = 0; held = 0 }   // scrolled back above the section: start over
-      if (pr.top <= vh * 0.35) {
-        // fallback by distance (if a fling carries the page on): 0 → 1 while the hold block travels up
-        const p = Math.max(0, Math.min(1, (vh - hr.top) / Math.max(1, hr.height)))
-        n = Math.min(total, 1 + Math.floor(p * total * 1.02))
-        if (manual < 1) manual = 1
-      }
-      show(Math.max(n, Math.min(total, manual)))
-      // rubber band: while the page is moving the whole statement is dragged a little
-      // against the scroll and stretched, then springs back when the scrolling stops
+      if (pr.top > vh * 0.6 && !locked) { done = false; held = 0; show(0) }      // back above the section: start over
+      else if (!locked && !done && pr.top <= 1 && hr.top > vh * 0.35) lock()       // arrived: hold the page here
+      else if (!locked && !done && hr.top <= vh * 0.35) { done = true; show(total) } // carried past without stopping
+      // rubber band: while the page is moving (or on every gesture) the statement is dragged
+      // a little and stretched, then springs back
       vel *= 0.84
       const seen = pr.top < vh && pr.bottom > 0
       const v = seen ? Math.max(-1, Math.min(1, vel / 160)) : 0
@@ -809,41 +835,31 @@ function WordsStatement({ desktop, phone, fit = true }) {
       lastY = y
       if (!raf) raf = requestAnimationFrame(sync)
     }
-    // One gesture = one word. While the section is pinned and words are still hidden, a
-    // downward wheel turn or swipe does not move the page: it brings up the next word.
-    const pinned = () => {
-      const pr = panel.getBoundingClientRect()
-      return Math.abs(pr.top) <= 2 && hold.getBoundingClientRect().bottom > window.innerHeight * 0.5
-    }
-    // next word; once the statement is complete, the following HOLD gestures only make it
-    // spring (time to read it) and the page stays where it is
-    const step = () => {
-      if (cur < total) { manual = Math.min(total, Math.max(manual, cur) + 1); show(manual) }
-      else held += 1
-      vel = 150                                           // a kick for the rubber band
-      if (!raf) raf = requestAnimationFrame(sync)
-    }
-    const busy = () => cur < total || held < HOLD
     const onWheel = (e) => {
-      if (e.deltaY <= 0 || !busy() || !pinned()) return
+      if (!locked) return
+      if (e.deltaY < 0) { unlock(false); return }           // going back up is always free
       if (e.cancelable) e.preventDefault()
       const now = performance.now()
-      // the same gesture still rolling (inertia) — but an endless spin counts again every 0.9 s
+      // the same gesture still rolling (inertia) — an endless spin counts again every 0.9 s
       if (now < coolUntil && now - gestureAt < 900) { coolUntil = Math.max(coolUntil, now + 140); return }
       coolUntil = now + 420
       gestureAt = now
       step()
     }
-    const onTouchStart = (e) => { touchY = e.touches[0].clientY; touchUsed = false }
+    const onTouchStart = (e) => { touchY = e.touches[0].clientY }
     const onTouchMove = (e) => {
-      if (touchY === null) return
-      const dy = touchY - e.touches[0].clientY           // > 0: finger moves up, page would go down
-      if (dy <= 0 || !pinned()) return
-      if (!busy() && !touchUsed) return
-      if (e.cancelable) e.preventDefault()
-      if (!touchUsed && dy > 28) { touchUsed = true; step() }
+      if (!locked || touchY === null) return
+      if (e.cancelable) e.preventDefault()                  // the page does not move under the finger
     }
-    const onTouchEnd = () => { touchY = null }
+    const onTouchEnd = (e) => {
+      if (touchY === null) return
+      const t0 = e.changedTouches && e.changedTouches[0]
+      const dy = t0 ? touchY - t0.clientY : 0               // > 0: swipe up (page would go down)
+      touchY = null
+      if (!locked) return
+      if (dy > 24) step()                                   // one swipe — one word
+      else if (dy < -24) unlock(false)                      // swipe down: back up the page
+    }
     sync()
     window.addEventListener('scroll', on, { passive: true })
     window.addEventListener('resize', on)
@@ -851,10 +867,13 @@ function WordsStatement({ desktop, phone, fit = true }) {
     window.addEventListener('touchstart', onTouchStart, { passive: true })
     window.addEventListener('touchmove', onTouchMove, { passive: false })
     window.addEventListener('touchend', onTouchEnd, { passive: true })
+    window.addEventListener('touchcancel', onTouchEnd, { passive: true })
     return () => {
+      unlock(false)
       window.removeEventListener('scroll', on); window.removeEventListener('resize', on)
       window.removeEventListener('wheel', onWheel); window.removeEventListener('touchstart', onTouchStart)
       window.removeEventListener('touchmove', onTouchMove); window.removeEventListener('touchend', onTouchEnd)
+      window.removeEventListener('touchcancel', onTouchEnd)
       cancelAnimationFrame(raf)
     }
   }, [total])
