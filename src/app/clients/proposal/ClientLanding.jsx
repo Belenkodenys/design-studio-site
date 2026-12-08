@@ -707,8 +707,6 @@ function MobileWarped({ data, label }) {
 // step of that scroll (one turn of the wheel, one swipe) brings the next word up from
 // below. Scrolling back takes them away again. Each line is fitted to the full width and
 // to its share of the height, so the letters reach all four edges of the screen.
-// where each word flies when the statement is thrown apart (vw, vh, degrees)
-const WSTMT_FLY = [[-85, -70, -16], [90, -60, 14], [-95, 55, 12], [85, 75, -15], [0, -110, 8], [0, 110, -9]]
 const WSTMT_HOLD = 2   // gestures the finished statement withstands before it is thrown apart
 
 function WordsStatement({ desktop, phone, fit = true, logo = false }) {
@@ -877,6 +875,7 @@ function WordsStatement({ desktop, phone, fit = true, logo = false }) {
         if (fastNow() || pr.top > vh * 0.2) { skipUp = true; show(total) }                                              // in a hurry: let through
         else { lock(); if (cur >= total) show(total) }                                                                  // slowly: hold it again, words leave one by one
       }
+      else if (!locked && done && dir > 0 && cur === total && hr.bottom < vh * 0.85) show(END)                             // passing on without the play: the letters fly apart as the next screen comes
       else if (!locked && !done && dir > 0 && hr.top <= vh * 0.35) { done = true; if (cur < total) show(total) }        // carried past without stopping
       // the page was moved some other way (keyboard, scrollbar): let go, keep the words as they are
       if (locked && !coarse && Math.abs(window.scrollY - pinY()) > vh * 0.25) {
@@ -959,6 +958,7 @@ function WordsStatement({ desktop, phone, fit = true, logo = false }) {
   }, [total])
 
   let i = 0
+  let j = 0
   return (
     <>
     <h2 ref={ref} className={`wstmt${fit ? '' : ' wstmt--center'}${shown > total + WSTMT_HOLD ? ' is-scatter' : ''}`} aria-label={desktop.map((l) => l.join(' ')).join(' ')}>
@@ -968,7 +968,18 @@ function WordsStatement({ desktop, phone, fit = true, logo = false }) {
             {line.map((w, wi) => {
               const k = i++
               return (
-                <span className={`wstmt-word${shown > total + WSTMT_HOLD ? ' is-out' : k < shown ? ' is-on' : ''}`} style={{ '--ox': `${WSTMT_FLY[k % WSTMT_FLY.length][0]}vw`, '--oy': `${WSTMT_FLY[k % WSTMT_FLY.length][1]}vh`, '--or': `${WSTMT_FLY[k % WSTMT_FLY.length][2]}deg` }} key={k}>{wi > 0 ? '\u00a0' : ''}{w}</span>
+                <span className={`wstmt-word${shown > total + WSTMT_HOLD ? ' is-out' : k < shown ? ' is-on' : ''}`} key={k}>
+                  {wi > 0 ? '\u00a0' : ''}
+                  {Array.from(w).map((ch, ci) => {
+                    // every letter has its own way out: a golden-angle fan, so neighbours part in different directions
+                    const n = j++
+                    const ang = n * 2.39996
+                    const far = 70 + ((n * 37) % 50)
+                    return (
+                      <span className="wstmt-ch" key={ci} style={{ '--ox': `${(Math.cos(ang) * far).toFixed(0)}vw`, '--oy': `${(Math.sin(ang) * far).toFixed(0)}vh`, '--or': `${((n * 53) % 90) - 45}deg`, '--od': `${(n % 5) * 22}ms` }}>{ch}</span>
+                    )
+                  })}
+                </span>
               )
             })}
           </span>
