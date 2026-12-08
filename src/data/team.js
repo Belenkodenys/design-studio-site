@@ -19,4 +19,6 @@ export const team = [
   { name: '', role: '', photo: p('member-13') },
   { name: '', role: '', photo: p('member-14') },
   { name: '', role: '', photo: p('member-15') },
+  { name: '', role: '', photo: p('member-16') },
+  { name: '', role: '', photo: p('member-17') },
 ]
