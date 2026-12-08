@@ -33,8 +33,8 @@ export default function SixthKeyPage() {
             <span /><span /><span />
           </summary>
           <nav className="sk-menu-list" aria-label="Menu">
-            <a href={BOOKING_URL}>Book Table</a>
-            <a href={MAP_URL} target="_blank" rel="noopener noreferrer">Get Direction</a>
+            <a href={BOOKING_URL}>Book</a>
+            <a href={MAP_URL} target="_blank" rel="noopener noreferrer">Address</a>
           </nav>
         </details>
       </section>
@@ -42,8 +42,8 @@ export default function SixthKeyPage() {
       {/* two buttons over the film, at the bottom of the screen */}
       <nav className="sk-actions" aria-label="Sixth Key">
         {/* TODO: put the reservation link here when it is known */}
-        <a className="sk-btn sk-btn--book" href={BOOKING_URL}>Book Table</a>
-        <a className="sk-btn sk-btn--map" href={MAP_URL} target="_blank" rel="noopener noreferrer">Get Direction</a>
+        <a className="sk-btn sk-btn--book" href={BOOKING_URL}>Book</a>
+        <a className="sk-btn sk-btn--map" href={MAP_URL} target="_blank" rel="noopener noreferrer">Address</a>
       </nav>
     </main>
   )
