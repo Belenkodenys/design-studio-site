@@ -2517,7 +2517,7 @@ export default function ClientLanding() {
       <div className="proposal-statement-hold proposal-statement-hold--words" aria-hidden="true" />
 
       <section className="proposal-intro-video-stage proposal-burlesque-stage proposal-hero-film" aria-label="Burlesque dance show">
-        <VideoModule src="/projects/belenko-design-chou-chou-burlesque-dance-show.mp4" alt="Burlesque dance show in a restaurant interior by Belenko Design Studio" poster="/projects/belenko-interior-design-burlesque-poster-2x.webp" posterMobile="/projects/belenko-interior-design-burlesque-poster-mobile-2x.webp" logo="/projects/belenko-interior-design-burlesque-logo-white.png" logoAlt="Burlesque" landscape />
+        <VideoModule src="/projects/belenko-design-chou-chou-burlesque-dance-show.mp4" alt="Burlesque dance show in a restaurant interior by Belenko Design Studio" poster="/projects/belenko-design-barcelona-restaurant-interior-design-burlesque-dancers-mirrored-bar-poster.webp" posterMobile="/projects/belenko-design-barcelona-restaurant-interior-design-burlesque-dancers-mirrored-bar-poster-mobile.webp" logo="/projects/belenko-interior-design-burlesque-logo-white.png" logoAlt="Burlesque" landscape />
       </section>
 
       <section className="proposal-modules-row proposal-monkeys-row proposal-fitz-row proposal-pair-second" aria-label="Fitz bar">

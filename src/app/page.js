@@ -48,7 +48,7 @@ const homeVideosLd = {
       "@type": "VideoObject",
       "name": "Burlesque dance show at Chou Chou — Belenko Design",
       "description": "Burlesque dance show in the Chou Chou restaurant interior designed by Belenko Design Studio.",
-      "thumbnailUrl": "https://www.belenko.design/projects/belenko-interior-design-burlesque-poster-2x.webp",
+      "thumbnailUrl": "https://www.belenko.design/projects/belenko-design-barcelona-restaurant-interior-design-burlesque-dancers-mirrored-bar-poster.webp",
       "contentUrl": "https://www.belenko.design/projects/belenko-design-chou-chou-burlesque-dance-show.mp4",
       "uploadDate": "2026-12-03",
       "duration": "PT0M28S",
