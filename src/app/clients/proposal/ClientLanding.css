@@ -2872,7 +2872,7 @@ html .proposal-statement-text--bold {
 .wstmt-sticker span {
   position: relative;
   font-family: 'Inter Tight', 'Inter', Arial, sans-serif;
-  font-weight: 800;
+  font-weight: 700;
   font-size: clamp(20px, 2.3vw, 38px);
   letter-spacing: 0.01em;
   text-transform: uppercase;
@@ -2924,18 +2924,19 @@ html .wstmt {
   visibility: visible;
   transition: transform 0.85s cubic-bezier(0.3, 1.75, 0.5, 1), opacity 0.12s linear, visibility 0s;
 }
-/* thrown apart: every letter flies off in its own direction */
+/* the statement crumbles: the letters fall off the bottom one after another */
 .wstmt.is-scatter .wstmt-line { overflow: visible; }
 .wstmt-ch { display: inline-block; transition: transform 0.6s cubic-bezier(0.2, 1.3, 0.4, 1); will-change: transform; }
 .wstmt.is-scatter .wstmt-ch {
-  transform: translate(var(--ox, 0), var(--oy, -100vh)) rotate(var(--or, 0deg)) scale(1.35);
-  transition: transform 0.85s cubic-bezier(0.45, 0, 0.8, 0.35) var(--od, 0ms);
+  /* gravity: slow start, fast fall */
+  transform: translate(var(--ox, 0), var(--oy, 120vh)) rotate(var(--or, 0deg));
+  transition: transform 0.9s cubic-bezier(0.55, 0, 1, 0.45) var(--od, 0ms);
 }
 .wstmt-word.is-out {
   transform: none;
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.25s linear 0.6s, visibility 0s linear 0.9s;
+  transition: opacity 0.2s linear 1.15s, visibility 0s linear 1.35s;
 }
 /* studio logo under the statement: drops in on a swing, keeps swaying, falls away with the words */
 .wstmt-logo {

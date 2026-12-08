@@ -857,7 +857,7 @@ function WordsStatement({ desktop, phone, fit = true, logo = false, byLine = fal
             if (cur < END) return
             const y = Math.round(hold.getBoundingClientRect().bottom + window.scrollY)
             if (window.scrollY < y - 4) window.scrollTo({ top: y, behavior: 'smooth' })
-          }, 950)
+          }, 1300)
         }
       } else {
         clearTimeout(safety)
@@ -978,12 +978,14 @@ function WordsStatement({ desktop, phone, fit = true, logo = false, byLine = fal
                 <span className={`wstmt-word${shown > total + WSTMT_HOLD ? ' is-out' : k < shown ? ' is-on' : ''}`} key={k}>
                   {wi > 0 ? '\u00a0' : ''}
                   {Array.from(w).map((ch, ci) => {
-                    // every letter has its own way out: a golden-angle fan, so neighbours part in different directions
+                    // the letters crumble: each one drops off the bottom with its own delay, drift and spin
                     const n = j++
-                    const ang = n * 2.39996
-                    const far = 70 + ((n * 37) % 50)
+                    const drift = ((n * 37) % 17) - 8
+                    const drop = 115 + ((n * 53) % 40)
+                    const spin = ((n * 71) % 140) - 70
+                    const wait = (n * 97) % 380
                     return (
-                      <span className="wstmt-ch" key={ci} style={{ '--ox': `${(Math.cos(ang) * far).toFixed(0)}vw`, '--oy': `${(Math.sin(ang) * far).toFixed(0)}vh`, '--or': `${((n * 53) % 90) - 45}deg`, '--od': `${(n % 5) * 22}ms` }}>{ch}</span>
+                      <span className="wstmt-ch" key={ci} style={{ '--ox': `${drift}vw`, '--oy': `${drop}vh`, '--or': `${spin}deg`, '--od': `${wait}ms` }}>{ch}</span>
                     )
                   })}
                 </span>
