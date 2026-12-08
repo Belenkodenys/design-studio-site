@@ -877,6 +877,7 @@ function WordsStatement({ desktop, phone, fit = true, logo = false, byLine = fal
       if (pr.top > vh * 0.6 && !locked) { done = false; skipUp = false; show(0) }                                        // back above the section: start over
       else if (!locked && !done && dir > 0 && pr.top < vh * 0.55 && hr.top > vh * 0.35 && fastNow()) { done = true; show(total) }   // fast scroll down: let through, the statement is simply there
       else if (!locked && !done && dir > 0 && pr.top <= 1 && hr.top > vh * 0.35) { lock(); if (cur < 1) show(stops[0]) }       // slow arrival from above: hold the page, first word
+      else if (!locked && done && dir < 0 && cur >= END && hr.bottom > vh * 0.2 && hr.top < vh - 2) show(total)             // coming back up: the letters gather again as soon as the card shows
       else if (!locked && done && !skipUp && dir < 0 && hr.top >= vh - 2) {                                             // back from below
         if (fastNow() || pr.top > vh * 0.2) { skipUp = true; show(total) }                                              // in a hurry: let through
         else { lock(); if (cur >= total) show(total) }                                                                  // slowly: hold it again, words leave one by one
