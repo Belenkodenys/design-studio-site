@@ -711,7 +711,7 @@ function MobileWarped({ data, label }) {
 const WSTMT_FLY = [[-85, -70, -16], [90, -60, 14], [-95, 55, 12], [85, 75, -15], [0, -110, 8], [0, 110, -9]]
 const WSTMT_HOLD = 2   // gestures the finished statement withstands before it is thrown apart
 
-function WordsStatement({ desktop, phone, fit = true }) {
+function WordsStatement({ desktop, phone, fit = true, logo = false }) {
   const ref = useRef(null)
   const [isPhone, setIsPhone] = useState(false)
   const [shown, setShown] = useState(0)
@@ -958,6 +958,7 @@ function WordsStatement({ desktop, phone, fit = true }) {
 
   let i = 0
   return (
+    <>
     <h2 ref={ref} className={`wstmt${fit ? '' : ' wstmt--center'}${shown > total + WSTMT_HOLD ? ' is-scatter' : ''}${fast ? ' is-fast' : ''}`} aria-label={desktop.map((l) => l.join(' ')).join(' ')}>
       {lines.map((line, li) => (
         <span className="wstmt-line" key={`${isPhone ? 'p' : 'd'}${li}`} aria-hidden="true">
@@ -972,6 +973,14 @@ function WordsStatement({ desktop, phone, fit = true }) {
         </span>
       ))}
     </h2>
+    {logo && (
+      // the studio logo under the statement: it swings in like a hanging sign once the text is complete
+      <img
+        className={`wstmt-logo${shown > total + WSTMT_HOLD ? ' is-out' : shown >= total ? ' is-on' : ''}`}
+        src="/belenko-logo-white.png" alt="Belenko" width="871" height="134" decoding="async"
+      />
+    )}
+    </>
   )
 }
 
@@ -2415,7 +2424,7 @@ export default function ClientLanding() {
       </header>
 
       <section className="proposal-statement proposal-statement--cds proposal-statement--words proposal-statement--words-dark proposal-statement--words-center" aria-label="Creative Design Studio">
-        <WordsStatement fit={false} desktop={[['Creative', 'design', 'studio']]} phone={[['Creative'], ['design'], ['studio']]} />
+        <WordsStatement fit={false} logo desktop={[['Creative', 'design', 'studio']]} phone={[['Creative'], ['design'], ['studio']]} />
       </section>
       <div className="proposal-statement-hold proposal-statement-hold--words" aria-hidden="true" />
 
