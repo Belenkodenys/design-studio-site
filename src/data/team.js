@@ -4,13 +4,13 @@
 // all portraits share one scale: the same head size, the face at the same height
 const p = (slug) => `/team/belenko-design-studio-barcelona-team-portrait-${slug}.webp`
 export const team = [
-  { name: 'Anna', role: 'CEO', photo: p('anna') },
-  { name: 'Ivanna', role: 'FF&E', photo: p('ivanna') },
-  { name: 'Elene', role: 'Project Manager', photo: p('elene') },
-  { name: 'Irenes', role: 'Project Manager', photo: p('irenes') },
-  { name: 'Evgenia', role: 'Project Manager', photo: p('evgenia') },
-  { name: 'Lolita', role: 'Architect', photo: p('lolita') },
-  { name: 'Vitaliy', role: 'Architect', photo: p('vitaliy') },
+  { name: 'Anna Butenko', role: 'CEO', photo: p('anna') },
+  { name: 'Ivanna Kyiashova', role: 'Management / FF&E', photo: p('ivanna') },
+  { name: 'Elene Bokeria', role: 'Project Manager', photo: p('elene') },
+  { name: 'Irene Vallés-Luna', role: 'Project Manager', photo: p('irenes') },
+  { name: 'Yevheniia Parkhomenko', role: 'Project Manager Support', photo: p('evgenia') },
+  { name: 'Lolina Rozina', role: 'Architect', photo: p('lolita') },
+  { name: 'Vitalii Kovalchuk', role: 'Architect', photo: p('vitaliy') },
   { name: '', role: '', photo: p('member-08') },
   { name: '', role: '', photo: p('member-09') },
   { name: '', role: '', photo: p('member-10') },
