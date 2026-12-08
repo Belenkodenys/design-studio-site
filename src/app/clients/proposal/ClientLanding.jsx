@@ -773,6 +773,9 @@ function WordsStatement({ desktop, phone, fit = true }) {
     let manual = 0          // words brought up by separate gestures
     let cur = 0             // words currently shown
     let coolUntil = 0       // a gesture counts once: the wheel's inertia is ignored until then
+    let gestureAt = 0       // when the current wheel gesture began
+    let held = 0            // gestures spent reading the finished statement
+    const HOLD = 3          // that many more turns / swipes before the page moves on
     let touchY = null, touchUsed = false
     const show = (n) => { cur = n; setShown((s) => (s === n ? s : n)) }
     const sync = () => {
@@ -781,7 +784,7 @@ function WordsStatement({ desktop, phone, fit = true }) {
       const pr = panel.getBoundingClientRect()
       const hr = hold.getBoundingClientRect()
       let n = 0
-      if (pr.top > vh * 0.6) manual = 0                 // scrolled back above the section: start over
+      if (pr.top > vh * 0.6) { manual = 0; held = 0 }   // scrolled back above the section: start over
       if (pr.top <= vh * 0.35) {
         // fallback by distance (if a fling carries the page on): 0 → 1 while the hold block travels up
         const p = Math.max(0, Math.min(1, (vh - hr.top) / Math.max(1, hr.height)))
@@ -812,18 +815,23 @@ function WordsStatement({ desktop, phone, fit = true }) {
       const pr = panel.getBoundingClientRect()
       return Math.abs(pr.top) <= 2 && hold.getBoundingClientRect().bottom > window.innerHeight * 0.5
     }
+    // next word; once the statement is complete, the following HOLD gestures only make it
+    // spring (time to read it) and the page stays where it is
     const step = () => {
-      manual = Math.min(total, Math.max(manual, cur) + 1)
-      show(manual)
+      if (cur < total) { manual = Math.min(total, Math.max(manual, cur) + 1); show(manual) }
+      else held += 1
       vel = 150                                           // a kick for the rubber band
       if (!raf) raf = requestAnimationFrame(sync)
     }
+    const busy = () => cur < total || held < HOLD
     const onWheel = (e) => {
-      if (e.deltaY <= 0 || cur >= total || !pinned()) return
+      if (e.deltaY <= 0 || !busy() || !pinned()) return
       if (e.cancelable) e.preventDefault()
       const now = performance.now()
-      if (now < coolUntil) { coolUntil = Math.max(coolUntil, now + 140); return }   // same gesture still rolling
+      // the same gesture still rolling (inertia) — but an endless spin counts again every 0.9 s
+      if (now < coolUntil && now - gestureAt < 900) { coolUntil = Math.max(coolUntil, now + 140); return }
       coolUntil = now + 420
+      gestureAt = now
       step()
     }
     const onTouchStart = (e) => { touchY = e.touches[0].clientY; touchUsed = false }
@@ -831,7 +839,7 @@ function WordsStatement({ desktop, phone, fit = true }) {
       if (touchY === null) return
       const dy = touchY - e.touches[0].clientY           // > 0: finger moves up, page would go down
       if (dy <= 0 || !pinned()) return
-      if (cur >= total && !touchUsed) return
+      if (!busy() && !touchUsed) return
       if (e.cancelable) e.preventDefault()
       if (!touchUsed && dy > 28) { touchUsed = true; step() }
     }
