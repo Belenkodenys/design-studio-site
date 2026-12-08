@@ -9,6 +9,7 @@
 
 .team-stage {
   position: relative;
+  --team-cw: clamp(230px, 24vw, 400px);
   /* full-bleed: the deck spans the whole screen, not the text column */
   width: 100vw; margin-left: calc(50% - 50vw);
   height: clamp(380px, 48vw, 680px);
@@ -22,7 +23,7 @@
 .team-card {
   position: absolute;
   left: 50%; top: 50%;
-  width: clamp(230px, 24vw, 400px);
+  width: var(--team-cw);
   aspect-ratio: 3 / 4;
   margin: 0;
   border-radius: 0;
@@ -63,7 +64,7 @@
 
 @media (max-width: 720px) {
   .team-stage { height: 112vw; }
-  .team-card { width: 78vw; }
+  .team-stage { --team-cw: 78vw; }
   .team-card figcaption { display: none; }
   .team-caption { display: flex; flex-direction: column; align-items: center; gap: 2px; margin-top: 14px; text-align: center; }
   .team-caption-name { font-family: 'Oswald', sans-serif; font-size: 17px; letter-spacing: .04em; text-transform: uppercase; color: #111; }

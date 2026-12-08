@@ -74,21 +74,26 @@ export default function TeamStack({ people = [], interval = 3200 }) {
           if (d > n / 2) d -= n
           if (d < -n / 2) d += n
           const ad = Math.abs(d)
-          const vis = ad <= 4
-          const side = d === 0 ? 0 : d > 0 ? 1 : -1
           const narrow = typeof window !== 'undefined' && window.innerWidth <= 720
-          const dx = d * (narrow ? 70 : 64) + (d === 0 ? drag * 0.9 : drag * 0.35)
-          const rot = d * 4 + (d === 0 ? drag * 0.04 : 0)
-          const sc = 1 - ad * 0.09
+          // wide screens: the deck fans out to both edges of the screen
+          const far = narrow ? 4 : Math.max(1, Math.min(6, Math.floor((n - 1) / 2)))
+          const vis = ad <= far
+          const side = d === 0 ? 0 : d > 0 ? 1 : -1
+          const dragPart = d === 0 ? drag * 0.9 : drag * 0.35
+          const shift = narrow
+            ? `translateX(${d * 70 + dragPart}%)`
+            : `translateX(calc(${d} * (100vw - var(--team-cw)) / ${2 * far})) translateX(${dragPart}%)`
+          const rot = d * (narrow ? 4 : 3) + (d === 0 ? drag * 0.04 : 0)
+          const sc = 1 - ad * (narrow ? 0.09 : 0.055)
           const z = 100 - ad
           return (
             <figure
               key={p.photo}
               className={`team-card${d === 0 ? ' is-active' : ''}${side < 0 ? ' is-past' : ''}`}
               style={{
-                transform: `translate(-50%, -50%) translateX(${dx}%) rotate(${rot}deg) scale(${sc})`,
+                transform: `translate(-50%, -50%) ${shift} rotate(${rot}deg) scale(${sc})`,
                 zIndex: z,
-                opacity: vis ? 1 - ad * 0.18 : 0,
+                opacity: vis ? 1 - ad * (narrow ? 0.18 : 0.1) : 0,
                 pointerEvents: vis ? 'auto' : 'none',
                 transition: dragging.current ? 'none' : undefined
               }}
