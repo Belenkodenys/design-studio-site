@@ -2849,6 +2849,13 @@ html .proposal-statement-text--bold {
 /* the scroll distance over which the five words come up (also on phones) */
 /* after the last word the statement stays for about two more turns of the wheel before the next screen comes */
 .proposal-stack > .proposal-statement-hold--words { display: block; height: 35svh; pointer-events: none; }
+/* the three later statements use the same panel; the Branding link sits at the bottom of its card */
+.proposal-statement--words .proposal-statement-link {
+  position: absolute; left: 50%; bottom: 1.6vh; z-index: 3;
+  transform: translateX(-50%);
+  animation: none;
+  margin: 0;
+}
 /* second statement: white letters on black */
 .proposal-stack > .proposal-statement--words-dark { background: #0a0a0a; }
 html .proposal-statement--words-dark .wstmt { color: #fff; }

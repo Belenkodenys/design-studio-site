@@ -1,7 +1,4 @@
 'use client'
-import ideasType from '@/data/ideasType.json'
-import conceptsType from '@/data/conceptsType.json'
-import brandingType from '@/data/brandingType.json'
 
 import { useState, useEffect, useRef, useCallback } from 'react'
 import { createPortal } from 'react-dom'
@@ -709,12 +706,14 @@ function MobileWarped({ data, label }) {
 // to its share of the height, so the letters reach all four edges of the screen.
 const WSTMT_HOLD = 2   // gestures the finished statement withstands before it is thrown apart
 
-function WordsStatement({ desktop, phone, fit = true, logo = false }) {
+function WordsStatement({ desktop, phone, fit = true, logo = false, byLine = false }) {
   const ref = useRef(null)
   const [isPhone, setIsPhone] = useState(false)
   const [shown, setShown] = useState(0)
   const lines = isPhone ? phone : desktop
   const total = lines.reduce((n, l) => n + l.length, 0)
+  // long statements come up a line per gesture, short ones a word per gesture
+  const stopsKey = byLine ? lines.map((l) => l.length).join(',') : ''
 
   useEffect(() => {
     const mql = window.matchMedia('(max-width: 720px)')
@@ -780,6 +779,11 @@ function WordsStatement({ desktop, phone, fit = true, logo = false }) {
     const hold = panel && panel.nextElementSibling
     if (!panel || !hold) { setShown(total); return }
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setShown(total); return }
+    const stops = []
+    if (stopsKey) stopsKey.split(',').reduce((n, l) => { stops.push(n + Number(l)); return n + Number(l) }, 0)
+    else for (let n = 1; n <= total; n += 1) stops.push(n)
+    const nextStop = (c) => stops.find((s) => s > c) ?? total
+    const prevStop = (c) => { let r = 0; for (const s of stops) if (s < c) r = s; return r }
     const END = total + 1 + WSTMT_HOLD   // 0…total: words come up one by one; then WSTMT_HOLD gestures only make the text spring; END: the words scatter and the next screen comes
     let raf = 0, lastY = window.scrollY, vel = 0
     let cur = 0             // position in the sequence, 0…END
@@ -836,7 +840,8 @@ function WordsStatement({ desktop, phone, fit = true, logo = false }) {
       if (leaving) return
       if (fwd) {
         const was = cur
-        if (cur < END) show(cur + 1)
+        if (cur < total) show(nextStop(cur))
+        else if (cur < END) show(cur + 1)
         // the statement is complete but not leaving yet: it hops up (higher each time) and falls
         // back — a hint to keep scrolling
         if (was >= total && cur < END) nudge(cur - total)
@@ -856,7 +861,8 @@ function WordsStatement({ desktop, phone, fit = true, logo = false }) {
         }
       } else {
         clearTimeout(safety)
-        if (cur > 0) show(cur - 1)
+        if (cur > total) show(cur - 1)
+        else if (cur > 0) show(prevStop(cur))
         vel = -150; if (!raf) raf = requestAnimationFrame(sync)
         if (cur <= 0) { done = false; unlock(false) }
       }
@@ -870,7 +876,7 @@ function WordsStatement({ desktop, phone, fit = true, logo = false }) {
       if (dir > 0) skipUp = false
       if (pr.top > vh * 0.6 && !locked) { done = false; skipUp = false; show(0) }                                        // back above the section: start over
       else if (!locked && !done && dir > 0 && pr.top < vh * 0.55 && hr.top > vh * 0.35 && fastNow()) { done = true; show(total) }   // fast scroll down: let through, the statement is simply there
-      else if (!locked && !done && dir > 0 && pr.top <= 1 && hr.top > vh * 0.35) { lock(); if (cur < 1) show(1) }       // slow arrival from above: hold the page, first word
+      else if (!locked && !done && dir > 0 && pr.top <= 1 && hr.top > vh * 0.35) { lock(); if (cur < 1) show(stops[0]) }       // slow arrival from above: hold the page, first word
       else if (!locked && done && !skipUp && dir < 0 && hr.top >= vh - 2) {                                             // back from below
         if (fastNow() || pr.top > vh * 0.2) { skipUp = true; show(total) }                                              // in a hurry: let through
         else { lock(); if (cur >= total) show(total) }                                                                  // slowly: hold it again, words leave one by one
@@ -955,7 +961,7 @@ function WordsStatement({ desktop, phone, fit = true, logo = false }) {
       window.removeEventListener('touchcancel', onTouchEnd)
       cancelAnimationFrame(raf)
     }
-  }, [total])
+  }, [total, stopsKey])
 
   let i = 0
   let j = 0
@@ -2524,10 +2530,10 @@ export default function ClientLanding() {
         <PixiVideo />
       </section>
 
-      <section className="proposal-statement proposal-statement--concept" aria-label="Our approach">
-        <WarpedStatement data={conceptsType} label="Concepts: from the first idea to the first guests" />
+      <section className="proposal-statement proposal-statement--concept proposal-statement--words" aria-label="Our approach">
+        <WordsStatement byLine desktop={[['Concepts', 'from'], ['the', 'first', 'idea'], ['to', 'the', 'first', 'guests']]} phone={[['Concepts'], ['from', 'the'], ['first', 'idea'], ['to', 'the'], ['first'], ['guests']]} />
       </section>
-      <div className="proposal-statement-hold" aria-hidden="true" />
+      <div className="proposal-statement-hold proposal-statement-hold--words" aria-hidden="true" />
 
       <section className="proposal-modules-row tl-stmt-2 proposal-agata-row" aria-label="Agatha">
         <VideoModule src="/projects/belenko-design-agatha-restaurant-interior-film.mp4" alt="Agatha restaurant interior — film by Belenko Design Studio" poster="/projects/belenko-interior-design-agata-poster2-2x.webp" logo="/projects/belenko-interior-design-agata-logo-white.png" logoAlt="Agatha" />
@@ -2546,11 +2552,11 @@ export default function ClientLanding() {
         <VideoModule src="/projects/belenko-design-pixi-istanbul-film.mp4" alt="Pixi, Istanbul — interior film by Belenko Design Studio" poster="/projects/belenko-interior-design-pixi-film-poster-2x.webp" logo="/projects/belenko-interior-design-pixi-logo-white.png" logoAlt="Pixi" />
       </section>
 
-      <section className="proposal-statement proposal-statement--branding" aria-label="Branding">
-        <WarpedStatement data={brandingType} label="Branding that reinforces the concept" />
+      <section className="proposal-statement proposal-statement--branding proposal-statement--words" aria-label="Branding">
+        <WordsStatement byLine desktop={[['Branding', 'that'], ['reinforces'], ['the', 'concept']]} phone={[['Branding'], ['that'], ['reinforces'], ['the'], ['concept']]} />
         <a href="/branding" className="proposal-statement-link">Check it out →</a>
       </section>
-      <div className="proposal-statement-hold" aria-hidden="true" />
+      <div className="proposal-statement-hold proposal-statement-hold--words" aria-hidden="true" />
 
 
       <section className="proposal-modules-row proposal-monkeys-row tl-stmt-3" aria-label="12 Monkeys">
@@ -2569,10 +2575,10 @@ export default function ClientLanding() {
         <VideoModule src="/projects/belenko-design-monica-pinza-pasta-bar-film.mp4" alt="Monica pinza pasta bar interior — film by Belenko Design Studio" poster="/projects/belenko-interior-design-monica-poster-2x.webp" logo="/projects/belenko-interior-design-monica-logo-white.png" logoAlt="Monica — pinza pasta bar" />
       </section>
 
-      <section className="proposal-statement proposal-statement--ideas" aria-label="All ideas in one place">
-        <WarpedStatement data={ideasType} label="All ideas you need in one place" />
+      <section className="proposal-statement proposal-statement--ideas proposal-statement--words" aria-label="All ideas in one place">
+        <WordsStatement byLine desktop={[['All', 'ideas'], ['you', 'need'], ['in', 'one', 'place']]} phone={[['All'], ['ideas'], ['you', 'need'], ['in', 'one'], ['place']]} />
       </section>
-      <div className="proposal-statement-hold" aria-hidden="true" />
+      <div className="proposal-statement-hold proposal-statement-hold--words" aria-hidden="true" />
 
       {/* The Services and Portfolio blocks live on their own pages now: /services and /projects. */}
 
