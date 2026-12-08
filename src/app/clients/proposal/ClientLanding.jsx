@@ -2490,7 +2490,11 @@ export default function ClientLanding() {
         </div>
         <h1 className="sr-only">Belenko Design — restaurant interior design studio and hospitality design studio in Europe: luxury interior design in Barcelona for restaurants, cocktail bars and boutique hotels, by international restaurant architects</h1>
         {/* same headline as on the Residential home page; the page's h1 (for search) is the hidden one above */}
-        <p className="proposal-hero-headline">Architecture of hospitality</p>
+        <div className="proposal-hero-copy">
+          <p className="proposal-hero-headline">Architecture of hospitality</p>
+          <p className="proposal-hero-lead">International hospitality design studio creating restaurants, bars and hotels as complete guest experiences through a holistic approach to space, brand, atmosphere and service.</p>
+          <p className="proposal-hero-note">Interiors. Branding. Complete project delivery.</p>
+        </div>
         <a
           className="bk-scroll"
           href="#intro-film"

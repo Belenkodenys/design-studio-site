@@ -326,25 +326,51 @@ html.is-glitching .proposal-glitch-btn {
   display: none;
 }
 
-/* Hero headline — set like the Residential one: Oswald light, uppercase, left-aligned, mid-height */
-html .proposal-hero-headline {
+/* Hero copy — set like the Residential one: Oswald light, uppercase, mid-height; its left edge is
+   the left edge of the logo in the menu bar (same inset as .proposal-topbar-bar) */
+.proposal-hero-copy {
   position: absolute;
   top: 50%;
-  left: var(--page-pad, clamp(16px, 3vw, 48px));
-  right: var(--page-pad, clamp(16px, 3vw, 48px));
+  left: clamp(24px, 9vw, 130px);
+  right: clamp(24px, 9vw, 130px);
   transform: translateY(-50%);
-  margin: 0;
   z-index: 2;
   pointer-events: none;
+  display: flex; flex-direction: column; gap: 20px;
+  text-align: left;
+  color: #fff;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.5);
+}
+html .proposal-hero-headline {
+  margin: 0;
   font-family: 'Oswald', sans-serif;
   font-weight: 300;
   font-size: clamp(48px, 8.4vw, 120px);
   line-height: 1;
   letter-spacing: 0.01em;
   text-transform: uppercase;
-  text-align: left;
   color: #fff;
-  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.45);
+}
+html .proposal-hero-lead {
+  margin: 0;
+  max-width: 640px;
+  font-family: 'Oswald', sans-serif;
+  font-weight: 300;
+  font-size: clamp(16px, 1.5vw, 21px);
+  line-height: 1.5;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #fff;
+}
+html .proposal-hero-note {
+  margin: 8px 0 0;
+  font-family: 'Oswald', sans-serif;
+  font-weight: 300;
+  font-size: 13px;
+  line-height: 1.4;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #d6d5d0;
 }
 
 /* Calligraphic hero title, centered over the slideshow (white on transparent). */
