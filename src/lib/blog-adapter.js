@@ -1,4 +1,19 @@
-import DOMPurify from 'isomorphic-dompurify'
+import sanitizeHtml from 'sanitize-html'
+
+const SANITIZE = {
+  allowedTags: sanitizeHtml.defaults.allowedTags.concat(['img', 'figure', 'figcaption', 'h1', 'h2', 'iframe', 'video', 'source', 'u', 's']),
+  allowedAttributes: {
+    ...sanitizeHtml.defaults.allowedAttributes,
+    a: ['href', 'name', 'target', 'rel', 'title'],
+    img: ['src', 'srcset', 'alt', 'title', 'width', 'height', 'loading'],
+    iframe: ['src', 'width', 'height', 'allow', 'allowfullscreen', 'frameborder', 'title'],
+    video: ['src', 'poster', 'controls', 'autoplay', 'muted', 'loop', 'playsinline', 'width', 'height'],
+    source: ['src', 'type'],
+    '*': ['class', 'id', 'style'],
+  },
+  allowedIframeHostnames: ['www.youtube.com', 'youtube.com', 'player.vimeo.com'],
+  allowedSchemes: ['http', 'https', 'mailto', 'tel'],
+}
 const LANGUAGES = ['en', 'ru', 'uk', 'es']
 
 function extractFirstImage(html) {
@@ -27,7 +42,7 @@ export function adaptAdminPost(post) {
     const tr = post.translations?.[lang]
     title[lang] = tr?.title || baseTitle
     // Admin-authored HTML is sanitised before it is ever rendered with dangerouslySetInnerHTML.
-    content[lang] = DOMPurify.sanitize(tr?.content || baseContent, { ADD_ATTR: ['target', 'rel'] })
+    content[lang] = sanitizeHtml(tr?.content || baseContent, SANITIZE)
     excerpt[lang] = tr?.metaDescription || (tr?.content ? htmlToText(tr.content).slice(0, 160) : baseExcerpt)
   }
 
