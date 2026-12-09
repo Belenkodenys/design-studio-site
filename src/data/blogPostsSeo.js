@@ -3,6 +3,65 @@
 
 export const seoPosts = [
   {
+    id: 'how-to-create-a-restaurant-people-remember',
+    slug: 'how-to-create-a-restaurant-people-remember',
+    category: 'Philosophy',
+    date: '2026-12-09',
+    readTime: 5,
+    image: '/blog/belenko-how-to-create-a-restaurant-people-remember-mamaliga.webp',
+    title: { en: 'How to Create a Restaurant People Remember' },
+    excerpt: { en: 'Opening a restaurant with excellent food and a beautiful interior is no longer enough. On identity beyond aesthetics, design as the choreography of experience, and emotion as the one advantage that cannot be copied.' },
+    content: { en: `Today, opening a restaurant with excellent food and a beautiful interior is no longer enough. The market is saturated with visually appealing spaces that share the same materials, furniture, playlists and aesthetic solutions. Following trends inevitably risks eroding a restaurant’s individuality.
+
+The true value of a restaurant lies in its ability to evoke emotion.
+
+## Identity Beyond Aesthetics
+
+The creation of a restaurant should begin not with the selection of wall colours, furniture or lighting, but with the definition of its character.
+
+What emotion do we want to evoke? What story do we want to tell? How should guests feel when they walk through the door, and what will they remember the following day?
+
+If guests cannot describe a restaurant in a single sentence, perhaps it has yet to establish its own identity.
+
+A strong concept becomes the foundation for every subsequent decision — from architecture to gastronomy, from visual communication to the way the staff interacts with guests.
+
+## Design as the Choreography of Experience
+
+We experience space not only through sight, but also through light, sound, scent, texture, temperature, physical contact with objects and human interaction.
+
+The texture of a tabletop, the weight of a wine glass, the tone of a waiter’s voice, the typography of a menu, the acoustics of the dining room and even the way light falls across the face of the person sitting opposite us — together, these elements shape a unified emotional experience.
+
+In a thoughtfully designed restaurant, no detail is accidental. Every element contributes to the overarching narrative.
+
+The role of a designer is not simply to create a beautiful space, but to anticipate the human experience within it.
+
+## The Architecture of a Unified Vision
+
+One of the most common mistakes in the restaurant industry is a fragmented approach to creating the overall experience. The architect designs the interior, the chef develops the menu, the marketing team shapes communication, and the management establishes service standards.
+
+Each may excel in their respective field, yet without a shared creative vision, the result risks becoming a collection of disconnected decisions.
+
+This is why a restaurant needs a comprehensive creative strategy that brings architecture, branding, gastronomy, service and atmosphere together.
+
+Every element must speak the same language.
+
+## Emotion as a Competitive Advantage
+
+An interior can be copied. A menu can be replicated. Furniture can be purchased from the same manufacturer.
+
+What is considerably more difficult to reproduce is the character of a place, its energy, its culture of hospitality and its emotional connection with its audience.
+
+It is this intangible quality that builds loyalty, establishes reputation and transforms a first-time visitor into a returning guest.
+
+At BELENKO, we approach every restaurant as a living organism in which architecture, aesthetics and human interaction are inseparable.
+
+We believe that the ultimate purpose of restaurant design is not to create a space people want to admire, but to create a place they want to return to.
+
+A good restaurant satisfies a need. An exceptional restaurant becomes part of someone’s personal story.
+
+BELENKO Design Studio` },
+  },
+  {
     id: 'the-architecture-of-hospitality',
     slug: 'the-architecture-of-hospitality',
     category: 'Philosophy',
