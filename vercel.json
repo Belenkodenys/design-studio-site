@@ -1266,6 +1266,15 @@
       ]
     },
     {
+      "source": "/residential/(ru|tr|es|hy|kk|uk)/(legal|privacy|credits|cookies)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
       "source": "/residential/mail/(.*)",
       "headers": [
         {

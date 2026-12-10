@@ -127,6 +127,32 @@ fbq('init', '404907462596504');
 fbq('track', 'PageView');
 </script>
 <!-- End Meta Pixel Code -->
+<!--I18N-HEAD-->
+<link rel="alternate" hreflang="en" href="https://www.belenko.design/residential/locations">
+<link rel="alternate" hreflang="ru" href="https://www.belenko.design/residential/ru/locations">
+<link rel="alternate" hreflang="tr" href="https://www.belenko.design/residential/tr/locations">
+<link rel="alternate" hreflang="es" href="https://www.belenko.design/residential/es/locations">
+<link rel="alternate" hreflang="hy" href="https://www.belenko.design/residential/hy/locations">
+<link rel="alternate" hreflang="kk" href="https://www.belenko.design/residential/kk/locations">
+<link rel="alternate" hreflang="uk" href="https://www.belenko.design/residential/uk/locations">
+<link rel="alternate" hreflang="x-default" href="https://www.belenko.design/residential/locations">
+<script>(function(){try{var L=["ru","tr","es","hy","kk","uk"],s=localStorage.getItem('bkLang'),w=s;if(!w){var n=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase().slice(0,2);if(L.indexOf(n)>-1)w=n}if(w&&w!=='en'&&L.indexOf(w)>-1)location.replace('/residential/'+w+location.pathname.replace(/^\/residential/,'')+location.search+location.hash)}catch(e){}})();</script>
+<style>
+.bk-lang{position:relative;font-family:Oswald,sans-serif;font-size:15px;letter-spacing:.08em;text-transform:uppercase}
+.bk-lang summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;padding:0 4px}
+.bk-lang summary::-webkit-details-marker{display:none}
+.bk-lang summary::after{content:"";width:6px;height:6px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:translateY(-3px) rotate(45deg);margin-left:9px}
+.bk-lang-list{position:absolute;top:100%;right:0;min-width:176px;padding:8px 20px;background:rgba(0,0,0,.88);display:flex;flex-direction:column;z-index:5}
+.bk-lang-list a,.bk-menu-lang a{text-transform:none;letter-spacing:.04em;white-space:nowrap}
+.bk-lang-list a{display:flex;align-items:center;min-height:42px;border-bottom:1px solid rgba(255,255,255,.14)}
+.bk-lang-list a:last-child{border-bottom:0}
+.bk-lang-list a[aria-current],.bk-menu-lang a[aria-current]{opacity:.45}
+@media (max-width:899px){.bk-lang{display:none}}
+.bk-menu-lang{display:flex;flex-wrap:wrap;gap:0 22px;padding-top:10px}
+.bk-menu .bk-menu-lang a{min-height:44px;display:inline-flex;align-items:center;border-bottom:0;font-size:15px}
+</style>
+<script>document.addEventListener('click',function(e){var t=e.target,a=t.closest&&t.closest('a[data-lang]');if(a){try{localStorage.setItem('bkLang',a.getAttribute('data-lang'))}catch(_){}return}var d=document.querySelector('details.bk-lang[open]');if(d&&!(t.closest&&t.closest('details.bk-lang')))d.removeAttribute('open')});</script>
+<!--/I18N-HEAD-->
 </head>
 <body>
 <!-- Hidden working page: not linked from the site, not in the sitemap, noindex. -->
@@ -145,6 +171,7 @@ fbq('track', 'PageView');
 <a class="bk-link" href="/residential/journal" style="padding: 12px 0">Journal</a>
 <a class="bk-link" href="/residential/contact" style="padding: 12px 0">Contact</a>
 <div style="display: flex; align-items: center; gap: 6px">
+<!--I18N-LANG--><details class="bk-lang"><summary aria-label="Language">EN</summary><div class="bk-lang-list"><a href="/residential/locations" data-lang="en" lang="en" hreflang="en" aria-current="true">English</a><a href="/residential/ru/locations" data-lang="ru" lang="ru" hreflang="ru">Русский</a><a href="/residential/tr/locations" data-lang="tr" lang="tr" hreflang="tr">Türkçe</a><a href="/residential/es/locations" data-lang="es" lang="es" hreflang="es">Español</a><a href="/residential/hy/locations" data-lang="hy" lang="hy" hreflang="hy">Հայերեն</a><a href="/residential/kk/locations" data-lang="kk" lang="kk" hreflang="kk">Қазақша</a><a href="/residential/uk/locations" data-lang="uk" lang="uk" hreflang="uk">Українська</a></div></details><!--/I18N-LANG-->
 <button type="button" class="bk-tip bk-burger" data-tip="Menu" aria-label="Open menu" id="bkBurger" aria-expanded="false" style="background: none; border: 0; color: inherit; width: 44px; height: 44px; padding: 0; cursor: pointer; display: flex; align-items: center; justify-content: center">
 <svg aria-hidden="true" width="20" height="14" viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M0 1h20M0 7h20M0 13h20"></path></svg>
 </button>
@@ -161,6 +188,7 @@ fbq('track', 'PageView');
 <a href="/residential/studio">Studio</a>
 <a href="/residential/journal">Journal</a>
 <a href="/residential/contact">Contact</a>
+<!--I18N-MLANG--><div class="bk-menu-lang"><a href="/residential/locations" data-lang="en" lang="en" hreflang="en" aria-current="true">English</a><a href="/residential/ru/locations" data-lang="ru" lang="ru" hreflang="ru">Русский</a><a href="/residential/tr/locations" data-lang="tr" lang="tr" hreflang="tr">Türkçe</a><a href="/residential/es/locations" data-lang="es" lang="es" hreflang="es">Español</a><a href="/residential/hy/locations" data-lang="hy" lang="hy" hreflang="hy">Հայերեն</a><a href="/residential/kk/locations" data-lang="kk" lang="kk" hreflang="kk">Қазақша</a><a href="/residential/uk/locations" data-lang="uk" lang="uk" hreflang="uk">Українська</a></div><!--/I18N-MLANG-->
 </div>
 </div>
 </div>

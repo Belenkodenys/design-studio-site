@@ -4,7 +4,7 @@
   "version": "0.0.0",
   "scripts": {
     "dev": "next dev",
-    "build": "node scripts/residential-sitemap.mjs && next build",
+    "build": "node scripts/residential-i18n.mjs && node scripts/residential-sitemap.mjs && next build",
     "start": "next start",
     "lint": "eslint src"
   },

@@ -21,3 +21,11 @@ npm-debug.log*
 # OS / editor
 .DS_Store
 *.swp
+
+# Residential translations: generated at build by scripts/residential-i18n.mjs
+public/residential/ru/
+public/residential/tr/
+public/residential/es/
+public/residential/hy/
+public/residential/kk/
+public/residential/uk/
