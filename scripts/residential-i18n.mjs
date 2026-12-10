@@ -28,6 +28,8 @@ export const LANGS = {
   uk: { flag: '🇺🇦', name: 'Українська', og: 'uk_UA' },
 }
 const OTHER = Object.keys(LANGS).filter((l) => l !== 'en')
+// order in the language menus: by number of speakers worldwide
+const MENU = ['en', 'es', 'ru', 'tr', 'uk', 'kk', 'hy'].map((l) => [l, LANGS[l]])
 
 const unescape = (s) => s.replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'")
 const escText = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/ /g, '&nbsp;')
@@ -57,18 +59,18 @@ ${detect}<style>
 .bk-lang-list a:last-child{border-bottom:0}
 .bk-lang-list a[aria-current]{opacity:.45}
 @media (max-width:899px){.bk-lang{display:none}}
-.bk-menu-lang{display:flex;flex-wrap:nowrap;justify-content:space-between;gap:0;padding-top:34px}
+.bk-menu-lang{display:flex;flex-wrap:nowrap;justify-content:space-between;gap:0;padding-top:64px}
 .bk-menu .bk-menu-lang a{min-height:48px;min-width:40px;display:inline-flex;align-items:center;justify-content:center;border-bottom:2px solid transparent;font-size:28px;line-height:1;letter-spacing:0}
 .bk-menu .bk-menu-lang a[aria-current]{border-bottom-color:currentColor}
 ${lang === 'en' ? '' : 'body{overflow-wrap:break-word}h1,h2,h3{overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto;white-space:normal !important}\n'}</style>
 <script>document.addEventListener('click',function(e){var t=e.target,a=t.closest&&t.closest('a[data-lang]');if(a){try{localStorage.setItem('bkLang',a.getAttribute('data-lang'))}catch(_){}return}var d=document.querySelector('details.bk-lang[open]');if(d&&!(t.closest&&t.closest('details.bk-lang')))d.removeAttribute('open')});</script>
 <!--/I18N-HEAD-->`
 }
-const links = (lang, rel) => Object.entries(LANGS).map(([l, v]) =>
+const links = (lang, rel) => MENU.map(([l, v]) =>
   `<a href="${urlOf(l, rel)}" data-lang="${l}" lang="${l}" hreflang="${l}"${l === lang ? ' aria-current="true"' : ''}>${v.name}</a>`).join('')
 const barBlock = (lang, rel) => `<!--I18N-LANG--><details class="bk-lang"><summary aria-label="Language">${lang.toUpperCase()}</summary><div class="bk-lang-list">${links(lang, rel)}</div></details><!--/I18N-LANG-->`
 // phone menu: a row of flags under the menu items
-const flags = (lang, rel) => Object.entries(LANGS).map(([l, v]) =>
+const flags = (lang, rel) => MENU.map(([l, v]) =>
   `<a href="${urlOf(l, rel)}" data-lang="${l}" hreflang="${l}" aria-label="${v.name}" title="${v.name}"${l === lang ? ' aria-current="true"' : ''}>${v.flag}</a>`).join('')
 const menuBlock = (lang, rel) => `<!--I18N-MLANG--><div class="bk-menu-lang">${flags(lang, rel)}</div><!--/I18N-MLANG-->`
 
