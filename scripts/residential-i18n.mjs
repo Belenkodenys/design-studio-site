@@ -19,13 +19,13 @@ const ROOT = path.join(process.cwd(), 'public', 'residential')
 const DICTS = path.join(process.cwd(), 'i18n', 'residential')
 const SITE = 'https://www.belenko.design'
 export const LANGS = {
-  en: { name: 'English', og: 'en_GB' },
-  ru: { name: 'Русский', og: 'ru_RU' },
-  tr: { name: 'Türkçe', og: 'tr_TR' },
-  es: { name: 'Español', og: 'es_ES' },
-  hy: { name: 'Հայերեն', og: 'hy_AM' },
-  kk: { name: 'Қазақша', og: 'kk_KZ' },
-  uk: { name: 'Українська', og: 'uk_UA' },
+  en: { flag: '🇬🇧', name: 'English', og: 'en_GB' },
+  ru: { flag: '🇷🇺', name: 'Русский', og: 'ru_RU' },
+  tr: { flag: '🇹🇷', name: 'Türkçe', og: 'tr_TR' },
+  es: { flag: '🇪🇸', name: 'Español', og: 'es_ES' },
+  hy: { flag: '🇦🇲', name: 'Հայերեն', og: 'hy_AM' },
+  kk: { flag: '🇰🇿', name: 'Қазақша', og: 'kk_KZ' },
+  uk: { flag: '🇺🇦', name: 'Українська', og: 'uk_UA' },
 }
 const OTHER = Object.keys(LANGS).filter((l) => l !== 'en')
 
@@ -55,10 +55,11 @@ ${detect}<style>
 .bk-lang-list a,.bk-menu-lang a{text-transform:none;letter-spacing:.04em;white-space:nowrap}
 .bk-lang-list a{display:flex;align-items:center;min-height:42px;border-bottom:1px solid rgba(255,255,255,.14)}
 .bk-lang-list a:last-child{border-bottom:0}
-.bk-lang-list a[aria-current],.bk-menu-lang a[aria-current]{opacity:.45}
+.bk-lang-list a[aria-current]{opacity:.45}
 @media (max-width:899px){.bk-lang{display:none}}
-.bk-menu-lang{display:flex;flex-wrap:wrap;gap:0 22px;padding-top:10px}
-.bk-menu .bk-menu-lang a{min-height:44px;display:inline-flex;align-items:center;border-bottom:0;font-size:15px}
+.bk-menu-lang{display:flex;flex-wrap:nowrap;justify-content:space-between;gap:0;padding-top:34px}
+.bk-menu .bk-menu-lang a{min-height:48px;min-width:40px;display:inline-flex;align-items:center;justify-content:center;border-bottom:2px solid transparent;font-size:28px;line-height:1;letter-spacing:0}
+.bk-menu .bk-menu-lang a[aria-current]{border-bottom-color:currentColor}
 ${lang === 'en' ? '' : 'body{overflow-wrap:break-word}h1,h2,h3{overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto;white-space:normal !important}\n'}</style>
 <script>document.addEventListener('click',function(e){var t=e.target,a=t.closest&&t.closest('a[data-lang]');if(a){try{localStorage.setItem('bkLang',a.getAttribute('data-lang'))}catch(_){}return}var d=document.querySelector('details.bk-lang[open]');if(d&&!(t.closest&&t.closest('details.bk-lang')))d.removeAttribute('open')});</script>
 <!--/I18N-HEAD-->`
@@ -66,7 +67,10 @@ ${lang === 'en' ? '' : 'body{overflow-wrap:break-word}h1,h2,h3{overflow-wrap:any
 const links = (lang, rel) => Object.entries(LANGS).map(([l, v]) =>
   `<a href="${urlOf(l, rel)}" data-lang="${l}" lang="${l}" hreflang="${l}"${l === lang ? ' aria-current="true"' : ''}>${v.name}</a>`).join('')
 const barBlock = (lang, rel) => `<!--I18N-LANG--><details class="bk-lang"><summary aria-label="Language">${lang.toUpperCase()}</summary><div class="bk-lang-list">${links(lang, rel)}</div></details><!--/I18N-LANG-->`
-const menuBlock = (lang, rel) => `<!--I18N-MLANG--><div class="bk-menu-lang">${links(lang, rel)}</div><!--/I18N-MLANG-->`
+// phone menu: a row of flags under the menu items
+const flags = (lang, rel) => Object.entries(LANGS).map(([l, v]) =>
+  `<a href="${urlOf(l, rel)}" data-lang="${l}" hreflang="${l}" aria-label="${v.name}" title="${v.name}"${l === lang ? ' aria-current="true"' : ''}>${v.flag}</a>`).join('')
+const menuBlock = (lang, rel) => `<!--I18N-MLANG--><div class="bk-menu-lang">${flags(lang, rel)}</div><!--/I18N-MLANG-->`
 
 const setBlock = (html, name, block, insert) => {
   const re = new RegExp(`<!--I18N-${name}-->[\\s\\S]*?<!--/I18N-${name}-->`)

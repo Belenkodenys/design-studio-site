@@ -145,10 +145,11 @@ fbq('track', 'PageView');
 .bk-lang-list a,.bk-menu-lang a{text-transform:none;letter-spacing:.04em;white-space:nowrap}
 .bk-lang-list a{display:flex;align-items:center;min-height:42px;border-bottom:1px solid rgba(255,255,255,.14)}
 .bk-lang-list a:last-child{border-bottom:0}
-.bk-lang-list a[aria-current],.bk-menu-lang a[aria-current]{opacity:.45}
+.bk-lang-list a[aria-current]{opacity:.45}
 @media (max-width:899px){.bk-lang{display:none}}
-.bk-menu-lang{display:flex;flex-wrap:wrap;gap:0 22px;padding-top:10px}
-.bk-menu .bk-menu-lang a{min-height:44px;display:inline-flex;align-items:center;border-bottom:0;font-size:15px}
+.bk-menu-lang{display:flex;flex-wrap:nowrap;justify-content:space-between;gap:0;padding-top:34px}
+.bk-menu .bk-menu-lang a{min-height:48px;min-width:40px;display:inline-flex;align-items:center;justify-content:center;border-bottom:2px solid transparent;font-size:28px;line-height:1;letter-spacing:0}
+.bk-menu .bk-menu-lang a[aria-current]{border-bottom-color:currentColor}
 </style>
 <script>document.addEventListener('click',function(e){var t=e.target,a=t.closest&&t.closest('a[data-lang]');if(a){try{localStorage.setItem('bkLang',a.getAttribute('data-lang'))}catch(_){}return}var d=document.querySelector('details.bk-lang[open]');if(d&&!(t.closest&&t.closest('details.bk-lang')))d.removeAttribute('open')});</script>
 <!--/I18N-HEAD-->
@@ -187,7 +188,7 @@ fbq('track', 'PageView');
 <a href="/residential/studio">Studio</a>
 <a href="/residential/journal">Journal</a>
 <a href="/residential/contact">Contact</a>
-<!--I18N-MLANG--><div class="bk-menu-lang"><a href="/residential/expertise" data-lang="en" lang="en" hreflang="en" aria-current="true">English</a><a href="/residential/ru/expertise" data-lang="ru" lang="ru" hreflang="ru">Русский</a><a href="/residential/tr/expertise" data-lang="tr" lang="tr" hreflang="tr">Türkçe</a><a href="/residential/es/expertise" data-lang="es" lang="es" hreflang="es">Español</a><a href="/residential/hy/expertise" data-lang="hy" lang="hy" hreflang="hy">Հայերեն</a><a href="/residential/kk/expertise" data-lang="kk" lang="kk" hreflang="kk">Қазақша</a><a href="/residential/uk/expertise" data-lang="uk" lang="uk" hreflang="uk">Українська</a></div><!--/I18N-MLANG-->
+<!--I18N-MLANG--><div class="bk-menu-lang"><a href="/residential/expertise" data-lang="en" hreflang="en" aria-label="English" title="English" aria-current="true">🇬🇧</a><a href="/residential/ru/expertise" data-lang="ru" hreflang="ru" aria-label="Русский" title="Русский">🇷🇺</a><a href="/residential/tr/expertise" data-lang="tr" hreflang="tr" aria-label="Türkçe" title="Türkçe">🇹🇷</a><a href="/residential/es/expertise" data-lang="es" hreflang="es" aria-label="Español" title="Español">🇪🇸</a><a href="/residential/hy/expertise" data-lang="hy" hreflang="hy" aria-label="Հայերեն" title="Հայերեն">🇦🇲</a><a href="/residential/kk/expertise" data-lang="kk" hreflang="kk" aria-label="Қазақша" title="Қазақша">🇰🇿</a><a href="/residential/uk/expertise" data-lang="uk" hreflang="uk" aria-label="Українська" title="Українська">🇺🇦</a></div><!--/I18N-MLANG-->
 </div>
 </div>
 </div>
