@@ -156,15 +156,6 @@
   "lastModified": "2026-12-10"
  },
  {
-  "path": "/residential/es/journal",
-  "images": [
-   "/residential/belenko-design-barcelona-journal-architecture-of-light-amber-murano-glass-chandelier.webp",
-   "/residential/belenko-design-barcelona-journal-handmade-silvered-antique-mirror.webp",
-   "/residential/belenko-design-barcelona-journal-refined-interior-parisian-salon-marble-fireplace-chandelier.webp"
-  ],
-  "lastModified": "2026-12-10"
- },
- {
   "path": "/residential/es/locations",
   "images": [],
   "lastModified": "2026-12-10"
@@ -413,15 +404,6 @@
   "lastModified": "2026-12-10"
  },
  {
-  "path": "/residential/hy/journal",
-  "images": [
-   "/residential/belenko-design-barcelona-journal-architecture-of-light-amber-murano-glass-chandelier.webp",
-   "/residential/belenko-design-barcelona-journal-handmade-silvered-antique-mirror.webp",
-   "/residential/belenko-design-barcelona-journal-refined-interior-parisian-salon-marble-fireplace-chandelier.webp"
-  ],
-  "lastModified": "2026-12-10"
- },
- {
   "path": "/residential/hy/locations",
   "images": [],
   "lastModified": "2026-12-10"
@@ -666,15 +648,6 @@
  {
   "path": "/residential/kk/expertise/process",
   "images": [],
-  "lastModified": "2026-12-10"
- },
- {
-  "path": "/residential/kk/journal",
-  "images": [
-   "/residential/belenko-design-barcelona-journal-architecture-of-light-amber-murano-glass-chandelier.webp",
-   "/residential/belenko-design-barcelona-journal-handmade-silvered-antique-mirror.webp",
-   "/residential/belenko-design-barcelona-journal-refined-interior-parisian-salon-marble-fireplace-chandelier.webp"
-  ],
   "lastModified": "2026-12-10"
  },
  {
@@ -1064,15 +1037,6 @@
   "lastModified": "2026-12-10"
  },
  {
-  "path": "/residential/ru/journal",
-  "images": [
-   "/residential/belenko-design-barcelona-journal-architecture-of-light-amber-murano-glass-chandelier.webp",
-   "/residential/belenko-design-barcelona-journal-handmade-silvered-antique-mirror.webp",
-   "/residential/belenko-design-barcelona-journal-refined-interior-parisian-salon-marble-fireplace-chandelier.webp"
-  ],
-  "lastModified": "2026-12-10"
- },
- {
   "path": "/residential/ru/locations",
   "images": [],
   "lastModified": "2026-12-10"
@@ -1318,15 +1282,6 @@
   "lastModified": "2026-12-10"
  },
  {
-  "path": "/residential/tr/journal",
-  "images": [
-   "/residential/belenko-design-barcelona-journal-architecture-of-light-amber-murano-glass-chandelier.webp",
-   "/residential/belenko-design-barcelona-journal-handmade-silvered-antique-mirror.webp",
-   "/residential/belenko-design-barcelona-journal-refined-interior-parisian-salon-marble-fireplace-chandelier.webp"
-  ],
-  "lastModified": "2026-12-10"
- },
- {
   "path": "/residential/tr/locations",
   "images": [],
   "lastModified": "2026-12-10"
@@ -1562,15 +1517,6 @@
  {
   "path": "/residential/uk/expertise/process",
   "images": [],
-  "lastModified": "2026-12-10"
- },
- {
-  "path": "/residential/uk/journal",
-  "images": [
-   "/residential/belenko-design-barcelona-journal-architecture-of-light-amber-murano-glass-chandelier.webp",
-   "/residential/belenko-design-barcelona-journal-handmade-silvered-antique-mirror.webp",
-   "/residential/belenko-design-barcelona-journal-refined-interior-parisian-salon-marble-fireplace-chandelier.webp"
-  ],
   "lastModified": "2026-12-10"
  },
  {

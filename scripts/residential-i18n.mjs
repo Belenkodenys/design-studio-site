@@ -171,7 +171,11 @@ for (const file of pages) {
         .replace('<!--I18N-HEAD-->', '<!--I18N-HEAD-->\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@300;400&display=swap">')
     }
     // a page that is still mostly English is kept out of search in this language
-    if (cover < 0.6 && !/<meta name="robots"/.test(html)) html = html.replace('<!--I18N-HEAD-->', '<meta name="robots" content="noindex, follow">\n<!--I18N-HEAD-->')
+    if (cover < 0.6) {
+      html = /<meta name="robots"/.test(html)
+        ? html.replace(/<meta name="robots" content="[^"]*">/, '<meta name="robots" content="noindex, follow">')
+        : html.replace('<!--I18N-HEAD-->', '<meta name="robots" content="noindex, follow">\n<!--I18N-HEAD-->')
+    }
     const dest = path.join(ROOT, lang, rel, 'index.html')
     fs.mkdirSync(path.dirname(dest), { recursive: true })
     fs.writeFileSync(dest, html)
