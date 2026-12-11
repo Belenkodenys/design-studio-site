@@ -806,7 +806,7 @@ function WordsStatement({ desktop, phone, fit = true, logo = false, byLine = fal
     const coarse = window.matchMedia('(pointer: coarse)').matches
     // time to read: once the whole statement is up it cannot be sent away before this many ms
     let fullAt = 0
-    const READ = 700 + 45 * el.querySelectorAll('.wstmt-ch').length
+    const READ = 400 + 25 * el.querySelectorAll('.wstmt-ch').length
     const show = (n) => { if (n === total && cur < total) fullAt = performance.now(); cur = n; setShown((s) => (s === n ? s : n)) }
     let nudgeT = 0
     const nudge = (n) => {
@@ -820,9 +820,21 @@ function WordsStatement({ desktop, phone, fit = true, logo = false, byLine = fal
     // wheel turn or swipe brings up exactly one word. After the last word a few more gestures
     // only make the text spring, then the page is released.
     const pinY = () => Math.round(hold.getBoundingClientRect().top + window.scrollY - panel.offsetHeight)   // the panel exactly at the top of the screen
+    let watchdog = 0
     const lock = () => {
       if (locked) return
       locked = true
+      // Watchdog: whatever happens (missed touch events in an in-app browser, a stuck timer),
+      // the page is never held on this statement for more than a few seconds.
+      clearTimeout(watchdog)
+      watchdog = setTimeout(() => {
+        if (!locked) return
+        leaving = false
+        show(total)
+        unlock(true)
+        const y = Math.round(hold.getBoundingClientRect().bottom + window.scrollY)
+        if (window.scrollY < y - 4) window.scrollTo({ top: y, behavior: 'smooth' })
+      }, 5000)
       // the scroll that brought the visitor here (and its inertia) is spent on stopping
       gestureAt = performance.now(); coolUntil = gestureAt + 450
       dir = 0
@@ -834,6 +846,7 @@ function WordsStatement({ desktop, phone, fit = true, logo = false, byLine = fal
       if (!locked) return
       locked = false
       clearTimeout(safety)
+      clearTimeout(watchdog)
       root.style.overflow = ''
       dir = 0
       if (finished) done = true
@@ -848,8 +861,7 @@ function WordsStatement({ desktop, phone, fit = true, logo = false, byLine = fal
       if (fwd) {
         const was = cur
         if (cur < total) show(nextStop(cur))
-        else if (!coarse) show(END)            // computer: the statement is there, the very next scroll sends it away
-        else if (cur < END) show(cur + 1)
+        else show(END)                         // the statement is complete: the very next gesture sends it away (phones too — extra "hold" hops read as a frozen page)
         // the statement is complete but not leaving yet: it hops up (higher each time) and falls
         // back — a hint to keep scrolling
         if (was >= total && cur < END) nudge(cur - total)
@@ -978,6 +990,7 @@ function WordsStatement({ desktop, phone, fit = true, logo = false, byLine = fal
     return () => {
       unlock(false)
       clearTimeout(safety)
+      clearTimeout(watchdog)
       clearTimeout(nudgeT)
       panel.classList.remove('is-front')
       window.removeEventListener('scroll', on); window.removeEventListener('resize', on)
