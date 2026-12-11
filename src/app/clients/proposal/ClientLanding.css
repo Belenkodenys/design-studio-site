@@ -232,7 +232,9 @@ html.is-glitching .proposal-glitch-btn {
    run on the compositor. */
 .proposal-hero-slides {
   position: absolute;
-  inset: 0;
+  /* taller than the hero by the parallax distance, so the photo still fills the
+     screen when it has slid up — no dark strip at the bottom */
+  inset: 0 0 -40vh;
   z-index: -1;
   pointer-events: none;
   overflow: hidden;
@@ -276,6 +278,7 @@ html.is-glitching .proposal-glitch-btn {
 }
 
 @media (max-width: 720px) {
+  .proposal-hero-slides { inset: 0 0 -80vh; }
   .proposal-hero-zoom {
     animation-name: hero-ken-burns-mobile;
     animation-duration: 10s;
