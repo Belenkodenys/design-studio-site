@@ -11,7 +11,7 @@ export const revalidate = 3600
 // Pictures on the home page: hero slides and the covers of the project films.
 const HOME_IMAGES = [
   ...[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((n) => `/belenko-studio-hero-${n}.jpg`),
-  ...['intro-poster', 'pixi-poster2', 'agata-poster2', 'video3-poster', 'saint-poster2', 'monkeys2-poster3', 'cent-aura-poster', 'nikos-poster2'].map(
+  ...['intro-poster', 'pixi-poster3', 'agata-poster2', 'video3-poster', 'saint-poster2', 'monkeys2-poster3', 'cent-aura-poster', 'nikos-poster2'].map(
     (n) => `/projects/belenko-interior-design-${n}-2x.webp`
   )
 ]
