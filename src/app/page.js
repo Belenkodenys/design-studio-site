@@ -104,7 +104,7 @@ const homeVideosLd = {
       "@type": "VideoObject",
       "name": "Pixi bar — interior design by Belenko Design",
       "description": "Film of the Pixi bar interior designed by Belenko Design Studio.",
-      "thumbnailUrl": "https://www.belenko.design/projects/belenko-interior-design-pixi-poster2-2x.webp",
+      "thumbnailUrl": "https://www.belenko.design/projects/belenko-interior-design-pixi-poster3-2x.webp",
       "contentUrl": "https://www.belenko.design/projects/belenko-design-pixi-bar-interior-film.mp4",
       "uploadDate": "2026-12-03",
       "duration": "PT1M49S",

@@ -1920,15 +1920,15 @@ function PixiVideo() {
         ref={videoRef}
         className="proposal-pixi-video"
         data-src="/projects/belenko-design-pixi-bar-interior-film.mp4"
-        poster="/projects/belenko-interior-design-pixi-poster2-2x.webp"
+        poster="/projects/belenko-interior-design-pixi-poster3-2x.webp"
         controls={started}
         playsInline
         preload="none"
       />
       {!started && (
         <picture className="proposal-pixi-cover">
-          <source media="(max-width: 720px)" srcSet="/projects/belenko-interior-design-pixi-poster-mobile-2x.webp" />
-          <img src="/projects/belenko-interior-design-pixi-poster2-2x.webp" alt="Pixi Istanbul" draggable={false} />
+          <source media="(max-width: 720px)" srcSet="/projects/belenko-interior-design-pixi-poster-mobile-3x.webp" />
+          <img src="/projects/belenko-interior-design-pixi-poster3-2x.webp" alt="Pixi Istanbul" draggable={false} />
         </picture>
       )}
       {!started && (
