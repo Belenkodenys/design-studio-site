@@ -2,8 +2,8 @@ import { projects } from '../../../data/projects'
 import ServicePageClient from '../ServicePageClient'
 
 export const metadata = {
-  title: 'Restaurant Interior Design Studio Barcelona | Luxury Interior Design | Belenko',
-  description: 'Best restaurant interior design studio in Barcelona, Spain. 27 years experience, 250 hospitality projects worldwide. Specializing in fine dining, casual restaurants, and bars. Free consultation available.',
+  title: { absolute: 'Restaurant Interior Design Studio Barcelona | Belenko' },
+  description: 'Restaurant interior design studio in Barcelona: luxury restaurant interiors, fine dining and casual concepts. 27 years, 250 hospitality projects worldwide.',
   keywords: [
     'restaurant interior design Barcelona',
     'diseño de interiores restaurantes Barcelona',
@@ -16,6 +16,8 @@ export const metadata = {
     'cafe interior design Spain'
   ],
   openGraph: {
+    url: 'https://www.belenko.design/services/restaurant-design',
+    siteName: 'Belenko Design Studio',
     title: 'Restaurant Interior Design Barcelona | Belenko Design Studio',
     description: 'Award-winning restaurant interior design studio in Barcelona. Transform your restaurant with 27 years of hospitality design expertise. Free consultation.',
     images: [{ url: 'https://www.belenko.design/projects/belenko-design-barcelona-restaurant-interior-design-wine-love-kyiv-01.webp', width: 1200, height: 630 }],

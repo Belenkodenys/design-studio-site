@@ -2,10 +2,13 @@ import { projects } from '../../../data/projects'
 import ServicePageClient from '../ServicePageClient'
 
 export const metadata = {
-  title: 'Restaurant Branding & Graphic Design | Belenko Design',
-  description: 'Complete branding and graphic design for restaurants, bars, and hotels. Logo design, visual identity, menus, signage, and all guest touchpoints.',
+  title: { absolute: 'Restaurant Branding & Graphic Design | Belenko' },
+  description: 'Branding for restaurants, bars and hotels: naming, logo, visual identity, menus, signage and every guest touchpoint designed together with the interior.',
   keywords: 'restaurant branding, hospitality branding, menu design, logo design, restaurant visual identity, signage design',
   openGraph: {
+    url: 'https://www.belenko.design/services/branding',
+    siteName: 'Belenko Design Studio',
+    type: 'website',
     title: 'Branding & Graphic Design | Belenko Design Studio',
     description: 'Creating cohesive brand identities for hospitality venues. From logo to menu to signage.',
     images: [{ url: 'https://www.belenko.design/belenko-design-barcelona-hospitality-restaurant-branding-service.png', width: 1200, height: 630 }],

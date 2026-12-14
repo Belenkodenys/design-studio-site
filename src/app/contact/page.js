@@ -5,7 +5,7 @@ import '../clients/proposal/ClientLanding.css'
 export const metadata = {
   title: 'Contacts',
   description:
-    'Contact Belenko Design Studio: office@belenko.design, +34 671 825 489 (WhatsApp), Barcelona, Spain. Hospitality interior design for restaurants, bars and hotels in Europe and the United States.',
+    'Contact Belenko Design Studio in Barcelona: office@belenko.design, +34 671 825 489 (WhatsApp). Restaurant, bar and hotel interior design, Europe and US.',
   alternates: { canonical: 'https://www.belenko.design/contact' },
   openGraph: {
     title: 'Contacts — Belenko Design Studio',

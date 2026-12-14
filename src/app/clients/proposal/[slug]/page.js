@@ -1,3 +1,4 @@
+import { fitDescription } from '../../../../lib/seo'
 import { notFound } from 'next/navigation'
 import { sections, findSection } from '../sections'
 import SectionDetail from './SectionDetail'
@@ -12,7 +13,7 @@ export async function generateMetadata({ params }) {
   if (!s) return { title: 'Belenko Studio' }
   return {
     title: `${s.title} — Belenko Studio`,
-    description: s.body,
+    description: fitDescription(s.body),
     robots: {
       index: false,
       follow: false,

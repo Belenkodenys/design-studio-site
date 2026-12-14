@@ -4,9 +4,9 @@ import WheelBob from '../../components/subpage/WheelBob'
 import { sections } from '../clients/proposal/sections'
 
 export const metadata = {
-  title: 'Services — Hospitality Interior Design Packages',
+  title: 'Services — Hospitality Design Packages',
   description:
-    'Four ways to work with Belenko Design Studio: Concept & Interior, Full-Service (concept → FF&E → opening), Brand & Guest Experience, Consulting / Audit. Restaurant, bar, café and hotel design from Barcelona for Europe and the U.S.',
+    'Four ways to work with Belenko Design Studio: Concept & Interior, Full-Service from concept to opening, Brand & Guest Experience, Consulting and Audit.',
   alternates: { canonical: 'https://www.belenko.design/services' },
   openGraph: {
     title: 'Services — Belenko Design Studio',

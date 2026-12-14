@@ -3,8 +3,11 @@ import AwardsPageClient from './AwardsPageClient'
 export const metadata = {
   title: 'Awards & Recognition',
   description:
-    'International design awards won by Belenko Design Studio: Restaurant & Bar Design Awards, Kyoto Global Design Awards, FoodInSpace Awards, Mix Awards North. Finalists, shortlists and professional recognition.',
+    'Design awards won by Belenko Design Studio: Restaurant & Bar Design Awards, Kyoto Global Design Awards, FoodInSpace Awards and Mix Awards North.',
   openGraph: {
+    url: 'https://www.belenko.design/awards',
+    type: 'website',
+    siteName: 'Belenko Design Studio',
     title: 'Awards & Recognition | Belenko Design',
     description: 'International awards and recognition of Belenko Design Studio hospitality interiors.',
     images: ['/og-belenko-logo.jpg']

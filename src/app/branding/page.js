@@ -5,9 +5,9 @@ import BrandingStack from './BrandingStack'
 import { gallery } from './gallery'
 
 export const metadata = {
-  title: 'Branding — Identity for Restaurants, Bars & Hotels',
+  title: 'Branding for Restaurants, Bars & Hotels',
   description:
-    'Hospitality branding by Belenko Design Studio: naming, logo and visual identity, menus, signage, tableware, uniforms and guest touchpoints designed as one system with the interior. Cases: Roya, Filosofia.',
+    'Hospitality branding by Belenko Design Studio: naming, logo, visual identity, menus, signage and uniforms designed as one system with the interior.',
   alternates: { canonical: 'https://www.belenko.design/branding' },
   openGraph: {
     title: 'Branding — Belenko Design Studio',

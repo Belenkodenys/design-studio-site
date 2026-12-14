@@ -8,7 +8,7 @@ import FounderBlock from '../../components/FounderBlock'
 export const metadata = {
   title: 'About the Studio — Belenko Design Studio',
   description:
-    'Belenko Design is a hospitality design studio in Europe — a restaurant interior design studio founded in Barcelona by architect Denys Belenko in 2000. International restaurant architects: 27 years, 250 restaurants, cocktail bars, cafés and boutique hotels in 11 countries.',
+    'Belenko Design — hospitality design studio in Europe, founded in Barcelona by architect Denys Belenko in 2000. 27 years, 250 restaurants, bars and hotels.',
   alternates: { canonical: 'https://www.belenko.design/about' },
   openGraph: {
     title: 'About Us — Belenko Design Studio',

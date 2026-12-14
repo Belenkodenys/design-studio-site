@@ -11,7 +11,7 @@ export const metadata = {
     default: 'Restaurant Interior Design Barcelona | Belenko Design Studio',
     template: '%s | Belenko Design'
   },
-  description: 'Belenko Design — restaurant interior design studio and hospitality design studio in Europe, based in Barcelona. Luxury interior design for restaurants, cocktail bars and boutique hotels; international restaurant architects with 27 years of experience and 250 projects in Spain, Portugal, France, Italy, Germany, the UK and the US.',
+  description: 'Belenko Design — restaurant interior design studio in Barcelona: luxury interiors for restaurants, cocktail bars and boutique hotels. 27 years, 250 projects in Europe and the US.',
   keywords: [
     // Core positioning
     'restaurant interior design studio',

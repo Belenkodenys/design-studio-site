@@ -2,10 +2,13 @@ import { projects } from '../../../data/projects'
 import ServicePageClient from '../ServicePageClient'
 
 export const metadata = {
-  title: 'Custom Furniture & Decor for Restaurants | Belenko Design',
-  description: 'Bespoke furniture design and decor curation for hospitality venues. Custom tables, chairs, lighting, and decorative elements that define your space.',
+  title: { absolute: 'Custom Furniture & Decor for Restaurants | Belenko' },
+  description: 'Bespoke furniture, lighting and decor for restaurants, bars and hotels: custom tables, chairs and FF&E that give the venue its character. Belenko Design.',
   keywords: 'custom restaurant furniture, hospitality furniture design, restaurant decor, bespoke furniture, custom lighting',
   openGraph: {
+    url: 'https://www.belenko.design/services/decor-furniture',
+    siteName: 'Belenko Design Studio',
+    type: 'website',
     title: 'Decor & Furniture | Belenko Design Studio',
     description: 'Custom furniture and curated decor for hospitality spaces. Creating unique pieces that define your venue.',
     images: [{ url: 'https://www.belenko.design/belenko-design-barcelona-hospitality-decor-furniture-ffe-service.png', width: 1200, height: 630 }],

@@ -2,10 +2,13 @@ import { projects } from '../../../data/projects'
 import ServicePageClient from '../ServicePageClient'
 
 export const metadata = {
-  title: 'Hospitality Architecture',
-  description: 'Architectural design for restaurants, bars, hotels, and hospitality venues. From space planning to facade design, we create buildings that inspire.',
+  title: { absolute: 'Hospitality Architecture | Belenko Design' },
+  description: 'Architecture for restaurants, bars and hotels: space planning, facades, terraces and new buildings for hospitality. Barcelona studio, 250 venues built.',
   keywords: 'hospitality architecture, restaurant architecture, hotel architecture, commercial architecture, space planning',
   openGraph: {
+    url: 'https://www.belenko.design/services/architecture',
+    siteName: 'Belenko Design Studio',
+    type: 'website',
     title: 'Hospitality Architecture | Belenko Design Studio',
     description: 'Architectural solutions for hospitality venues. Creating spaces that function beautifully and inspire emotionally.',
     images: [{ url: 'https://www.belenko.design/belenko-design-barcelona-hospitality-hospitality-architecture-service.png', width: 1200, height: 630 }],

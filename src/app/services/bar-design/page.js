@@ -2,10 +2,12 @@ import { projects } from '../../../data/projects'
 import ServicePageClient from '../ServicePageClient'
 
 export const metadata = {
-  title: 'Cocktail Bar Interior Design | Bar & Wine Bar Design | Belenko Design',
-  description: 'Specialized bar interior design services. We create atmospheric cocktail bars, wine bars, and nightlife venues that attract customers and drive revenue. Award-winning studio.',
+  title: { absolute: 'Cocktail Bar Interior Design | Belenko Design' },
+  description: 'Cocktail bar interior design by Belenko: atmospheric cocktail bars, wine bars and lounges that become city destinations and drive revenue.',
   keywords: 'bar interior design, cocktail bar design, wine bar interior, nightclub design, lounge design, bar renovation',
   openGraph: {
+    url: 'https://www.belenko.design/services/bar-design',
+    siteName: 'Belenko Design Studio',
     title: 'Bar Interior Design | Belenko Design Studio',
     description: 'Create an unforgettable bar experience with expert interior design. Cocktail bars, wine bars, lounges — we design spaces that become destinations.',
     images: [{ url: 'https://www.belenko.design/projects/belenko-design-barcelona-bar-interior-design-saint-bar-kyiv-01.webp', width: 1200, height: 630 }],

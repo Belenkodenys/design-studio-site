@@ -4,6 +4,9 @@ export const metadata = {
   title: 'Career',
   description: 'Join Belenko Design Studio team. Open positions for interior designers, 3D artists, and project managers in Barcelona.',
   openGraph: {
+    url: 'https://www.belenko.design/career',
+    type: 'website',
+    siteName: 'Belenko Design Studio',
     title: 'Career | Belenko Design',
     description: 'Join Belenko Design Studio team. Open positions in Barcelona.',
     images: ['/og-belenko-restaurant-interior-design-studio-barcelona.jpg']

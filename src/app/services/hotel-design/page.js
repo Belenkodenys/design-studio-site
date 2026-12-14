@@ -2,10 +2,12 @@ import { projects } from '../../../data/projects'
 import ServicePageClient from '../ServicePageClient'
 
 export const metadata = {
-  title: 'Boutique Hotel Interior Design | Luxury Hotels | Belenko Design',
-  description: 'Award-winning hotel interior design services. We create memorable guest experiences through innovative lobby, room, and F&B venue design. Boutique hotels, luxury resorts, and hospitality spaces.',
+  title: { absolute: 'Boutique Hotel Interior Design | Belenko Design' },
+  description: 'Boutique hotel interior design from Barcelona: lobbies, guest rooms, restaurants and bars designed as one guest experience. Award-winning studio.',
   keywords: 'hotel interior design, boutique hotel design, luxury hotel interior, hotel lobby design, hotel room design, hospitality design',
   openGraph: {
+    url: 'https://www.belenko.design/services/hotel-design',
+    siteName: 'Belenko Design Studio',
     title: 'Hotel Interior Design | Belenko Design Studio',
     description: 'Create unforgettable hotel experiences with award-winning interior design. Lobbies, rooms, restaurants, and public spaces that wow guests.',
     images: [{ url: 'https://www.belenko.design/projects/belenko-design-barcelona-restaurant-interior-design-agatha-kyiv-01.webp', width: 1200, height: 630 }],

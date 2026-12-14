@@ -5,7 +5,7 @@ import { projects } from '../../data/projects'
 export const metadata = {
   title: 'Our Works',
   description:
-    'Portfolio of Belenko Design, restaurant interior design studio in Barcelona: luxury restaurant, cocktail bar, café, boutique hotel and beach club interiors in Spain, the United States, Turkey, Azerbaijan, Moldova and Ukraine. Concept, interior design, branding and FF&E by international restaurant architects.',
+    'Portfolio of Belenko Design, restaurant interior design studio in Barcelona: luxury restaurant, cocktail bar, café and boutique hotel interiors worldwide.',
   alternates: { canonical: 'https://www.belenko.design/projects' },
   openGraph: {
     title: 'Our Works — Belenko Design Studio',

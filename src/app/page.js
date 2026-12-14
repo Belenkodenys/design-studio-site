@@ -4,7 +4,7 @@ import './clients/proposal/layout.css'
 
 export const metadata = {
   title: 'Belenko Design Studio — Hospitality Interior Design',
-  description: 'Belenko Design Studio — hospitality interior design studio in Barcelona, founded 2000. Restaurants, bars, hotels and beach clubs designed as business products: concept, interior, brand, FF&E and opening. 250 venues in 11 countries, projects in Europe and the U.S.',
+  description: 'Hospitality interior design studio in Barcelona, founded 2000. Restaurants, cocktail bars and boutique hotels designed as business products. 250 venues.',
   alternates: {
     canonical: 'https://www.belenko.design/'
   },

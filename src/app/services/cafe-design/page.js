@@ -2,10 +2,12 @@ import { projects } from '../../../data/projects'
 import ServicePageClient from '../ServicePageClient'
 
 export const metadata = {
-  title: 'Cafe Interior Design | Coffee Shop Design Studio | Belenko Design',
-  description: 'Expert cafe and coffee shop interior design. We create welcoming spaces that build community and brand loyalty. Specialty coffee shops, bakery cafes, and concept cafes.',
+  title: { absolute: 'Cafe & Coffee Shop Interior Design | Belenko Design' },
+  description: 'Cafe and coffee shop interior design: specialty coffee bars, bakery cafes and concept cafes that build a loyal neighbourhood crowd. Belenko, Barcelona.',
   keywords: 'cafe interior design, coffee shop design, bakery cafe interior, specialty coffee design, cafe renovation, coffee bar design',
   openGraph: {
+    url: 'https://www.belenko.design/services/cafe-design',
+    siteName: 'Belenko Design Studio',
     title: 'Cafe Interior Design | Belenko Design Studio',
     description: 'Design a cafe that becomes your neighborhood\'s favorite spot. Expert interior design for coffee shops, bakeries, and concept cafes.',
     images: [{ url: 'https://www.belenko.design/projects/belenko-design-barcelona-cafe-interior-design-milk-bar-kyiv-v2-01.webp', width: 1200, height: 630 }],

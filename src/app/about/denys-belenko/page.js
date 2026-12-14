@@ -6,9 +6,9 @@ import '../../../components/FounderBlock.css'
 const BASE = 'https://www.belenko.design'
 
 export const metadata = {
-  title: 'Denys Belenko — Founder & Creative Director | Belenko Design Studio',
+  title: 'Denys Belenko — Founder & Creative Director',
   description:
-    'Denys Belenko — architect, designer and entrepreneur, founder and creative director of Belenko Design, an international hospitality design studio in Barcelona. 25+ years of experience; Restaurant & Bar Design Awards, Kyoto Global Design Awards, FoodInSpace Awards.',
+    'Denys Belenko — architect and founder of Belenko Design, a hospitality design studio in Barcelona. 27 years of restaurant, bar and hotel interiors.',
   alternates: { canonical: `${BASE}/about/denys-belenko` },
   openGraph: {
     title: 'Denys Belenko — Founder & Creative Director of Belenko Design',

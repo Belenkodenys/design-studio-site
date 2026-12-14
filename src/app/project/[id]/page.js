@@ -1,3 +1,4 @@
+import { fitTitle, fitDescription } from '../../../lib/seo'
 import { projects } from '../../../data/projects'
 import { projectTranslations } from '../../../i18n/projectTranslations'
 import ProjectDetailClient from './ProjectDetailClient'
@@ -24,21 +25,28 @@ export async function generateMetadata({ params }) {
   const { title, category, location, year, description, image } = project
   const [city, country] = (location || '').split(', ')
 
-  // Generate SEO-optimized title
-  const seoTitle = `${title} — ${category} | ${city}, ${country} (${year})`
+  // Title: "Venue — Restaurant interior design, City | Belenko Design", shortened
+  // step by step until it fits Google's 60 characters.
+  const kind = `${category} interior design`
+  const place = city && !title.toLowerCase().includes(city.toLowerCase()) ? `, ${city}` : ''
+  const seoTitle = fitTitle(
+    `${title} — ${kind}${place} | Belenko Design`,
+    `${title} — ${kind}${place} | Belenko`,
+    `${title} — ${category}${place} | Belenko Design`,
+    `${title} — ${category}${place} | Belenko`,
+    `${title} — ${category}${place}`
+  )
 
-  // Truncate description to 160 chars
-  let seoDescription = description
-  if (seoDescription && seoDescription.length > 160) {
-    seoDescription = seoDescription.substring(0, 157) + '...'
-  }
+  // Description: the project text, cut at a sentence or word boundary (≤155 characters).
+  const seoDescription = fitDescription(description)
 
   const imageUrl = image?.startsWith('http') ? image : `https://www.belenko.design${image}`
 
   return {
-    title: seoTitle,
+    title: { absolute: seoTitle },
     description: seoDescription,
     openGraph: {
+      url: `https://www.belenko.design/project/${id}`,
       title: seoTitle,
       description: seoDescription,
       images: [
