@@ -3065,3 +3065,13 @@ html .wstmt.wstmt--center {
 @media (max-width: 720px) {
   html .wstmt.wstmt--center { font-size: min(17vw, 13svh); line-height: 1.08; }
 }
+
+/* Phones held sideways: the hero copy is scaled to the short viewport so the headline,
+   lead and scroll hint never overlap each other or the menu bar. Desktop is untouched. */
+@media (max-height: 520px) and (orientation: landscape) and (pointer: coarse) {
+  .proposal-hero-copy { top: 56%; gap: 10px; left: 24px; right: 24px; }
+  html .proposal-hero-headline { font-size: clamp(30px, 9vh, 46px); }
+  html .proposal-hero-lead { font-size: 12px; line-height: 1.4; max-width: 560px; }
+  html .proposal-hero-note { display: none; }
+  .proposal-hero .bk-scroll { display: none; }
+}

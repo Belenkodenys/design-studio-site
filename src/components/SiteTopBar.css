@@ -185,3 +185,17 @@
 }
 @keyframes tbFromRight { from { opacity: 0; transform: translateX(60vw); } to { opacity: 1; transform: none; } }
 @keyframes tbFromLeft { from { opacity: 0; transform: translateX(-40vw); } to { opacity: 1; transform: none; } }
+
+/* Phones held sideways (short, touch viewport): the row of links does not fit next to
+   the logo, so the bar behaves like the portrait phone bar — burger + drop-down menu. */
+@media (max-height: 520px) and (orientation: landscape) and (pointer: coarse) {
+  .proposal-topbar-bar { padding-top: 14px; }
+  .proposal-topbar-bar::before { margin: 0; }
+  .proposal-topbar-link { display: none; }
+  .proposal-topbar-burger { display: flex; }
+  .proposal-topbar-menu { display: grid !important; grid-template-columns: 1fr 1fr; column-gap: 40px; margin: 0; padding: 4px 24px 12px; }
+  .proposal-topbar-menu a { min-height: 36px; font-size: 14px; }
+  .proposal-topbar.is-intro .proposal-topbar-link,
+  .proposal-topbar.is-intro .proposal-topbar-wa,
+  .proposal-topbar.is-intro .proposal-topbar-logo { animation: none; }
+}

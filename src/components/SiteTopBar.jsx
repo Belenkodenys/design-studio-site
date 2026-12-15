@@ -18,7 +18,7 @@ export default function SiteTopBar({ home = false, setServicesOpen = () => {}, s
   const [intro, setIntro] = useState(home)
   useEffect(() => {
     if (!home) return
-    if (window.innerWidth < 900 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setIntro(false); return }
+    if (window.innerWidth < 900 || window.innerHeight <= 520 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setIntro(false); return }
     const t = setTimeout(() => setIntro(false), 3200)
     return () => clearTimeout(t)
   }, [home])
