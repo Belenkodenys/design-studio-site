@@ -274,14 +274,17 @@ html.is-glitching .proposal-glitch-btn {
 
 @keyframes hero-ken-burns-mobile {
   from { transform: scale(1); }
-  to   { transform: scale(1.22); }
+  to   { transform: scale(1.06); }
 }
 
+/* Phones: the backdrop is kept close to the screen size (only a 12vh parallax
+   reserve and a gentle zoom), so the slide shows as much of the photo as the
+   screen's proportions allow instead of a narrow strip of a 180vh-tall layer. */
 @media (max-width: 720px) {
-  .proposal-hero-slides { inset: 0 0 -80vh; }
+  .proposal-hero-slides { inset: 0 0 -12vh; }
   .proposal-hero-zoom {
     animation-name: hero-ken-burns-mobile;
-    animation-duration: 10s;
+    animation-duration: 12s;
   }
 }
 
@@ -303,7 +306,7 @@ html.is-glitching .proposal-glitch-btn {
 }
 
 @keyframes hero-parallax        { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, -40vh, 0); } }
-@keyframes hero-parallax-mobile { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, -80vh, 0); } }
+@keyframes hero-parallax-mobile { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, -12vh, 0); } }
 
 .proposal-hero-slide.is-current {
   opacity: 1;

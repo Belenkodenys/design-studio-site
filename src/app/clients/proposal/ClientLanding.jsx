@@ -2383,7 +2383,7 @@ export default function ClientLanding() {
         if (!cssParallax) {
           heroRef.current.style.setProperty(
             '--hero-bg-shift-y',
-            `${-scrollY * (window.innerWidth <= 720 ? 0.8 : 0.4)}px`
+            `${-scrollY * (window.innerWidth <= 720 ? 0.12 : 0.4)}px`
           )
         }
       }
