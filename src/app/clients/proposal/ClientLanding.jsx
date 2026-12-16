@@ -706,7 +706,7 @@ function MobileWarped({ data, label }) {
 // to its share of the height, so the letters reach all four edges of the screen.
 const WSTMT_HOLD = 2   // gestures the finished statement withstands before it is thrown apart
 
-function WordsStatement({ desktop, phone, fit = true, logo = false, byLine = false }) {
+function WordsStatement({ desktop, phone, fit = true, logo = false, byLine = false, still = false }) {
   const ref = useRef(null)
   const [isPhone, setIsPhone] = useState(false)
   const [shown, setShown] = useState(0)
@@ -778,6 +778,19 @@ function WordsStatement({ desktop, phone, fit = true, logo = false, byLine = fal
     const panel = el.closest('.proposal-statement')
     const hold = panel && panel.nextElementSibling
     if (!panel || !hold) { setShown(total); return }
+    if (still) {
+      // a still statement: the words are simply there — no word-by-word play, no page stop, no scatter.
+      // Only the menu bar still steps aside while the statement is on the screen.
+      setShown(total)
+      const front = () => {
+        const vh = window.innerHeight
+        panel.classList.toggle('is-front', panel.getBoundingClientRect().top <= vh * 0.5 && hold.getBoundingClientRect().bottom > vh * 0.5)
+      }
+      front()
+      window.addEventListener('scroll', front, { passive: true })
+      window.addEventListener('resize', front)
+      return () => { panel.classList.remove('is-front'); window.removeEventListener('scroll', front); window.removeEventListener('resize', front) }
+    }
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setShown(total); return }
     const stops = []
     if (stopsKey) stopsKey.split(',').reduce((n, l) => { stops.push(n + Number(l)); return n + Number(l) }, 0)
@@ -999,7 +1012,7 @@ function WordsStatement({ desktop, phone, fit = true, logo = false, byLine = fal
       window.removeEventListener('touchcancel', onTouchEnd)
       cancelAnimationFrame(raf)
     }
-  }, [total, stopsKey])
+  }, [total, stopsKey, still])
 
   // Falling down, the letters leave the card: copies of them drop in a fixed layer above the page,
   // so they shower over the next section as it comes in.
@@ -1047,7 +1060,7 @@ function WordsStatement({ desktop, phone, fit = true, logo = false, byLine = fal
   let j = 0
   return (
     <>
-    <h2 ref={ref} className={`wstmt${fit ? '' : ' wstmt--center'}${shown > total + WSTMT_HOLD ? ' is-scatter' : shown < 0 ? ' is-scatter is-up' : ''}`} aria-label={desktop.map((l) => l.join(' ')).join(' ')}>
+    <h2 ref={ref} className={`wstmt${fit ? '' : ' wstmt--center'}${still ? ' wstmt--still' : ''}${shown > total + WSTMT_HOLD ? ' is-scatter' : shown < 0 ? ' is-scatter is-up' : ''}`} aria-label={desktop.map((l) => l.join(' ')).join(' ')}>
       {lines.map((line, li) => (
         <span className="wstmt-line" key={`${isPhone ? 'p' : 'd'}${li}`} aria-hidden="true">
           <span className="wstmt-fit">
@@ -1077,7 +1090,7 @@ function WordsStatement({ desktop, phone, fit = true, logo = false, byLine = fal
     {logo && (
       // the studio logo under the statement: it swings in like a hanging sign once the text is complete
       <img
-        className={`wstmt-logo${shown < 0 ? ' is-out is-up' : shown > total + WSTMT_HOLD ? ' is-out' : shown >= total ? ' is-on' : ''}`}
+        className={`wstmt-logo${still ? ' wstmt-logo--still' : ''}${shown < 0 ? ' is-out is-up' : shown > total + WSTMT_HOLD ? ' is-out' : shown >= total ? ' is-on' : ''}`}
         src="/belenko-logo-white.png" alt="Belenko" width="871" height="134" decoding="async"
       />
     )}
@@ -2524,8 +2537,8 @@ export default function ClientLanding() {
         </a>
       </header>
 
-      <section className="proposal-statement proposal-statement--cds proposal-statement--words proposal-statement--words-dark proposal-statement--words-center" aria-label="Creative Design Studio">
-        <WordsStatement fit={false} logo desktop={[['Creative', 'design', 'studio']]} phone={[['Creative'], ['design'], ['studio']]} />
+      <section className="proposal-statement proposal-statement--cds proposal-statement--words proposal-statement--words-dark proposal-statement--words-center" aria-label="Destinations, not venues">
+        <WordsStatement fit={false} logo still desktop={[['Destinations,', 'not', 'venues']]} phone={[['Destinations,'], ['not', 'venues']]} />
       </section>
       <div className="proposal-statement-hold proposal-statement-hold--words" aria-hidden="true" />
 

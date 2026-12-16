@@ -3049,7 +3049,14 @@ html .wstmt {
 /* no menu bar over the statements */
 html:has(.proposal-statement--words.is-front) .proposal-topbar:not(.is-menu-open) { transform: translateY(-100%) !important; }
 
-/* smaller statement set in the middle of the screen (Creative Design Studio) */
+/* a still statement: no rubber band on scroll, the words do not spring in or fall away */
+html .wstmt.wstmt--still { translate: none; scale: none; transform: none; transition: none; will-change: auto; }
+.wstmt--still .wstmt-word, .wstmt--still .wstmt-word.is-on { transform: none; opacity: 1; visibility: visible; transition: none; will-change: auto; }
+.wstmt--still .wstmt-ch { transform: none; transition: none; will-change: auto; }
+/* …and the logo above it hangs still: no swing in, no sway */
+.wstmt-logo.wstmt-logo--still, .wstmt-logo.wstmt-logo--still.is-on { opacity: 1; transform: none; transition: none; animation: none; }
+
+/* smaller statement set in the middle of the screen (Destinations, not venues) */
 .proposal-stack > .proposal-statement--words-center {
   display: flex;
   align-items: center;
@@ -3066,7 +3073,7 @@ html .wstmt.wstmt--center {
 .wstmt--center .wstmt-line { overflow: hidden; padding: 0.08em 0.04em 0.02em; }
 .wstmt--center .wstmt-fit { transform: none; }
 @media (max-width: 720px) {
-  html .wstmt.wstmt--center { font-size: min(17vw, 13svh); line-height: 1.08; }
+  html .wstmt.wstmt--center { font-size: min(15vw, 13svh); line-height: 1.08; }
 }
 
 /* Phones held sideways: the hero copy is scaled to the short viewport so the headline,
