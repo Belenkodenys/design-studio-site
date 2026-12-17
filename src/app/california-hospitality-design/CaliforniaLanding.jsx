@@ -17,7 +17,6 @@ const proof = [
 
 const bigCases = [
   { id: 41, tag: 'U.S. project', name: 'Baker & Wife', place: 'Restaurant · Sarasota, FL', img: '/projects/belenko-design-barcelona-restaurant-interior-design-baker-wife-sarasota-01.webp' },
-  { id: 42, tag: 'Restaurant', name: 'Filosofia', place: 'Greek restaurant · Dnipro', img: '/projects/belenko-interior-design-filosofia-restaurant-dnipro-1.webp' },
   { id: 2, tag: 'Resort / Coastal', name: 'Sereia', place: 'Restaurant & Beach Club · Alaçatı', img: '/projects/belenko-design-barcelona-restaurant-interior-design-sereia-alachati-01.webp' },
   { id: 6, tag: 'Bar / Nightlife', name: 'Saint Bar', place: 'Bar & lounge · Kyiv', img: '/projects/belenko-design-barcelona-bar-interior-design-saint-bar-kyiv-01.webp' }
 ]

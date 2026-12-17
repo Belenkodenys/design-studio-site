@@ -23,29 +23,6 @@ export const projects = [
     ]
   },
   {
-    id: 42,
-    title: 'Filosofia',
-    category: 'Restaurant',
-    location: 'Dnipro, Ukraine',
-    year: '2026',
-    description: 'A two-storey Greek restaurant where wood and marble set the tone: a double-height hall under a cloud of hand-formed ceramic pebbles, timber-lattice walls stacked with firewood, fluted stone columns, a wrought-iron spiral stair and sepia portraits of the ancient philosophers watching over a long shared table.',
-    services: ['Concept', 'Interior Design', 'Branding', 'Author Supervision'],
-    image: '/projects/belenko-design-barcelona-restaurant-interior-design-filosofia-dnipro-01.webp',
-    images: [
-      '/projects/belenko-design-barcelona-restaurant-interior-design-filosofia-dnipro-01.webp',
-      '/projects/belenko-design-barcelona-restaurant-interior-design-filosofia-dnipro-02.webp',
-      '/projects/belenko-design-barcelona-restaurant-interior-design-filosofia-dnipro-03.webp',
-      '/projects/belenko-design-barcelona-restaurant-interior-design-filosofia-dnipro-04.webp',
-      '/projects/belenko-design-barcelona-restaurant-interior-design-filosofia-dnipro-05.webp',
-      '/projects/belenko-design-barcelona-restaurant-interior-design-filosofia-dnipro-06.webp',
-      '/projects/belenko-design-barcelona-restaurant-interior-design-filosofia-dnipro-07.webp',
-      '/projects/belenko-design-barcelona-restaurant-interior-design-filosofia-dnipro-08.webp',
-      '/projects/belenko-design-barcelona-restaurant-interior-design-filosofia-dnipro-09.webp',
-      '/projects/belenko-design-barcelona-restaurant-interior-design-filosofia-dnipro-10.webp',
-      '/projects/belenko-design-barcelona-restaurant-interior-design-filosofia-dnipro-11.webp'
-    ]
-  },
-  {
     id: 37,
     title: 'Chou Chou',
     category: 'Restaurant',

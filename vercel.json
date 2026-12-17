@@ -2,6 +2,11 @@
   "framework": "nextjs",
   "redirects": [
     {
+      "source": "/project/42",
+      "destination": "/projects",
+      "statusCode": 301
+    },
+    {
       "source": "/projects/belenko-design-bruno-restaurant-video.mov",
       "destination": "/projects/belenko-design-bruno-restaurant-video.mp4",
       "permanent": true
@@ -714,17 +719,17 @@
     },
     {
       "source": "/filosofia",
-      "destination": "/project/42",
+      "destination": "/projects",
       "statusCode": 301
     },
     {
       "source": "/filosofia/:path*",
-      "destination": "/project/42",
+      "destination": "/projects",
       "statusCode": 301
     },
     {
       "source": "/philosophia",
-      "destination": "/project/42",
+      "destination": "/projects",
       "statusCode": 301
     },
     {
