@@ -2550,11 +2550,6 @@ export default function ClientLanding() {
         <VideoModule src="/projects/belenko-design-fitz-bar-interior-film.mp4" alt="Fitz bar interior — film by Belenko Design Studio" poster="/projects/belenko-interior-design-fitz-poster-colour-2x.webp" logo="/projects/belenko-interior-design-fitz-logo-white.png" logoAlt="The Fitz" />
       </section>
 
-      <section className="proposal-statement proposal-statement--cds proposal-statement--words" aria-label="Studio positioning">
-        <WordsStatement desktop={[['We', 'design'], ['for', 'your'], ['business']]} phone={[['We'], ['design'], ['for'], ['your'], ['business']]} />
-      </section>
-      <div className="proposal-statement-hold proposal-statement-hold--words" aria-hidden="true" />
-
       <section className="proposal-intro-video-stage tl-stmt-1" aria-label="Intro film">
         <VideoModule src="/projects/belenko-design-chou-chou-restaurant-chisinau-film.mp4" alt="Belenko Design Studio showreel — restaurant, bar and hotel interiors" poster="/projects/belenko-interior-design-intro-poster-colour-2x.webp" />
       </section>
