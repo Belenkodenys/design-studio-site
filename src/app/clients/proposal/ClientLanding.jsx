@@ -1394,7 +1394,7 @@ export function ProcessFilms() {
           <h2 className="proposal-process-title">The process of space creation</h2>
         </div>
         <div className="proposal-process-frame proposal-process-frame--tall">
-          <VideoModule src="/projects/belenko-design-25-years-film.mp4" alt="Belenko Design Studio — 25 years: building sites, details and the people behind the projects" poster="/projects/belenko-interior-design-25-years-poster-2x.webp" />
+          <VideoModule src="/projects/belenko-design-25-years-film.mp4" alt="Belenko Design Studio — 25 years: building sites, details and the people behind the projects" poster="/projects/belenko-interior-design-25-years-poster-colour-2x.webp" />
           <h2 className="proposal-process-title">25 years of Belenko</h2>
         </div>
       </div>
@@ -2547,7 +2547,7 @@ export default function ClientLanding() {
       </section>
 
       <section className="proposal-modules-row proposal-monkeys-row proposal-fitz-row proposal-pair-second" aria-label="Fitz bar">
-        <VideoModule src="/projects/belenko-design-fitz-bar-interior-film.mp4" alt="Fitz bar interior — film by Belenko Design Studio" poster="/projects/belenko-interior-design-fitz-poster-2x.webp" logo="/projects/belenko-interior-design-fitz-logo-white.png" logoAlt="The Fitz" />
+        <VideoModule src="/projects/belenko-design-fitz-bar-interior-film.mp4" alt="Fitz bar interior — film by Belenko Design Studio" poster="/projects/belenko-interior-design-fitz-poster-colour-2x.webp" logo="/projects/belenko-interior-design-fitz-logo-white.png" logoAlt="The Fitz" />
       </section>
 
       <section className="proposal-statement proposal-statement--cds proposal-statement--words" aria-label="Studio positioning">
@@ -2556,31 +2556,31 @@ export default function ClientLanding() {
       <div className="proposal-statement-hold proposal-statement-hold--words" aria-hidden="true" />
 
       <section className="proposal-intro-video-stage tl-stmt-1" aria-label="Intro film">
-        <VideoModule src="/projects/belenko-design-chou-chou-restaurant-chisinau-film.mp4" alt="Belenko Design Studio showreel — restaurant, bar and hotel interiors" poster="/projects/belenko-interior-design-intro-poster-2x.webp" />
+        <VideoModule src="/projects/belenko-design-chou-chou-restaurant-chisinau-film.mp4" alt="Belenko Design Studio showreel — restaurant, bar and hotel interiors" poster="/projects/belenko-interior-design-intro-poster-colour-2x.webp" />
       </section>
 
       <section className="proposal-modules-row proposal-hero-film proposal-chou-party-row proposal-pair-second" aria-label="Chou Chou party film">
-        <VideoModule src="/projects/belenko-design-chou-chou-party-film.mp4" alt="Chou Chou restaurant, Chișinău — party film by Belenko Design Studio" poster="/projects/belenko-interior-design-chou-chou-party-poster-2x.webp" logo="/projects/belenko-interior-design-chou-chou-logo-white.png" logoAlt="Chou Chou" />
+        <VideoModule src="/projects/belenko-design-chou-chou-party-film.mp4" alt="Chou Chou restaurant, Chișinău — party film by Belenko Design Studio" poster="/projects/belenko-interior-design-chou-chou-party-poster-colour-2x.webp" logo="/projects/belenko-interior-design-chou-chou-logo-white.png" logoAlt="Chou Chou" />
       </section>
 
       <section className="proposal-modules-row proposal-hero-film proposal-mimosa-burger-row" aria-label="Mimosa Burger film">
-        <VideoModule src="/projects/belenko-design-mimosa-burger-kyiv-film.mp4" alt="Mimosa Burger, Kyiv — interior film by Belenko Design Studio" poster="/projects/belenko-interior-design-mimosa-burger-poster-2x.webp" logo="/projects/belenko-interior-design-mimosa-burger-logo-white.png" logoAlt="Mimosa Burger" />
+        <VideoModule src="/projects/belenko-design-mimosa-burger-kyiv-film.mp4" alt="Mimosa Burger, Kyiv — interior film by Belenko Design Studio" poster="/projects/belenko-interior-design-mimosa-burger-poster-colour-2x.webp" logo="/projects/belenko-interior-design-mimosa-burger-logo-white.png" logoAlt="Mimosa Burger" />
       </section>
 
       <section className="proposal-modules-row proposal-hero-film proposal-coco-row proposal-pair-second" aria-label="COCO New Japanese film">
-        <VideoModule src="/projects/belenko-design-coco-new-japanese-film.mp4" alt="COCO New Japanese restaurant — interior film by Belenko Design Studio" poster="/projects/belenko-interior-design-coco-poster-2x.webp" logo="/projects/belenko-interior-design-coco-logo-white.png" logoAlt="COCO New Japanese" />
+        <VideoModule src="/projects/belenko-design-coco-new-japanese-film.mp4" alt="COCO New Japanese restaurant — interior film by Belenko Design Studio" poster="/projects/belenko-interior-design-coco-poster-colour-2x.webp" logo="/projects/belenko-interior-design-coco-logo-white.png" logoAlt="COCO New Japanese" />
       </section>
 
       <section className="proposal-modules-row proposal-hero-film proposal-mamaliga-row" aria-label="Mamaliga restaurant film">
-        <VideoModule src="/projects/belenko-design-mamaliga-restaurant-film.mp4" alt="Mamaliga restaurant — interior film by Belenko Design Studio" poster="/projects/belenko-interior-design-mamaliga-poster-2x.webp" logo="/projects/belenko-interior-design-mamaliga-logo-white.png" logoAlt="Mamaliga" />
+        <VideoModule src="/projects/belenko-design-mamaliga-restaurant-film.mp4" alt="Mamaliga restaurant — interior film by Belenko Design Studio" poster="/projects/belenko-interior-design-mamaliga-poster-colour-2x.webp" logo="/projects/belenko-interior-design-mamaliga-logo-white.png" logoAlt="Mamaliga" />
       </section>
 
       <section className="proposal-modules-row proposal-hero-film proposal-bella-film-row proposal-pair-second" aria-label="Bella restaurant film">
-        <VideoModule src="/projects/belenko-design-bella-restaurant-film.mp4" alt="Bella restaurant, Dnipro — interior film by Belenko Design Studio" poster="/projects/belenko-interior-design-bella-film-poster-3x.webp" logo="/projects/belenko-interior-design-bella-logo-white.png" logoAlt="Bella" />
+        <VideoModule src="/projects/belenko-design-bella-restaurant-film.mp4" alt="Bella restaurant, Dnipro — interior film by Belenko Design Studio" poster="/projects/belenko-interior-design-bella-film-poster-colour-3x.webp" logo="/projects/belenko-interior-design-bella-logo-white.png" logoAlt="Bella" />
       </section>
 
       <section className="proposal-bella-stage" aria-label="12 Monkeys">
-        <VideoModule src="/projects/belenko-design-12-monkeys-bar-odesa-film.mp4" alt="12 Monkeys bar, Odesa — film by Belenko Design Studio" poster="/projects/belenko-interior-design-12-monkeys-poster-2x.webp" logo="/projects/belenko-interior-design-12-monkeys-logo-white.png" logoAlt="12 Monkeys" />
+        <VideoModule src="/projects/belenko-design-12-monkeys-bar-odesa-film.mp4" alt="12 Monkeys bar, Odesa — film by Belenko Design Studio" poster="/projects/belenko-interior-design-12-monkeys-poster-colour-2x.webp" logo="/projects/belenko-interior-design-12-monkeys-logo-white.png" logoAlt="12 Monkeys" />
       </section>
 
       <section className="proposal-pixi-stage" aria-label="Pixi Istanbul">
@@ -2593,20 +2593,20 @@ export default function ClientLanding() {
       <div className="proposal-statement-hold proposal-statement-hold--words" aria-hidden="true" />
 
       <section className="proposal-modules-row tl-stmt-2 proposal-agata-row" aria-label="Agatha">
-        <VideoModule src="/projects/belenko-design-agatha-restaurant-interior-film.mp4" alt="Agatha restaurant interior — film by Belenko Design Studio" poster="/projects/belenko-interior-design-agata-poster2-2x.webp" logo="/projects/belenko-interior-design-agata-logo-white.png" logoAlt="Agatha" />
+        <VideoModule src="/projects/belenko-design-agatha-restaurant-interior-film.mp4" alt="Agatha restaurant interior — film by Belenko Design Studio" poster="/projects/belenko-interior-design-agata-poster2-colour-2x.webp" logo="/projects/belenko-interior-design-agata-logo-white.png" logoAlt="Agatha" />
       </section>
 
       <section className="proposal-modules-row proposal-mimosa-row proposal-pair-second" aria-label="Mimosa">
-        <VideoModule src="/projects/belenko-design-mimosa-restaurant-terrace-film.mp4" alt="Restaurant interior — film by Belenko Design Studio" poster="/projects/belenko-interior-design-video3-poster-2x.webp" logo="/projects/belenko-interior-design-mimosa-logo-white.png" logoAlt="Mimosa Brooklyn Pizza" />
+        <VideoModule src="/projects/belenko-design-mimosa-restaurant-terrace-film.mp4" alt="Restaurant interior — film by Belenko Design Studio" poster="/projects/belenko-interior-design-video3-poster-colour-2x.webp" logo="/projects/belenko-interior-design-mimosa-logo-white.png" logoAlt="Mimosa Brooklyn Pizza" />
       </section>
 
 
       <section className="proposal-saint-stage" aria-label="Saint Bar">
-        <VideoModule src="/projects/belenko-design-saint-bar-interior-film.mp4" alt="Saint Bar interior — film by Belenko Design Studio" poster="/projects/belenko-interior-design-saint-poster2-2x.webp" posterMobile="/projects/belenko-interior-design-saint-poster-mobile-2x.webp" logo="/projects/belenko-interior-design-saint-logo-white.png" logoAlt="Saint Bar" landscape />
+        <VideoModule src="/projects/belenko-design-saint-bar-interior-film.mp4" alt="Saint Bar interior — film by Belenko Design Studio" poster="/projects/belenko-interior-design-saint-poster2-colour-2x.webp" posterMobile="/projects/belenko-interior-design-saint-poster-mobile-colour-2x.webp" logo="/projects/belenko-interior-design-saint-logo-white.png" logoAlt="Saint Bar" landscape />
       </section>
 
       <section className="proposal-modules-row proposal-pixi-film-row proposal-pair-second" aria-label="Pixi Istanbul — film">
-        <VideoModule src="/projects/belenko-design-pixi-istanbul-film.mp4" alt="Pixi, Istanbul — interior film by Belenko Design Studio" poster="/projects/belenko-interior-design-pixi-film-poster-2x.webp" logo="/projects/belenko-interior-design-pixi-logo-white.png" logoAlt="Pixi" />
+        <VideoModule src="/projects/belenko-design-pixi-istanbul-film.mp4" alt="Pixi, Istanbul — interior film by Belenko Design Studio" poster="/projects/belenko-interior-design-pixi-film-poster-colour-2x.webp" logo="/projects/belenko-interior-design-pixi-logo-white.png" logoAlt="Pixi" />
       </section>
 
       <section className="proposal-statement proposal-statement--branding proposal-statement--words" aria-label="Branding">
@@ -2621,19 +2621,19 @@ export default function ClientLanding() {
 
 
       <section className="proposal-modules-row proposal-monkeys-row tl-stmt-3" aria-label="12 Monkeys">
-        <VideoModule src="/projects/belenko-design-12-monkeys-bar-odesa-interior.mp4" alt="12 Monkeys bar interior, Odesa — film by Belenko Design Studio" poster="/projects/belenko-interior-design-monkeys2-poster3-2x.webp" logo="/projects/belenko-interior-design-12-monkeys-old-logo-white.png" logoAlt="12 Monkeys" />
+        <VideoModule src="/projects/belenko-design-12-monkeys-bar-odesa-interior.mp4" alt="12 Monkeys bar interior, Odesa — film by Belenko Design Studio" poster="/projects/belenko-interior-design-monkeys2-poster3-colour-2x.webp" logo="/projects/belenko-interior-design-12-monkeys-old-logo-white.png" logoAlt="12 Monkeys" />
       </section>
 
       <section className="proposal-modules-row proposal-monkeys-row proposal-final-row proposal-pair-second" aria-label="Cent Aura">
-        <VideoModule src="/projects/belenko-design-cent-aura-restaurant-interior-film.mp4" alt="Cent Aura restaurant interior — film by Belenko Design Studio" poster="/projects/belenko-interior-design-cent-aura-poster-2x.webp" logo="/projects/belenko-interior-design-cent-aura-logo-white.png" logoAlt="Cent Aura" />
+        <VideoModule src="/projects/belenko-design-cent-aura-restaurant-interior-film.mp4" alt="Cent Aura restaurant interior — film by Belenko Design Studio" poster="/projects/belenko-interior-design-cent-aura-poster-colour-2x.webp" logo="/projects/belenko-interior-design-cent-aura-logo-white.png" logoAlt="Cent Aura" />
       </section>
 
       <section className="proposal-modules-row proposal-monkeys-row proposal-final-row proposal-final-row--2" aria-label="Nikos">
-        <VideoModule src="/projects/belenko-design-nikos-restaurant-interior-film.mp4" alt="Nikos restaurant interior — film by Belenko Design Studio" poster="/projects/belenko-interior-design-nikos-poster2-2x.webp" logo="/projects/belenko-interior-design-nikos-logo-white.png" logoAlt="Nikos" />
+        <VideoModule src="/projects/belenko-design-nikos-restaurant-interior-film.mp4" alt="Nikos restaurant interior — film by Belenko Design Studio" poster="/projects/belenko-interior-design-nikos-poster2-colour-2x.webp" logo="/projects/belenko-interior-design-nikos-logo-white.png" logoAlt="Nikos" />
       </section>
 
       <section className="proposal-modules-row proposal-monkeys-row proposal-monica-row proposal-pair-second" aria-label="Monica pinza pasta bar">
-        <VideoModule src="/projects/belenko-design-monica-pinza-pasta-bar-film.mp4" alt="Monica pinza pasta bar interior — film by Belenko Design Studio" poster="/projects/belenko-interior-design-monica-poster-2x.webp" logo="/projects/belenko-interior-design-monica-logo-white.png" logoAlt="Monica — pinza pasta bar" />
+        <VideoModule src="/projects/belenko-design-monica-pinza-pasta-bar-film.mp4" alt="Monica pinza pasta bar interior — film by Belenko Design Studio" poster="/projects/belenko-interior-design-monica-poster-colour-2x.webp" logo="/projects/belenko-interior-design-monica-logo-white.png" logoAlt="Monica — pinza pasta bar" />
       </section>
 
       <section className="proposal-statement proposal-statement--ideas proposal-statement--words" aria-label="All ideas in one place">
@@ -2644,19 +2644,19 @@ export default function ClientLanding() {
       {/* The Services and Portfolio blocks live on their own pages now: /services and /projects. */}
 
       <section className="proposal-modules-row proposal-monkeys-cocktails-row" aria-label="12 Monkeys bar — cocktails film">
-        <VideoModule src="/projects/belenko-design-12-monkeys-bar-cocktails-film.mp4" alt="12 Monkeys bar, Odesa — bartender film by Belenko Design Studio" poster="/projects/belenko-interior-design-12-monkeys-cocktails-poster-2x.webp" logo="/projects/belenko-interior-design-12-monkeys-logo-white.png" logoAlt="12 Monkeys" landscape />
+        <VideoModule src="/projects/belenko-design-12-monkeys-bar-cocktails-film.mp4" alt="12 Monkeys bar, Odesa — bartender film by Belenko Design Studio" poster="/projects/belenko-interior-design-12-monkeys-cocktails-poster-colour-2x.webp" logo="/projects/belenko-interior-design-12-monkeys-logo-white.png" logoAlt="12 Monkeys" landscape />
       </section>
 
       <section className="proposal-modules-row proposal-monkeys-row proposal-ladies-row proposal-pair-second" aria-label="Ladies Room bar">
-        <VideoModule src="/projects/belenko-design-ladies-room-bar-interior-film.mp4" alt="Ladies Room bar interior — film by Belenko Design Studio" poster="/projects/belenko-interior-design-ladies-room-poster-2x.webp" logo="/projects/belenko-interior-design-ladies-room-logo-white.png" logoAlt="Ladies Room" />
+        <VideoModule src="/projects/belenko-design-ladies-room-bar-interior-film.mp4" alt="Ladies Room bar interior — film by Belenko Design Studio" poster="/projects/belenko-interior-design-ladies-room-poster-colour-2x.webp" logo="/projects/belenko-interior-design-ladies-room-logo-white.png" logoAlt="Ladies Room" />
       </section>
 
       <section className="proposal-modules-row proposal-fitz-evening-row" aria-label="The Fitz — evening film">
-        <VideoModule src="/projects/belenko-design-fitz-bar-evening-film.mp4" alt="The Fitz bar, Odesa — evening film by Belenko Design Studio" poster="/projects/belenko-interior-design-fitz-evening-poster-2x.webp" logo="/projects/belenko-interior-design-fitz-logo-white.png" logoAlt="The Fitz" />
+        <VideoModule src="/projects/belenko-design-fitz-bar-evening-film.mp4" alt="The Fitz bar, Odesa — evening film by Belenko Design Studio" poster="/projects/belenko-interior-design-fitz-evening-poster-colour-2x.webp" logo="/projects/belenko-interior-design-fitz-logo-white.png" logoAlt="The Fitz" />
       </section>
 
       <section className="proposal-modules-row proposal-saint-evening-row proposal-pair-second" aria-label="Saint Bar — evening film">
-        <VideoModule src="/projects/belenko-design-saint-bar-evening-film.mp4" alt="Saint Bar — evening film by Belenko Design Studio" poster="/projects/belenko-interior-design-saint-evening-poster-2x.webp" logo="/projects/belenko-interior-design-saint-logo-white.png" logoAlt="Saint Bar" />
+        <VideoModule src="/projects/belenko-design-saint-bar-evening-film.mp4" alt="Saint Bar — evening film by Belenko Design Studio" poster="/projects/belenko-interior-design-saint-evening-poster-colour-2x.webp" logo="/projects/belenko-interior-design-saint-logo-white.png" logoAlt="Saint Bar" />
       </section>
       <section className="proposal-saint-stage proposal-olive-stage" aria-label="Steakhouse Kyiv — atmosphere film">
         <VideoModule src="/projects/belenko-design-steakhouse-kyiv-restaurant-atmosphere-film.mp4" alt="Steakhouse, Kyiv — restaurant atmosphere film by Belenko Design Studio" poster="/projects/belenko-interior-design-steakhouse-atmosphere-poster-3x.webp" logo="/projects/belenko-interior-design-steakhouse-logo-white.png" logoAlt="Steakhouse" landscape />
