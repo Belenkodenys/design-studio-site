@@ -2579,44 +2579,6 @@ export default function ClientLanding() {
         <VideoModule src="/projects/belenko-design-bella-restaurant-film.mp4" alt="Bella restaurant, Dnipro — interior film by Belenko Design Studio" poster="/projects/belenko-interior-design-bella-film-poster-3x.webp" logo="/projects/belenko-interior-design-bella-logo-white.png" logoAlt="Bella" />
       </section>
 
-      <div className="studio-gallery-pin proposal-galleries-row">
-        <StudioGallery
-          bare
-          slides={[
-            '/belenko-design-barcelona-restaurant-interior-design-studio-gallery-00.jpg',
-            '/belenko-design-barcelona-restaurant-interior-design-studio-gallery-01.jpg',
-            '/belenko-design-barcelona-restaurant-interior-design-studio-gallery-02.jpg',
-            '/belenko-design-barcelona-restaurant-interior-design-studio-gallery-03.jpg',
-            '/belenko-design-barcelona-restaurant-interior-design-studio-gallery-04.jpg',
-            '/belenko-design-barcelona-restaurant-interior-design-studio-gallery-05.jpg',
-            '/belenko-design-barcelona-restaurant-interior-design-studio-gallery-06.jpg',
-            '/belenko-design-barcelona-restaurant-interior-design-studio-gallery-07.jpg',
-            '/belenko-design-barcelona-restaurant-interior-design-studio-gallery-08.jpg',
-            '/belenko-design-barcelona-restaurant-interior-design-studio-gallery-09.jpg',
-            '/belenko-design-barcelona-restaurant-interior-design-studio-gallery-11.jpg',
-            '/belenko-design-barcelona-restaurant-interior-design-studio-gallery-12.jpg',
-            '/belenko-design-barcelona-restaurant-interior-design-studio-gallery-13.jpg',
-            '/belenko-design-barcelona-restaurant-interior-design-studio-gallery-14.jpg',
-            '/belenko-design-barcelona-restaurant-interior-design-studio-gallery-15.jpg',
-            '/belenko-design-barcelona-restaurant-interior-design-studio-gallery-16.jpg',
-            '/belenko-design-barcelona-restaurant-interior-design-studio-gallery-17.jpg',
-            '/belenko-design-barcelona-restaurant-interior-design-studio-gallery-18.jpg',
-            '/belenko-design-barcelona-restaurant-interior-design-studio-gallery-19.jpg',
-            '/belenko-design-barcelona-restaurant-interior-design-studio-gallery-20.jpg',
-            '/belenko-design-barcelona-restaurant-interior-design-studio-gallery-21.jpg',
-            '/belenko-design-barcelona-restaurant-interior-design-studio-gallery-22.jpg',
-            '/belenko-design-barcelona-restaurant-interior-design-studio-gallery-23.jpg',
-            '/belenko-design-barcelona-restaurant-interior-design-studio-gallery-24.jpg',
-            '/belenko-design-barcelona-restaurant-interior-design-studio-gallery-25.jpg',
-            '/belenko-design-barcelona-restaurant-interior-design-studio-gallery-26.jpg',
-            '/belenko-design-barcelona-restaurant-interior-design-studio-gallery-27.jpg',
-          ]}
-        />
-        <div className="proposal-gallery-bella-inline">
-          <VideoModule src="/projects/belenko-design-12-monkeys-bar-odesa-film.mp4" alt="12 Monkeys bar, Odesa — film by Belenko Design Studio" poster="/projects/belenko-interior-design-12-monkeys-poster-2x.webp" logo="/projects/belenko-interior-design-12-monkeys-logo-white.png" logoAlt="12 Monkeys" />
-        </div>
-      </div>
-
       <section className="proposal-bella-stage" aria-label="12 Monkeys">
         <VideoModule src="/projects/belenko-design-12-monkeys-bar-odesa-film.mp4" alt="12 Monkeys bar, Odesa — film by Belenko Design Studio" poster="/projects/belenko-interior-design-12-monkeys-poster-2x.webp" logo="/projects/belenko-interior-design-12-monkeys-logo-white.png" logoAlt="12 Monkeys" />
       </section>
