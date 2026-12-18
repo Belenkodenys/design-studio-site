@@ -6,7 +6,7 @@ export const projects = [
     location: 'Tamuda Bay, Morocco',
     year: '2026',
     description: 'A boutique hotel concept on Morocco’s Mediterranean coast: a contemporary reading of the riad, blending Mediterranean lightness with the understated elegance of quiet luxury. Light travertine, dark walnut, lime plaster, patinated brass and handcrafted zellige; terracotta textiles, emerald ceramics and olive trees. The arch sets the rhythm of the lobby, frames the headboard and opens the balcony to the sea, while pierced brass lanterns cast patterns of light and shadow across the galleries at night.',
-    services: ['Concept', 'Interior Design', 'Lighting Design', 'FF&E'],
+    services: ['Concept', 'Architecture', 'Interior Design'],
     image: '/projects/belenko-interior-design-tamuda-bay-boutique-hotel-morocco-01.webp',
     images: [
       '/projects/belenko-interior-design-tamuda-bay-boutique-hotel-morocco-01.webp',
