@@ -1,4 +1,30 @@
 export const projectTranslations = {
+  44: {
+    en: {
+      title: 'Tamuda Bay',
+      description: 'A boutique hotel concept on Morocco’s Mediterranean coast. I envision this hotel in the picturesque Tamuda Bay in northern Morocco, nestled between lush green hillsides and the turquoise waters of the Mediterranean. The interiors offer a contemporary interpretation of traditional Moroccan riad architecture, blending Mediterranean lightness with the understated elegance of Quiet Luxury. Light travertine, dark walnut, lime plaster, patinated brass and handcrafted zellige tiles create a rich tactile palette. Terracotta textiles, deep emerald-green ceramics and the silvery foliage of olive trees lend the spaces a distinctive character. Light plays a central role. By day, it gently grazes textured surfaces, while in the evening, intricately pierced brass lanterns cast delicate patterns of light and shadow across the galleries. The arch becomes a recurring architectural motif throughout the project. In the lobby, it sets the rhythm of the space. In the bedroom, it frames the headboard. On the balcony, it becomes a natural frame for the seascape. An intimate five-star retreat for those who appreciate privacy, local culture, exceptional craftsmanship and the pleasures of a slower pace of life.',
+      quote: 'Luxury you can feel even with your eyes closed.',
+      quoteAuthor: 'Denys Belenko'
+    },
+    uk: {
+      title: 'Тамуда-Бей',
+      description: 'Концепція бутик-готелю на середземноморському узбережжі Марокко. Я бачу цей готель у мальовничій бухті Тамуда на півночі Марокко, між зеленими пагорбами та бірюзовою водою Середземного моря. Інтер’єри — сучасне прочитання традиційної архітектури марокканського ріаду, що поєднує середземноморську легкість зі стриманою елегантністю quiet luxury. Світлий травертин, темний горіх, вапняний тиньк, патинована латунь і зелідж ручної роботи створюють багату тактильну палітру; теракотовий текстиль, смарагдова кераміка та сріблясте листя оливкових дерев надають просторам характеру. Головну роль відіграє світло: вдень воно ковзає фактурними поверхнями, а ввечері ажурні латунні ліхтарі малюють на галереях мереживо світла й тіні. Арка стає наскрізним мотивом проєкту: у лобі вона задає ритм простору, у спальні обрамлює узголів’я, на балконі — морський краєвид. Камерний п’ятизірковий ритріт для тих, хто цінує приватність, місцеву культуру, виняткову майстерність і повільний ритм життя.',
+      quote: 'Розкіш, яку відчуваєш навіть із заплющеними очима.',
+      quoteAuthor: 'Денис Беленко'
+    },
+    ru: {
+      title: 'Тамуда-Бей',
+      description: 'Концепция бутик-отеля на средиземноморском побережье Марокко. Я вижу этот отель в живописной бухте Тамуда на севере Марокко, между зелёными холмами и бирюзовой водой Средиземного моря. Интерьеры — современное прочтение традиционной архитектуры марокканского риада, соединяющее средиземноморскую лёгкость со сдержанной элегантностью quiet luxury. Светлый травертин, тёмный орех, известковая штукатурка, патинированная латунь и зеллидж ручной работы создают богатую тактильную палитру; терракотовый текстиль, изумрудная керамика и серебристая листва оливковых деревьев придают пространствам характер. Главную роль играет свет: днём он скользит по фактурным поверхностям, а вечером ажурные латунные фонари рисуют на галереях кружево света и тени. Арка становится сквозным мотивом проекта: в лобби она задаёт ритм пространства, в спальне обрамляет изголовье, на балконе — морской пейзаж. Камерный пятизвёздочный ретрит для тех, кто ценит приватность, местную культуру, исключительное мастерство и неспешный ритм жизни.',
+      quote: 'Роскошь, которую чувствуешь даже с закрытыми глазами.',
+      quoteAuthor: 'Денис Беленко'
+    },
+    es: {
+      title: 'Tamuda Bay',
+      description: 'Concepto de hotel boutique en la costa mediterránea de Marruecos. Imagino este hotel en la pintoresca bahía de Tamuda, al norte de Marruecos, entre laderas verdes y las aguas turquesas del Mediterráneo. Los interiores ofrecen una lectura contemporánea del riad marroquí tradicional, uniendo la ligereza mediterránea con la elegancia discreta del quiet luxury. Travertino claro, nogal oscuro, estuco de cal, latón patinado y zellige artesanal crean una rica paleta táctil; los textiles en terracota, la cerámica verde esmeralda y el follaje plateado de los olivos dan carácter a los espacios. La luz es protagonista: de día roza las superficies texturizadas y, al anochecer, los faroles de latón calado dibujan delicados patrones de luz y sombra en las galerías. El arco es el motivo recurrente del proyecto: en el lobby marca el ritmo del espacio, en el dormitorio enmarca el cabecero y en el balcón encuadra el paisaje marino. Un íntimo refugio de cinco estrellas para quienes valoran la privacidad, la cultura local, la artesanía excepcional y el placer de un ritmo de vida más pausado.',
+      quote: 'Un lujo que se siente incluso con los ojos cerrados.',
+      quoteAuthor: 'Denys Belenko'
+    }
+  },
   43: {
     en: {
       title: 'Hotel on the Costa Brava',
