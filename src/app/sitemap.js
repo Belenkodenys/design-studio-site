@@ -8,6 +8,12 @@ const BASE = 'https://www.belenko.design'
 
 export const revalidate = 3600
 
+// The restaurant design page exists in English and Spanish (hreflang pair).
+const RESTAURANT_DESIGN_LANGS = {
+  en: `${BASE}/services/restaurant-design`,
+  es: `${BASE}/es/diseno-de-restaurantes-barcelona`
+}
+
 // Pictures on the home page: hero slides and the covers of the project films.
 const HOME_IMAGES = [
   ...[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((n) => `/belenko-studio-hero-${n}.jpg`),
@@ -33,14 +39,21 @@ export default async function sitemap() {
         { url: `${BASE}/blog`, changeFrequency: 'weekly', priority: 0.7 },
     { url: `${BASE}/career`, changeFrequency: 'monthly', priority: 0.4 },
     { url: `${BASE}/florida`, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${BASE}/california-hospitality-design`, changeFrequency: 'monthly', priority: 0.8 }
+    { url: `${BASE}/california-hospitality-design`, changeFrequency: 'monthly', priority: 0.8 },
+    // Spanish landing page (twin of /services/restaurant-design)
+    { url: `${BASE}/es/diseno-de-restaurantes-barcelona`, changeFrequency: 'monthly', priority: 0.8, alternates: { languages: RESTAURANT_DESIGN_LANGS } }
   ]
 
   const servicePages = [
     'restaurant-design', 'bar-design', 'cafe-design', 'hotel-design',
     'concept-positioning', 'architecture', 'interior-design', 'decor-furniture',
     'branding', 'creative-content', 'author-supervision'
-  ].map((s) => ({ url: `${BASE}/services/${s}`, changeFrequency: 'monthly', priority: 0.7 }))
+  ].map((s) => ({
+    url: `${BASE}/services/${s}`,
+    changeFrequency: 'monthly',
+    priority: 0.7,
+    ...(s === 'restaurant-design' ? { alternates: { languages: RESTAURANT_DESIGN_LANGS } } : {})
+  }))
 
   // /tesla and the /clients/proposal/* packages are noindex (client-only pages), so they are not listed here.
 

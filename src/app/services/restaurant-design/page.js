@@ -32,6 +32,12 @@ export const metadata = {
   },
   alternates: {
     canonical: 'https://www.belenko.design/services/restaurant-design',
+    // Spanish twin of this page (searches in Spain: "diseño de restaurantes", "interiorismo restaurantes" …)
+    languages: {
+      en: 'https://www.belenko.design/services/restaurant-design',
+      es: 'https://www.belenko.design/es/diseno-de-restaurantes-barcelona',
+      'x-default': 'https://www.belenko.design/services/restaurant-design'
+    }
   },
 }
 
@@ -89,6 +95,10 @@ const faqs = [
   {
     question: 'Do you design restaurants outside Barcelona?',
     answer: 'Yes, while based in Barcelona, we work with clients throughout Spain, Europe, and worldwide. We have completed projects across 11 countries including Spain, Turkey, Ukraine, Azerbaijan, and more. Remote collaboration tools allow us to deliver excellent results regardless of location.'
+  },
+  {
+    question: 'What does a restaurant designer do?',
+    answer: 'A restaurant designer plans how the venue works and how it feels: layout and guest flow, the relationship between kitchen, bar and dining room, materials, lighting, furniture and restaurant decor. At Belenko the same team of restaurant interior designers and architects also develops the concept, the branding and the construction supervision, so one studio is accountable from the first sketch to opening night.'
   },
   {
     question: 'What services are included in restaurant interior design?',
@@ -183,7 +193,7 @@ export default function RestaurantDesignPage() {
         ]}
         introTitle="Barcelona's premier restaurant interior design studio"
         introText={[
-          'Based in Barcelona, Belenko Design Studio brings 27 years of experience to every restaurant project. We understand the unique hospitality culture of Spain and create spaces that resonate with local and international guests alike.',
+          'Based in Barcelona, Belenko Design Studio brings 27 years of experience to every restaurant project. Our team of restaurant interior designers and architects understands the unique hospitality culture of Spain and creates spaces that resonate with local and international guests alike.',
           'Our approach to restaurant interior design goes beyond aesthetics — we create immersive environments where architecture, lighting, and atmosphere work together to enhance the culinary experience. From fine dining establishments to casual eateries, we transform your vision into reality.',
           'Every restaurant has a unique story to tell. We consider every touchpoint: the entrance that builds anticipation, the lighting that flatters both food and guests, the acoustics that allow conversation to flow, and the details that make your venue unforgettable.'
         ]}
@@ -194,6 +204,7 @@ export default function RestaurantDesignPage() {
         faqs={faqs}
         ctaTitle="Ready to design your restaurant in Barcelona?"
         ctaSubtitle="Contact us for a free consultation and let's bring your vision to life"
+        altLink={{ href: '/es/diseno-de-restaurantes-barcelona', lang: 'es', label: 'En español: Diseño de restaurantes en Barcelona' }}
       />
     </>
   )

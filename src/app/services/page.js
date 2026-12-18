@@ -28,7 +28,9 @@ const venueTypes = [
   ['decor-furniture', 'Decor & furniture'],
   ['branding', 'Branding'],
   ['creative-content', 'Creative content'],
-  ['author-supervision', 'Author supervision']
+  ['author-supervision', 'Author supervision'],
+  // Spanish landing page (full path, not a /services/ slug)
+  ['/es/diseno-de-restaurantes-barcelona', 'Diseño de restaurantes · ES']
 ]
 
 export default function ServicesPage() {
@@ -86,7 +88,7 @@ export default function ServicesPage() {
         <h2>By venue type and discipline</h2>
         <div className="svc-types-grid">
           {venueTypes.map(([slug, label]) => (
-            <Link key={slug} href={`/services/${slug}`}>{label}</Link>
+            <Link key={slug} href={slug.startsWith('/') ? slug : `/services/${slug}`}>{label}</Link>
           ))}
         </div>
       </div>

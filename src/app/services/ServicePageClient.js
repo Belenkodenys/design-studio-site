@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useLanguage } from '../../i18n/LanguageContext'
+import { translations } from '../../i18n/translations'
 import LanguageSwitcher from '../../components/LanguageSwitcher'
 import './ServicePage.css'
 import SiteTopBar from '@/components/SiteTopBar'
@@ -25,10 +26,29 @@ export default function ServicePageClient({
   // New P1 SEO props
   process,
   deliverables,
-  pricing
+  pricing,
+  // Language landing pages (e.g. /es/diseno-de-restaurantes-barcelona):
+  // `lang` fixes the language of the shared labels so the page is served to
+  // search engines in that language whatever the visitor's UI language is;
+  // `path` is the page's own URL (default /services/<slug>); `sections` are
+  // extra text blocks after the intro; `altLink` links the other-language twin.
+  lang,
+  path,
+  sections,
+  altLink,
+  projectAltLabel
 }) {
   const router = useRouter()
-  const { t } = useLanguage()
+  const { t: uiT } = useLanguage()
+  const t = lang && translations[lang]
+    ? (key) => {
+        let value = translations[lang]
+        for (const k of key.split('.')) value = value && value[k]
+        return value || uiT(key)
+      }
+    : uiT
+  const pagePath = path || (slug ? `/services/${slug}` : null)
+  const crumbs = lang === 'es' ? { home: 'Inicio', services: 'Servicios' } : { home: 'Home', services: 'Services' }
 
   // Helper to get translation or fallback to prop
   const getTranslation = (key, fallback) => {
@@ -106,23 +126,23 @@ export default function ServicePageClient({
   const pageTitleForSchema = getTranslation('title', title)
   const pageSubtitleForSchema = getTranslation('subtitle', subtitle)
 
-  const breadcrumbSchema = slug ? {
+  const breadcrumbSchema = pagePath ? {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.belenko.design/" },
-      { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://www.belenko.design/#services" },
-      { "@type": "ListItem", "position": 3, "name": pageTitleForSchema, "item": `https://www.belenko.design/services/${slug}` }
+      { "@type": "ListItem", "position": 1, "name": crumbs.home, "item": "https://www.belenko.design/" },
+      { "@type": "ListItem", "position": 2, "name": crumbs.services, "item": "https://www.belenko.design/#services" },
+      { "@type": "ListItem", "position": 3, "name": pageTitleForSchema, "item": `https://www.belenko.design${pagePath}` }
     ]
   } : null
 
-  const serviceSchema = slug ? {
+  const serviceSchema = pagePath ? {
     "@context": "https://schema.org",
     "@type": "Service",
     "serviceType": pageTitleForSchema,
     "name": pageTitleForSchema,
     "description": pageSubtitleForSchema,
-    "url": `https://www.belenko.design/services/${slug}`,
+    "url": `https://www.belenko.design${pagePath}`,
     "provider": {
       "@type": "ProfessionalService",
       "name": "Belenko Design Studio",
@@ -137,7 +157,7 @@ export default function ServicePageClient({
   } : null
 
   return (
-    <div className="service-page">
+    <div className="service-page" lang={lang || undefined}>
       {faqSchema && (
         <script
           type="application/ld+json"
@@ -195,6 +215,20 @@ export default function ServicePageClient({
           </div>
         </section>
       )}
+
+      {/* Extra text sections (language landing pages) */}
+      {sections && sections.map((section, i) => (
+        <section key={i} className="service-intro service-intro--extra">
+          <div className="service-intro-grid">
+            <h2>{section.title}</h2>
+            <div className="service-intro-text">
+              {section.text.map((p, j) => (
+                <p key={j}>{p}</p>
+              ))}
+            </div>
+          </div>
+        </section>
+      ))}
 
       {/* Process */}
       {process && process.length > 0 && (
@@ -271,7 +305,9 @@ export default function ServicePageClient({
           <div className="service-projects-grid">
             {projects.map((project) => (
               <Link key={project.id} href={`/project/${project.id}/`} className="service-project-card">
-                {project.image && <img src={project.image} alt={`${project.title} — ${(project.category || "restaurant").toLowerCase()} interior design, ${project.location} — Belenko Design Studio`} />}
+                {project.image && <img src={project.image} alt={projectAltLabel
+                  ? `${project.title} — ${projectAltLabel}, ${project.location} — Belenko Design Studio`
+                  : `${project.title} — ${(project.category || "restaurant").toLowerCase()} interior design, ${project.location} — Belenko Design Studio`} />}
                 <div className="service-project-overlay">
                   <div className="service-project-title">{project.title}</div>
                   <div className="service-project-location">{project.location}</div>
@@ -306,6 +342,11 @@ export default function ServicePageClient({
               <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
             </svg>
           </Link>
+          {altLink && (
+            <p className="service-alt-lang">
+              <Link href={altLink.href} hrefLang={altLink.lang} lang={altLink.lang}>{altLink.label}</Link>
+            </p>
+          )}
         </section>
       )}
       <ProposalFooter />

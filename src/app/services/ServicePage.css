@@ -231,6 +231,39 @@
   margin-bottom: 24px;
 }
 
+/* Extra text sections on language landing pages: same grid as the intro,
+   stacked closer together and separated by a hairline. */
+.service-intro--extra {
+  padding-top: 0;
+  padding-bottom: 80px;
+}
+
+.service-intro--extra .service-intro-grid {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding-top: 80px;
+}
+
+/* Link to the same page in the other language (under the closing CTA) */
+.service-alt-lang {
+  margin-top: 48px;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.service-alt-lang a {
+  color: rgba(255, 255, 255, 0.6);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+  padding-bottom: 2px;
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.service-alt-lang a:hover {
+  color: #fff;
+  border-color: #fff;
+}
+
 /* Process Section */
 .service-process {
   padding: 120px 40px;
@@ -601,6 +634,15 @@
   .service-intro-grid {
     grid-template-columns: 1fr;
     gap: 40px;
+  }
+
+  .service-intro--extra {
+    padding-top: 0;
+    padding-bottom: 60px;
+  }
+
+  .service-intro--extra .service-intro-grid {
+    padding-top: 60px;
   }
 
   .service-process {
