@@ -27,7 +27,7 @@ export default function ServicePageClient({
   process,
   deliverables,
   pricing,
-  // Language landing pages (e.g. /es/diseno-de-restaurantes-barcelona):
+  // Language landing pages (e.g. /diseno-de-restaurantes-barcelona, Spanish):
   // `lang` fixes the language of the shared labels so the page is served to
   // search engines in that language whatever the visitor's UI language is;
   // `path` is the page's own URL (default /services/<slug>); `sections` are

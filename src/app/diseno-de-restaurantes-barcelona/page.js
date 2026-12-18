@@ -1,5 +1,5 @@
-import { projects } from '../../../data/projects'
-import ServicePageClient from '../../services/ServicePageClient'
+import { projects } from '../../data/projects'
+import ServicePageClient from '../services/ServicePageClient'
 
 // Spanish landing page for the searches people in Spain actually type
 // (Google Ads data, Dec 2026): "diseño de restaurantes", "decoración de
@@ -7,7 +7,7 @@ import ServicePageClient from '../../services/ServicePageClient'
 // "interiorismo hostelería", "interiorista restaurantes", with and without
 // "Barcelona". English twin: /services/restaurant-design.
 
-const URL = 'https://www.belenko.design/es/diseno-de-restaurantes-barcelona'
+const URL = 'https://www.belenko.design/diseno-de-restaurantes-barcelona'
 const URL_EN = 'https://www.belenko.design/services/restaurant-design'
 
 export const metadata = {
@@ -217,7 +217,7 @@ export default function DisenoDeRestaurantesBarcelonaPage() {
       />
       <ServicePageClient
         lang="es"
-        path="/es/diseno-de-restaurantes-barcelona"
+        path="/diseno-de-restaurantes-barcelona"
         title="Diseño de restaurantes en Barcelona"
         subtitle="Estudio de interiorismo de restaurantes y bares: concepto, diseño de interiores, decoración y supervisión de obra para espacios de hostelería a los que el cliente vuelve"
         heroImage="/projects/belenko-design-barcelona-restaurant-interior-design-wine-love-kyiv-01.webp"

@@ -30,7 +30,7 @@ const venueTypes = [
   ['creative-content', 'Creative content'],
   ['author-supervision', 'Author supervision'],
   // Spanish landing page (full path, not a /services/ slug)
-  ['/es/diseno-de-restaurantes-barcelona', 'Diseño de restaurantes · ES']
+  ['/diseno-de-restaurantes-barcelona', 'Diseño de restaurantes · ES']
 ]
 
 export default function ServicesPage() {

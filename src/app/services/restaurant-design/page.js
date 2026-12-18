@@ -35,7 +35,7 @@ export const metadata = {
     // Spanish twin of this page (searches in Spain: "diseño de restaurantes", "interiorismo restaurantes" …)
     languages: {
       en: 'https://www.belenko.design/services/restaurant-design',
-      es: 'https://www.belenko.design/es/diseno-de-restaurantes-barcelona',
+      es: 'https://www.belenko.design/diseno-de-restaurantes-barcelona',
       'x-default': 'https://www.belenko.design/services/restaurant-design'
     }
   },
@@ -204,7 +204,7 @@ export default function RestaurantDesignPage() {
         faqs={faqs}
         ctaTitle="Ready to design your restaurant in Barcelona?"
         ctaSubtitle="Contact us for a free consultation and let's bring your vision to life"
-        altLink={{ href: '/es/diseno-de-restaurantes-barcelona', lang: 'es', label: 'En español: Diseño de restaurantes en Barcelona' }}
+        altLink={{ href: '/diseno-de-restaurantes-barcelona', lang: 'es', label: 'En español: Diseño de restaurantes en Barcelona' }}
       />
     </>
   )

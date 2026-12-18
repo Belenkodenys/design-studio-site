@@ -11,7 +11,7 @@ export const revalidate = 3600
 // The restaurant design page exists in English and Spanish (hreflang pair).
 const RESTAURANT_DESIGN_LANGS = {
   en: `${BASE}/services/restaurant-design`,
-  es: `${BASE}/es/diseno-de-restaurantes-barcelona`
+  es: `${BASE}/diseno-de-restaurantes-barcelona`
 }
 
 // Pictures on the home page: hero slides and the covers of the project films.
@@ -41,7 +41,7 @@ export default async function sitemap() {
     { url: `${BASE}/florida`, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE}/california-hospitality-design`, changeFrequency: 'monthly', priority: 0.8 },
     // Spanish landing page (twin of /services/restaurant-design)
-    { url: `${BASE}/es/diseno-de-restaurantes-barcelona`, changeFrequency: 'monthly', priority: 0.8, alternates: { languages: RESTAURANT_DESIGN_LANGS } }
+    { url: `${BASE}/diseno-de-restaurantes-barcelona`, changeFrequency: 'monthly', priority: 0.8, alternates: { languages: RESTAURANT_DESIGN_LANGS } }
   ]
 
   const servicePages = [
