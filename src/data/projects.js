@@ -13,10 +13,10 @@ export const projects = [
       '/projects/belenko-interior-design-tamuda-bay-boutique-hotel-morocco-02.webp',
       '/projects/belenko-interior-design-tamuda-bay-boutique-hotel-morocco-03.webp',
       '/projects/belenko-interior-design-tamuda-bay-boutique-hotel-morocco-04.webp',
-      '/projects/belenko-interior-design-tamuda-bay-boutique-hotel-morocco-08.webp',
       '/projects/belenko-interior-design-tamuda-bay-boutique-hotel-morocco-05.webp',
       '/projects/belenko-interior-design-tamuda-bay-boutique-hotel-morocco-06.webp',
-      '/projects/belenko-interior-design-tamuda-bay-boutique-hotel-morocco-07.webp'
+      '/projects/belenko-interior-design-tamuda-bay-boutique-hotel-morocco-07.webp',
+      '/projects/belenko-interior-design-tamuda-bay-boutique-hotel-morocco-09.webp'
     ]
   },
   {
