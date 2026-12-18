@@ -28,6 +28,9 @@ export const LANGS = {
   uk: { flag: '🇺🇦', name: 'Українська', og: 'uk_UA' },
 }
 const OTHER = Object.keys(LANGS).filter((l) => l !== 'en')
+// Pages written by hand in a language the site is not translated into (public/residential/az:
+// the Azerbaijani Baku page). They are committed as they are and never processed here.
+const HANDWRITTEN = ['az']
 // order in the language menus: by number of speakers worldwide
 const MENU = ['en', 'es', 'ru', 'tr', 'uk', 'kk', 'hy'].map((l) => [l, LANGS[l]])
 
@@ -99,8 +102,13 @@ function translate(html, lang, dict, rel) {
     return null
   }
   const parts = html.split(/(<!--[\s\S]*?-->|<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<svg[\s\S]*?<\/svg>|<[^>]+>)/)
+  // A paragraph that carries its own lang attribute (the search-phrase lines on the Locations
+  // pages: Spanish, Russian, English …) is written in that language on purpose: it stays as it
+  // is in every version and is not counted as untranslated text.
+  let ownLang = false
   const out = parts.map((p, i) => {
     if (i % 2 === 0) {                                   // text between tags
+      if (ownLang) return p
       if (!/[A-Za-z]/.test(p)) return p
       const lead = p.match(/^\s*/)[0], trail = p.match(/\s*$/)[0]
       const tr = t(p)
@@ -117,6 +125,8 @@ function translate(html, lang, dict, rel) {
         return tr != null && /[A-Za-z]/.test(s) && !/^[a-z0-9_.:#\-\/ ]+$/.test(s) ? "'" + tr.replace(/\\/g, '\\\\').replace(/'/g, "\\'") + "'" : m
       })
     }
+    if (p === '</p>') ownLang = false
+    else if (/^<p\b[^>]*\slang="/.test(p)) ownLang = true
     if (p.startsWith('<!--') || p.startsWith('<style') || p.startsWith('<svg') || p.startsWith('</')) return p
     // an opening tag: translate its texts
     let tag = p
@@ -146,7 +156,7 @@ const pages = []
 const walk = (dir) => {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
     const p = path.join(dir, e.name)
-    if (e.isDirectory()) { if (e.name !== 'mail' && !(dir === ROOT && OTHER.includes(e.name))) walk(p) }
+    if (e.isDirectory()) { if (e.name !== 'mail' && !(dir === ROOT && (OTHER.includes(e.name) || HANDWRITTEN.includes(e.name)))) walk(p) }
     else if (e.name === 'index.html') pages.push(p)
   }
 }

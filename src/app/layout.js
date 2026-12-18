@@ -184,6 +184,7 @@ export default function RootLayout({ children }) {
                 { "@type": "City", "name": "Vienna" },
                 { "@type": "City", "name": "Amsterdam" },
                 { "@type": "City", "name": "Dubai" },
+                { "@type": "City", "name": "Baku" },
                 { "@type": "Country", "name": "Spain" },
                 { "@type": "Country", "name": "Portugal" },
                 { "@type": "Country", "name": "France" },
@@ -194,6 +195,7 @@ export default function RootLayout({ children }) {
                 { "@type": "Country", "name": "Austria" },
                 { "@type": "Country", "name": "Ukraine" },
                 { "@type": "Country", "name": "Turkey" },
+                { "@type": "Country", "name": "Azerbaijan" },
                 { "@type": "Country", "name": "UAE" },
                 { "@type": "Continent", "name": "Europe" },
                 "Worldwide"

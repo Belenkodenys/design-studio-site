@@ -29,8 +29,10 @@ const venueTypes = [
   ['branding', 'Branding'],
   ['creative-content', 'Creative content'],
   ['author-supervision', 'Author supervision'],
-  // Spanish landing page (full path, not a /services/ slug)
-  ['/diseno-de-restaurantes-barcelona', 'Diseño de restaurantes · ES']
+  // Language / city landing pages (full paths, not /services/ slugs)
+  ['/diseno-de-restaurantes-barcelona', 'Diseño de restaurantes · ES'],
+  // Baku landing page (its Russian and Azerbaijani versions are linked from the page itself)
+  ['/interior-design-baku', 'Interior design in Baku']
 ]
 
 export default function ServicesPage() {

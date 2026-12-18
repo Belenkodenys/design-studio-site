@@ -16,6 +16,9 @@ const nextConfig = {
       { source: '/residential/objects', destination: '/residential/objects/index.html' },
       { source: '/residential/approach', destination: '/residential/approach/index.html' },
       { source: '/residential/locations', destination: '/residential/locations/index.html' },
+      { source: '/residential/locations/baku', destination: '/residential/locations/baku/index.html' },
+      // Azerbaijani Baku page, written by hand (Azerbaijani is not one of the translated languages)
+      { source: '/residential/az/locations/baku', destination: '/residential/az/locations/baku/index.html' },
       { source: '/residential/expertise', destination: '/residential/expertise/index.html' },
       { source: '/residential/expertise/process', destination: '/residential/expertise/process/index.html' },
       { source: '/residential/studio', destination: '/residential/studio/index.html' },

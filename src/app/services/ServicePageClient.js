@@ -31,7 +31,8 @@ export default function ServicePageClient({
   // `lang` fixes the language of the shared labels so the page is served to
   // search engines in that language whatever the visitor's UI language is;
   // `path` is the page's own URL (default /services/<slug>); `sections` are
-  // extra text blocks after the intro; `altLink` links the other-language twin.
+  // extra text blocks after the intro (each may carry a `link`); `altLink` links the
+  // other-language twin(s) — one object or an array.
   lang,
   path,
   sections,
@@ -48,7 +49,12 @@ export default function ServicePageClient({
       }
     : uiT
   const pagePath = path || (slug ? `/services/${slug}` : null)
-  const crumbs = lang === 'es' ? { home: 'Inicio', services: 'Servicios' } : { home: 'Home', services: 'Services' }
+  const crumbs = {
+    es: { home: 'Inicio', services: 'Servicios' },
+    ru: { home: 'Главная', services: 'Услуги' },
+    az: { home: 'Ana səhifə', services: 'Xidmətlər' }
+  }[lang] || { home: 'Home', services: 'Services' }
+  const altLinks = altLink ? (Array.isArray(altLink) ? altLink : [altLink]) : []
 
   // Helper to get translation or fallback to prop
   const getTranslation = (key, fallback) => {
@@ -176,7 +182,9 @@ export default function ServicePageClient({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
         />
       )}
-      <SiteTopBar />
+      {/* The menu and the footer are in English on every version: on a language landing page
+          they are marked as English so uppercase styling does not apply e.g. Azerbaijani casing */}
+      {lang ? <div lang="en" style={{ display: 'contents' }}><SiteTopBar /></div> : <SiteTopBar />}
 
       {/* Hero */}
       <section className="service-hero">
@@ -225,6 +233,11 @@ export default function ServicePageClient({
               {section.text.map((p, j) => (
                 <p key={j}>{p}</p>
               ))}
+              {section.link && (
+                <p className="service-section-link">
+                  <Link href={section.link.href}>{section.link.label}</Link>
+                </p>
+              )}
             </div>
           </div>
         </section>
@@ -342,14 +355,16 @@ export default function ServicePageClient({
               <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
             </svg>
           </Link>
-          {altLink && (
+          {altLinks.length > 0 && (
             <p className="service-alt-lang">
-              <Link href={altLink.href} hrefLang={altLink.lang} lang={altLink.lang}>{altLink.label}</Link>
+              {altLinks.map((l) => (
+                <Link key={l.href} href={l.href} hrefLang={l.lang} lang={l.lang}>{l.label}</Link>
+              ))}
             </p>
           )}
         </section>
       )}
-      <ProposalFooter />
+      {lang ? <div lang="en" style={{ display: 'contents' }}><ProposalFooter /></div> : <ProposalFooter />}
     </div>
   )
 }

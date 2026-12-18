@@ -8,6 +8,13 @@ const BASE = 'https://www.belenko.design'
 
 export const revalidate = 3600
 
+// Baku landing pages: Azerbaijani, Russian and English versions of one page.
+const BAKU_LANGS = {
+  az: `${BASE}/interyer-dizayn-baki`,
+  ru: `${BASE}/dizayn-interera-baku`,
+  en: `${BASE}/interior-design-baku`
+}
+
 // The restaurant design page exists in English and Spanish (hreflang pair).
 const RESTAURANT_DESIGN_LANGS = {
   en: `${BASE}/services/restaurant-design`,
@@ -41,7 +48,8 @@ export default async function sitemap() {
     { url: `${BASE}/florida`, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE}/california-hospitality-design`, changeFrequency: 'monthly', priority: 0.8 },
     // Spanish landing page (twin of /services/restaurant-design)
-    { url: `${BASE}/diseno-de-restaurantes-barcelona`, changeFrequency: 'monthly', priority: 0.8, alternates: { languages: RESTAURANT_DESIGN_LANGS } }
+    { url: `${BASE}/diseno-de-restaurantes-barcelona`, changeFrequency: 'monthly', priority: 0.8, alternates: { languages: RESTAURANT_DESIGN_LANGS } },
+    ...Object.values(BAKU_LANGS).map((url) => ({ url, changeFrequency: 'monthly', priority: 0.8, alternates: { languages: BAKU_LANGS } }))
   ]
 
   const servicePages = [

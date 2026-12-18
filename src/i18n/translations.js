@@ -1249,5 +1249,21 @@ export const translations = {
         faq4a: 'Los problemas son inevitables en la construcción. Ayudamos a resolverlos rápidamente preservando la intención de diseño, encontrando soluciones creativas dentro del presupuesto y cronograma.'
       }
     }
+  },
+  // Azerbaijani: only the shared labels of the service-page template, used by the
+  // Baku landing page (/interyer-dizayn-baki). Not a site language in the switcher.
+  az: {
+    servicePage: {
+      startProject: 'Layihəyə başla',
+      featuredProjects: 'Seçilmiş layihələr',
+      faq: 'Tez-tez verilən suallar',
+      getInTouch: 'Bizimlə əlaqə',
+      ourProcess: 'İş prosesimiz',
+      processSubtitle: 'Fərqli məkanlar yaratmaq üçün sınanmış yanaşma',
+      whatIncluded: 'Nə daxildir',
+      investment: 'İnvestisiya',
+      startingFrom: 'Başlanğıc qiymət',
+      pricingFactors: 'Qiymət nədən asılıdır:'
+    }
   }
 }
