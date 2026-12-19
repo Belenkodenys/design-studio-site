@@ -6,7 +6,7 @@ export const homeFaq = [
   },
   {
     q: 'Do you work with clients in the United States?',
-    a: 'Yes. We design hospitality venues across the U.S. (Florida, California, Texas, New York) and have completed work in Sarasota, FL, with a current project in Miami. For U.S. projects we partner with a local architect of record and general contractor, run the project remotely with site visits at the key stages, and design to ADA requirements.'
+    a: 'Yes. We design hospitality venues across the U.S. (Florida, California, Texas, New York) and have completed projects in Sarasota and Miami, FL. For U.S. projects we partner with a local architect of record and general contractor, run the project remotely with site visits at the key stages, and design to ADA requirements.'
   },
   {
     q: 'How much does restaurant interior design cost?',
