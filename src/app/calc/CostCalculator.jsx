@@ -85,6 +85,7 @@ const defaultProject = (P) => ({
   area: P.area,
   complexity: 1.0,
   stages: Object.fromEntries(P.stages.map((s) => [s.id, !P.offByDefault.includes(s.id)])),
+  team: Object.fromEntries(DEFAULT_ROLES.map((r) => [r.id, { on: true, n: 1 }])),
   trips: P.trips,
   tripCost: 1200,
   prints: 800,
@@ -175,9 +176,13 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs }) {
     const overheadMonthly = overhead.reduce((a, o) => a + Number(o.amount || 0), 0)
     const overheadPerHour = teamBillable ? overheadMonthly / teamBillable : 0
 
+    const team = project.team || {}
+    const inTeam = (r) => team[r.id]?.on !== false
+    const headcount = (r) => Math.max(1, Number(team[r.id]?.n) || 1)
+    const active = roles.filter(inTeam)
     const stages = STAGE_BASE.filter((s) => project.stages[s.id]).map((s) => {
       let h = 0, labor = 0
-      for (const r of roles) {
+      for (const r of active) {
         const v = Number(hours[s.id]?.[r.id] || 0)
         h += v
         labor += v * rate[r.id]
@@ -193,16 +198,25 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs }) {
     const cost = base + contingency
     const fee = cost / (1 - Math.min(Number(project.margin), 90) / 100)
     const area = Number(project.area) || 0
-    const hoursByRole = roles.map((r) => ({
+    const hoursByRole = active.map((r) => ({
       ...r,
+      n: headcount(r),
       rate: rate[r.id],
       hours: stages.reduce((a, s) => a + Number(hours[s.id]?.[r.id] || 0), 0),
     }))
+    // duration: the slowest role sets the pace; each person gives ~70 % of billable hours to one project
+    let weeks = 0, bottleneck = ''
+    for (const r of hoursByRole) {
+      const perWeek = (Number(r.billable) / 4.33) * 0.7 * r.n
+      const w = perWeek ? r.hours / perWeek : 0
+      if (w > weeks) { weeks = w; bottleneck = r.name }
+    }
+    weeks = Math.ceil(weeks)
+    const people = hoursByRole.filter((r) => r.hours > 0).reduce((a, r) => a + r.n, 0)
     const clientFee = Number(project.clientFee) || 0
     const profit = clientFee ? clientFee - cost : fee - cost
     const profitPct = clientFee ? (profit / clientFee) * 100 : Number(project.margin)
-    const weeks = teamBillable ? Math.ceil((totalHours / (teamBillable / 4.33)) * 2.2) : 0 // team never works on one project only
-    return { rate, overheadMonthly, overheadPerHour, stages, totalHours, labor, over, direct, contingency, cost, fee, area, hoursByRole, profit, profitPct, weeks }
+    return { rate, overheadMonthly, overheadPerHour, stages, totalHours, labor, over, direct, contingency, cost, fee, area, hoursByRole, profit, profitPct, weeks, bottleneck, people, inTeam }
   }, [roles, overhead, project, hours, STAGE_BASE])
 
   // ─────────── helpers ───────────
@@ -215,7 +229,6 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs }) {
     setRoles(DEFAULT_ROLES); setOverhead(DEFAULT_OVERHEAD); setProject(defaultProject(P))
     setHours(autoHours(P, P.area, 1, 1))
   }
-  const logout = async () => { await fetch('/api/calc/login', { method: 'DELETE' }); location.reload() }
 
   return (
     <main className="calc">
@@ -228,7 +241,6 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs }) {
         <div className="calc-actions">
           <button type="button" onClick={() => window.print()}>Печать / PDF</button>
           <button type="button" onClick={reset}>Сбросить</button>
-          <button type="button" onClick={logout} className="ghost">Выйти</button>
         </div>
       </header>
 
@@ -237,7 +249,7 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs }) {
         <div className="calc-kpi main">
           <span>Себестоимость проекта</span>
           <strong>{eur(calc.cost)}</strong>
-          <small>{calc.area ? `${fmt(calc.cost / calc.area)} €/м²` : ''} · {fmt(calc.totalHours)} ч · ≈ {calc.weeks} нед.</small>
+          <small>{calc.area ? `${fmt(calc.cost / calc.area)} €/м²` : ''} · {fmt(calc.totalHours)} ч · {calc.people} чел. · ≈ {calc.weeks} нед.{calc.bottleneck ? ` (темп задаёт: ${calc.bottleneck.toLowerCase()})` : ''}</small>
         </div>
         <div className="calc-kpi">
           <span>Рекомендуемый гонорар (маржа {project.margin} %)</span>
@@ -282,6 +294,27 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs }) {
               </label>
             ))}
           </div>
+          <h2>Команда проекта</h2>
+          <div className="calc-team">
+            {roles.map((r) => {
+              const t = project.team?.[r.id] || { on: true, n: 1 }
+              const set = (patch) => upProj('team', { ...(project.team || {}), [r.id]: { ...t, ...patch } })
+              return (
+                <div key={r.id} className={`calc-team-row${t.on === false ? ' off' : ''}`}>
+                  <label className="calc-check">
+                    <input type="checkbox" checked={t.on !== false} onChange={(e) => set({ on: e.target.checked })} />
+                    {r.name}
+                  </label>
+                  <div className="calc-count">
+                    <button type="button" onClick={() => set({ n: Math.max(1, (Number(t.n) || 1) - 1) })} disabled={t.on === false}>−</button>
+                    <input type="number" min="1" value={t.n ?? 1} onChange={(e) => set({ n: e.target.value })} disabled={t.on === false} />
+                    <button type="button" onClick={() => set({ n: (Number(t.n) || 1) + 1 })} disabled={t.on === false}>+</button>
+                  </div>
+                </div>
+              )
+            })}
+          </div>
+          <p className="calc-hint">Галочка включает специалиста в проект (без неё его часы не считаются), число — сколько таких специалистов работают параллельно: это не меняет стоимость, но сокращает срок.</p>
           <button type="button" className="calc-auto" onClick={regenerate}>Пересчитать часы по площади и типу</button>
           <p className="calc-hint">Часы считаются от базы «{P.baseNote}» с коэффициентом площади (степень 0.75), типа и сложности. После этого их можно править вручную в таблице ниже.</p>
 
@@ -317,10 +350,10 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs }) {
           </table>
           <h2>Загрузка по ролям</h2>
           <table className="calc-table">
-            <thead><tr><th>Роль</th><th>€/час</th><th>Часы</th><th>Стоимость</th></tr></thead>
+            <thead><tr><th>Роль</th><th>Чел.</th><th>€/час</th><th>Часы</th><th>Стоимость</th></tr></thead>
             <tbody>
               {calc.hoursByRole.filter((r) => r.hours > 0).map((r) => (
-                <tr key={r.id}><td>{r.name}</td><td>{fmt(r.rate, 1)}</td><td>{fmt(r.hours)}</td><td>{eur(r.hours * r.rate)}</td></tr>
+                <tr key={r.id}><td>{r.name}</td><td>{r.n}</td><td>{fmt(r.rate, 1)}</td><td>{fmt(r.hours)}</td><td>{eur(r.hours * r.rate)}</td></tr>
               ))}
             </tbody>
           </table>
@@ -332,15 +365,15 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs }) {
         <h2>Часы по этапам и ролям</h2>
         <div className="calc-scroll">
           <table className="calc-table edit">
-            <thead><tr><th>Этап</th>{roles.map((r) => <th key={r.id}>{r.name}</th>)}<th>Σ</th></tr></thead>
+            <thead><tr><th>Этап</th>{roles.map((r) => <th key={r.id} className={calc.inTeam(r) ? '' : 'off'}>{r.name}</th>)}<th>Σ</th></tr></thead>
             <tbody>
               {STAGE_BASE.map((s) => (
                 <tr key={s.id} className={project.stages[s.id] ? '' : 'off'}>
                   <td>{s.name}</td>
                   {roles.map((r) => (
-                    <td key={r.id}><input type="number" min="0" value={hours[s.id]?.[r.id] ?? 0} onChange={(e) => upHours(s.id, r.id, e.target.value)} /></td>
+                    <td key={r.id} className={calc.inTeam(r) ? '' : 'off'}><input type="number" min="0" value={hours[s.id]?.[r.id] ?? 0} onChange={(e) => upHours(s.id, r.id, e.target.value)} /></td>
                   ))}
-                  <td>{fmt(roles.reduce((a, r) => a + Number(hours[s.id]?.[r.id] || 0), 0))}</td>
+                  <td>{fmt(roles.filter(calc.inTeam).reduce((a, r) => a + Number(hours[s.id]?.[r.id] || 0), 0))}</td>
                 </tr>
               ))}
             </tbody>
