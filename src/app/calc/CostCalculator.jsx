@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useMemo, useState } from 'react'
+import ProposalSheet from './ProposalSheet'
 
 // ───────────────────────── defaults ─────────────────────────
 const DEFAULT_ROLES = [
@@ -33,7 +34,7 @@ const HORECA = {
     { id: 'design', name: 'Дизайн-проект', hours: { cd: 8, sa: 24, ar: 70, id: 46, '3d': 36, pm: 14, ff: 6, gd: 6 } },
     { id: 'working', name: 'Рабочая документация', hours: { cd: 2, sa: 24, ar: 120, id: 20, '3d': 0, pm: 12, ff: 0, gd: 0 } },
     { id: 'ffe', name: 'FF&E: спецификации и закупка', hours: { cd: 4, sa: 4, ar: 10, id: 24, '3d': 0, pm: 14, ff: 70, gd: 0 } },
-    { id: 'brand', name: 'Брендинг и гостевой опыт', hours: { cd: 10, sa: 0, ar: 0, id: 16, '3d': 8, pm: 6, ff: 0, gd: 56 } },
+    { id: 'brand', name: 'Брендинг', hours: { cd: 10, sa: 0, ar: 0, id: 16, '3d': 8, pm: 6, ff: 0, gd: 56 } },
     { id: 'super', name: 'Авторский надзор', hours: { cd: 10, sa: 16, ar: 36, id: 10, '3d': 0, pm: 24, ff: 8, gd: 4 } },
   ],
   offByDefault: ['brand'],
@@ -236,6 +237,11 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs }) {
   const upOver = (i, k, v) => setOverhead((os) => os.map((o, j) => (j === i ? { ...o, [k]: v } : o)))
   const upProj = (k, v) => setProject((p) => ({ ...p, [k]: v }))
   const upHours = (s, r, v) => setHours((h) => ({ ...h, [s]: { ...(h[s] || {}), [r]: v } }))
+  const [pdfMode, setPdfMode] = useState(null)
+  const exportPdf = (mode) => {
+    setPdfMode(mode)
+    setTimeout(() => { window.print(); setTimeout(() => setPdfMode(null), 500) }, 60)
+  }
   const reset = () => {
     if (!confirm('Сбросить все значения к настройкам по умолчанию?')) return
     setRoles(DEFAULT_ROLES); setOverhead(DEFAULT_OVERHEAD); setProject(defaultProject(P))
@@ -243,7 +249,8 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs }) {
   }
 
   return (
-    <main className="calc">
+    <main className={`calc${pdfMode ? ` is-pdf-${pdfMode}` : ''}`}>
+      <ProposalSheet P={P} project={project} calc={calc} typeName={TYPES.find((t) => t.id === project.type)?.name} />
       <header className="calc-head">
         <div>
           <div className="calc-brand">BELENKO · внутренний инструмент</div>
@@ -251,7 +258,8 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs }) {
           {tabs}
         </div>
         <div className="calc-actions">
-          <button type="button" onClick={() => window.print()}>Печать / PDF</button>
+          <button type="button" onClick={() => exportPdf('proposal')}>Сохранить PDF предложения</button>
+          <button type="button" onClick={() => exportPdf('full')} className="ghost">Печать расчёта</button>
           <button type="button" onClick={reset}>Сбросить</button>
         </div>
       </header>
