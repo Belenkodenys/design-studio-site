@@ -83,11 +83,14 @@ export default function ProposalSheet({ P, project, calc, roles }) {
     }
   })
 
+  const Logo = ({ white, className = '' }) => (
+    <img className={`pp-logo ${className}`} src={white ? '/calc/belenko-logo-white.png' : '/calc/belenko-logo-dark.png'} alt={STUDIO.name} />
+  )
   const Foot = ({ n }) => (
-    <footer className="pp-foot"><span><b>{STUDIO.name}</b> {STUDIO.tagline}</span><span>{n}</span></footer>
+    <footer className="pp-foot"><span><Logo className="foot" /> {STUDIO.tagline}</span><span>{n}</span></footer>
   )
   const Head = () => (
-    <header className="pp-head"><span className="pp-logo">{STUDIO.name}</span><span>{STUDIO.tagline.toUpperCase()}</span></header>
+    <header className="pp-head"><Logo className="head" /><span>{STUDIO.tagline.toUpperCase()}</span></header>
   )
 
   let pn = 0
@@ -96,7 +99,7 @@ export default function ProposalSheet({ P, project, calc, roles }) {
       {/* ─── cover ─── */}
       <div className="pp-page pp-cover">
         <img className="pp-cover-img" src={P.cover} alt="" />
-        <div className="pp-cover-top"><div className="pp-logo big">{STUDIO.name}</div><div>{STUDIO.tagline}</div></div>
+        <div className="pp-cover-top"><Logo white className="big" /><div>{STUDIO.tagline}</div></div>
         <div className="pp-cover-mid">
           <div className="pp-eyebrow">Commercial proposal for:</div>
           <h1>{name}</h1>
@@ -264,7 +267,7 @@ export default function ProposalSheet({ P, project, calc, roles }) {
           <div><span>General inquiries</span>{STUDIO.email}<br />{STUDIO.site}</div>
           <div><span>Follow us</span>instagram.com/belenko<br />pinterest.com/belenkodesign</div>
         </div>
-        <div className="pp-logo big pp-contact-logo">{STUDIO.name}</div>
+        <Logo className="big pp-contact-logo" />
         <Foot n={++pn} />
       </div>
     </section>
