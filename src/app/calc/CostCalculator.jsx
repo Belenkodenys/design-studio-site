@@ -97,7 +97,7 @@ const defaultProject = (P) => ({
 })
 
 const TEAM_STORAGE = 'belenko-calc-team-v1'
-const fmt = (n, d = 0) => (Number.isFinite(n) ? n : 0).toLocaleString('ru-RU', { maximumFractionDigits: d, minimumFractionDigits: d })
+const fmt = (n, d = 0) => (Number.isFinite(Number(n)) ? Number(n) : 0).toLocaleString('ru-RU', { maximumFractionDigits: d, minimumFractionDigits: d })
 const eur = (n) => `${fmt(n)} €`
 
 // hours scale sub-linearly with area: doubling the area ≈ +70 % hours
@@ -181,12 +181,24 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs }) {
     const inTeam = (r) => team[r.id]?.on !== false
     const headcount = (r) => Math.max(1, Number(team[r.id]?.n) || 1)
     const active = roles.filter(inTeam)
-    const stages = STAGE_BASE.filter((s) => project.stages[s.id]).map((s) => {
+    const area0 = Number(project.area) || 0
+    const perM2 = (r) => r.pay === 'm2'
+    // for roles paid per m², the fee is spread over their stages in proportion to hours (equally if no hours)
+    const activeStages = STAGE_BASE.filter((s) => project.stages[s.id])
+    const roleHoursTotal = {}
+    for (const r of active) roleHoursTotal[r.id] = activeStages.reduce((a, s) => a + Number(hours[s.id]?.[r.id] || 0), 0)
+    const stages = activeStages.map((s) => {
       let h = 0, labor = 0
       for (const r of active) {
         const v = Number(hours[s.id]?.[r.id] || 0)
         h += v
-        labor += v * rate[r.id]
+        if (perM2(r)) {
+          const fee = Number(r.m2rate || 0) * area0
+          const share = roleHoursTotal[r.id] > 0 ? v / roleHoursTotal[r.id] : 1 / Math.max(activeStages.length, 1)
+          labor += fee * share
+        } else {
+          labor += v * rate[r.id]
+        }
       }
       return { id: s.id, name: s.name, hours: h, labor, overhead: h * overheadPerHour }
     })
@@ -199,12 +211,11 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs }) {
     const cost = base + contingency
     const fee = cost / (1 - Math.min(Number(project.margin), 90) / 100)
     const area = Number(project.area) || 0
-    const hoursByRole = active.map((r) => ({
-      ...r,
-      n: headcount(r),
-      rate: rate[r.id],
-      hours: stages.reduce((a, s) => a + Number(hours[s.id]?.[r.id] || 0), 0),
-    }))
+    const hoursByRole = active.map((r) => {
+      const h = stages.reduce((a, s) => a + Number(hours[s.id]?.[r.id] || 0), 0)
+      const cost = perM2(r) ? Number(r.m2rate || 0) * area0 : h * rate[r.id]
+      return { ...r, n: headcount(r), rate: rate[r.id], hours: h, cost }
+    })
     // duration: the slowest role sets the pace; each person gives ~70 % of billable hours to one project
     let weeks = 0, bottleneck = ''
     for (const r of hoursByRole) {
@@ -213,7 +224,7 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs }) {
       if (w > weeks) { weeks = w; bottleneck = r.name }
     }
     weeks = Math.ceil(weeks)
-    const people = hoursByRole.filter((r) => r.hours > 0).reduce((a, r) => a + r.n, 0)
+    const people = hoursByRole.filter((r) => r.hours > 0 || r.cost > 0).reduce((a, r) => a + r.n, 0)
     const clientFee = Number(project.clientFee) || 0
     const profit = clientFee ? clientFee - cost : fee - cost
     const profitPct = clientFee ? (profit / clientFee) * 100 : Number(project.margin)
@@ -351,10 +362,10 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs }) {
           </table>
           <h2>Загрузка по ролям</h2>
           <table className="calc-table">
-            <thead><tr><th>Роль</th><th>Чел.</th><th>€/час</th><th>Часы</th><th>Стоимость</th></tr></thead>
+            <thead><tr><th>Роль</th><th>Чел.</th><th>Ставка</th><th>Часы</th><th>Стоимость</th></tr></thead>
             <tbody>
-              {calc.hoursByRole.filter((r) => r.hours > 0).map((r) => (
-                <tr key={r.id}><td>{r.name}</td><td>{r.n}</td><td>{fmt(r.rate, 1)}</td><td>{fmt(r.hours)}</td><td>{eur(r.hours * r.rate)}</td></tr>
+              {calc.hoursByRole.filter((r) => r.hours > 0 || r.cost > 0).map((r) => (
+                <tr key={r.id}><td>{r.name}</td><td>{r.n}</td><td>{r.pay === 'm2' ? `${fmt(r.m2rate, 1)} €/м²` : `${fmt(r.rate, 1)} €/ч`}</td><td>{fmt(r.hours)}</td><td>{eur(r.cost)}</td></tr>
               ))}
             </tbody>
           </table>
@@ -386,18 +397,33 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs }) {
         {/* ───── team ───── */}
         <section className="calc-card">
           <h2>Команда и ставки</h2>
-          <p className="calc-hint">Ставка = оклад × (1 + налоги работодателя) ÷ оплачиваемые часы в месяц. Накладные добавляются отдельно: {fmt(calc.overheadPerHour, 1)} €/час.</p>
+          <p className="calc-hint">Ставка = оклад × (1 + налоги работодателя) ÷ оплачиваемые часы в месяц. Накладные добавляются отдельно: {fmt(calc.overheadPerHour, 1)} €/час. Для специалиста «за м²» стоимость = гонорар × площадь проекта, часы в матрице нужны только для срока и накладных.</p>
           <div className="calc-scroll">
             <table className="calc-table edit">
-              <thead><tr><th>Роль</th><th>Оклад gross, €/мес</th><th>Налоги, %</th><th>Billable ч/мес</th><th>€/час</th></tr></thead>
+              <thead><tr><th>Роль</th><th>Оплата</th><th>Оклад gross, €/мес</th><th>Налоги, %</th><th>Billable ч/мес</th><th>Ставка</th></tr></thead>
               <tbody>
                 {roles.map((r, i) => (
                   <tr key={r.id}>
                     <td><input value={r.name} onChange={(e) => upRole(i, 'name', e.target.value)} /></td>
-                    <td><input type="number" min="0" value={r.salary} onChange={(e) => upRole(i, 'salary', e.target.value)} /></td>
-                    <td><input type="number" min="0" value={r.ss} onChange={(e) => upRole(i, 'ss', e.target.value)} /></td>
-                    <td><input type="number" min="1" value={r.billable} onChange={(e) => upRole(i, 'billable', e.target.value)} /></td>
-                    <td>{fmt(calc.rate[r.id], 1)}</td>
+                    <td>
+                      <select value={r.pay || 'hour'} onChange={(e) => upRole(i, 'pay', e.target.value)}>
+                        <option value="hour">по часам</option>
+                        <option value="m2">за м²</option>
+                      </select>
+                    </td>
+                    {r.pay === 'm2' ? (
+                      <>
+                        <td colSpan={3} className="calc-m2"><span>Гонорар, €/м² площади проекта</span><input type="number" min="0" step="0.5" value={r.m2rate ?? 0} onChange={(e) => upRole(i, 'm2rate', e.target.value)} /></td>
+                        <td>{fmt(r.m2rate, 1)} €/м²</td>
+                      </>
+                    ) : (
+                      <>
+                        <td><input type="number" min="0" value={r.salary} onChange={(e) => upRole(i, 'salary', e.target.value)} /></td>
+                        <td><input type="number" min="0" value={r.ss} onChange={(e) => upRole(i, 'ss', e.target.value)} /></td>
+                        <td><input type="number" min="1" value={r.billable} onChange={(e) => upRole(i, 'billable', e.target.value)} /></td>
+                        <td>{fmt(calc.rate[r.id], 1)} €/ч</td>
+                      </>
+                    )}
                   </tr>
                 ))}
               </tbody>

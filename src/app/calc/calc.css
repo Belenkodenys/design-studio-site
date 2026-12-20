@@ -70,6 +70,10 @@ html body .calc.calc .calc-kpi strong, html body .calc.calc h1 { font-family: 'O
 .calc-count button { padding: 0; width: 28px; height: 28px; font-size: 16px; line-height: 1; background: #fff; color: #1a1a1c; border: 1px solid #d6d4ce; }
 .calc-count button:disabled { opacity: .4; cursor: default; }
 .calc-count input { width: 48px; text-align: center; padding: 4px; font-size: 14px; }
+.calc-table td.calc-m2 { text-align: left; }
+.calc-table td.calc-m2 span { font-size: 12px; color: #8a8882; margin-right: 10px; }
+.calc-table td.calc-m2 input { width: 110px; display: inline-block; }
+.calc-table.edit select { padding: 6px 8px; font-size: 14px; min-width: 110px; }
 .calc-table th.off, .calc-table td.off { opacity: .35; }
 .calc-tabs { display: flex; gap: 6px; margin-top: 14px; }
 .calc-tabs button { background: transparent; color: #6f6d68; border: 1px solid #cfcdc7; padding: 8px 18px; }
