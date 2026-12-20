@@ -67,6 +67,7 @@ function autoHours(P, area, complexity) {
 
 export default function CostCalculator() {
   const [tab, setTab] = useState('horeca')
+  const [lang, setLang] = useState('en')
   const [roles, setRoles] = useState(DEFAULT_ROLES)
   const [overhead, setOverhead] = useState(DEFAULT_OVERHEAD)
   const [loaded, setLoaded] = useState(false)
@@ -80,26 +81,34 @@ export default function CostCalculator() {
         if (d.roles) setRoles([...d.roles, ...DEFAULT_ROLES.filter((r) => !d.roles.some((x) => x.id === r.id))])
         if (d.overhead) setOverhead(d.overhead)
         if (d.tab) setTab(d.tab)
+        if (d.lang) setLang(d.lang)
       }
     } catch {}
     setLoaded(true)
   }, [])
   useEffect(() => {
     if (!loaded) return
-    try { localStorage.setItem(TEAM_STORAGE, JSON.stringify({ roles, overhead, tab })) } catch {}
-  }, [roles, overhead, tab, loaded])
+    try { localStorage.setItem(TEAM_STORAGE, JSON.stringify({ roles, overhead, tab, lang })) } catch {}
+  }, [roles, overhead, tab, lang, loaded])
 
   const P = PRESETS.find((p) => p.id === tab) || HORECA
   if (!loaded) return <main className="calc" />
   return (
-    <Calculator key={P.id} P={P} roles={roles} setRoles={setRoles} overhead={overhead} setOverhead={setOverhead}
-      tabs={<nav className="calc-tabs">{PRESETS.map((p) => (
-        <button key={p.id} type="button" className={p.id === tab ? 'on' : ''} onClick={() => setTab(p.id)}>{p.label}</button>
-      ))}</nav>} />
+    <Calculator key={P.id} P={P} roles={roles} setRoles={setRoles} overhead={overhead} setOverhead={setOverhead} lang={lang}
+      tabs={<div className="calc-tabs-row">
+        <nav className="calc-tabs">{PRESETS.map((p) => (
+          <button key={p.id} type="button" className={p.id === tab ? 'on' : ''} onClick={() => setTab(p.id)}>{p.label}</button>
+        ))}</nav>
+        <nav className="calc-tabs calc-lang" aria-label="Язык коммерческого предложения">
+          <span>Язык КП</span>
+          <button type="button" className={lang === 'ru' ? 'on' : ''} onClick={() => setLang('ru')}>RU</button>
+          <button type="button" className={lang === 'en' ? 'on' : ''} onClick={() => setLang('en')}>EN</button>
+        </nav>
+      </div>} />
   )
 }
 
-function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs }) {
+function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs, lang }) {
   const STAGE_BASE = P.stages
   const TYPES = P.types
   const STORAGE = `belenko-calc-${P.id}-v1`
@@ -197,7 +206,7 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs }) {
     try {
       const res = await fetch('/calc/pdf', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ preset: P.id, project, roles, calc: { ...calc, inTeam: undefined } }),
+        body: JSON.stringify({ preset: P.id, project: { ...project, lang }, roles, calc: { ...calc, inTeam: undefined } }),
       })
       if (!res.ok) throw new Error(await res.text())
       const blob = await res.blob()
@@ -338,13 +347,7 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs }) {
             <label>Адрес объекта<input value={project.address} onChange={(e) => upProj('address', e.target.value)} placeholder="1737 N Bayshore Dr, Miami, FL" /></label>
             <label>Дата старта<input type="date" value={project.startDate} onChange={(e) => upProj('startDate', e.target.value)} /></label>
           </div>
-          <div className="calc-row four">
-            <label>Язык КП
-              <select value={project.lang || 'en'} onChange={(e) => upProj('lang', e.target.value)}>
-                <option value="en">English</option>
-                <option value="ru">Русский</option>
-              </select>
-            </label>
+          <div className="calc-row three">
             <label>Валюта КП
               <select value={project.currency} onChange={(e) => upProj('currency', e.target.value)}>
                 <option value="EUR">€ EUR</option>

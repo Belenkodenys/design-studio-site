@@ -77,7 +77,10 @@ html body .calc.calc .calc-kpi strong, html body .calc.calc h1 { font-family: 'O
 .calc-table td.calc-m2 input { width: 110px; display: inline-block; }
 .calc-table.edit select { padding: 6px 8px; font-size: 14px; min-width: 110px; }
 .calc-table th.off, .calc-table td.off { opacity: .35; }
-.calc-tabs { display: flex; gap: 6px; margin-top: 14px; }
+.calc-tabs-row { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin-top: 14px; }
+.calc-tabs { display: flex; gap: 6px; }
+.calc-lang span { font-size: 12px; color: #6f6d68; letter-spacing: .04em; margin-right: 6px; align-self: center; }
+.calc-lang button { padding: 8px 14px; }
 .calc-tabs button { background: transparent; color: #6f6d68; border: 1px solid #cfcdc7; padding: 8px 18px; }
 .calc-tabs button.on { background: #1a1a1c; color: #fff; border-color: #1a1a1c; }
 
