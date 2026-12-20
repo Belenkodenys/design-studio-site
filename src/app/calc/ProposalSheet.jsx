@@ -204,7 +204,7 @@ export default function ProposalSheet({ P, project, calc, roles }) {
       <div className="pp-page">
         <Head />
         <h1 className="pp-h1 num">{"3\u2003Project fees"}</h1>
-        <p>The cost of the design project for the {typeEn.toLowerCase()} is calculated as follows:</p>
+        <p className="pp-intro">The cost of the design project for the {typeEn.toLowerCase()} is calculated as follows:</p>
         <div className="pp-sub">3.1 Interior design project — {m2(area)} ({ft(ft2)})</div>
         <table className="pp-table">
           <tbody>
@@ -246,7 +246,7 @@ export default function ProposalSheet({ P, project, calc, roles }) {
       <div className="pp-page">
         <Head />
         <h1 className="pp-h1 num">{"5\u2003Author supervision"}</h1>
-        <p>From the start of construction {STUDIO.name} will:</p>
+        <p className="pp-intro">From the start of construction {STUDIO.name} will:</p>
         <ul className="pp-list">
           <li>review contractor material and technical submittals and shop drawings;</li>
           <li>review prototypes, samples and mock-ups provided by contractors and suppliers;</li>
