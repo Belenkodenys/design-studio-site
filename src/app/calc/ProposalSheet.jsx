@@ -1,5 +1,3 @@
-'use client'
-
 // Client-facing commercial proposal (English), printed to PDF from the
 // calculator. Structure follows the studio's proposal template: cover,
 // contents, studio profile, workflow, letter, scope, schedule, fees, payment
@@ -32,7 +30,8 @@ const WORKFLOW = [
   ['Construction', 'Author supervision on site until the opening.'],
 ]
 
-export default function ProposalSheet({ P, project, calc, roles }) {
+export default function ProposalSheet({ P, project, calc, roles, base = '' }) {
+  const photo = (src, w = 1400) => `${base}/_next/image?url=${encodeURIComponent(src)}&w=${w}&q=72`
   const usd = project.currency === 'USD'
   const fx = usd ? Number(project.fx) || 1 : 1
   const cur = usd ? '$' : '€'
@@ -91,7 +90,7 @@ export default function ProposalSheet({ P, project, calc, roles }) {
 
 
   const Logo = ({ white, className = '' }) => (
-    <img className={`pp-logo ${className}`} src={white ? '/calc/belenko-logo-white.png' : '/calc/belenko-logo-dark.png'} alt={STUDIO.name} />
+    <img className={`pp-logo ${className}`} src={base + (white ? '/calc/belenko-logo-white.png' : '/calc/belenko-logo-dark.png')} alt={STUDIO.name} />
   )
   const Foot = ({ n, title }) => (
     <footer className="pp-foot"><span className="pp-run">{title || STUDIO.tagline}</span><span className="pp-folio">{n}</span></footer>
@@ -105,7 +104,7 @@ export default function ProposalSheet({ P, project, calc, roles }) {
     <section className="calc-pdf pp" aria-hidden="true">
       {/* ─── cover ─── */}
       <div className="pp-page pp-cover">
-        <img className="pp-cover-img" src={P.cover} alt="" />
+        <img className="pp-cover-img" src={photo(P.cover, 1920)} alt="" />
         <div className="pp-cover-top"><Logo white className="big" /><div>{STUDIO.tagline}</div></div>
         <div className="pp-cover-mid">
           <div className="pp-eyebrow">Commercial proposal for:</div>
@@ -126,7 +125,7 @@ export default function ProposalSheet({ P, project, calc, roles }) {
             <li key={t}><span>{t}</span><span>{i + 1}</span></li>
           ))}
         </ol>
-        <img className="pp-half-img" src={P.cover} alt="" />
+        <img className="pp-half-img" src={photo(P.cover, 1400)} alt="" />
       </div>
 
       {/* ─── studio profile ─── */}

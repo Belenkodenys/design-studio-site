@@ -1,6 +1,7 @@
 /** @type {import('next').NextConfig} */
 // Cache buster: v3
 const nextConfig = {
+  serverExternalPackages: ['@sparticuz/chromium', 'puppeteer-core'],
   trailingSlash: false,
   reactStrictMode: true,
   // Hidden working page (static HTML in public/residential): not linked,

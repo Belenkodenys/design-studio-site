@@ -1,0 +1,77 @@
+// Styles of the commercial-proposal sheet. Used twice: injected into the /calc page
+// for browser printing and into the standalone HTML that the PDF endpoint renders.
+export const PROPOSAL_CSS = String.raw`
+.pp, .pp :is(p, li, td, th, span, a, div, strong, h2, h3, small, b, ol, ul, footer, header) { font-family: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif; letter-spacing: 0; text-transform: none; }
+.pp :is(h1, .pp-h1, .pp-stats strong) { font-family: 'Oswald', 'Inter', sans-serif; }
+.pp { font-family: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 10pt; line-height: 15pt; color: #111; font-feature-settings: "kern", "liga", "onum" 0, "tnum"; hyphens: auto; -webkit-hyphens: auto; }
+.pp-page { position: relative; width: 210mm; height: 297mm; padding: 30mm 36mm 42mm 24mm; box-sizing: border-box; page-break-after: always; break-after: page; overflow: hidden; background: #fff; }
+.pp-page:last-child { page-break-after: auto; break-after: auto; }
+.pp p { margin: 0; text-align: left; }
+.pp p + p { text-indent: 1.5em; }
+.pp-logo { display: block; height: 6.5mm; width: auto; }
+.pp-logo.big { height: 11mm; }
+.pp-logo.head { height: 5mm; }
+.pp :is(.pp-caps, .pp-h2, .pp-run, .pp-head span, .pp-eyebrow, .pp-stats span, .pp-flow strong, .pp-contact-grid span, .pp-sub, .pp-note b) { font-family: 'Oswald', 'Inter', sans-serif; font-weight: 400; text-transform: uppercase; letter-spacing: .14em; font-size: 8pt; }
+.pp .pp-h1 { font-weight: 400; font-size: 22pt; line-height: 26pt; letter-spacing: .02em; text-transform: uppercase; margin: 0 0 18mm; }
+.pp-h1.num { font-size: 22pt; }
+.pp-h1 + p, .pp-h1 + .pp-lead { margin-top: 0; }
+.pp .pp-h2 { color: #333; margin: 16mm 0 6mm; }
+.pp-lead { font-size: 12pt; line-height: 18pt; margin: 0 0 8mm !important; max-width: 118mm; }
+.pp-page > p, .pp-letter, .pp-list { max-width: 118mm; }
+.pp-small, .pp-muted { font-size: 8.5pt; line-height: 12pt; color: #555; }
+.pp-note { font-size: 8.5pt; line-height: 12.5pt; color: #444; margin-top: 9mm !important; max-width: 118mm; text-indent: 0 !important; }
+.pp-note b { color: #111; margin-right: .3em; }
+.pp-head { display: flex; justify-content: space-between; align-items: center; color: #555; padding-bottom: 3mm; margin-bottom: 16mm; border-bottom: .25pt solid #111; }
+.pp-foot { position: absolute; left: 24mm; right: 36mm; bottom: 20mm; display: flex; justify-content: space-between; font-size: 8.5pt; color: #555; }
+.pp-folio { color: #111; font-variant-numeric: lining-nums; }
+.pp-cover { color: #fff; background: #111; padding: 20mm 24mm; }
+.pp-cover-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .5; }
+.pp-cover > .pp-cover-top { position: absolute; top: 20mm; left: 24mm; }
+.pp-cover-top div:last-child { font-size: 9pt; opacity: .85; margin-top: 3mm; letter-spacing: .04em; }
+.pp-cover > .pp-cover-mid { position: absolute; left: 24mm; right: 24mm; top: 38.2%; }
+.pp-eyebrow { opacity: .85; margin-bottom: 7mm; }
+.pp .pp-cover h1 { font-weight: 400; font-size: 36pt; line-height: 40pt; margin: 0; max-width: 150mm; letter-spacing: .02em; text-transform: uppercase; }
+.pp-cover > .pp-cover-bottom { position: absolute; left: 24mm; right: 24mm; bottom: 20mm; font-size: 10.5pt; line-height: 15pt; }
+.pp-cover-area { font-size: 12pt; margin: 3mm 0 9mm; }
+.pp-cover-row { display: flex; justify-content: space-between; font-size: 9pt; opacity: .9; }
+.pp-toc { list-style: none; padding: 0; margin: 0 0 0 auto; width: 86mm; }
+.pp-toc li { display: flex; justify-content: space-between; padding: 2.2mm 0; font-size: 10pt; }
+.pp-toc li span:last-child { color: #555; }
+.pp-half-img { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 44%; object-fit: cover; }
+.pp-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10mm 12mm; margin: 16mm 0 0; max-width: 118mm; }
+.pp-stats strong { display: block; font-weight: 400; font-size: 28pt; line-height: 1; margin-bottom: 3.5mm; }
+.pp-stats span { font-size: 9pt; color: #555; }
+.pp-flow { list-style: none; padding: 0; margin: 0; max-width: 118mm; }
+.pp-flow li { display: grid; grid-template-columns: 38mm 1fr; gap: 0 6mm; padding: 5mm 0; border-top: .25pt solid #bbb; }
+.pp-flow li:first-child { border-top: 0; }
+.pp-flow strong { padding-top: 1mm; }
+.pp-flow span { color: #333; }
+.pp-letter { font-size: 10.5pt; line-height: 16.5pt; padding-top: 22mm; }
+.pp-letter p { margin: 0; }
+.pp-letter p + p { text-indent: 0; margin-top: 5.5mm; }
+.pp-scope { columns: 2; column-gap: 9mm; }
+.pp-scope-block { break-inside: avoid; margin-bottom: 9mm; }
+.pp-scope h3 { font-size: 10pt; font-weight: 600; margin: 0 0 3.5mm; }
+.pp-scope ul { margin: 0; padding: 0; list-style: none; font-size: 9pt; line-height: 13.5pt; color: #222; }
+.pp-scope li, .pp-list li { padding-left: 4mm; text-indent: -4mm; }
+.pp-scope li::before, .pp-list li::before { content: "–"; display: inline-block; width: 4mm; text-indent: 0; }
+.pp-intro { margin-bottom: 4mm !important; }
+.pp-two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10mm; align-items: start; }
+.pp-two .pp-table { font-size: 9.5pt; }
+.pp-two .pp-table .pp-num { width: 14mm; }
+.pp-two .pp-table .pp-unit { width: 18mm; }
+.pp-list { list-style: none; padding: 0; margin: 6mm 0 10mm; }
+.pp-list li { margin-bottom: 1.2mm; }
+.pp-sub { border-bottom: .25pt solid #111; padding-bottom: 2.5mm; margin: 12mm 0 5mm; color: #111; }
+.pp-table { width: 100%; border-collapse: collapse; font-size: 10pt; }
+.pp-table td { padding: 2.4mm 0; border-bottom: .25pt solid #ccc; vertical-align: top; }
+.pp-table td + td { padding-left: 3mm; }
+.pp-table .pp-idx { width: 14mm; color: #555; }
+.pp-table .pp-num { text-align: right; white-space: nowrap; width: 30mm; font-variant-numeric: tabular-nums lining-nums; }
+.pp-table .pp-unit { width: 26mm; color: #555; font-size: 9pt; }
+.pp-table .pp-total td { border-top: .6pt solid #111; border-bottom: 0; padding-top: 2.5mm; }
+.pp-contact-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10mm; font-size: 10pt; line-height: 15pt; margin-top: 4mm; }
+.pp-contact-grid span { display: block; color: #555; margin-bottom: 3mm; }
+.pp-contact-grid b { display: block; font-weight: 400; }
+.pp-contact-logo { position: absolute; left: 24mm; bottom: 42mm; }
+`

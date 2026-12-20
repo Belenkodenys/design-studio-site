@@ -1,0 +1,78 @@
+// Stage bases, scope texts and cover images of the two calculators (HoReCa / Residential).
+// hours per role for 100 m² of normal complexity — HoReCa
+export const HORECA = {
+  id: 'horeca',
+  label: 'HoReCa',
+  title: 'Себестоимость проектирования · HoReCa',
+  baseNote: 'ресторан 100 м²',
+  stages: [
+    { id: 'concept', name: 'Концепция', hours: { cd: 14, sa: 20, ar: 10, id: 36, '3d': 44, pm: 10, ff: 0, gd: 8 } },
+    { id: 'design', name: 'Дизайн-проект', hours: { cd: 8, sa: 24, ar: 70, id: 46, '3d': 36, pm: 14, ff: 6, gd: 6 } },
+    { id: 'working', name: 'Рабочая документация', hours: { cd: 2, sa: 24, ar: 120, id: 20, '3d': 0, pm: 12, ff: 0, gd: 0 } },
+    { id: 'ffe', name: 'FF&E: спецификации и закупка', hours: { cd: 4, sa: 4, ar: 10, id: 24, '3d': 0, pm: 14, ff: 70, gd: 0 } },
+    { id: 'brand', name: 'Брендинг', hours: { cd: 10, sa: 0, ar: 0, id: 16, '3d': 8, pm: 6, ff: 0, gd: 56 } },
+    { id: 'super', name: 'Авторский надзор', hours: { cd: 10, sa: 16, ar: 36, id: 10, '3d': 0, pm: 24, ff: 8, gd: 4 } },
+  ],
+  offByDefault: ['brand'],
+  scope: {
+    concept: { en: 'Design Concept', items: ['Space planning and layout options', 'Concept narrative, references and mood boards', 'Material and colour palette', '3D visualisations of the key areas', 'Printed concept set'] },
+    design: { en: 'Design Development', items: ['General arrangement and furniture plans', 'Reflected ceiling and lighting layouts', 'Elevations and sections of all areas', 'Finish schedules and material boards', 'Coordination with MEP, kitchen and lighting consultants'] },
+    working: { en: 'Construction Documentation', items: ['Detailed plans, sections and elevations for construction', 'Bar, kitchen pass and millwork shop drawings', 'Custom furniture and joinery details', 'Finish, door and hardware schedules', 'Specification of all interior elements'] },
+    ffe: { en: 'FF&E Specification & Procurement', items: ['FF&E schedule with cut sheets, quantities and budget', 'Selection of loose furniture, lighting and tableware', 'Alternative options to meet the project budget', 'Tenders, supplier negotiation and purchase orders', 'Logistics, delivery and installation supervision'] },
+    brand: { en: 'Branding & Guest Experience', items: ['Naming support, logo and visual identity', 'Menus, signage and way-finding', 'Uniforms, tableware and printed matter', 'Guest journey and touchpoint design', 'Brand guidelines for the operator'] },
+    super: { en: 'Author Supervision', items: ['Review of contractor submittals and shop drawings', 'Site visits at the key construction stages', 'Approval of samples, mock-ups and prototypes', 'Design clarifications and RFIs during construction', 'Final walk-through and styling before opening'] },
+  },
+  types: [
+    { id: 'restaurant', name: 'Ресторан', k: 1.0 },
+    { id: 'bar', name: 'Бар / лаунж', k: 0.95 },
+    { id: 'cafe', name: 'Кафе / кофейня', k: 0.8 },
+    { id: 'hotel', name: 'Отель (общественные зоны + номера)', k: 1.35 },
+    { id: 'beach', name: 'Пляжный клуб / терраса', k: 0.9 },
+    { id: 'other', name: 'Другое', k: 1.0 },
+  ],
+  area: 300,
+  trips: 3,
+  placeholder: 'Например, Steakhouse Kyiv',
+  cover: '/projects/belenko-interior-design-steakhouse-atmosphere-poster-3x.webp',
+  typesEn: { restaurant: 'Restaurant', bar: 'Bar & Lounge', cafe: 'Café', hotel: 'Hotel', beach: 'Beach Club', other: 'Hospitality Venue' },
+}
+
+// hours per role for a 100 m² apartment of normal complexity — Residential
+export const RESIDENTIAL = {
+  id: 'residential',
+  label: 'Residential',
+  title: 'Себестоимость проектирования · Residential',
+  baseNote: 'квартира 100 м²',
+  stages: [
+    { id: 'concept', name: 'Концепция и планировка', hours: { cd: 8, sa: 12, ar: 16, id: 24, '3d': 8, pm: 6, ff: 0, gd: 4 } },
+    { id: 'design', name: 'Дизайн-проект и визуализации', hours: { cd: 6, sa: 10, ar: 30, id: 50, '3d': 56, pm: 10, ff: 0, gd: 6 } },
+    { id: 'working', name: 'Рабочая документация', hours: { cd: 1, sa: 14, ar: 90, id: 24, '3d': 0, pm: 8, ff: 0, gd: 0 } },
+    { id: 'ffe', name: 'Комплектация: мебель, свет, материалы', hours: { cd: 3, sa: 2, ar: 6, id: 30, '3d': 0, pm: 12, ff: 50, gd: 0 } },
+    { id: 'decor', name: 'Декорирование и стайлинг', hours: { cd: 4, sa: 0, ar: 0, id: 24, '3d': 0, pm: 4, ff: 12, gd: 6 } },
+    { id: 'super', name: 'Авторский надзор', hours: { cd: 4, sa: 10, ar: 30, id: 16, '3d': 0, pm: 20, ff: 6, gd: 0 } },
+  ],
+  offByDefault: ['decor'],
+  scope: {
+    concept: { en: 'Concept & Space Planning', items: ['Measured survey analysis and brief', 'Layout options and zoning', 'Concept narrative, references and mood boards', 'Material and colour palette', 'Preliminary 3D views of the main rooms'] },
+    design: { en: 'Design Development & Visualisation', items: ['Furniture and lighting plans', 'Photorealistic 3D visualisations of all rooms', 'Elevations of the key walls', 'Finish schedules and material boards', 'Coordination with engineers and contractors'] },
+    working: { en: 'Construction Documentation', items: ['Demolition and construction plans', 'Ceiling, lighting and electrical layouts', 'Plumbing and floor finish plans', 'Joinery, wardrobe and kitchen shop drawings', 'Door, finish and hardware schedules'] },
+    ffe: { en: 'Furniture, Lighting & Materials', items: ['FF&E schedule with cut sheets and budget', 'Selection of furniture, lighting, textiles and fittings', 'Alternative options to meet the budget', 'Supplier orders and delivery coordination'] },
+    decor: { en: 'Decoration & Styling', items: ['Art, accessories and textile selection', 'Window treatments', 'Final styling and installation'] },
+    super: { en: 'Author Supervision', items: ['Site visits at the key construction stages', 'Review of contractor questions and shop drawings', 'Approval of samples and mock-ups', 'Final walk-through and snagging'] },
+  },
+  types: [
+    { id: 'apartment', name: 'Квартира', k: 1.0 },
+    { id: 'penthouse', name: 'Пентхаус', k: 1.15 },
+    { id: 'house', name: 'Дом / вилла', k: 1.25 },
+    { id: 'renovation', name: 'Реконструкция старого фонда', k: 1.15 },
+    { id: 'studio', name: 'Студия / малая квартира', k: 0.85 },
+    { id: 'other', name: 'Другое', k: 1.0 },
+  ],
+  area: 120,
+  trips: 0,
+  placeholder: 'Например, Apartment T, Barcelona',
+  cover: '/residential/belenko-interiors-barcelona-private-house-interior-design-living-room-arches-chandeliers.webp',
+  typesEn: { apartment: 'Apartment', penthouse: 'Penthouse', house: 'Private House', renovation: 'Apartment Renovation', studio: 'Apartment', other: 'Private Residence' },
+}
+
+export const PRESETS = [HORECA, RESIDENTIAL]
