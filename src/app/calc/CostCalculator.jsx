@@ -128,8 +128,8 @@ const fmt = (n, d = 0) => (Number.isFinite(Number(n)) ? Number(n) : 0).toLocaleS
 const eur = (n) => `${fmt(n)} €`
 
 // hours scale sub-linearly with area: doubling the area ≈ +70 % hours
-function autoHours(P, area, typeK, complexity) {
-  const scale = Math.pow(Math.max(area, 30) / 100, 0.75) * typeK * complexity
+function autoHours(P, area, complexity) {
+  const scale = Math.pow(Math.max(area, 30) / 100, 0.75) * complexity
   const out = {}
   for (const s of P.stages) {
     out[s.id] = {}
@@ -182,14 +182,14 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs }) {
   })
   const [hours, setHours] = useState(() => {
     try { const d = JSON.parse(localStorage.getItem(STORAGE) || 'null'); if (d?.hours) return d.hours } catch {}
-    return autoHours(P, P.area, 1, 1)
+    return autoHours(P, P.area, 1)
   })
   useEffect(() => {
     try { localStorage.setItem(STORAGE, JSON.stringify({ project, hours })) } catch {}
   }, [project, hours, STORAGE])
 
-  const typeK = TYPES.find((t) => t.id === project.type)?.k ?? 1
-  const regenerate = () => setHours(autoHours(P, Number(project.area) || 0, typeK, Number(project.complexity) || 1))
+  // the venue type is descriptive (it goes into the proposal); hours depend on area and complexity only
+  const regenerate = () => setHours(autoHours(P, Number(project.area) || 0, Number(project.complexity) || 1))
 
   // ─────────── calculations ───────────
   const calc = useMemo(() => {
@@ -271,7 +271,7 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs }) {
   const reset = () => {
     if (!confirm('Сбросить все значения к настройкам по умолчанию?')) return
     setRoles(DEFAULT_ROLES); setOverhead(DEFAULT_OVERHEAD); setProject(defaultProject(P))
-    setHours(autoHours(P, P.area, 1, 1))
+    setHours(autoHours(P, P.area, 1))
   }
 
   return (
@@ -319,7 +319,7 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs }) {
           <div className="calc-row three">
             <label>Тип объекта
               <select value={project.type} onChange={(e) => upProj('type', e.target.value)}>
-                {TYPES.map((t) => <option key={t.id} value={t.id}>{t.name} (×{t.k})</option>)}
+                {TYPES.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
               </select>
             </label>
             <label>Площадь, м²<input type="number" min="0" value={project.area} onChange={(e) => upProj('area', e.target.value)} /></label>
@@ -362,7 +362,7 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs }) {
           </div>
           <p className="calc-hint">Галочка включает специалиста в проект (без неё его часы не считаются), число — сколько таких специалистов работают параллельно: это не меняет стоимость, но сокращает срок.</p>
           <button type="button" className="calc-auto" onClick={regenerate}>Пересчитать часы по площади и типу</button>
-          <p className="calc-hint">Часы считаются от базы «{P.baseNote}» с коэффициентом площади (степень 0.75), типа и сложности. После этого их можно править вручную в таблице ниже.</p>
+          <p className="calc-hint">Часы считаются от базы «{P.baseNote}» с коэффициентом площади (степень 0.75) и сложности. После этого их можно править вручную в таблице ниже.</p>
 
           <h2>Прямые расходы</h2>
           <div className="calc-row three">
