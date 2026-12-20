@@ -21,49 +21,88 @@ const DEFAULT_OVERHEAD = [
   { id: 'adm', name: 'Администрация и прочее', amount: 1000 },
 ]
 
-// hours per role for a 100 m² restaurant of normal complexity
-const STAGE_BASE = [
-  { id: 'concept', name: 'Концепция', hours: { cd: 14, sa: 20, ar: 10, id: 36, '3d': 44, pm: 10, ff: 0 } },
-  { id: 'design', name: 'Дизайн-проект', hours: { cd: 8, sa: 24, ar: 70, id: 46, '3d': 36, pm: 14, ff: 6 } },
-  { id: 'working', name: 'Рабочая документация', hours: { cd: 2, sa: 24, ar: 120, id: 20, '3d': 0, pm: 12, ff: 0 } },
-  { id: 'ffe', name: 'FF&E: спецификации и закупка', hours: { cd: 4, sa: 4, ar: 10, id: 24, '3d': 0, pm: 14, ff: 70 } },
-  { id: 'brand', name: 'Брендинг и гостевой опыт', hours: { cd: 10, sa: 0, ar: 0, id: 48, '3d': 8, pm: 6, ff: 0 } },
-  { id: 'super', name: 'Авторский надзор', hours: { cd: 10, sa: 16, ar: 36, id: 10, '3d': 0, pm: 24, ff: 8 } },
-]
-
-const TYPES = [
-  { id: 'restaurant', name: 'Ресторан', k: 1.0 },
-  { id: 'bar', name: 'Бар / лаунж', k: 0.95 },
-  { id: 'cafe', name: 'Кафе / кофейня', k: 0.8 },
-  { id: 'hotel', name: 'Отель (общественные зоны + номера)', k: 1.35 },
-  { id: 'beach', name: 'Пляжный клуб / терраса', k: 0.9 },
-  { id: 'other', name: 'Другое', k: 1.0 },
-]
-
-const DEFAULT_PROJECT = {
-  name: '',
-  type: 'restaurant',
+// hours per role for 100 m² of normal complexity — HoReCa
+const HORECA = {
+  id: 'horeca',
+  label: 'HoReCa',
+  title: 'Себестоимость проектирования · HoReCa',
+  baseNote: 'ресторан 100 м²',
+  stages: [
+    { id: 'concept', name: 'Концепция', hours: { cd: 14, sa: 20, ar: 10, id: 36, '3d': 44, pm: 10, ff: 0 } },
+    { id: 'design', name: 'Дизайн-проект', hours: { cd: 8, sa: 24, ar: 70, id: 46, '3d': 36, pm: 14, ff: 6 } },
+    { id: 'working', name: 'Рабочая документация', hours: { cd: 2, sa: 24, ar: 120, id: 20, '3d': 0, pm: 12, ff: 0 } },
+    { id: 'ffe', name: 'FF&E: спецификации и закупка', hours: { cd: 4, sa: 4, ar: 10, id: 24, '3d': 0, pm: 14, ff: 70 } },
+    { id: 'brand', name: 'Брендинг и гостевой опыт', hours: { cd: 10, sa: 0, ar: 0, id: 48, '3d': 8, pm: 6, ff: 0 } },
+    { id: 'super', name: 'Авторский надзор', hours: { cd: 10, sa: 16, ar: 36, id: 10, '3d': 0, pm: 24, ff: 8 } },
+  ],
+  offByDefault: ['brand'],
+  types: [
+    { id: 'restaurant', name: 'Ресторан', k: 1.0 },
+    { id: 'bar', name: 'Бар / лаунж', k: 0.95 },
+    { id: 'cafe', name: 'Кафе / кофейня', k: 0.8 },
+    { id: 'hotel', name: 'Отель (общественные зоны + номера)', k: 1.35 },
+    { id: 'beach', name: 'Пляжный клуб / терраса', k: 0.9 },
+    { id: 'other', name: 'Другое', k: 1.0 },
+  ],
   area: 300,
-  complexity: 1.0,
-  stages: Object.fromEntries(STAGE_BASE.map((s) => [s.id, s.id !== 'brand'])),
   trips: 3,
+  placeholder: 'Например, Steakhouse Kyiv',
+}
+
+// hours per role for a 100 m² apartment of normal complexity — Residential
+const RESIDENTIAL = {
+  id: 'residential',
+  label: 'Residential',
+  title: 'Себестоимость проектирования · Residential',
+  baseNote: 'квартира 100 м²',
+  stages: [
+    { id: 'concept', name: 'Концепция и планировка', hours: { cd: 8, sa: 12, ar: 16, id: 24, '3d': 8, pm: 6, ff: 0 } },
+    { id: 'design', name: 'Дизайн-проект и визуализации', hours: { cd: 6, sa: 10, ar: 30, id: 50, '3d': 56, pm: 10, ff: 0 } },
+    { id: 'working', name: 'Рабочая документация', hours: { cd: 1, sa: 14, ar: 90, id: 24, '3d': 0, pm: 8, ff: 0 } },
+    { id: 'ffe', name: 'Комплектация: мебель, свет, материалы', hours: { cd: 3, sa: 2, ar: 6, id: 30, '3d': 0, pm: 12, ff: 50 } },
+    { id: 'decor', name: 'Декорирование и стайлинг', hours: { cd: 4, sa: 0, ar: 0, id: 24, '3d': 0, pm: 4, ff: 12 } },
+    { id: 'super', name: 'Авторский надзор', hours: { cd: 4, sa: 10, ar: 30, id: 16, '3d': 0, pm: 20, ff: 6 } },
+  ],
+  offByDefault: ['decor'],
+  types: [
+    { id: 'apartment', name: 'Квартира', k: 1.0 },
+    { id: 'penthouse', name: 'Пентхаус', k: 1.15 },
+    { id: 'house', name: 'Дом / вилла', k: 1.25 },
+    { id: 'renovation', name: 'Реконструкция старого фонда', k: 1.15 },
+    { id: 'studio', name: 'Студия / малая квартира', k: 0.85 },
+    { id: 'other', name: 'Другое', k: 1.0 },
+  ],
+  area: 120,
+  trips: 0,
+  placeholder: 'Например, Apartment T, Barcelona',
+}
+
+export const PRESETS = [HORECA, RESIDENTIAL]
+
+const defaultProject = (P) => ({
+  name: '',
+  type: P.types[0].id,
+  area: P.area,
+  complexity: 1.0,
+  stages: Object.fromEntries(P.stages.map((s) => [s.id, !P.offByDefault.includes(s.id)])),
+  trips: P.trips,
   tripCost: 1200,
   prints: 800,
   subcontract: 0,
   contingency: 10,
   margin: 35,
   clientFee: 0,
-}
+})
 
-const STORAGE = 'belenko-calc-v2'
+const TEAM_STORAGE = 'belenko-calc-team-v1'
 const fmt = (n, d = 0) => (Number.isFinite(n) ? n : 0).toLocaleString('ru-RU', { maximumFractionDigits: d, minimumFractionDigits: d })
 const eur = (n) => `${fmt(n)} €`
 
 // hours scale sub-linearly with area: doubling the area ≈ +70 % hours
-function autoHours(area, typeK, complexity) {
+function autoHours(P, area, typeK, complexity) {
   const scale = Math.pow(Math.max(area, 30) / 100, 0.75) * typeK * complexity
   const out = {}
-  for (const s of STAGE_BASE) {
+  for (const s of P.stages) {
     out[s.id] = {}
     for (const r of Object.keys(s.hours)) out[s.id][r] = Math.round(s.hours[r] * scale)
   }
@@ -71,33 +110,57 @@ function autoHours(area, typeK, complexity) {
 }
 
 export default function CostCalculator() {
+  const [tab, setTab] = useState('horeca')
   const [roles, setRoles] = useState(DEFAULT_ROLES)
   const [overhead, setOverhead] = useState(DEFAULT_OVERHEAD)
-  const [project, setProject] = useState(DEFAULT_PROJECT)
-  const [hours, setHours] = useState(() => autoHours(DEFAULT_PROJECT.area, 1, 1))
   const [loaded, setLoaded] = useState(false)
 
-  // restore / persist
+  // team and overhead are shared by both calculators
   useEffect(() => {
     try {
-      const raw = localStorage.getItem(STORAGE)
+      const raw = localStorage.getItem(TEAM_STORAGE)
       if (raw) {
         const d = JSON.parse(raw)
         if (d.roles) setRoles(d.roles)
         if (d.overhead) setOverhead(d.overhead)
-        if (d.project) setProject({ ...DEFAULT_PROJECT, ...d.project })
-        if (d.hours) setHours(d.hours)
+        if (d.tab) setTab(d.tab)
       }
     } catch {}
     setLoaded(true)
   }, [])
   useEffect(() => {
     if (!loaded) return
-    try { localStorage.setItem(STORAGE, JSON.stringify({ roles, overhead, project, hours })) } catch {}
-  }, [roles, overhead, project, hours, loaded])
+    try { localStorage.setItem(TEAM_STORAGE, JSON.stringify({ roles, overhead, tab })) } catch {}
+  }, [roles, overhead, tab, loaded])
+
+  const P = PRESETS.find((p) => p.id === tab) || HORECA
+  if (!loaded) return <main className="calc" />
+  return (
+    <Calculator key={P.id} P={P} roles={roles} setRoles={setRoles} overhead={overhead} setOverhead={setOverhead}
+      tabs={<nav className="calc-tabs">{PRESETS.map((p) => (
+        <button key={p.id} type="button" className={p.id === tab ? 'on' : ''} onClick={() => setTab(p.id)}>{p.label}</button>
+      ))}</nav>} />
+  )
+}
+
+function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs }) {
+  const STAGE_BASE = P.stages
+  const TYPES = P.types
+  const STORAGE = `belenko-calc-${P.id}-v1`
+  const [project, setProject] = useState(() => {
+    try { const d = JSON.parse(localStorage.getItem(STORAGE) || 'null'); if (d?.project) return { ...defaultProject(P), ...d.project } } catch {}
+    return defaultProject(P)
+  })
+  const [hours, setHours] = useState(() => {
+    try { const d = JSON.parse(localStorage.getItem(STORAGE) || 'null'); if (d?.hours) return d.hours } catch {}
+    return autoHours(P, P.area, 1, 1)
+  })
+  useEffect(() => {
+    try { localStorage.setItem(STORAGE, JSON.stringify({ project, hours })) } catch {}
+  }, [project, hours, STORAGE])
 
   const typeK = TYPES.find((t) => t.id === project.type)?.k ?? 1
-  const regenerate = () => setHours(autoHours(Number(project.area) || 0, typeK, Number(project.complexity) || 1))
+  const regenerate = () => setHours(autoHours(P, Number(project.area) || 0, typeK, Number(project.complexity) || 1))
 
   // ─────────── calculations ───────────
   const calc = useMemo(() => {
@@ -140,7 +203,7 @@ export default function CostCalculator() {
     const profitPct = clientFee ? (profit / clientFee) * 100 : Number(project.margin)
     const weeks = teamBillable ? Math.ceil((totalHours / (teamBillable / 4.33)) * 2.2) : 0 // team never works on one project only
     return { rate, overheadMonthly, overheadPerHour, stages, totalHours, labor, over, direct, contingency, cost, fee, area, hoursByRole, profit, profitPct, weeks }
-  }, [roles, overhead, project, hours])
+  }, [roles, overhead, project, hours, STAGE_BASE])
 
   // ─────────── helpers ───────────
   const upRole = (i, k, v) => setRoles((rs) => rs.map((r, j) => (j === i ? { ...r, [k]: v } : r)))
@@ -149,8 +212,8 @@ export default function CostCalculator() {
   const upHours = (s, r, v) => setHours((h) => ({ ...h, [s]: { ...(h[s] || {}), [r]: v } }))
   const reset = () => {
     if (!confirm('Сбросить все значения к настройкам по умолчанию?')) return
-    setRoles(DEFAULT_ROLES); setOverhead(DEFAULT_OVERHEAD); setProject(DEFAULT_PROJECT)
-    setHours(autoHours(DEFAULT_PROJECT.area, 1, 1))
+    setRoles(DEFAULT_ROLES); setOverhead(DEFAULT_OVERHEAD); setProject(defaultProject(P))
+    setHours(autoHours(P, P.area, 1, 1))
   }
   const logout = async () => { await fetch('/api/calc/login', { method: 'DELETE' }); location.reload() }
 
@@ -160,6 +223,7 @@ export default function CostCalculator() {
         <div>
           <div className="calc-brand">BELENKO · внутренний инструмент</div>
           <h1>Себестоимость проектирования</h1>
+          {tabs}
         </div>
         <div className="calc-actions">
           <button type="button" onClick={() => window.print()}>Печать / PDF</button>
@@ -192,7 +256,7 @@ export default function CostCalculator() {
         <section className="calc-card">
           <h2>Проект</h2>
           <div className="calc-row">
-            <label>Название<input value={project.name} onChange={(e) => upProj('name', e.target.value)} placeholder="Например, Steakhouse Kyiv" /></label>
+            <label>Название<input value={project.name} onChange={(e) => upProj('name', e.target.value)} placeholder={P.placeholder} /></label>
           </div>
           <div className="calc-row three">
             <label>Тип объекта
@@ -219,7 +283,7 @@ export default function CostCalculator() {
             ))}
           </div>
           <button type="button" className="calc-auto" onClick={regenerate}>Пересчитать часы по площади и типу</button>
-          <p className="calc-hint">Часы считаются от базы «ресторан 100 м²» с коэффициентом площади (степень 0.75), типа и сложности. После этого их можно править вручную в таблице ниже.</p>
+          <p className="calc-hint">Часы считаются от базы «{P.baseNote}» с коэффициентом площади (степень 0.75), типа и сложности. После этого их можно править вручную в таблице ниже.</p>
 
           <h2>Прямые расходы</h2>
           <div className="calc-row three">
