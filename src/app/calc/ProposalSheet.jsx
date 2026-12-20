@@ -61,6 +61,8 @@ export default function ProposalSheet({ P, project, calc, roles, base = '' }) {
   const superStage = calc.stages.find((s) => s.id === 'super')
   const designFee = designStages.reduce((a, s) => a + priceOf(s), 0)
   const superFee = superStage ? priceOf(superStage) : 0
+  const superMonths = Math.max(1, Number(project.superMonths) || 6)
+  const superMonthly = superFee / superMonths
 
   // schedule: working days per stage = the slowest role on that stage (headcount, 70 % focus on one project)
   const team = project.team || {}
@@ -253,7 +255,8 @@ export default function ProposalSheet({ P, project, calc, roles, base = '' }) {
           <>
             <div className="pp-sub">4.2 Author supervision during construction</div>
             <table className="pp-table"><tbody>
-              <tr className="pp-total"><td className="pp-idx"></td><td>Author supervision, total</td><td className="pp-num">{money(superFee)}</td></tr>
+              <tr><td className="pp-idx"></td><td>Author supervision fee, per month of construction</td><td className="pp-num">{money(superMonthly)}</td></tr>
+              <tr><td className="pp-idx"></td><td>Estimated duration of construction</td><td className="pp-num">{superMonths} months</td></tr>
             </tbody></table>
           </>
         )}
@@ -272,7 +275,7 @@ export default function ProposalSheet({ P, project, calc, roles, base = '' }) {
             <tr className="pp-total"><td></td><td>Total</td><td className="pp-num">{money(designFee)}</td></tr>
           </tbody>
         </table>
-        {superStage && <p className="pp-note">5.2 Author supervision ({money(superFee)}) is invoiced in equal monthly instalments from the start of construction works.</p>}
+        {superStage && <p className="pp-note">5.2 Author supervision is invoiced monthly from the start of construction works: {money(superMonthly)} per month.</p>}
         <p className="pp-note">Payments are due within 5 banking days of the invoice. Each stage starts after the corresponding advance payment is received.</p>
         <Foot n={++pn} title="Payment schedule" />
       </div>
@@ -292,9 +295,9 @@ export default function ProposalSheet({ P, project, calc, roles, base = '' }) {
           <li>carry out the final walk-through and styling before the opening.</li>
         </ul>
         {superStage
-          ? <div className="pp-sub">Author supervision fee, total: {money(superFee)}</div>
+          ? <div className="pp-sub">Author supervision fee: {money(superMonthly)} per month</div>
           : <div className="pp-sub">Author supervision is not included in this proposal and can be quoted separately.</div>}
-        <p className="pp-note">Travel expenses are not included and are invoiced at cost (airfare, accommodation and local transport).</p>
+        <p className="pp-note">The author supervision fee is not included in the design project fee and is billed monthly after the start of construction works. Travel expenses are not included and are invoiced at cost (airfare, accommodation and local transport).</p>
         <Foot n={++pn} title="Author supervision" />
       </div>
 
