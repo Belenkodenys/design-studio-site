@@ -59,7 +59,7 @@ export const PROPOSAL_CSS = String.raw`
 .pp-two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10mm; align-items: start; }
 .pp-two .pp-table { font-size: 9.5pt; }
 .pp-two .pp-table .pp-num { width: 14mm; }
-.pp-two .pp-table .pp-unit { width: 18mm; }
+.pp-two .pp-table .pp-unit { width: 22mm; white-space: nowrap; }
 .pp-list { list-style: none; padding: 0; margin: 6mm 0 10mm; }
 .pp-list li { margin-bottom: 1.2mm; }
 .pp-sub { border-bottom: .25pt solid #111; padding-bottom: 2.5mm; margin: 12mm 0 5mm; color: #111; }

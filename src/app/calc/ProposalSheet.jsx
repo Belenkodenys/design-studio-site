@@ -56,7 +56,8 @@ const I18N = {
     scope: 'Scope of services',
     scopeNote: 'Under this scope BELENKO acts as the designer of the project and coordinates with the consultants and contractors appointed by the client.',
     team: 'Project team',
-    teamIntro: (n, h) => `The project is delivered by a dedicated team of ${n} specialists. Total working time of the team: ${h} hours.`,
+    teamIntro: (n, d) => `The project is delivered by a dedicated team of ${n} specialists. Lead time of the design project: ${d} working days.`,
+    daysTitle: 'Working days of the team', totalLeadShort: 'Design project, all stages', daysHint: 'Working days by stage are given in section 3.',
     specialists: 'Specialists involved', specialist: 'specialist', specialistsU: 'specialists', projectTeam: 'Project team',
     hoursByStage: 'Working hours by stage', hours: 'hours', totalHours: 'Total working hours',
     teamNote: 'stages are carried out partly in parallel; the calendar schedule is agreed with the client before the start of work.',
@@ -110,7 +111,8 @@ const I18N = {
     scope: 'Состав услуг',
     scopeNote: 'В рамках этого состава работ BELENKO выступает автором проекта и координирует работу с консультантами и подрядчиками, назначенными клиентом.',
     team: 'Команда проекта',
-    teamIntro: (n, h) => `Проект выполняет выделенная команда из ${n} специалистов. Общее рабочее время команды: ${h} часов.`,
+    teamIntro: (n, d) => `Проект выполняет выделенная команда из ${n} специалистов. Срок разработки проекта: ${d} рабочих дней.`,
+    daysTitle: 'Рабочие дни команды', totalLeadShort: 'Дизайн-проект, все этапы', daysHint: 'Рабочие дни по этапам приведены в разделе 3.',
     specialists: 'Задействованные специалисты', specialist: 'чел.', specialistsU: 'чел.', projectTeam: 'Команда проекта',
     hoursByStage: 'Рабочие часы по этапам', hours: 'часов', totalHours: 'Всего рабочих часов',
     teamNote: 'этапы выполняются частично параллельно; календарный график согласовывается с клиентом до начала работ.',
@@ -325,7 +327,7 @@ export default function ProposalSheet({ P, project, calc, roles, base = '', asse
       <div className="pp-page">
         <Head />
         <h1 className="pp-h1 num">{"2\u2003" + T.team}</h1>
-        <p className="pp-intro">{T.teamIntro(calc.people, num(calc.totalHours))}</p>
+        <p className="pp-intro">{T.teamIntro(calc.people, totalDays)}</p>
         <div className="pp-two">
         <div>
         <div className="pp-sub">2.1 {T.specialists}</div>
@@ -339,15 +341,13 @@ export default function ProposalSheet({ P, project, calc, roles, base = '', asse
         </table>
         </div>
         <div>
-        <div className="pp-sub">2.2 {T.hoursByStage}</div>
+        <div className="pp-sub">2.2 {T.daysTitle}</div>
         <table className="pp-table">
           <tbody>
-            {calc.stages.map((s, i) => (
-              <tr key={s.id}><td>{stageName(s)}</td><td className="pp-num">{num(s.hours)}</td><td className="pp-unit">{T.hours}</td></tr>
-            ))}
-            <tr className="pp-total"><td>{T.totalHours}</td><td className="pp-num">{num(calc.totalHours)}</td><td className="pp-unit">{T.hours}</td></tr>
+            <tr className="pp-total"><td>{T.totalLeadShort}</td><td className="pp-num">{totalDays}</td><td className="pp-unit">{T.workingDays}</td></tr>
           </tbody>
         </table>
+        <p className="pp-small" style={{ marginTop: '4mm' }}>{T.daysHint}</p>
         </div>
         </div>
         <p className="pp-note"><b>{ru ? 'Примечание:' : 'Note:'}</b> {T.teamNote}</p>
