@@ -44,9 +44,13 @@ const defaultProject = (P) => ({
   fx: 1.08,
   startDate: '',
   superMonths: 6,
+  lang: 'en',
+  units: 'm2',
 })
 
 const TEAM_STORAGE = 'belenko-calc-team-v1'
+export const FT2 = 10.7639
+export const areaM2 = (project) => { const a = Number(project.area) || 0; return project.units === 'ft2' ? a / FT2 : a }
 const fmt = (n, d = 0) => (Number.isFinite(Number(n)) ? Number(n) : 0).toLocaleString('ru-RU', { maximumFractionDigits: d, minimumFractionDigits: d })
 const eur = (n) => `${fmt(n)} €`
 
@@ -112,7 +116,7 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs }) {
   }, [project, hours, STORAGE])
 
   // the venue type is descriptive (it goes into the proposal); hours depend on area and complexity only
-  const regenerate = () => setHours(autoHours(P, Number(project.area) || 0, Number(project.complexity) || 1))
+  const regenerate = () => setHours(autoHours(P, areaM2(project), Number(project.complexity) || 1))
 
   // ─────────── calculations ───────────
   const calc = useMemo(() => {
@@ -131,7 +135,7 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs }) {
     const inTeam = (r) => team[r.id]?.on !== false
     const headcount = (r) => Math.max(1, Number(team[r.id]?.n) || 1)
     const active = roles.filter(inTeam)
-    const area0 = Number(project.area) || 0
+    const area0 = areaM2(project)
     const perM2 = (r) => r.pay === 'm2'
     // for roles paid per m², the fee is spread over their stages in proportion to hours (equally if no hours)
     const activeStages = STAGE_BASE.filter((s) => project.stages[s.id])
@@ -160,7 +164,7 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs }) {
     const contingency = base * (Number(project.contingency) / 100)
     const cost = base + contingency
     const fee = cost / (1 - Math.min(Number(project.margin), 90) / 100)
-    const area = Number(project.area) || 0
+    const area = area0
     const hoursByRole = active.map((r) => {
       const h = stages.reduce((a, s) => a + Number(hours[s.id]?.[r.id] || 0), 0)
       const cost = perM2(r) ? Number(r.m2rate || 0) * area0 : h * rate[r.id]
@@ -232,12 +236,12 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs }) {
         <div className="calc-kpi main">
           <span>Себестоимость проекта</span>
           <strong>{eur(calc.cost)}</strong>
-          <small>{calc.area ? `${fmt(calc.cost / calc.area)} €/м²` : ''} · {fmt(calc.totalHours)} ч · {calc.people} чел. · ≈ {calc.weeks} нед.{calc.bottleneck ? ` (темп задаёт: ${calc.bottleneck.toLowerCase()})` : ''}</small>
+          <small>{calc.area ? `${fmt(calc.cost / calc.area)} €/м²` : ''}{project.units === 'ft2' && calc.area ? ` (${fmt(calc.cost / calc.area / FT2, 1)} €/ft²)` : ''} · {fmt(calc.totalHours)} ч · {calc.people} чел. · ≈ {calc.weeks} нед.{calc.bottleneck ? ` (темп задаёт: ${calc.bottleneck.toLowerCase()})` : ''}</small>
         </div>
         <div className="calc-kpi">
           <span>Рекомендуемый гонорар (маржа {project.margin} %)</span>
           <strong>{eur(calc.fee)}</strong>
-          <small>{calc.area ? `${fmt(calc.fee / calc.area)} €/м²` : ''}</small>
+          <small>{calc.area ? `${fmt(calc.fee / calc.area)} €/м²` : ''}{project.units === 'ft2' && calc.area ? ` (${fmt(calc.fee / calc.area / FT2, 1)} €/ft²)` : ''}</small>
         </div>
         <div className="calc-kpi">
           <span>{project.clientFee ? 'Прибыль при гонораре клиента' : 'Прибыль при рекомендуемом гонораре'}</span>
@@ -259,7 +263,19 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs }) {
                 {TYPES.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
               </select>
             </label>
-            <label>Площадь, м²<input type="number" min="0" value={project.area} onChange={(e) => upProj('area', e.target.value)} /></label>
+            <label>Площадь, {project.units === 'ft2' ? 'ft²' : 'м²'}
+              <div className="calc-unit">
+                <input type="number" min="0" value={project.area} onChange={(e) => upProj('area', e.target.value)} />
+                <select value={project.units || 'm2'} onChange={(e) => {
+                  const u = e.target.value; if (u === project.units) return
+                  const a = Number(project.area) || 0
+                  setProject((pr) => ({ ...pr, units: u, area: Math.round(u === 'ft2' ? a * FT2 : a / FT2) }))
+                }}>
+                  <option value="m2">м²</option>
+                  <option value="ft2">ft²</option>
+                </select>
+              </div>
+            </label>
             <label>Сложность
               <select value={project.complexity} onChange={(e) => upProj('complexity', e.target.value)}>
                 <option value="0.8">Простая ×0.8</option>
@@ -322,7 +338,13 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs }) {
             <label>Адрес объекта<input value={project.address} onChange={(e) => upProj('address', e.target.value)} placeholder="1737 N Bayshore Dr, Miami, FL" /></label>
             <label>Дата старта<input type="date" value={project.startDate} onChange={(e) => upProj('startDate', e.target.value)} /></label>
           </div>
-          <div className="calc-row three">
+          <div className="calc-row four">
+            <label>Язык КП
+              <select value={project.lang || 'en'} onChange={(e) => upProj('lang', e.target.value)}>
+                <option value="en">English</option>
+                <option value="ru">Русский</option>
+              </select>
+            </label>
             <label>Валюта КП
               <select value={project.currency} onChange={(e) => upProj('currency', e.target.value)}>
                 <option value="EUR">€ EUR</option>

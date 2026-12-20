@@ -17,8 +17,25 @@ export async function POST(request) {
   const P = PRESETS.find((p) => p.id === preset);
   if (!P || !project || !calc) return new NextResponse("Bad request", { status: 400 });
 
-  const base = process.env.PDF_ASSET_BASE || new URL(request.url).origin;
-  const body = renderToStaticMarkup(<ProposalSheet P={P} project={project} calc={calc} roles={roles || []} base={base} />);
+  // Assets are fetched from the public site: the per-deployment *.vercel.app origin may sit behind
+  // Vercel deployment protection and then the images do not load inside the PDF.
+  const base = process.env.PDF_ASSET_BASE || "https://www.belenko.design";
+  // Inline the pictures as data URIs so Chromium needs no network access at all.
+  const toDataUri = async (url) => {
+    try {
+      const res = await fetch(url, { cache: "no-store" });
+      if (!res.ok) return null;
+      const type = res.headers.get("content-type") || "image/webp";
+      return `data:${type};base64,${Buffer.from(await res.arrayBuffer()).toString("base64")}`;
+    } catch { return null; }
+  };
+  const img = (src, w) => `${base}/_next/image?url=${encodeURIComponent(src)}&w=${w}&q=75`;
+  const [cover, coverSmall, logoDark, logoWhite] = await Promise.all([
+    toDataUri(img(P.cover, 1920)), toDataUri(img(P.cover, 1200)),
+    toDataUri(`${base}/calc/belenko-logo-dark.png`), toDataUri(`${base}/calc/belenko-logo-white.png`),
+  ]);
+  const assets = { cover, coverSmall, logoDark, logoWhite };
+  const body = renderToStaticMarkup(<ProposalSheet P={P} project={project} calc={calc} roles={roles || []} base={base} assets={assets} />);
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@300;400&display=block" rel="stylesheet">

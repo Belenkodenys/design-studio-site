@@ -15,12 +15,12 @@ export const HORECA = {
   ],
   offByDefault: ['brand'],
   scope: {
-    concept: { en: 'Design Concept', items: ['Space planning and layout options', 'Concept narrative, references and mood boards', 'Material and colour palette', '3D visualisations of the key areas', 'Printed concept set'] },
-    design: { en: 'Design Development', items: ['General arrangement and furniture plans', 'Reflected ceiling and lighting layouts', 'Elevations and sections of all areas', 'Finish schedules and material boards', 'Coordination with MEP, kitchen and lighting consultants'] },
-    working: { en: 'Construction Documentation', items: ['Detailed plans, sections and elevations for construction', 'Bar, kitchen pass and millwork shop drawings', 'Custom furniture and joinery details', 'Finish, door and hardware schedules', 'Specification of all interior elements'] },
-    ffe: { en: 'FF&E Specification & Procurement', items: ['FF&E schedule with cut sheets, quantities and budget', 'Selection of loose furniture, lighting and tableware', 'Alternative options to meet the project budget', 'Tenders, supplier negotiation and purchase orders', 'Logistics, delivery and installation supervision'] },
-    brand: { en: 'Branding & Guest Experience', items: ['Naming support, logo and visual identity', 'Menus, signage and way-finding', 'Uniforms, tableware and printed matter', 'Guest journey and touchpoint design', 'Brand guidelines for the operator'] },
-    super: { en: 'Author Supervision', items: ['Review of contractor submittals and shop drawings', 'Site visits at the key construction stages', 'Approval of samples, mock-ups and prototypes', 'Design clarifications and RFIs during construction', 'Final walk-through and styling before opening'] },
+    concept: { en: 'Design Concept', items: ['Space planning and layout options', 'Concept narrative, references and mood boards', 'Material and colour palette', '3D visualisations of the key areas', 'Printed concept set'], ru: 'Концепция', items_ru: ['Планировочные решения и варианты зонирования', 'Идея концепции, референсы и мудборды', 'Палитра материалов и цветов', '3D-визуализации ключевых зон', 'Печатный альбом концепции'] },
+    design: { en: 'Design Development', items: ['General arrangement and furniture plans', 'Reflected ceiling and lighting layouts', 'Elevations and sections of all areas', 'Finish schedules and material boards', 'Coordination with MEP, kitchen and lighting consultants'], ru: 'Дизайн-проект', items_ru: ['Планы расстановки мебели и общие планы', 'Планы потолков и освещения', 'Развёртки и разрезы всех зон', 'Ведомости отделки и материалов', 'Координация с инженерами, кухней и светотехниками'] },
+    working: { en: 'Construction Documentation', items: ['Detailed plans, sections and elevations for construction', 'Bar, kitchen pass and millwork shop drawings', 'Custom furniture and joinery details', 'Finish, door and hardware schedules', 'Specification of all interior elements'], ru: 'Рабочая документация', items_ru: ['Детальные планы, разрезы и развёртки для строительства', 'Чертежи бара, раздачи кухни и столярных изделий', 'Детали нестандартной мебели и столярки', 'Ведомости отделки, дверей и фурнитуры', 'Спецификация всех элементов интерьера'] },
+    ffe: { en: 'FF&E Specification & Procurement', items: ['FF&E schedule with cut sheets, quantities and budget', 'Selection of loose furniture, lighting and tableware', 'Alternative options to meet the project budget', 'Tenders, supplier negotiation and purchase orders', 'Logistics, delivery and installation supervision'], ru: 'FF&E: спецификация и закупка', items_ru: ['Спецификация FF&E с карточками, количеством и бюджетом', 'Подбор мебели, света и посуды', 'Альтернативы под бюджет проекта', 'Тендеры, переговоры с поставщиками и заказы', 'Логистика, поставка и контроль монтажа'] },
+    brand: { en: 'Branding & Guest Experience', items: ['Naming support, logo and visual identity', 'Menus, signage and way-finding', 'Uniforms, tableware and printed matter', 'Guest journey and touchpoint design', 'Brand guidelines for the operator'], ru: 'Брендинг', items_ru: ['Помощь с неймингом, логотип и фирменный стиль', 'Меню, вывески и навигация', 'Униформа, посуда и печатные материалы', 'Гостевой путь и точки контакта', 'Брендбук для оператора'] },
+    super: { en: 'Author Supervision', items: ['Review of contractor submittals and shop drawings', 'Site visits at the key construction stages', 'Approval of samples, mock-ups and prototypes', 'Design clarifications and RFIs during construction', 'Final walk-through and styling before opening'], ru: 'Авторский надзор', items_ru: ['Проверка материалов, образцов и чертежей подрядчика', 'Выезды на объект на ключевых этапах стройки', 'Утверждение образцов, макетов и прототипов', 'Разъяснения по проекту и ответы на вопросы подрядчика', 'Финальный обход и стайлинг перед открытием'] },
   },
   types: [
     { id: 'restaurant', name: 'Ресторан', k: 1.0 },
@@ -35,6 +35,7 @@ export const HORECA = {
   placeholder: 'Например, Steakhouse Kyiv',
   cover: '/projects/belenko-interior-design-steakhouse-atmosphere-poster-3x.webp',
   typesEn: { restaurant: 'Restaurant', bar: 'Bar & Lounge', cafe: 'Café', hotel: 'Hotel', beach: 'Beach Club', other: 'Hospitality Venue' },
+  typesRu: { restaurant: 'ресторан', bar: 'бар / лаунж', cafe: 'кафе', hotel: 'отель', beach: 'пляжный клуб', other: 'заведение' },
 }
 
 // hours per role for a 100 m² apartment of normal complexity — Residential
@@ -53,12 +54,12 @@ export const RESIDENTIAL = {
   ],
   offByDefault: ['decor'],
   scope: {
-    concept: { en: 'Concept & Space Planning', items: ['Measured survey analysis and brief', 'Layout options and zoning', 'Concept narrative, references and mood boards', 'Material and colour palette', 'Preliminary 3D views of the main rooms'] },
-    design: { en: 'Design Development & Visualisation', items: ['Furniture and lighting plans', 'Photorealistic 3D visualisations of all rooms', 'Elevations of the key walls', 'Finish schedules and material boards', 'Coordination with engineers and contractors'] },
-    working: { en: 'Construction Documentation', items: ['Demolition and construction plans', 'Ceiling, lighting and electrical layouts', 'Plumbing and floor finish plans', 'Joinery, wardrobe and kitchen shop drawings', 'Door, finish and hardware schedules'] },
-    ffe: { en: 'Furniture, Lighting & Materials', items: ['FF&E schedule with cut sheets and budget', 'Selection of furniture, lighting, textiles and fittings', 'Alternative options to meet the budget', 'Supplier orders and delivery coordination'] },
-    decor: { en: 'Decoration & Styling', items: ['Art, accessories and textile selection', 'Window treatments', 'Final styling and installation'] },
-    super: { en: 'Author Supervision', items: ['Site visits at the key construction stages', 'Review of contractor questions and shop drawings', 'Approval of samples and mock-ups', 'Final walk-through and snagging'] },
+    concept: { en: 'Concept & Space Planning', items: ['Measured survey analysis and brief', 'Layout options and zoning', 'Concept narrative, references and mood boards', 'Material and colour palette', 'Preliminary 3D views of the main rooms'], ru: 'Концепция и планировка', items_ru: ['Анализ обмеров и техническое задание', 'Варианты планировки и зонирования', 'Идея концепции, референсы и мудборды', 'Палитра материалов и цветов', 'Предварительные 3D-виды основных комнат'] },
+    design: { en: 'Design Development & Visualisation', items: ['Furniture and lighting plans', 'Photorealistic 3D visualisations of all rooms', 'Elevations of the key walls', 'Finish schedules and material boards', 'Coordination with engineers and contractors'], ru: 'Дизайн-проект и визуализации', items_ru: ['Планы мебели и освещения', 'Фотореалистичные 3D-визуализации всех комнат', 'Развёртки ключевых стен', 'Ведомости отделки и материалов', 'Координация с инженерами и подрядчиками'] },
+    working: { en: 'Construction Documentation', items: ['Demolition and construction plans', 'Ceiling, lighting and electrical layouts', 'Plumbing and floor finish plans', 'Joinery, wardrobe and kitchen shop drawings', 'Door, finish and hardware schedules'], ru: 'Рабочая документация', items_ru: ['Планы демонтажа и монтажа', 'Планы потолков, освещения и электрики', 'Планы сантехники и напольных покрытий', 'Чертежи столярки, гардеробных и кухни', 'Ведомости дверей, отделки и фурнитуры'] },
+    ffe: { en: 'Furniture, Lighting & Materials', items: ['FF&E schedule with cut sheets and budget', 'Selection of furniture, lighting, textiles and fittings', 'Alternative options to meet the budget', 'Supplier orders and delivery coordination'], ru: 'Мебель, свет и материалы', items_ru: ['Спецификация FF&E с карточками и бюджетом', 'Подбор мебели, света, текстиля и фурнитуры', 'Альтернативы под бюджет', 'Заказы у поставщиков и координация поставок'] },
+    decor: { en: 'Decoration & Styling', items: ['Art, accessories and textile selection', 'Window treatments', 'Final styling and installation'], ru: 'Декорирование и стайлинг', items_ru: ['Подбор искусства, аксессуаров и текстиля', 'Оформление окон', 'Финальный стайлинг и установка'] },
+    super: { en: 'Author Supervision', items: ['Site visits at the key construction stages', 'Review of contractor questions and shop drawings', 'Approval of samples and mock-ups', 'Final walk-through and snagging'], ru: 'Авторский надзор', items_ru: ['Выезды на объект на ключевых этапах стройки', 'Ответы на вопросы подрядчика и проверка чертежей', 'Утверждение образцов и макетов', 'Финальный обход и приёмка'] },
   },
   types: [
     { id: 'apartment', name: 'Квартира', k: 1.0 },
@@ -73,6 +74,7 @@ export const RESIDENTIAL = {
   placeholder: 'Например, Apartment T, Barcelona',
   cover: '/residential/belenko-interiors-barcelona-private-house-interior-design-living-room-arches-chandeliers.webp',
   typesEn: { apartment: 'Apartment', penthouse: 'Penthouse', house: 'Private House', renovation: 'Apartment Renovation', studio: 'Apartment', other: 'Private Residence' },
+  typesRu: { apartment: 'квартира', penthouse: 'пентхаус', house: 'частный дом', renovation: 'реконструкция квартиры', studio: 'квартира', other: 'частная резиденция' },
 }
 
 export const PRESETS = [HORECA, RESIDENTIAL]
