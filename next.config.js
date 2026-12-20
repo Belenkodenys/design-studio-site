@@ -2,6 +2,8 @@
 // Cache buster: v3
 const nextConfig = {
   serverExternalPackages: ['@sparticuz/chromium', 'puppeteer-core'],
+  // the Chromium binary (brotli packs) must travel with the PDF function
+  outputFileTracingIncludes: { '/calc/pdf': ['./node_modules/@sparticuz/chromium/bin/**', './node_modules/@sparticuz/chromium/build/**'] },
   trailingSlash: false,
   reactStrictMode: true,
   // Hidden working page (static HTML in public/residential): not linked,
