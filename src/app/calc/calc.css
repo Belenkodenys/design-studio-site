@@ -144,7 +144,7 @@ html body .calc.calc .calc-kpi strong, html body .calc.calc h1 { font-family: 'O
   .pp-toc { list-style: none; padding: 0; margin: 0 0 0 auto; width: 86mm; }
   .pp-toc li { display: flex; justify-content: space-between; padding: 2.2mm 0; font-size: 10pt; }
   .pp-toc li span:last-child { color: #555; }
-  .pp-half-img { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 50%; object-fit: cover; }
+  .pp-half-img { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 44%; object-fit: cover; }
 
   /* profile */
   .pp-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10mm 12mm; margin: 16mm 0 0; max-width: 118mm; }
