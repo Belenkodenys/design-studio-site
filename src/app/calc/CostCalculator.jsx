@@ -11,6 +11,7 @@ const DEFAULT_ROLES = [
   { id: '3d', name: '3D-визуализатор', salary: 2000, ss: 30, billable: 140 },
   { id: 'pm', name: 'Проект-менеджер', salary: 2600, ss: 30, billable: 120 },
   { id: 'ff', name: 'FF&E-специалист', salary: 2100, ss: 30, billable: 140 },
+  { id: 'gd', name: 'Графический дизайнер', salary: 2000, ss: 30, billable: 140 },
 ]
 
 const DEFAULT_OVERHEAD = [
@@ -28,12 +29,12 @@ const HORECA = {
   title: 'Себестоимость проектирования · HoReCa',
   baseNote: 'ресторан 100 м²',
   stages: [
-    { id: 'concept', name: 'Концепция', hours: { cd: 14, sa: 20, ar: 10, id: 36, '3d': 44, pm: 10, ff: 0 } },
-    { id: 'design', name: 'Дизайн-проект', hours: { cd: 8, sa: 24, ar: 70, id: 46, '3d': 36, pm: 14, ff: 6 } },
-    { id: 'working', name: 'Рабочая документация', hours: { cd: 2, sa: 24, ar: 120, id: 20, '3d': 0, pm: 12, ff: 0 } },
-    { id: 'ffe', name: 'FF&E: спецификации и закупка', hours: { cd: 4, sa: 4, ar: 10, id: 24, '3d': 0, pm: 14, ff: 70 } },
-    { id: 'brand', name: 'Брендинг и гостевой опыт', hours: { cd: 10, sa: 0, ar: 0, id: 48, '3d': 8, pm: 6, ff: 0 } },
-    { id: 'super', name: 'Авторский надзор', hours: { cd: 10, sa: 16, ar: 36, id: 10, '3d': 0, pm: 24, ff: 8 } },
+    { id: 'concept', name: 'Концепция', hours: { cd: 14, sa: 20, ar: 10, id: 36, '3d': 44, pm: 10, ff: 0, gd: 8 } },
+    { id: 'design', name: 'Дизайн-проект', hours: { cd: 8, sa: 24, ar: 70, id: 46, '3d': 36, pm: 14, ff: 6, gd: 6 } },
+    { id: 'working', name: 'Рабочая документация', hours: { cd: 2, sa: 24, ar: 120, id: 20, '3d': 0, pm: 12, ff: 0, gd: 0 } },
+    { id: 'ffe', name: 'FF&E: спецификации и закупка', hours: { cd: 4, sa: 4, ar: 10, id: 24, '3d': 0, pm: 14, ff: 70, gd: 0 } },
+    { id: 'brand', name: 'Брендинг и гостевой опыт', hours: { cd: 10, sa: 0, ar: 0, id: 16, '3d': 8, pm: 6, ff: 0, gd: 56 } },
+    { id: 'super', name: 'Авторский надзор', hours: { cd: 10, sa: 16, ar: 36, id: 10, '3d': 0, pm: 24, ff: 8, gd: 4 } },
   ],
   offByDefault: ['brand'],
   types: [
@@ -56,12 +57,12 @@ const RESIDENTIAL = {
   title: 'Себестоимость проектирования · Residential',
   baseNote: 'квартира 100 м²',
   stages: [
-    { id: 'concept', name: 'Концепция и планировка', hours: { cd: 8, sa: 12, ar: 16, id: 24, '3d': 8, pm: 6, ff: 0 } },
-    { id: 'design', name: 'Дизайн-проект и визуализации', hours: { cd: 6, sa: 10, ar: 30, id: 50, '3d': 56, pm: 10, ff: 0 } },
-    { id: 'working', name: 'Рабочая документация', hours: { cd: 1, sa: 14, ar: 90, id: 24, '3d': 0, pm: 8, ff: 0 } },
-    { id: 'ffe', name: 'Комплектация: мебель, свет, материалы', hours: { cd: 3, sa: 2, ar: 6, id: 30, '3d': 0, pm: 12, ff: 50 } },
-    { id: 'decor', name: 'Декорирование и стайлинг', hours: { cd: 4, sa: 0, ar: 0, id: 24, '3d': 0, pm: 4, ff: 12 } },
-    { id: 'super', name: 'Авторский надзор', hours: { cd: 4, sa: 10, ar: 30, id: 16, '3d': 0, pm: 20, ff: 6 } },
+    { id: 'concept', name: 'Концепция и планировка', hours: { cd: 8, sa: 12, ar: 16, id: 24, '3d': 8, pm: 6, ff: 0, gd: 4 } },
+    { id: 'design', name: 'Дизайн-проект и визуализации', hours: { cd: 6, sa: 10, ar: 30, id: 50, '3d': 56, pm: 10, ff: 0, gd: 6 } },
+    { id: 'working', name: 'Рабочая документация', hours: { cd: 1, sa: 14, ar: 90, id: 24, '3d': 0, pm: 8, ff: 0, gd: 0 } },
+    { id: 'ffe', name: 'Комплектация: мебель, свет, материалы', hours: { cd: 3, sa: 2, ar: 6, id: 30, '3d': 0, pm: 12, ff: 50, gd: 0 } },
+    { id: 'decor', name: 'Декорирование и стайлинг', hours: { cd: 4, sa: 0, ar: 0, id: 24, '3d': 0, pm: 4, ff: 12, gd: 6 } },
+    { id: 'super', name: 'Авторский надзор', hours: { cd: 4, sa: 10, ar: 30, id: 16, '3d': 0, pm: 20, ff: 6, gd: 0 } },
   ],
   offByDefault: ['decor'],
   types: [
@@ -122,7 +123,7 @@ export default function CostCalculator() {
       const raw = localStorage.getItem(TEAM_STORAGE)
       if (raw) {
         const d = JSON.parse(raw)
-        if (d.roles) setRoles(d.roles)
+        if (d.roles) setRoles([...d.roles, ...DEFAULT_ROLES.filter((r) => !d.roles.some((x) => x.id === r.id))])
         if (d.overhead) setOverhead(d.overhead)
         if (d.tab) setTab(d.tab)
       }
