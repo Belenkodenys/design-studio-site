@@ -34,8 +34,12 @@ export default function ProposalSheet({ P, project, calc, roles }) {
   const usd = project.currency === 'USD'
   const fx = usd ? Number(project.fx) || 1 : 1
   const cur = usd ? '$' : '€'
-  const money = (v) => `${cur} ${(v * fx).toLocaleString('en-US', { maximumFractionDigits: 0 })}`
-  const num = (v, d = 0) => Number(v || 0).toLocaleString('en-US', { maximumFractionDigits: d })
+  const NNBSP = '\u202F', NBSP = '\u00A0'
+  const group = (v, d = 0) => Number(v || 0).toLocaleString('en-US', { maximumFractionDigits: d }).replace(/,/g, NNBSP)
+  const money = (v) => `${cur}${NBSP}${group(v * fx)}`
+  const num = (v, d = 0) => group(v, d)
+  const m2 = (v) => `${num(v)}${NBSP}m²`
+  const ft = (v) => `${num(v)}${NBSP}ft²`
 
   const margin = Math.min(Number(project.margin), 90) / 100
   const k = 1 / (1 - margin)
@@ -86,8 +90,8 @@ export default function ProposalSheet({ P, project, calc, roles }) {
   const Logo = ({ white, className = '' }) => (
     <img className={`pp-logo ${className}`} src={white ? '/calc/belenko-logo-white.png' : '/calc/belenko-logo-dark.png'} alt={STUDIO.name} />
   )
-  const Foot = ({ n }) => (
-    <footer className="pp-foot"><span><Logo className="foot" /> {STUDIO.tagline}</span><span>{n}</span></footer>
+  const Foot = ({ n, title }) => (
+    <footer className="pp-foot"><span className="pp-run">{title || STUDIO.tagline}</span><span className="pp-folio">{n}</span></footer>
   )
   const Head = () => (
     <header className="pp-head"><Logo className="head" /><span>{STUDIO.tagline.toUpperCase()}</span></header>
@@ -106,7 +110,7 @@ export default function ProposalSheet({ P, project, calc, roles }) {
         </div>
         <div className="pp-cover-bottom">
           <div>Commercial proposal for interior design project for {typeEn.toLowerCase()}</div>
-          <div className="pp-cover-area">{num(area)} m² · {num(ft2)} ft²</div>
+          <div className="pp-cover-area">{m2(area)} · {ft(ft2)}</div>
           <div className="pp-cover-row"><span>{project.address}</span><span>Date of issue: {fmtDate(today)}</span></div>
         </div>
       </div>
@@ -135,7 +139,7 @@ export default function ProposalSheet({ P, project, calc, roles }) {
         </div>
         <h2 className="pp-h2">Awards</h2>
         <p>{STUDIO.awards.join(' · ')}</p>
-        <Foot n={++pn} />
+        <Foot n={++pn} title="Studio profile" />
       </div>
 
       {/* ─── workflow ─── */}
@@ -144,104 +148,104 @@ export default function ProposalSheet({ P, project, calc, roles }) {
         <ol className="pp-flow">
           {WORKFLOW.map(([t, d]) => <li key={t}><strong>{t}</strong><span>{d}</span></li>)}
         </ol>
-        <Foot n={++pn} />
+        <Foot n={++pn} title="Project workflow" />
       </div>
 
       {/* ─── letter ─── */}
       <div className="pp-page">
         <div className="pp-letter">
           <p>Dear {project.client || 'Client'},</p>
-          <p>{name} is an opportunity we are excited about. The enclosed proposal sets out a complete scope of work for the interior design of a {num(area)} m² {typeEn.toLowerCase()}{project.address ? ` at ${project.address}` : ''}, together with the schedule, fees and payment terms.</p>
+          <p>{name} is an opportunity we are excited about. The enclosed proposal sets out a complete scope of work for the interior design of a {m2(area)} {typeEn.toLowerCase()}{project.address ? ` at ${project.address}` : ''}, together with the schedule, fees and payment terms.</p>
           <p>Our approach is to design the venue as a product: a space that supports the concept, the operation and the economics of the business, and that guests feel from the first second. Every stage below is handled by a dedicated team and delivered as a complete, approved package.</p>
           <p>We are ready to start on {startText} and would be glad to discuss any adjustments to the scope at your convenience.</p>
-          <p>Yours sincerely,<br />Denys Belenko<br /><span className="pp-muted">Founder & Creative Director, {STUDIO.name}</span></p>
+          <p>Yours sincerely,<br />Denys Belenko<br /><span className="pp-muted">Founder and Creative Director, {STUDIO.name}</span></p>
         </div>
-        <Foot n={++pn} />
+        <Foot n={++pn} title="Letter" />
       </div>
 
       {/* ─── scope ─── */}
       <div className="pp-page">
         <Head />
-        <h1 className="pp-h1 num">1. Scope of services</h1>
+        <h1 className="pp-h1 num">{"1\u2003Scope of services"}</h1>
         <div className="pp-scope">
           {calc.stages.map((s, i) => {
             const sc = P.scope?.[s.id]
             return (
               <div key={s.id} className="pp-scope-block">
-                <h3>1.{i + 1}. {sc?.en || s.name}</h3>
+                <h3>1.{i + 1}{'\u2002'}{sc?.en || s.name}</h3>
                 <ul>{(sc?.items || []).map((it) => <li key={it}>{it}</li>)}</ul>
               </div>
             )
           })}
         </div>
         <p className="pp-note">Under this scope {STUDIO.name} acts as the designer of the project and coordinates with the consultants and contractors appointed by the client.</p>
-        <Foot n={++pn} />
+        <Foot n={++pn} title="Scope of services" />
       </div>
 
       {/* ─── schedule ─── */}
       <div className="pp-page">
         <Head />
-        <h1 className="pp-h1 num">2. Project development schedule</h1>
-        <div className="pp-bar">Start of the project: {startText}*</div>
+        <h1 className="pp-h1 num">{"2\u2003Project development schedule"}</h1>
+        <div className="pp-sub">Start of the project: {startText}*</div>
         <p className="pp-note">* The starting date is valid for two weeks after the date of this proposal.</p>
         <table className="pp-table">
           <tbody>
             {sched.map((s, i) => (
-              <tr key={s.id}><td className="pp-idx">2.{i + 1}.</td><td>{s.en}</td><td className="pp-num">{s.days}</td><td className="pp-unit">working days</td></tr>
+              <tr key={s.id}><td className="pp-idx">2.{i + 1}</td><td>{s.en}</td><td className="pp-num">{s.days}</td><td className="pp-unit">working days</td></tr>
             ))}
             <tr className="pp-total"><td></td><td>Total lead time of the design project</td><td className="pp-num">{totalDays}</td><td className="pp-unit">working days</td></tr>
           </tbody>
         </table>
         <p className="pp-note"><b>Note:</b> after each stage is completed, the time for client adjustments is agreed separately. Time required for revisions, approvals and permits is not included. Stages are carried out partly in parallel; the overall schedule is agreed with the client.</p>
-        <Foot n={++pn} />
+        <Foot n={++pn} title="Project development schedule" />
       </div>
 
       {/* ─── fees ─── */}
       <div className="pp-page">
         <Head />
-        <h1 className="pp-h1 num">3. Project fees</h1>
+        <h1 className="pp-h1 num">{"3\u2003Project fees"}</h1>
         <p>The cost of the design project for the {typeEn.toLowerCase()} is calculated as follows:</p>
-        <div className="pp-bar">3.1. Interior design project — {num(area)} m² ({num(ft2)} ft²)</div>
+        <div className="pp-sub">3.1 Interior design project — {m2(area)} ({ft(ft2)})</div>
         <table className="pp-table">
           <tbody>
             {sched.map((s, i) => (
-              <tr key={s.id}><td className="pp-idx">3.1.{i + 1}.</td><td>{s.en}</td><td className="pp-num">{money(priceOf(s))}</td></tr>
+              <tr key={s.id}><td className="pp-idx">3.1.{i + 1}</td><td>{s.en}</td><td className="pp-num">{money(priceOf(s))}</td></tr>
             ))}
             <tr className="pp-total"><td></td><td>Subtotal</td><td className="pp-num">{money(designFee)}</td></tr>
           </tbody>
         </table>
-        <p className="pp-muted">Equivalent to {money(area ? designFee / area : 0)} per m² · {money(ft2 ? designFee / ft2 : 0)} per ft²</p>
+        <p className="pp-small">Equivalent to {money(area ? designFee / area : 0)} per m² · {money(ft2 ? designFee / ft2 : 0)} per ft²</p>
         {superStage && (
           <>
-            <div className="pp-bar">3.2. Author supervision during construction</div>
+            <div className="pp-sub">3.2 Author supervision during construction</div>
             <table className="pp-table"><tbody>
               <tr><td className="pp-idx"></td><td>{superMonths} months of construction, {money(superFee / superMonths)} per month</td><td className="pp-num">{money(superFee)}</td></tr>
             </tbody></table>
           </>
         )}
         <p className="pp-note"><b>Note:</b> the fee does not include the cost of construction, materials, furniture and equipment, local permits and city submittals, measured survey / 3D scanning of the premises, and travel expenses (airfare and accommodation at cost). Prices are quoted {usd ? 'in US dollars' : 'in euros'} and exclude VAT.</p>
-        <Foot n={++pn} />
+        <Foot n={++pn} title="Project fees" />
       </div>
 
       {/* ─── payment ─── */}
       <div className="pp-page">
         <Head />
-        <h1 className="pp-h1 num">4. Payment schedule</h1>
-        <div className="pp-bar">4.1. Interior design fees: {money(designFee)}</div>
+        <h1 className="pp-h1 num">{"4\u2003Payment schedule"}</h1>
+        <div className="pp-sub">4.1 Interior design fees — {money(designFee)}</div>
         <table className="pp-table">
           <tbody>
             {payments.map((p, i) => <tr key={i}><td className="pp-idx"></td><td>{p.label}</td><td className="pp-num">{money(p.amount)}</td></tr>)}
           </tbody>
         </table>
-        {superStage && <p className="pp-note">4.2. Author supervision is invoiced monthly from the start of construction works: {money(superFee / superMonths)} per month.</p>}
+        {superStage && <p className="pp-note">4.2 Author supervision is invoiced monthly from the start of construction works: {money(superFee / superMonths)} per month.</p>}
         <p className="pp-note">Payments are due within 5 banking days of the invoice. Each stage starts after the corresponding advance payment is received.</p>
-        <Foot n={++pn} />
+        <Foot n={++pn} title="Payment schedule" />
       </div>
 
       {/* ─── supervision ─── */}
       <div className="pp-page">
         <Head />
-        <h1 className="pp-h1 num">5. Author supervision</h1>
+        <h1 className="pp-h1 num">{"5\u2003Author supervision"}</h1>
         <p>From the start of construction {STUDIO.name} will:</p>
         <ul className="pp-list">
           <li>review contractor material and technical submittals and shop drawings;</li>
@@ -253,10 +257,10 @@ export default function ProposalSheet({ P, project, calc, roles }) {
           <li>carry out the final walk-through and styling before the opening.</li>
         </ul>
         {superStage
-          ? <div className="pp-bar">Author supervision fee: {money(superFee / superMonths)} per month · {superMonths} months</div>
-          : <div className="pp-bar">Author supervision is not included in this proposal and can be quoted separately on a monthly basis.</div>}
+          ? <div className="pp-sub">Author supervision fee: {money(superFee / superMonths)} per month · {superMonths} months</div>
+          : <div className="pp-sub">Author supervision is not included in this proposal and can be quoted separately on a monthly basis.</div>}
         <p className="pp-note">Travel expenses are not included and are invoiced at cost (airfare, accommodation and local transport).</p>
-        <Foot n={++pn} />
+        <Foot n={++pn} title="Author supervision" />
       </div>
 
       {/* ─── contacts ─── */}
@@ -268,7 +272,7 @@ export default function ProposalSheet({ P, project, calc, roles }) {
           <div><span>Follow us</span>instagram.com/belenko<br />pinterest.com/belenkodesign</div>
         </div>
         <Logo className="big pp-contact-logo" />
-        <Foot n={++pn} />
+        <Foot n={++pn} title="Contacts" />
       </div>
     </section>
   )

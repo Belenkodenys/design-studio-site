@@ -100,75 +100,90 @@ html body .calc.calc .calc-kpi strong, html body .calc.calc h1 { font-family: 'O
   .calc.is-pdf-proposal .calc-pdf { display: block; }
   .calc.is-pdf-full { padding: 10mm; }
 
-  .pp { font-family: Inter, Helvetica, Arial, sans-serif; font-size: 11pt; line-height: 1.5; color: #111; }
-  .pp-page { position: relative; width: 210mm; height: 297mm; padding: 22mm 20mm 20mm; box-sizing: border-box; page-break-after: always; break-after: page; overflow: hidden; background: #fff; }
+  /* Typography after Tschichold, "The Form of the Book": one text face, two or
+     three sizes, hierarchy by size and space (not weight), a measure of about
+     60 characters, generous leading, margins in the 2:3:4:6 spirit, folio on
+     the outer edge, tracked small capitals for labels, no heavy rules. */
+  html body .calc.calc .pp, html body .calc.calc .pp :is(p, li, td, th, span, a, div, strong, h1, h2, h3, small, b, ol, ul, footer, header) { font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, 'Times New Roman', serif; letter-spacing: 0; text-transform: none; }
+  .pp { font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, 'Times New Roman', serif; font-size: 10.5pt; line-height: 15pt; color: #111; font-feature-settings: "kern", "liga", "onum" 0, "tnum"; hyphens: auto; -webkit-hyphens: auto; }
+  .pp-page { position: relative; width: 210mm; height: 297mm; padding: 30mm 36mm 42mm 24mm; box-sizing: border-box; page-break-after: always; break-after: page; overflow: hidden; background: #fff; }
   .pp-page:last-child { page-break-after: auto; break-after: auto; }
-  .pp-logo { display: block; height: 7mm; width: auto; }
-  .pp-logo.big { height: 12mm; }
-  .pp-logo.head { height: 6mm; }
-  .pp-logo.foot { height: 4mm; display: inline-block; vertical-align: middle; margin-right: 3mm; }
-  .pp-h1 { font-family: 'Oswald', Inter, sans-serif; font-weight: 400; font-size: 26pt; text-transform: uppercase; letter-spacing: .03em; margin: 0 0 10mm; line-height: 1.1; }
-  .pp-h1.num { font-size: 22pt; text-transform: none; letter-spacing: 0; }
-  .pp-h2 { font-size: 9pt; letter-spacing: .16em; text-transform: uppercase; color: #666; margin: 10mm 0 3mm; }
-  .pp-lead { font-size: 13pt; line-height: 1.45; margin: 0 0 6mm; }
-  .pp-muted { color: #666; font-size: 10pt; }
-  .pp-note { font-size: 9pt; color: #444; line-height: 1.45; margin-top: 6mm; }
-  .pp-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 8pt; letter-spacing: .12em; color: #666; border-bottom: 1px solid #111; padding-bottom: 3mm; margin-bottom: 10mm; }
-  .pp-foot { position: absolute; left: 20mm; right: 20mm; bottom: 12mm; display: flex; justify-content: space-between; font-size: 8pt; color: #666; }
+  .pp p { margin: 0; text-align: left; }
+  .pp p + p { text-indent: 1.5em; }
+  .pp-logo { display: block; height: 6.5mm; width: auto; }
+  .pp-logo.big { height: 11mm; }
+  .pp-logo.head { height: 5mm; }
+  .pp-caps, .pp-h2, .pp-run, .pp-head span, .pp-eyebrow, .pp-stats span, .pp-flow strong, .pp-contact-grid span, .pp-toc li span:last-child { font-variant-caps: all-small-caps; letter-spacing: .12em; }
+  .pp-h1 { font-weight: 400; font-size: 20pt; line-height: 24pt; letter-spacing: 0; margin: 0 0 9mm; }
+  .pp-h1.num { font-size: 20pt; }
+  .pp-h2 { font-size: 10.5pt; color: #333; margin: 9mm 0 2mm; }
+  .pp-lead { font-size: 12.5pt; line-height: 18pt; margin: 0 0 5mm !important; max-width: 118mm; }
+  .pp-page > p, .pp-letter, .pp-list { max-width: 118mm; }
+  .pp-small, .pp-muted { font-size: 8.5pt; line-height: 12pt; color: #555; }
+  .pp-note { font-size: 8.5pt; line-height: 12pt; color: #444; margin-top: 5mm !important; max-width: 118mm; text-indent: 0 !important; }
+  .pp-note b { font-weight: 400; font-variant-caps: all-small-caps; letter-spacing: .1em; }
+  .pp-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 8.5pt; color: #555; padding-bottom: 2.5mm; margin-bottom: 11mm; border-bottom: .25pt solid #111; }
+  .pp-foot { position: absolute; left: 24mm; right: 36mm; bottom: 20mm; display: flex; justify-content: space-between; font-size: 8.5pt; color: #555; }
+  .pp-folio { color: #111; font-variant-numeric: lining-nums; }
 
-  /* cover */
-  .pp-cover { color: #fff; background: #111; padding: 18mm 20mm; display: flex; flex-direction: column; justify-content: space-between; }
-  .pp-cover-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .55; }
-  .pp-cover > div { position: relative; }
-  .pp-cover-top div:last-child { font-size: 10pt; opacity: .85; margin-top: 3mm; }
-  .pp-eyebrow { font-size: 9pt; letter-spacing: .2em; text-transform: uppercase; opacity: .85; margin-bottom: 4mm; }
-  .pp-cover h1 { font-family: 'Oswald', Inter, sans-serif; font-weight: 400; font-size: 40pt; line-height: 1.05; text-transform: uppercase; margin: 0; max-width: 150mm; }
-  .pp-cover-bottom { font-size: 11pt; }
-  .pp-cover-area { font-size: 13pt; margin: 6mm 0 10mm; }
-  .pp-cover-row { display: flex; justify-content: space-between; font-size: 10pt; opacity: .9; }
+  /* cover: title block sits on the golden-section line */
+  .pp-cover { color: #fff; background: #111; padding: 20mm 24mm; }
+  .pp-cover-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .5; }
+  .pp-cover > .pp-cover-top { position: absolute; top: 20mm; left: 24mm; }
+  .pp-cover-top div:last-child { font-size: 9pt; opacity: .85; margin-top: 3mm; letter-spacing: .04em; }
+  .pp-cover > .pp-cover-mid { position: absolute; left: 24mm; right: 24mm; top: 38.2%; }
+  .pp-eyebrow { font-size: 9.5pt; opacity: .85; margin-bottom: 3mm; }
+  .pp-cover h1 { font-weight: 400; font-size: 34pt; line-height: 38pt; margin: 0; max-width: 150mm; letter-spacing: 0; }
+  .pp-cover > .pp-cover-bottom { position: absolute; left: 24mm; right: 24mm; bottom: 20mm; font-size: 10.5pt; line-height: 15pt; }
+  .pp-cover-area { font-size: 12pt; margin: 3mm 0 9mm; }
+  .pp-cover-row { display: flex; justify-content: space-between; font-size: 9pt; opacity: .9; }
 
   /* contents */
-  .pp-toc { list-style: none; padding: 0; margin: 0 0 0 auto; width: 90mm; }
-  .pp-toc li { display: flex; justify-content: space-between; padding: 2.5mm 0; border-bottom: 1px solid #e5e5e5; font-size: 11pt; }
-  .pp-toc li span:last-child { color: #888; }
-  .pp-half-img { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 130mm; object-fit: cover; }
+  .pp-toc { list-style: none; padding: 0; margin: 0 0 0 auto; width: 86mm; }
+  .pp-toc li { display: flex; justify-content: space-between; padding: 1.8mm 0; font-size: 10.5pt; }
+  .pp-toc li span:last-child { letter-spacing: 0; color: #555; }
+  .pp-half-img { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 61.8%; object-fit: cover; }
 
   /* profile */
-  .pp-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm 12mm; margin-top: 10mm; }
-  .pp-stats strong { display: block; font-family: 'Oswald', Inter, sans-serif; font-weight: 400; font-size: 30pt; line-height: 1; }
-  .pp-stats span { font-size: 9pt; letter-spacing: .1em; text-transform: uppercase; color: #555; }
+  .pp-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 7mm 12mm; margin: 10mm 0 0; max-width: 118mm; }
+  .pp-stats strong { display: block; font-weight: 400; font-size: 26pt; line-height: 1; margin-bottom: 1.5mm; }
+  .pp-stats span { font-size: 9pt; color: #555; }
 
   /* workflow */
-  .pp-flow { list-style: none; padding: 0; margin: 0; border-left: 1px solid #111; }
-  .pp-flow li { position: relative; padding: 0 0 8mm 10mm; }
-  .pp-flow li::before { content: ""; position: absolute; left: -1.6mm; top: 2.2mm; width: 3mm; height: 3mm; background: #111; border-radius: 50%; }
-  .pp-flow strong { display: block; font-size: 10pt; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 1mm; }
-  .pp-flow span { color: #444; font-size: 10.5pt; }
+  .pp-flow { list-style: none; padding: 0; margin: 0; max-width: 118mm; }
+  .pp-flow li { display: grid; grid-template-columns: 38mm 1fr; gap: 0 6mm; padding: 3mm 0; border-top: .25pt solid #bbb; }
+  .pp-flow li:first-child { border-top: 0; }
+  .pp-flow strong { font-weight: 400; font-size: 10.5pt; }
+  .pp-flow span { color: #333; }
 
   /* letter */
-  .pp-letter { max-width: 130mm; font-size: 12pt; line-height: 1.6; padding-top: 20mm; }
-  .pp-letter p { margin: 0 0 6mm; }
+  .pp-letter { font-size: 11pt; line-height: 16.5pt; padding-top: 22mm; }
+  .pp-letter p { margin: 0; }
+  .pp-letter p + p { text-indent: 0; margin-top: 4.5mm; }
 
   /* scope */
-  .pp-scope { columns: 2; column-gap: 10mm; }
-  .pp-scope-block { break-inside: avoid; margin-bottom: 6mm; }
-  .pp-scope h3 { font-size: 10.5pt; font-weight: 600; margin: 0 0 1.5mm; }
-  .pp-scope ul { margin: 0; padding-left: 4mm; font-size: 9.5pt; line-height: 1.45; color: #333; }
+  .pp-scope { columns: 2; column-gap: 9mm; }
+  .pp-scope-block { break-inside: avoid; margin-bottom: 5mm; }
+  .pp-scope h3 { font-size: 10.5pt; font-weight: 400; margin: 0 0 1mm; }
+  .pp-scope ul { margin: 0; padding: 0; list-style: none; font-size: 9.5pt; line-height: 13.5pt; color: #222; }
+  .pp-scope li, .pp-list li { padding-left: 4mm; text-indent: -4mm; }
+  .pp-scope li::before, .pp-list li::before { content: "–"; display: inline-block; width: 4mm; text-indent: 0; }
+  .pp-list { list-style: none; padding: 0; margin: 2mm 0 6mm; }
+  .pp-list li { margin-bottom: 1.2mm; }
 
-  /* tables */
-  .pp-bar { background: #111; color: #fff; padding: 2mm 4mm; font-size: 10.5pt; margin: 6mm 0 3mm; }
+  /* tables: hairlines, one strong rule above the total */
+  .pp-sub { font-variant-caps: all-small-caps; letter-spacing: .12em; border-bottom: .25pt solid #111; padding-bottom: 1.5mm; margin: 7mm 0 2mm; }
   .pp-table { width: 100%; border-collapse: collapse; font-size: 10.5pt; }
-  .pp-table td { padding: 2.2mm 3mm; border-bottom: 1px solid #e5e5e5; vertical-align: top; }
-  .pp-table .pp-idx { width: 14mm; color: #666; }
-  .pp-table .pp-num { text-align: right; white-space: nowrap; width: 34mm; }
-  .pp-table .pp-unit { width: 28mm; color: #666; }
-  .pp-table .pp-total td { background: #111; color: #fff; font-weight: 600; border: 0; }
-  .pp-list { padding-left: 5mm; font-size: 10.5pt; line-height: 1.5; }
-  .pp-list li { margin-bottom: 1.5mm; }
+  .pp-table td { padding: 1.8mm 0; border-bottom: .25pt solid #ccc; vertical-align: top; }
+  .pp-table td + td { padding-left: 3mm; }
+  .pp-table .pp-idx { width: 14mm; color: #555; }
+  .pp-table .pp-num { text-align: right; white-space: nowrap; width: 30mm; font-variant-numeric: tabular-nums lining-nums; }
+  .pp-table .pp-unit { width: 26mm; color: #555; font-size: 9pt; }
+  .pp-table .pp-total td { border-top: .6pt solid #111; border-bottom: 0; padding-top: 2.5mm; }
 
   /* contacts */
-  .pp-contact-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10mm; font-size: 10.5pt; line-height: 1.6; margin-top: 15mm; }
-  .pp-contact-grid span { display: block; font-size: 8.5pt; letter-spacing: .16em; text-transform: uppercase; color: #666; margin-bottom: 2mm; }
-  .pp-contact-grid b { display: block; }
-  .pp-contact-logo { position: absolute; left: 20mm; bottom: 30mm; }
+  .pp-contact-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10mm; font-size: 10.5pt; line-height: 15pt; margin-top: 12mm; }
+  .pp-contact-grid span { display: block; font-size: 9pt; color: #555; margin-bottom: 1.5mm; }
+  .pp-contact-grid b { display: block; font-weight: 400; }
+  .pp-contact-logo { position: absolute; left: 24mm; bottom: 42mm; }
 }
