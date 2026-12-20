@@ -38,6 +38,14 @@ const HORECA = {
     { id: 'super', name: 'Авторский надзор', hours: { cd: 10, sa: 16, ar: 36, id: 10, '3d': 0, pm: 24, ff: 8, gd: 4 } },
   ],
   offByDefault: ['brand'],
+  scope: {
+    concept: { en: 'Design Concept', items: ['Space planning and layout options', 'Concept narrative, references and mood boards', 'Material and colour palette', '3D visualisations of the key areas', 'Printed concept set'] },
+    design: { en: 'Design Development', items: ['General arrangement and furniture plans', 'Reflected ceiling and lighting layouts', 'Elevations and sections of all areas', 'Finish schedules and material boards', 'Coordination with MEP, kitchen and lighting consultants'] },
+    working: { en: 'Construction Documentation', items: ['Detailed plans, sections and elevations for construction', 'Bar, kitchen pass and millwork shop drawings', 'Custom furniture and joinery details', 'Finish, door and hardware schedules', 'Specification of all interior elements'] },
+    ffe: { en: 'FF&E Specification & Procurement', items: ['FF&E schedule with cut sheets, quantities and budget', 'Selection of loose furniture, lighting and tableware', 'Alternative options to meet the project budget', 'Tenders, supplier negotiation and purchase orders', 'Logistics, delivery and installation supervision'] },
+    brand: { en: 'Branding & Guest Experience', items: ['Naming support, logo and visual identity', 'Menus, signage and way-finding', 'Uniforms, tableware and printed matter', 'Guest journey and touchpoint design', 'Brand guidelines for the operator'] },
+    super: { en: 'Author Supervision', items: ['Review of contractor submittals and shop drawings', 'Site visits at the key construction stages', 'Approval of samples, mock-ups and prototypes', 'Design clarifications and RFIs during construction', 'Final walk-through and styling before opening'] },
+  },
   types: [
     { id: 'restaurant', name: 'Ресторан', k: 1.0 },
     { id: 'bar', name: 'Бар / лаунж', k: 0.95 },
@@ -49,6 +57,8 @@ const HORECA = {
   area: 300,
   trips: 3,
   placeholder: 'Например, Steakhouse Kyiv',
+  cover: '/projects/belenko-interior-design-steakhouse-atmosphere-poster-3x.webp',
+  typesEn: { restaurant: 'Restaurant', bar: 'Bar & Lounge', cafe: 'Café', hotel: 'Hotel', beach: 'Beach Club', other: 'Hospitality Venue' },
 }
 
 // hours per role for a 100 m² apartment of normal complexity — Residential
@@ -66,6 +76,14 @@ const RESIDENTIAL = {
     { id: 'super', name: 'Авторский надзор', hours: { cd: 4, sa: 10, ar: 30, id: 16, '3d': 0, pm: 20, ff: 6, gd: 0 } },
   ],
   offByDefault: ['decor'],
+  scope: {
+    concept: { en: 'Concept & Space Planning', items: ['Measured survey analysis and brief', 'Layout options and zoning', 'Concept narrative, references and mood boards', 'Material and colour palette', 'Preliminary 3D views of the main rooms'] },
+    design: { en: 'Design Development & Visualisation', items: ['Furniture and lighting plans', 'Photorealistic 3D visualisations of all rooms', 'Elevations of the key walls', 'Finish schedules and material boards', 'Coordination with engineers and contractors'] },
+    working: { en: 'Construction Documentation', items: ['Demolition and construction plans', 'Ceiling, lighting and electrical layouts', 'Plumbing and floor finish plans', 'Joinery, wardrobe and kitchen shop drawings', 'Door, finish and hardware schedules'] },
+    ffe: { en: 'Furniture, Lighting & Materials', items: ['FF&E schedule with cut sheets and budget', 'Selection of furniture, lighting, textiles and fittings', 'Alternative options to meet the budget', 'Supplier orders and delivery coordination'] },
+    decor: { en: 'Decoration & Styling', items: ['Art, accessories and textile selection', 'Window treatments', 'Final styling and installation'] },
+    super: { en: 'Author Supervision', items: ['Site visits at the key construction stages', 'Review of contractor questions and shop drawings', 'Approval of samples and mock-ups', 'Final walk-through and snagging'] },
+  },
   types: [
     { id: 'apartment', name: 'Квартира', k: 1.0 },
     { id: 'penthouse', name: 'Пентхаус', k: 1.15 },
@@ -77,6 +95,8 @@ const RESIDENTIAL = {
   area: 120,
   trips: 0,
   placeholder: 'Например, Apartment T, Barcelona',
+  cover: '/residential/belenko-interiors-barcelona-private-house-interior-design-living-room-arches-chandeliers.webp',
+  typesEn: { apartment: 'Apartment', penthouse: 'Penthouse', house: 'Private House', renovation: 'Apartment Renovation', studio: 'Apartment', other: 'Private Residence' },
 }
 
 export const PRESETS = [HORECA, RESIDENTIAL]
@@ -95,6 +115,12 @@ const defaultProject = (P) => ({
   contingency: 10,
   margin: 35,
   clientFee: 0,
+  client: '',
+  address: '',
+  currency: 'EUR',
+  fx: 1.08,
+  startDate: '',
+  superMonths: 6,
 })
 
 const TEAM_STORAGE = 'belenko-calc-team-v1'
@@ -201,7 +227,7 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs }) {
           labor += v * rate[r.id]
         }
       }
-      return { id: s.id, name: s.name, hours: h, labor, overhead: h * overheadPerHour }
+      return { id: s.id, name: s.name, en: P.scope?.[s.id]?.en || s.name, hours: h, labor, overhead: h * overheadPerHour }
     })
     const totalHours = stages.reduce((a, s) => a + s.hours, 0)
     const labor = stages.reduce((a, s) => a + s.labor, 0)
@@ -229,8 +255,8 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs }) {
     const clientFee = Number(project.clientFee) || 0
     const profit = clientFee ? clientFee - cost : fee - cost
     const profitPct = clientFee ? (profit / clientFee) * 100 : Number(project.margin)
-    return { rate, overheadMonthly, overheadPerHour, stages, totalHours, labor, over, direct, contingency, cost, fee, area, hoursByRole, profit, profitPct, weeks, bottleneck, people, inTeam }
-  }, [roles, overhead, project, hours, STAGE_BASE])
+    return { rate, overheadMonthly, overheadPerHour, stages, totalHours, labor, over, direct, contingency, cost, fee, area, hoursByRole, profit, profitPct, weeks, bottleneck, people, inTeam, stageHours: hours }
+  }, [roles, overhead, project, hours, STAGE_BASE, P])
 
   // ─────────── helpers ───────────
   const upRole = (i, k, v) => setRoles((rs) => rs.map((r, j) => (j === i ? { ...r, [k]: v } : r)))
@@ -250,7 +276,7 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs }) {
 
   return (
     <main className={`calc${pdfMode ? ` is-pdf-${pdfMode}` : ''}`}>
-      <ProposalSheet P={P} project={project} calc={calc} typeName={TYPES.find((t) => t.id === project.type)?.name} />
+      <ProposalSheet P={P} project={project} calc={calc} roles={roles} />
       <header className="calc-head">
         <div>
           <div className="calc-brand">BELENKO · внутренний инструмент</div>
@@ -258,7 +284,7 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs }) {
           {tabs}
         </div>
         <div className="calc-actions">
-          <button type="button" onClick={() => exportPdf('proposal')}>Сохранить PDF предложения</button>
+          <button type="button" onClick={() => exportPdf('proposal')}>Скачать КП (PDF)</button>
           <button type="button" onClick={() => exportPdf('full')} className="ghost">Печать расчёта</button>
           <button type="button" onClick={reset}>Сбросить</button>
         </div>
@@ -352,6 +378,24 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs }) {
           <div className="calc-row">
             <label>Гонорар, который готов платить клиент, € (необязательно)<input type="number" min="0" value={project.clientFee} onChange={(e) => upProj('clientFee', e.target.value)} /></label>
           </div>
+
+          <h2>Данные для коммерческого предложения</h2>
+          <div className="calc-row three">
+            <label>Имя клиента (для обращения)<input value={project.client} onChange={(e) => upProj('client', e.target.value)} placeholder="Yeva" /></label>
+            <label>Адрес объекта<input value={project.address} onChange={(e) => upProj('address', e.target.value)} placeholder="1737 N Bayshore Dr, Miami, FL" /></label>
+            <label>Дата старта<input type="date" value={project.startDate} onChange={(e) => upProj('startDate', e.target.value)} /></label>
+          </div>
+          <div className="calc-row three">
+            <label>Валюта КП
+              <select value={project.currency} onChange={(e) => upProj('currency', e.target.value)}>
+                <option value="EUR">€ EUR</option>
+                <option value="USD">$ USD</option>
+              </select>
+            </label>
+            <label>Курс € → $ (для USD)<input type="number" min="0" step="0.01" value={project.fx} onChange={(e) => upProj('fx', e.target.value)} disabled={project.currency !== 'USD'} /></label>
+            <label>Авторский надзор, месяцев стройки<input type="number" min="1" value={project.superMonths} onChange={(e) => upProj('superMonths', e.target.value)} /></label>
+          </div>
+          <p className="calc-hint">Эти поля идут только в PDF коммерческого предложения: обложка, письмо, график, стоимость и график платежей формируются из расчёта автоматически.</p>
         </section>
 
         {/* ───── breakdown ───── */}

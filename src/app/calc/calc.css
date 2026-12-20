@@ -88,34 +88,87 @@ html body .calc.calc .calc-kpi strong, html body .calc.calc h1 { font-family: 'O
   .calc input, .calc select { border: 0; background: transparent; color: #000; }
 }
 
-/* ───── PDF / print sheets ───── */
+/* ───── Commercial proposal (print only) ───── */
 .calc-pdf { display: none; }
 @media print {
-  @page { size: A4; margin: 14mm 16mm; }
+  @page { size: A4; margin: 0; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .cookie-consent, .cookie-manage, .proposal-topbar { display: none !important; }
   html, html body, html body .app { background: #fff !important; }
-  html body .calc.calc { background: #fff; color: #000; padding: 0; }
-  /* proposal mode: only the sheets */
+  html body .calc.calc { background: #fff; color: #111; padding: 0; max-width: none; }
   .calc.is-pdf-proposal > *:not(.calc-pdf) { display: none !important; }
   .calc.is-pdf-proposal .calc-pdf { display: block; }
-  .pdf-page { page-break-after: always; break-after: page; font-size: 12px; line-height: 1.45; }
-  .pdf-page:last-child { page-break-after: auto; break-after: auto; }
-  .pdf-head { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1px solid #000; padding-bottom: 8px; margin-bottom: 22px; }
-  .pdf-logo { font-family: 'Oswald', Inter, sans-serif; letter-spacing: .3em; font-size: 18px; }
-  .pdf-meta { font-size: 10px; color: #555; text-align: right; }
-  .calc-pdf h1 { font-family: 'Oswald', Inter, sans-serif; font-weight: 400; font-size: 26px; text-transform: uppercase; margin: 0 0 4px; letter-spacing: .02em; }
-  .calc-pdf h2 { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #555; margin: 22px 0 8px; }
-  .pdf-sub { color: #555; margin: 0 0 18px; }
-  .pdf-table { width: 100%; border-collapse: collapse; }
-  .pdf-table th, .pdf-table td { padding: 6px 8px; border-bottom: 1px solid #ddd; text-align: right; }
-  .pdf-table th:first-child, .pdf-table td:first-child { text-align: left; }
-  .pdf-table th { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: #555; font-weight: 500; }
-  .pdf-table tr.total td { font-weight: 700; border-top: 1px solid #000; border-bottom: 0; }
-  .pdf-table.small { font-size: 11px; }
-  .pdf-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 20px 0 6px; }
-  .pdf-kpis div { border: 1px solid #000; padding: 10px 12px; }
-  .pdf-kpis span { display: block; font-size: 9px; letter-spacing: .1em; text-transform: uppercase; color: #555; margin-bottom: 4px; }
-  .pdf-kpis strong { font-family: 'Oswald', Inter, sans-serif; font-weight: 400; font-size: 22px; }
-  .pdf-note { font-size: 10px; color: #555; margin-top: 18px; }
-  .pdf-internal { border-top: 0; }
+  .calc.is-pdf-full { padding: 10mm; }
+
+  .pp { font-family: Inter, Helvetica, Arial, sans-serif; font-size: 11pt; line-height: 1.5; color: #111; }
+  .pp-page { position: relative; width: 210mm; height: 297mm; padding: 22mm 20mm 20mm; box-sizing: border-box; page-break-after: always; break-after: page; overflow: hidden; background: #fff; }
+  .pp-page:last-child { page-break-after: auto; break-after: auto; }
+  .pp-logo { font-family: 'Oswald', Inter, sans-serif; font-weight: 500; letter-spacing: .28em; font-size: 14pt; }
+  .pp-logo.big { font-size: 24pt; }
+  .pp-h1 { font-family: 'Oswald', Inter, sans-serif; font-weight: 400; font-size: 26pt; text-transform: uppercase; letter-spacing: .03em; margin: 0 0 10mm; line-height: 1.1; }
+  .pp-h1.num { font-size: 22pt; text-transform: none; letter-spacing: 0; }
+  .pp-h2 { font-size: 9pt; letter-spacing: .16em; text-transform: uppercase; color: #666; margin: 10mm 0 3mm; }
+  .pp-lead { font-size: 13pt; line-height: 1.45; margin: 0 0 6mm; }
+  .pp-muted { color: #666; font-size: 10pt; }
+  .pp-note { font-size: 9pt; color: #444; line-height: 1.45; margin-top: 6mm; }
+  .pp-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 8pt; letter-spacing: .12em; color: #666; border-bottom: 1px solid #111; padding-bottom: 3mm; margin-bottom: 10mm; }
+  .pp-head .pp-logo { color: #111; }
+  .pp-foot { position: absolute; left: 20mm; right: 20mm; bottom: 12mm; display: flex; justify-content: space-between; font-size: 8pt; color: #666; }
+  .pp-foot b { font-family: 'Oswald', Inter, sans-serif; letter-spacing: .2em; margin-right: 8px; color: #111; }
+
+  /* cover */
+  .pp-cover { color: #fff; background: #111; padding: 18mm 20mm; display: flex; flex-direction: column; justify-content: space-between; }
+  .pp-cover-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .55; }
+  .pp-cover > div { position: relative; }
+  .pp-cover-top div:last-child { font-size: 10pt; opacity: .85; margin-top: 2mm; }
+  .pp-eyebrow { font-size: 9pt; letter-spacing: .2em; text-transform: uppercase; opacity: .85; margin-bottom: 4mm; }
+  .pp-cover h1 { font-family: 'Oswald', Inter, sans-serif; font-weight: 400; font-size: 40pt; line-height: 1.05; text-transform: uppercase; margin: 0; max-width: 150mm; }
+  .pp-cover-bottom { font-size: 11pt; }
+  .pp-cover-area { font-size: 13pt; margin: 6mm 0 10mm; }
+  .pp-cover-row { display: flex; justify-content: space-between; font-size: 10pt; opacity: .9; }
+
+  /* contents */
+  .pp-toc { list-style: none; padding: 0; margin: 0 0 0 auto; width: 90mm; }
+  .pp-toc li { display: flex; justify-content: space-between; padding: 2.5mm 0; border-bottom: 1px solid #e5e5e5; font-size: 11pt; }
+  .pp-toc li span:last-child { color: #888; }
+  .pp-half-img { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 130mm; object-fit: cover; }
+
+  /* profile */
+  .pp-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm 12mm; margin-top: 10mm; }
+  .pp-stats strong { display: block; font-family: 'Oswald', Inter, sans-serif; font-weight: 400; font-size: 30pt; line-height: 1; }
+  .pp-stats span { font-size: 9pt; letter-spacing: .1em; text-transform: uppercase; color: #555; }
+
+  /* workflow */
+  .pp-flow { list-style: none; padding: 0; margin: 0; border-left: 1px solid #111; }
+  .pp-flow li { position: relative; padding: 0 0 8mm 10mm; }
+  .pp-flow li::before { content: ""; position: absolute; left: -1.6mm; top: 2.2mm; width: 3mm; height: 3mm; background: #111; border-radius: 50%; }
+  .pp-flow strong { display: block; font-size: 10pt; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 1mm; }
+  .pp-flow span { color: #444; font-size: 10.5pt; }
+
+  /* letter */
+  .pp-letter { max-width: 130mm; font-size: 12pt; line-height: 1.6; padding-top: 20mm; }
+  .pp-letter p { margin: 0 0 6mm; }
+
+  /* scope */
+  .pp-scope { columns: 2; column-gap: 10mm; }
+  .pp-scope-block { break-inside: avoid; margin-bottom: 6mm; }
+  .pp-scope h3 { font-size: 10.5pt; font-weight: 600; margin: 0 0 1.5mm; }
+  .pp-scope ul { margin: 0; padding-left: 4mm; font-size: 9.5pt; line-height: 1.45; color: #333; }
+
+  /* tables */
+  .pp-bar { background: #111; color: #fff; padding: 2mm 4mm; font-size: 10.5pt; margin: 6mm 0 3mm; }
+  .pp-table { width: 100%; border-collapse: collapse; font-size: 10.5pt; }
+  .pp-table td { padding: 2.2mm 3mm; border-bottom: 1px solid #e5e5e5; vertical-align: top; }
+  .pp-table .pp-idx { width: 14mm; color: #666; }
+  .pp-table .pp-num { text-align: right; white-space: nowrap; width: 34mm; }
+  .pp-table .pp-unit { width: 28mm; color: #666; }
+  .pp-table .pp-total td { background: #111; color: #fff; font-weight: 600; border: 0; }
+  .pp-list { padding-left: 5mm; font-size: 10.5pt; line-height: 1.5; }
+  .pp-list li { margin-bottom: 1.5mm; }
+
+  /* contacts */
+  .pp-contact-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10mm; font-size: 10.5pt; line-height: 1.6; margin-top: 15mm; }
+  .pp-contact-grid span { display: block; font-size: 8.5pt; letter-spacing: .16em; text-transform: uppercase; color: #666; margin-bottom: 2mm; }
+  .pp-contact-grid b { display: block; }
+  .pp-contact-logo { position: absolute; left: 20mm; bottom: 30mm; }
 }
