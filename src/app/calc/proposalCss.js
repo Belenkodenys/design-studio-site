@@ -99,4 +99,8 @@ export const PROPOSAL_CSS = String.raw`
 .pp-result b { font-weight: 600; color: #111; }
 .pp-scope-p { font-size: 13pt; line-height: 18pt; margin: 0 0 2.5mm; }
 .pp-scope-h4 { font-family: 'Oswald', 'Inter', sans-serif; font-weight: 400; text-transform: uppercase; letter-spacing: .14em; font-size: 10.5pt; margin: 5mm 0 2.5mm; }
+.pp-table tr.pp-key td { font-weight: 600; font-size: 16pt; padding-top: 3.5mm; padding-bottom: 3.5mm; }
+.pp-table tr.pp-key td.pp-num { font-size: 21pt; line-height: 1; }
+.pp-table tr.pp-key-big td { font-size: 17pt; }
+.pp-table tr.pp-key-big td.pp-num { font-size: 24pt; line-height: 1; font-weight: 600; }
 `
