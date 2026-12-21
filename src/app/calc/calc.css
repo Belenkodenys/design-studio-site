@@ -162,3 +162,8 @@ html body .calc.calc .calc-kpi strong, html body .calc.calc h1 { font-family: 'O
   .calc-stages { gap: 12px; }
   .calc-check { font-size: 14px !important; }
 }
+
+.calc-stage-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; max-width: 560px; }
+.calc-dur { display: flex !important; flex-direction: row !important; align-items: center; gap: 6px; font-size: 12px !important; color: #6f6d68 !important; white-space: nowrap; }
+.calc-dur input { width: 72px; text-align: right; padding: 6px 8px; }
+@media (max-width: 720px) { .calc-stage-row { max-width: none; } .calc-dur input { width: 64px; font-size: 16px; } }

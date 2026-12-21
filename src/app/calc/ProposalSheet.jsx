@@ -1,3 +1,4 @@
+import { buildSchedule } from './schedule'
 // Client-facing commercial proposal (English), printed to PDF from the
 // calculator. Structure follows the studio's proposal template: cover,
 // contents, studio profile, workflow, letter, scope, schedule, fees, payment
@@ -324,31 +325,7 @@ export default function ProposalSheet({ P, project, calc, roles, base = '', asse
 
   // schedule: working days per stage = the slowest role on that stage (headcount, 70 % focus on one project)
   const team = project.team || {}
-  // stage days per role ÷ (that role's working days per month ÷ 21.7 × 70 % focus × headcount)
-  const dayCap = (r) => (20 / 21.7) * 0.7 * Math.max(1, Number(team[r.id]?.n) || 1)
-  const days = (stage) => {
-    let d = 0
-    for (const r of roles) {
-      if (team[r.id]?.on === false) continue
-      const h = Number(calc.stageHours?.[stage.id]?.[r.id] || 0)
-      if (h) d = Math.max(d, h / dayCap(r))
-    }
-    return Math.max(1, Math.ceil(d))
-  }
-  // stages run partly in parallel: concept → design → working documentation is the critical path;
-  // FF&E and decoration start after the design project; branding runs from day one alongside
-  // and never extends the lead time.
-  const AFTER = { concept: null, design: 'concept', working: 'design', shop: 'design', ffe: 'design', decor: 'design', brand: null }
-  const PARALLEL = new Set(['brand'])
-  const plain = designStages.map((st) => ({ ...st, days: days(st) }))
-  const endOf = {}
-  const sched = plain.map((st, i) => {
-    const dep = AFTER[st.id] === undefined ? plain[i - 1]?.id : AFTER[st.id]
-    const start = dep && endOf[dep] != null ? endOf[dep] : 0
-    endOf[st.id] = start + st.days
-    return { ...st, start, end: start + st.days, parallel: PARALLEL.has(st.id) }
-  })
-  const totalDays = Math.max(1, ...sched.filter((st) => !st.parallel).map((st) => st.end))
+  const { sched, totalDays } = buildSchedule(designStages, { roles, team, stageHours: calc.stageHours, stageDuration: project.stageDuration })
 
   // payment schedule: Stage 1 (PP) 30 %, Stage 2 (SD) 30 %, Stages 3–5 (CD, Shop Drawings, FF&E) 40 % of the total fee
   const PCT = { concept: 30, design: 30 }

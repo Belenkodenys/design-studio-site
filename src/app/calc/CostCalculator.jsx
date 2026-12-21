@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import { PRESETS, HORECA } from './presets'
+import { buildSchedule } from './schedule'
 
 // ───────────────────────── defaults ─────────────────────────
 const DEFAULT_ROLES = [
@@ -248,6 +249,9 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs, lang }) {
     return { rate, overheadMonthly, overheadPerHour, stages, totalHours, labor, over, direct, contingency, cost, fee, area, priceM2, effMargin, kDesign, kSuper, designFee, designCost, hoursByRole, profit, profitPct, weeks, bottleneck, people, inTeam, stageHours: hours, totalDays: totalHours, fixedPay: (r) => r.pay === 'm2' || r.pay === 'project', supMonths, supCostMonthly, supFeeMonthly, hasSuper: Boolean(sup) }
   }, [roles, overhead, project, hours, STAGE_BASE, P])
 
+  const schedule = useMemo(() => buildSchedule(calc.stages.filter((s) => s.id !== 'super'), { roles, team: project.team, stageHours: hours, stageDuration: project.stageDuration }), [calc.stages, roles, project.team, hours, project.stageDuration])
+  const schedById = Object.fromEntries(schedule.sched.map((s) => [s.id, s]))
+
   // ─────────── helpers ───────────
   const upRole = (i, k, v) => setRoles((rs) => rs.map((r, j) => (j === i ? { ...r, [k]: v } : r)))
   const upOver = (i, k, v) => setOverhead((os) => os.map((o, j) => (j === i ? { ...o, [k]: v } : o)))
@@ -347,11 +351,17 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs, lang }) {
             </label>
           </div>
           <div className="calc-stages">
+            <p className="calc-hint" style={{ margin: '0 0 6px' }}>Срок этапа в рабочих днях для графика КП: пусто — считается автоматически из дней команды. Общий срок: {schedule.totalDays} раб. дн.</p>
             {STAGE_BASE.map((s) => (
-              <label key={s.id} className="calc-check">
-                <input type="checkbox" checked={!!project.stages[s.id]} onChange={(e) => upProj('stages', { ...project.stages, [s.id]: e.target.checked })} />
-                {s.name}{s.id === 'super' && calc.hasSuper && <span className="calc-tag">{eur(calc.supFeeMonthly)}/мес</span>}
-              </label>
+              <div key={s.id} className="calc-stage-row">
+                <label className="calc-check">
+                  <input type="checkbox" checked={!!project.stages[s.id]} onChange={(e) => upProj('stages', { ...project.stages, [s.id]: e.target.checked })} />
+                  {s.name}{s.id === 'super' && calc.hasSuper && <span className="calc-tag">{eur(calc.supFeeMonthly)}/мес</span>}
+                </label>
+                {s.id !== 'super' && project.stages[s.id] && (
+                  <label className="calc-dur"><input type="number" min="0" step="1" placeholder={String(schedById[s.id]?.auto ?? '')} value={project.stageDuration?.[s.id] ?? ''} onChange={(e) => upProj('stageDuration', { ...(project.stageDuration || {}), [s.id]: e.target.value })} /><span>раб. дн.</span></label>
+                )}
+              </div>
             ))}
           </div>
           {project.stages.super && (
