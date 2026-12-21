@@ -7,6 +7,8 @@ html body .calc.calc .calc-kpi strong, html body .calc.calc h1 { font-family: 'O
 .calc-table.edit input { font-size: 15px; }
 .calc-kpi small { font-size: 14px; }
 .calc label { font-size: 13px; }
+.calc-sub { font-size: 12px; color: #8a8882; white-space: normal; margin-top: 2px; }
+.calc-tag { margin-left: 8px; font-size: 12px; color: #6f6d68; }
 .calc-hint { font-size: 13px; }
 .calc-check { font-size: 15px !important; }
 .calc { padding: 40px clamp(16px, 4vw, 56px) 80px; max-width: 1400px; margin: 0 auto; }

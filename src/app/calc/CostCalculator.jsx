@@ -143,7 +143,7 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs, lang }) {
     const rate = {}
     let teamBillable = 0
     for (const r of roles) {
-      const monthly = Number(r.salary) * (1 + Number(r.ss) / 100)
+      const monthly = Number(r.salary) // gross monthly cost of the specialist
       const bill = Math.max(Number(r.billable), 1)
       rate[r.id] = monthly / bill
       teamBillable += bill
@@ -201,9 +201,16 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs, lang }) {
     }
     weeks = Math.ceil(weeks)
     const people = hoursByRole.filter((r) => r.hours > 0 || r.cost > 0).reduce((a, r) => a + r.n, 0)
+    // author supervision per month of construction (cost and price with margin)
+    const sup = stages.find((s) => s.id === 'super')
+    const supMonths = Math.max(1, Number(project.superMonths) || 6)
+    const marginK = 1 / (1 - Math.min(Number(project.margin), 90) / 100)
+    const supShare = base ? (sup ? (sup.labor + sup.overhead) * (1 + (labor + over ? (direct + contingency) / (labor + over) : 0)) : 0) : 0
+    const supCostMonthly = sup ? supShare / supMonths : 0
+    const supFeeMonthly = supCostMonthly * marginK
     const profit = fee - cost
     const profitPct = Number(project.margin)
-    return { rate, overheadMonthly, overheadPerHour, stages, totalHours, labor, over, direct, contingency, cost, fee, area, hoursByRole, profit, profitPct, weeks, bottleneck, people, inTeam, stageHours: hours, totalDays: totalHours }
+    return { rate, overheadMonthly, overheadPerHour, stages, totalHours, labor, over, direct, contingency, cost, fee, area, hoursByRole, profit, profitPct, weeks, bottleneck, people, inTeam, stageHours: hours, totalDays: totalHours, supMonths, supCostMonthly, supFeeMonthly, hasSuper: Boolean(sup) }
   }, [roles, overhead, project, hours, STAGE_BASE, P])
 
   // ─────────── helpers ───────────
@@ -262,7 +269,7 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs, lang }) {
         <div className="calc-kpi">
           <span>Рекомендуемый гонорар (маржа {project.margin} %)</span>
           <strong>{eur(calc.fee)}</strong>
-          <small>{calc.area ? `${fmt(calc.fee / calc.area)} €/м²` : ''}{project.units === 'ft2' && calc.area ? ` (${fmt(calc.fee / calc.area / FT2, 1)} €/ft²)` : ''}</small>
+          <small>{calc.area ? `${fmt(calc.fee / calc.area)} €/м²` : ''}{project.units === 'ft2' && calc.area ? ` (${fmt(calc.fee / calc.area / FT2, 1)} €/ft²)` : ''}{calc.hasSuper ? ` · авторский надзор ${eur(calc.supFeeMonthly)}/мес` : ''}</small>
         </div>
         <div className="calc-kpi">
           <span>Прибыль при рекомендуемом гонораре</span>
@@ -310,7 +317,7 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs, lang }) {
             {STAGE_BASE.map((s) => (
               <label key={s.id} className="calc-check">
                 <input type="checkbox" checked={!!project.stages[s.id]} onChange={(e) => upProj('stages', { ...project.stages, [s.id]: e.target.checked })} />
-                {s.name}
+                {s.name}{s.id === 'super' && calc.hasSuper && <span className="calc-tag">{eur(calc.supFeeMonthly)}/мес</span>}
               </label>
             ))}
           </div>
@@ -370,10 +377,10 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs, lang }) {
         {/* ───── team ───── */}
         <section className="calc-card">
           <h2>Команда и ставки</h2>
-          <p className="calc-hint">Ставка = оклад × (1 + налоги работодателя) ÷ рабочие дни на проектах в месяц. Накладные добавляются отдельно: {fmt(calc.overheadPerHour)} €/день. Для специалиста «за м²» стоимость = гонорар × площадь проекта, «за проект» — фиксированный гонорар × число таких специалистов в команде; дни в матрице у них нужны только для срока и накладных.</p>
+          <p className="calc-hint">Ставка = оклад ÷ рабочие дни на проектах в месяц. Накладные добавляются отдельно: {fmt(calc.overheadPerHour)} €/день. Для специалиста «за м²» стоимость = гонорар × площадь проекта, «за проект» — фиксированный гонорар × число таких специалистов в команде; дни в матрице у них нужны только для срока и накладных.</p>
           <div className="calc-scroll">
             <table className="calc-table edit">
-              <thead><tr><th>Роль</th><th>Оплата</th><th>Оклад gross, €/мес</th><th>Налоги, %</th><th>Раб. дней/мес</th><th>Ставка</th></tr></thead>
+              <thead><tr><th>Роль</th><th>Оплата</th><th>Оклад, €/мес</th><th>Раб. дней/мес</th><th>Ставка</th></tr></thead>
               <tbody>
                 {roles.map((r, i) => (
                   <tr key={r.id}>
@@ -387,18 +394,17 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs, lang }) {
                     </td>
                     {r.pay === 'm2' ? (
                       <>
-                        <td colSpan={3} className="calc-m2"><span>Гонорар, €/м² площади проекта</span><input type="number" min="0" step="0.5" value={r.m2rate ?? 0} onChange={(e) => upRole(i, 'm2rate', e.target.value)} /></td>
+                        <td colSpan={2} className="calc-m2"><span>Гонорар, €/м² площади проекта</span><input type="number" min="0" step="0.5" value={r.m2rate ?? 0} onChange={(e) => upRole(i, 'm2rate', e.target.value)} /></td>
                         <td>{fmt(r.m2rate, 1)} €/м²</td>
                       </>
                     ) : r.pay === 'project' ? (
                       <>
-                        <td colSpan={3} className="calc-m2"><span>Гонорар за проект, € (на одного специалиста)</span><input type="number" min="0" step="50" value={r.projectFee ?? 0} onChange={(e) => upRole(i, 'projectFee', e.target.value)} /></td>
+                        <td colSpan={2} className="calc-m2"><span>Гонорар за проект, € (на одного специалиста)</span><input type="number" min="0" step="50" value={r.projectFee ?? 0} onChange={(e) => upRole(i, 'projectFee', e.target.value)} /></td>
                         <td>{fmt(r.projectFee)} €/проект</td>
                       </>
                     ) : (
                       <>
                         <td><input type="number" min="0" value={r.salary} onChange={(e) => upRole(i, 'salary', e.target.value)} /></td>
-                        <td><input type="number" min="0" value={r.ss} onChange={(e) => upRole(i, 'ss', e.target.value)} /></td>
                         <td><input type="number" min="1" value={r.billable} onChange={(e) => upRole(i, 'billable', e.target.value)} /></td>
                         <td>{fmt(calc.rate[r.id])} €/день</td>
                       </>
@@ -459,7 +465,10 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs, lang }) {
             <thead><tr><th>Этап</th><th>Раб. дни</th><th>Труд</th><th>Накладные</th><th>Итого</th></tr></thead>
             <tbody>
               {calc.stages.map((s) => (
-                <tr key={s.id}><td>{s.name}</td><td>{fmt(s.hours, 1)}</td><td>{eur(s.labor)}</td><td>{eur(s.overhead)}</td><td>{eur(s.labor + s.overhead)}</td></tr>
+                <tr key={s.id}>
+                  <td>{s.name}{s.id === 'super' && <div className="calc-sub">в месяц стройки ({calc.supMonths} мес.): {eur(calc.supCostMonthly)} себестоимость · {eur(calc.supFeeMonthly)} с маржой</div>}</td>
+                  <td>{fmt(s.hours, 1)}</td><td>{eur(s.labor)}</td><td>{eur(s.overhead)}</td><td>{eur(s.labor + s.overhead)}</td>
+                </tr>
               ))}
               <tr><td>Прямые расходы</td><td></td><td></td><td></td><td>{eur(calc.direct)}</td></tr>
               <tr><td>Резерв {project.contingency} %</td><td></td><td></td><td></td><td>{eur(calc.contingency)}</td></tr>
