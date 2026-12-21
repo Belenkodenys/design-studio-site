@@ -130,7 +130,7 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs, lang }) {
     } catch { return null }
   }
   const [project, setProject] = useState(() => { const d = loadSaved(); return d?.project ? { ...defaultProject(P), ...d.project } : defaultProject(P) })
-  const [hours, setHours] = useState(() => { const d = loadSaved(); return d?.hours ? d.hours : autoHours(P, P.area, 1) })
+  const [hours, setHours] = useState(() => { const d = loadSaved(); return d?.hours ? d.hours : {} })
   useEffect(() => {
     try { localStorage.setItem(STORAGE, JSON.stringify({ project, hours })) } catch {}
   }, [project, hours, STORAGE])
@@ -235,7 +235,7 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs, lang }) {
   const reset = () => {
     if (!confirm('Сбросить все значения к настройкам по умолчанию?')) return
     setRoles(DEFAULT_ROLES); setOverhead(DEFAULT_OVERHEAD); setProject(defaultProject(P))
-    setHours(autoHours(P, P.area, 1))
+    setHours({})
   }
 
   return (
@@ -334,9 +334,7 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs, lang }) {
               )
             })}
           </div>
-          <p className="calc-hint">Галочка включает специалиста в проект (без неё его дни не считаются), число — сколько таких специалистов работают параллельно: это не меняет стоимость, но сокращает срок.</p>
-          <button type="button" className="calc-auto" onClick={regenerate}>Пересчитать дни по площади и типу</button>
-          <p className="calc-hint">Рабочие дни считаются от базы «{P.baseNote}» с коэффициентом площади (степень 0.75) и сложности, с шагом в полдня. После этого их можно править вручную в таблице ниже.</p>
+          <p className="calc-hint">Галочка включает специалиста в проект, число — сколько таких специалистов работают параллельно. Рабочие дни каждого вводятся вручную в таблице ниже.</p>
 
           <h2>Прямые расходы</h2>
           <div className="calc-row three">
@@ -369,54 +367,6 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs, lang }) {
           <p className="calc-hint">Эти поля идут только в PDF коммерческого предложения: обложка, письмо, график, стоимость и график платежей формируются из расчёта автоматически.</p>
         </section>
 
-        {/* ───── breakdown ───── */}
-        <section className="calc-card">
-          <h2>Структура себестоимости</h2>
-          <table className="calc-table">
-            <thead><tr><th>Этап</th><th>Раб. дни</th><th>Труд</th><th>Накладные</th><th>Итого</th></tr></thead>
-            <tbody>
-              {calc.stages.map((s) => (
-                <tr key={s.id}><td>{s.name}</td><td>{fmt(s.hours, 1)}</td><td>{eur(s.labor)}</td><td>{eur(s.overhead)}</td><td>{eur(s.labor + s.overhead)}</td></tr>
-              ))}
-              <tr><td>Прямые расходы</td><td></td><td></td><td></td><td>{eur(calc.direct)}</td></tr>
-              <tr><td>Резерв {project.contingency} %</td><td></td><td></td><td></td><td>{eur(calc.contingency)}</td></tr>
-              <tr className="total"><td>Себестоимость</td><td>{fmt(calc.totalHours, 1)}</td><td>{eur(calc.labor)}</td><td>{eur(calc.over)}</td><td>{eur(calc.cost)}</td></tr>
-            </tbody>
-          </table>
-          <h2>Загрузка по ролям</h2>
-          <table className="calc-table">
-            <thead><tr><th>Роль</th><th>Чел.</th><th>Ставка</th><th>Раб. дни</th><th>Стоимость</th></tr></thead>
-            <tbody>
-              {calc.hoursByRole.filter((r) => r.hours > 0 || r.cost > 0).map((r) => (
-                <tr key={r.id}><td>{r.name}</td><td>{r.n}</td><td>{r.pay === 'm2' ? `${fmt(r.m2rate, 1)} €/м²` : r.pay === 'project' ? `${fmt(r.projectFee)} €/проект` : `${fmt(r.rate)} €/день`}</td><td>{fmt(r.hours, 1)}</td><td>{eur(r.cost)}</td></tr>
-              ))}
-            </tbody>
-          </table>
-        </section>
-      </div>
-
-      {/* ───── hours matrix ───── */}
-      <section className="calc-card">
-        <h2>Рабочие дни по этапам и ролям</h2>
-        <div className="calc-scroll">
-          <table className="calc-table edit">
-            <thead><tr><th>Этап</th>{roles.map((r) => <th key={r.id} className={calc.inTeam(r) ? '' : 'off'}>{r.name}</th>)}<th>Σ</th></tr></thead>
-            <tbody>
-              {STAGE_BASE.map((s) => (
-                <tr key={s.id} className={project.stages[s.id] ? '' : 'off'}>
-                  <td>{s.name}</td>
-                  {roles.map((r) => (
-                    <td key={r.id} className={calc.inTeam(r) ? '' : 'off'}><input type="number" min="0" step="0.5" value={hours[s.id]?.[r.id] ?? 0} onChange={(e) => upHours(s.id, r.id, e.target.value)} /></td>
-                  ))}
-                  <td>{fmt(roles.filter(calc.inTeam).reduce((a, r) => a + Number(hours[s.id]?.[r.id] || 0), 0), 1)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <div className="calc-grid">
         {/* ───── team ───── */}
         <section className="calc-card">
           <h2>Команда и ставки</h2>
@@ -459,7 +409,31 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs, lang }) {
             </table>
           </div>
         </section>
+      </div>
 
+      {/* ───── hours matrix ───── */}
+      <section className="calc-card">
+        <h2>Рабочие дни по этапам и ролям</h2>
+        <p className="calc-hint" style={{ marginTop: 0, marginBottom: 12 }}>Введите, сколько рабочих дней (8 часов) каждый специалист потратит на каждый этап. Шаг — полдня. Выключенные этапы и специалисты не считаются.</p>
+        <div className="calc-scroll">
+          <table className="calc-table edit">
+            <thead><tr><th>Этап</th>{roles.map((r) => <th key={r.id} className={calc.inTeam(r) ? '' : 'off'}>{r.name}</th>)}<th>Σ</th></tr></thead>
+            <tbody>
+              {STAGE_BASE.map((s) => (
+                <tr key={s.id} className={project.stages[s.id] ? '' : 'off'}>
+                  <td>{s.name}</td>
+                  {roles.map((r) => (
+                    <td key={r.id} className={calc.inTeam(r) ? '' : 'off'}><input type="number" min="0" step="0.5" value={hours[s.id]?.[r.id] ?? 0} onChange={(e) => upHours(s.id, r.id, e.target.value)} /></td>
+                  ))}
+                  <td>{fmt(roles.filter(calc.inTeam).reduce((a, r) => a + Number(hours[s.id]?.[r.id] || 0), 0), 1)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <div className="calc-grid">
         {/* ───── overhead ───── */}
         <section className="calc-card">
           <h2>Накладные расходы студии, €/мес</h2>
@@ -477,7 +451,38 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs, lang }) {
           </table>
           <p className="calc-hint">Накладные распределяются на все рабочие дни команды ({fmt(roles.reduce((a, r) => a + Number(r.billable), 0))} дн./мес).</p>
         </section>
+
+        {/* ───── breakdown ───── */}
+        <section className="calc-card">
+          <h2>Структура себестоимости</h2>
+          <table className="calc-table">
+            <thead><tr><th>Этап</th><th>Раб. дни</th><th>Труд</th><th>Накладные</th><th>Итого</th></tr></thead>
+            <tbody>
+              {calc.stages.map((s) => (
+                <tr key={s.id}><td>{s.name}</td><td>{fmt(s.hours, 1)}</td><td>{eur(s.labor)}</td><td>{eur(s.overhead)}</td><td>{eur(s.labor + s.overhead)}</td></tr>
+              ))}
+              <tr><td>Прямые расходы</td><td></td><td></td><td></td><td>{eur(calc.direct)}</td></tr>
+              <tr><td>Резерв {project.contingency} %</td><td></td><td></td><td></td><td>{eur(calc.contingency)}</td></tr>
+              <tr className="total"><td>Себестоимость</td><td>{fmt(calc.totalHours, 1)}</td><td>{eur(calc.labor)}</td><td>{eur(calc.over)}</td><td>{eur(calc.cost)}</td></tr>
+            </tbody>
+          </table>
+          <h2>Загрузка по ролям</h2>
+          <table className="calc-table">
+            <thead><tr><th>Роль</th><th>Чел.</th><th>Ставка</th><th>Раб. дни</th><th>Стоимость</th></tr></thead>
+            <tbody>
+              {calc.hoursByRole.filter((r) => r.hours > 0 || r.cost > 0).map((r) => (
+                <tr key={r.id}><td>{r.name}</td><td>{r.n}</td><td>{r.pay === 'm2' ? `${fmt(r.m2rate, 1)} €/м²` : r.pay === 'project' ? `${fmt(r.projectFee)} €/проект` : `${fmt(r.rate)} €/день`}</td><td>{fmt(r.hours, 1)}</td><td>{eur(r.cost)}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
       </div>
+
+      <section className="calc-card calc-bottom">
+        <h2>Подсказка по дням</h2>
+        <p className="calc-hint" style={{ marginTop: 0 }}>Если нужна отправная точка — кнопка заполнит таблицу дней оценкой от базы «{P.baseNote}» с учётом площади (степень 0.75) и сложности. Текущие значения будут заменены.</p>
+        <button type="button" className="calc-auto" onClick={() => { if (confirm('Заменить введённые дни расчётной оценкой?')) regenerate() }}>Заполнить дни оценкой по площади</button>
+      </section>
 
       <footer className="calc-foot">Все значения сохраняются в этом браузере. Страница закрыта от индексации.</footer>
     </main>
