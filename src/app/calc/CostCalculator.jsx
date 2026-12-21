@@ -106,6 +106,7 @@ export default function CostCalculator() {
         <nav className="calc-tabs calc-lang" aria-label="Язык коммерческого предложения">
           <span>Язык КП</span>
           <button type="button" className={lang === 'ru' ? 'on' : ''} onClick={() => setLang('ru')}>RU</button>
+          <button type="button" className={lang === 'uk' ? 'on' : ''} onClick={() => setLang('uk')}>UK</button>
           <button type="button" className={lang === 'en' ? 'on' : ''} onClick={() => setLang('en')}>EN</button>
         </nav>
       </div>} />
@@ -483,7 +484,7 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs, lang }) {
         {/* ───── breakdown ───── */}
         <section className="calc-card">
           <h2>Структура себестоимости</h2>
-          <table className="calc-table">
+          <div className="calc-scroll"><table className="calc-table">
             <thead><tr><th>Этап</th><th>Раб. дни</th><th>Труд</th><th>Накладные</th><th>Итого</th></tr></thead>
             <tbody>
               {calc.stages.map((s) => (
@@ -496,16 +497,16 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs, lang }) {
               <tr><td>Резерв {project.contingency} %</td><td></td><td></td><td></td><td>{eur(calc.contingency)}</td></tr>
               <tr className="total"><td>Себестоимость</td><td>{fmt(calc.totalHours, 1)}</td><td>{eur(calc.labor)}</td><td>{eur(calc.over)}</td><td>{eur(calc.cost)}</td></tr>
             </tbody>
-          </table>
+          </table></div>
           <h2>Загрузка по ролям</h2>
-          <table className="calc-table">
+          <div className="calc-scroll"><table className="calc-table">
             <thead><tr><th>Роль</th><th>Чел.</th><th>Ставка</th><th>Раб. дни</th><th>Стоимость</th></tr></thead>
             <tbody>
               {calc.hoursByRole.filter((r) => r.hours > 0 || r.cost > 0).map((r) => (
                 <tr key={r.id}><td>{r.name}</td><td>{r.n}</td><td>{r.pay === 'm2' ? `${fmt(r.m2rate, 1)} €/м²` : r.pay === 'project' ? `${fmt(r.projectFee)} €/проект` : `${fmt(r.rate)} €/день`}</td><td>{calc.fixedPay(r) ? '—' : fmt(r.hours, 1)}</td><td>{eur(r.cost)}</td></tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
         </section>
       </div>
 

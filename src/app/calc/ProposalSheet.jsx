@@ -21,6 +21,18 @@ const STUDIO = {
 const ROLE_EN = { cd: 'Creative director', sa: 'Senior architect', ar: 'Architect', id: 'Interior designer', '3d': '3D visualiser', pm: 'Project manager', ff: 'FF&E specialist', gd: 'Graphic designer' }
 
 
+const ROLE_UK = { cd: 'Креативний директор', sa: 'Старший архітектор', ar: 'Архітектор', id: 'Дизайнер інтер’єру', '3d': '3D-візуалізатор', pm: 'Проєкт-менеджер', ff: 'FF&E-фахівець', gd: 'Графічний дизайнер' }
+
+const WORKFLOW_UK = [
+  ['Перший контакт', 'Бриф, інформація про об’єкт і ця комерційна пропозиція.'],
+  ['Договір', 'Погодження та підписання договору, графіка та умов оплати.'],
+  ['Старт', 'Призначення команди, обміри та перша робоча зустріч із клієнтом.'],
+  ['Концепція', 'Планування, ідея концепції, матеріали та 3D-візуалізації.'],
+  ['Документація', 'Дизайн-проєкт і робоча документація.'],
+  ['FF&E', 'Специфікація, затвердження бюджету та закупівля меблів, світла й декору.'],
+  ['Будівництво', 'Авторський нагляд на об’єкті до відкриття.'],
+]
+
 const ROLE_RU = { cd: 'Креативный директор', sa: 'Старший архитектор', ar: 'Архитектор', id: 'Дизайнер интерьера', '3d': '3D-визуализатор', pm: 'Проект-менеджер', ff: 'FF&E-специалист', gd: 'Графический дизайнер' }
 
 const WORKFLOW_RU = [
@@ -144,6 +156,61 @@ const I18N = {
     eur: 'евро', usd: 'долларах США',
     locale: 'ru-RU', dateLocale: 'ru-RU',
   },
+  uk: {
+    tagline: 'Студія архітектури та дизайну інтер’єрів',
+    proposalFor: 'Комерційна пропозиція для:',
+    coverLine: (ty) => `Комерційна пропозиція на розроблення дизайн-проєкту інтер’єру: ${ty}`,
+    dateOfIssue: 'Дата випуску',
+    content: 'Зміст',
+    toc: ['Про студію', 'Етапи роботи', 'Лист', 'Склад послуг', 'Команда проєкту', 'Графік розроблення проєкту', 'Вартість проєкту', 'Графік платежів', 'Авторський нагляд', 'Контакти'],
+    profile: 'Про студію',
+    profileLead: (y) => `BELENKO — студія архітектури та дизайну інтер’єрів, заснована 2000 року в Барселоні. ${y} років ми проєктуємо ресторани, бари, готелі та приватні резиденції як завершений продукт: концепція, інтер’єр, бренд, меблі та відкриття.`,
+    profileText: 'Ми створюємо заклади, які працюють як бізнес: простори, які гості запам’ятовують, до яких повертаються і які рекомендують. Кожен проєкт особисто веде засновник студії Денис Беленко, а реалізує власна команда архітекторів, дизайнерів інтер’єру, 3D-візуалізаторів, фахівців FF&E та проєкт-менеджерів.',
+    stats: ['років практики', 'ресторанів, барів, готелів і резиденцій', 'країн — Європа, Близький Схід і США', 'людей у команді в Барселоні'],
+    awards: 'Нагороди',
+    workflow: 'Етапи роботи',
+    dear: (c) => `Шановний(а) ${c || 'клієнте'},`,
+    letter1: (name, area, ty, addr) => `${name} — проєкт, який нас по-справжньому захоплює. У доданій пропозиції — повний склад робіт з дизайну інтер’єру: ${ty}, ${area}${addr ? `, ${addr}` : ''}, а також команда проєкту, графік, вартість і умови оплати.`,
+    letter2: 'Наш підхід — проєктувати заклад як продукт: простір, що підтримує концепцію, операційну модель та економіку бізнесу і який гість відчуває з першої секунди. Кожен етап веде виділена команда і здає його завершеним, погодженим пакетом.',
+    letter3: (d) => `Ми готові розпочати ${d} і будемо раді обговорити будь-які уточнення складу робіт у зручний для вас час.`,
+    sincerely: 'З повагою,',
+    founder: 'Засновник і креативний директор BELENKO',
+    scope: 'Склад послуг',
+    scopeNote: 'У межах цього складу робіт BELENKO виступає автором проєкту та координує роботу з консультантами й підрядниками, призначеними клієнтом.',
+    team: 'Команда проєкту',
+    teamIntro: (n, d) => `Проєкт виконує виділена команда з ${n} фахівців. Термін розроблення проєкту: ${d} робочих днів.`,
+    daysTitle: 'Робочі дні команди', totalLeadShort: 'Дизайн-проєкт, усі етапи', daysHint: 'Робочі дні за етапами наведено в розділі 3.',
+    specialists: 'Залучені фахівці', specialist: 'ос.', specialistsU: 'ос.', projectTeam: 'Команда проєкту',
+    hoursByStage: 'Робочі години за етапами', hours: 'годин', totalHours: 'Усього робочих годин',
+    teamNote: 'етапи виконуються частково паралельно; календарний графік погоджується з клієнтом до початку робіт.',
+    schedule: 'Графік розроблення проєкту',
+    start: (d) => `Початок робіт: ${d}*`,
+    startNote: '* Дата старту дійсна протягом двох тижнів від дати цієї пропозиції.',
+    workingDays: 'робочих днів', totalLead: 'Загальний термін розроблення проєкту',
+    scheduleNote: 'після завершення кожного етапу час на коригування погоджується окремо. Час на правки, погодження та дозволи не включено. Етапи виконуються частково паралельно; загальний календарний графік погоджується з клієнтом.',
+    fees: 'Вартість проєкту',
+    feesIntro: (ty) => `Вартість дизайн-проєкту (${ty}) розраховується так:`,
+    feesSub: (a) => `Дизайн-проєкт інтер’єру — ${a}`,
+    designProject: (n, list) => `Дизайн-проєкт, етапи 1.1–1.${n} (${list})`,
+    costPer: (u) => `Вартість за ${u}`, totalDesign: 'Разом вартість дизайн-проєкту',
+    superSub: 'Авторський нагляд на етапі будівництва', superMonthly: 'Авторський нагляд, за місяць будівництва', superDuration: 'Орієнтовний термін будівництва', months: (n) => `${n} міс.`,
+    feesNote: (cur) => `у вартість не входять будівельні роботи, матеріали, меблі та обладнання, місцеві дозволи й погодження, обміри / 3D-сканування приміщення та відрядні витрати (переліт і проживання за фактом). Ціни вказано в ${cur} без ПДВ. Графік платежів наведено в розділі 5.`,
+    payment: 'Графік платежів', paymentSub: (m) => `Вартість дизайн-проєкту — ${m}`,
+    advanceFirst: (st) => `Аванс до початку етапу «${st}»`,
+    advance50: (st) => `${st} — аванс 50 %`, completion50: (st) => `${st} — оплата після здачі етапу 50 %`,
+    total: 'Разом',
+    paymentSuper: (m) => `Авторський нагляд оплачується щомісяця з початку будівельних робіт: ${m} на місяць.`,
+    paymentNote: 'Оплата здійснюється протягом 5 банківських днів від дати рахунку. Кожен етап починається після отримання відповідного авансу.',
+    supervision: 'Авторський нагляд',
+    superIntro: 'З початку будівництва BELENKO:',
+    superList: ['перевіряє матеріали, технічні заявки та креслення підрядника;', 'перевіряє прототипи, зразки та макети підрядників і постачальників;', 'взаємодіє з іншими консультантами та відповідає на запитання, щоб затверджений задум було реалізовано;', 'коригує проєктну документацію в разі питань реалізації на об’єкті;', 'виїжджає на об’єкт на ключових етапах і контролює якість та деталі робіт;', 'супроводжує закупівлю: стежить за виготовленням нестандартних виробів, затверджує креслення, координує постачання та контролює монтаж;', 'проводить фінальний обхід і стайлінг перед відкриттям.'],
+    superFee: (m) => `Авторський нагляд: ${m} на місяць`,
+    superNotIncluded: 'Авторський нагляд не включено до цієї пропозиції; його можна розрахувати окремо.',
+    superNote: 'Авторський нагляд не входить у вартість дизайн-проєкту та оплачується щомісяця після початку будівельних робіт. Відрядні витрати не включено й оплачуються за фактом (переліт, проживання та місцевий транспорт).',
+    contacts: 'Зв’яжіться з нами', contactsTitle: 'Контакти', barcelona: 'Барселона', inquiries: 'Загальні питання', follow: 'Ми в мережі',
+    eur: 'євро', usd: 'доларах США',
+    locale: 'uk-UA', dateLocale: 'uk-UA',
+  },
 }
 
 const WORKFLOW = [
@@ -157,8 +224,10 @@ const WORKFLOW = [
 ]
 
 export default function ProposalSheet({ P, project, calc, roles, base = '', assets = {} }) {
-  const ru = project.lang === 'ru'
-  const T = I18N[ru ? 'ru' : 'en']
+  const lang = ['ru', 'uk'].includes(project.lang) ? project.lang : 'en'
+  const ru = lang !== 'en' // Cyrillic layout (RU or UK)
+  const uk = lang === 'uk'
+  const T = I18N[lang]
   const ft2mode = project.units === 'ft2'
   const FT2 = 10.7639
   // assets: optional data URIs prefetched by the PDF endpoint (keys: cover, coverSmall, logoDark, logoWhite)
@@ -184,11 +253,11 @@ export default function ProposalSheet({ P, project, calc, roles, base = '', asse
 
   const area = calc.area ?? (ft2mode ? (Number(project.area) || 0) / FT2 : Number(project.area) || 0) // m²
   const ft2 = Math.round(area * FT2)
-  const typeEn = ru ? (P.typesRu?.[project.type] || 'проект') : (P.typesEn?.[project.type] || 'Project')
-  const name = project.name || (ru ? `Проект: ${typeEn}` : `${typeEn} project`)
-  const stageName = (st) => ru ? (P.scope?.[st.id]?.ru || st.name) : st.en
-  const roleName = (r) => ru ? (ROLE_RU[r.id] || r.name) : (ROLE_EN[r.id] || r.name)
-  const WF = ru ? WORKFLOW_RU : WORKFLOW
+  const typeEn = uk ? (P.typesUk?.[project.type] || 'проєкт') : ru ? (P.typesRu?.[project.type] || 'проект') : (P.typesEn?.[project.type] || 'Project')
+  const name = project.name || (uk ? `Проєкт: ${typeEn}` : ru ? `Проект: ${typeEn}` : `${typeEn} project`)
+  const stageName = (st) => uk ? (P.scope?.[st.id]?.uk || st.name) : ru ? (P.scope?.[st.id]?.ru || st.name) : st.en
+  const roleName = (r) => uk ? (ROLE_UK[r.id] || r.name) : ru ? (ROLE_RU[r.id] || r.name) : (ROLE_EN[r.id] || r.name)
+  const WF = uk ? WORKFLOW_UK : ru ? WORKFLOW_RU : WORKFLOW
   const today = new Date()
   const fmtDate = (d) => d.toLocaleDateString(T.dateLocale, { day: '2-digit', month: '2-digit', year: 'numeric' })
   const start = project.startDate ? new Date(project.startDate) : new Date(today.getTime() + 14 * 86400000)
@@ -301,7 +370,7 @@ export default function ProposalSheet({ P, project, calc, roles, base = '', asse
           <p>{T.letter1(name, ft2mode ? ft(ft2) : m2(area), typeEn.toLowerCase(), project.address)}</p>
           <p>{T.letter2}</p>
           <p>{T.letter3(startText)}</p>
-          <p>{T.sincerely}<br />{ru ? 'Денис Беленко' : 'Denys Belenko'}<br /><span className="pp-muted">{T.founder}</span></p>
+          <p>{T.sincerely}<br />{uk ? 'Денис Беленко' : ru ? 'Денис Беленко' : 'Denys Belenko'}<br /><span className="pp-muted">{T.founder}</span></p>
         </div>
         <Foot n={++pn} title={T.toc[2]} />
       </div>
@@ -316,7 +385,7 @@ export default function ProposalSheet({ P, project, calc, roles, base = '', asse
             return (
               <div key={s.id} className="pp-scope-block">
                 <h3>1.{i + 1}{'\u2002'}{stageName(s)}</h3>
-                <ul>{((ru ? sc?.items_ru : sc?.items) || sc?.items || []).map((it) => <li key={it}>{it}</li>)}</ul>
+                <ul>{((uk ? sc?.items_uk : ru ? sc?.items_ru : sc?.items) || sc?.items || []).map((it) => <li key={it}>{it}</li>)}</ul>
               </div>
             )
           })}
@@ -352,7 +421,7 @@ export default function ProposalSheet({ P, project, calc, roles, base = '', asse
         <p className="pp-small" style={{ marginTop: '4mm' }}>{T.daysHint}</p>
         </div>
         </div>
-        <p className="pp-note"><b>{ru ? 'Примечание:' : 'Note:'}</b> {T.teamNote}</p>
+        <p className="pp-note"><b>{uk ? 'Примітка:' : ru ? 'Примечание:' : 'Note:'}</b> {T.teamNote}</p>
         <Foot n={++pn} title={T.toc[4]} />
       </div>
 
@@ -370,7 +439,7 @@ export default function ProposalSheet({ P, project, calc, roles, base = '', asse
             <tr className="pp-total"><td></td><td>{T.totalLead}</td><td className="pp-num">{totalDays}</td><td className="pp-unit">{T.workingDays}</td></tr>
           </tbody>
         </table>
-        <p className="pp-note"><b>{ru ? 'Примечание:' : 'Note:'}</b> {T.scheduleNote}</p>
+        <p className="pp-note"><b>{uk ? 'Примітка:' : ru ? 'Примечание:' : 'Note:'}</b> {T.scheduleNote}</p>
         <Foot n={++pn} title={T.toc[5]} />
       </div>
 
@@ -396,7 +465,7 @@ export default function ProposalSheet({ P, project, calc, roles, base = '', asse
             </tbody></table>
           </>
         )}
-        <p className="pp-note"><b>{ru ? 'Примечание:' : 'Note:'}</b> {T.feesNote(usd ? T.usd : T.eur)}</p>
+        <p className="pp-note"><b>{uk ? 'Примітка:' : ru ? 'Примечание:' : 'Note:'}</b> {T.feesNote(usd ? T.usd : T.eur)}</p>
         <Foot n={++pn} title={T.toc[6]} />
       </div>
 
