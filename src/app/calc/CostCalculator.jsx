@@ -159,7 +159,7 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs, lang }) {
     const area0 = areaM2(project)
     const perM2 = (r) => r.pay === 'm2'
     const perProject = (r) => r.pay === 'project'
-    const fixedFee = (r) => perM2(r) ? Number(r.m2rate || 0) * area0 : perProject(r) ? Number(r.projectFee || 0) * headcount(r) : 0
+    const fixedFee = (r) => perM2(r) ? Number(r.m2rate || 0) * (Number(r.m2area) > 0 ? Number(r.m2area) : area0) : perProject(r) ? Number(r.projectFee || 0) * headcount(r) : 0
     // for roles paid per m² or per project, the fee is spread over their stages in proportion to days (equally if no days)
     const activeStages = STAGE_BASE.filter((s) => project.stages[s.id])
     const roleHoursTotal = {}
@@ -384,42 +384,42 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs, lang }) {
         {/* ───── team ───── */}
         <section className="calc-card">
           <h2>Команда и ставки</h2>
-          <p className="calc-hint">Ставка = оклад ÷ рабочие дни на проектах в месяц. Накладные добавляются отдельно: {fmt(calc.overheadPerHour)} €/день. Для специалиста «за м²» стоимость = гонорар × площадь проекта, «за проект» — фиксированный гонорар × число таких специалистов в команде; рабочие дни у них не учитываются.</p>
-          <div className="calc-scroll">
-            <table className="calc-table edit">
-              <thead><tr><th>Роль</th><th>Оплата</th><th>Оклад, €/мес</th><th>Раб. дней/мес</th><th>Ставка</th></tr></thead>
-              <tbody>
-                {roles.map((r, i) => (
-                  <tr key={r.id}>
-                    <td><input value={r.name} onChange={(e) => upRole(i, 'name', e.target.value)} /></td>
-                    <td>
-                      <select value={r.pay || 'hour'} onChange={(e) => upRole(i, 'pay', e.target.value)}>
-                        <option value="hour">по дням</option>
-                        <option value="m2">за м²</option>
-                        <option value="project">за проект</option>
-                      </select>
-                    </td>
-                    {r.pay === 'm2' ? (
-                      <>
-                        <td colSpan={2} className="calc-m2"><span>Гонорар, €/м² площади проекта</span><input type="number" min="0" step="0.5" value={r.m2rate ?? 0} onChange={(e) => upRole(i, 'm2rate', e.target.value)} /></td>
-                        <td>{fmt(r.m2rate, 1)} €/м²</td>
-                      </>
-                    ) : r.pay === 'project' ? (
-                      <>
-                        <td colSpan={2} className="calc-m2"><span>Гонорар за проект, € (на одного специалиста)</span><input type="number" min="0" step="50" value={r.projectFee ?? 0} onChange={(e) => upRole(i, 'projectFee', e.target.value)} /></td>
-                        <td>{fmt(r.projectFee)} €/проект</td>
-                      </>
-                    ) : (
-                      <>
-                        <td><input type="number" min="0" value={r.salary} onChange={(e) => upRole(i, 'salary', e.target.value)} /></td>
-                        <td><input type="number" min="1" value={r.billable} onChange={(e) => upRole(i, 'billable', e.target.value)} /></td>
-                        <td>{fmt(calc.rate[r.id])} €/день</td>
-                      </>
-                    )}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          <p className="calc-hint" style={{ marginTop: 0 }}>Выберите форму оплаты для каждого специалиста: <b>по дням</b> — оклад в месяц и рабочие дни в месяц (ставка = оклад ÷ дни); <b>за м²</b> — цена за м² и количество метров; <b>за проект</b> — фиксированный гонорар. Накладные: {fmt(calc.overheadPerHour)} € на рабочий день.</p>
+          <div className="calc-roles">
+            {roles.map((r, i) => {
+              const pay = r.pay || 'hour'
+              return (
+                <div key={r.id} className="calc-role">
+                  <input className="calc-role-name" value={r.name} onChange={(e) => upRole(i, 'name', e.target.value)} />
+                  <select value={pay} onChange={(e) => upRole(i, 'pay', e.target.value)}>
+                    <option value="hour">по дням</option>
+                    <option value="m2">за м²</option>
+                    <option value="project">за проект</option>
+                  </select>
+                  {pay === 'hour' && (
+                    <>
+                      <label>Оклад, €/мес<input type="number" min="0" value={r.salary} onChange={(e) => upRole(i, 'salary', e.target.value)} /></label>
+                      <label>Раб. дней/мес<input type="number" min="1" value={r.billable} onChange={(e) => upRole(i, 'billable', e.target.value)} /></label>
+                      <div className="calc-role-rate"><span>Ставка</span><strong>{fmt(calc.rate[r.id])} €/день</strong></div>
+                    </>
+                  )}
+                  {pay === 'm2' && (
+                    <>
+                      <label>Цена, €/м²<input type="number" min="0" step="0.5" value={r.m2rate ?? 0} onChange={(e) => upRole(i, 'm2rate', e.target.value)} /></label>
+                      <label>Метров, м²<input type="number" min="0" placeholder={String(Math.round(calc.area))} value={r.m2area ?? ''} onChange={(e) => upRole(i, 'm2area', e.target.value)} /></label>
+                      <div className="calc-role-rate"><span>Гонорар</span><strong>{eur(Number(r.m2rate || 0) * (Number(r.m2area) > 0 ? Number(r.m2area) : calc.area))}</strong></div>
+                    </>
+                  )}
+                  {pay === 'project' && (
+                    <>
+                      <label>Гонорар за проект, €<input type="number" min="0" step="50" value={r.projectFee ?? 0} onChange={(e) => upRole(i, 'projectFee', e.target.value)} /></label>
+                      <div />
+                      <div className="calc-role-rate"><span>Гонорар</span><strong>{eur(Number(r.projectFee || 0))}</strong></div>
+                    </>
+                  )}
+                </div>
+              )
+            })}
           </div>
         </section>
       </div>
