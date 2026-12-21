@@ -75,6 +75,10 @@ html body .calc.calc .calc-kpi strong, html body .calc.calc h1 { font-family: 'O
 .calc-count button { padding: 0; width: 28px; height: 28px; font-size: 16px; line-height: 1; background: #fff; color: #1a1a1c; border: 1px solid #d6d4ce; }
 .calc-count button:disabled { opacity: .4; cursor: default; }
 .calc-count input { width: 48px; text-align: center; padding: 4px; font-size: 14px; }
+.calc-days { display: flex !important; flex-direction: row !important; align-items: center; gap: 4px; margin-left: 10px; }
+.calc-days input { width: 64px; }
+.calc-days span { font-size: 12px; color: #6f6d68; }
+.calc-days-fixed { margin-left: 10px; font-size: 12px; color: #8a8882; white-space: nowrap; }
 .calc-roles { display: flex; flex-direction: column; }
 .calc-role { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr 1fr; gap: 10px; align-items: end; padding: 10px 0; border-bottom: 1px solid #ecebe6; }
 .calc-role label { font-size: 11px; }
@@ -120,6 +124,7 @@ html body .calc.calc .calc-kpi strong, html body .calc.calc h1 { font-family: 'O
   .calc input, .calc select, .calc-table.edit input, .calc-count input { font-size: 16px; }
   .calc-grid > *, .calc-row > *, .calc-team > * { min-width: 0; }
   .calc-team-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+  .calc-days input { width: 56px; }
   .calc-count { flex-shrink: 0; }
   .calc-count button { width: 34px; height: 34px; }
   .calc-count input { width: 52px; }

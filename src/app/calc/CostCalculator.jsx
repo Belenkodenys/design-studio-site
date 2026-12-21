@@ -130,14 +130,49 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs, lang }) {
       return old
     } catch { return null }
   }
-  const [project, setProject] = useState(() => { const d = loadSaved(); return d?.project ? { ...defaultProject(P), ...d.project } : defaultProject(P) })
-  const [hours, setHours] = useState(() => { const d = loadSaved(); return d?.hours ? d.hours : {} })
+  const [project, setProject] = useState(() => {
+    const d = loadSaved()
+    const pr = d?.project ? { ...defaultProject(P), ...d.project } : defaultProject(P)
+    if (d?.hours && !Object.values(pr.team || {}).some((t) => t && t.days != null)) { // old saves: matrix → days per specialist
+      const team = { ...(pr.team || {}) }
+      for (const st of Object.keys(d.hours)) for (const r of Object.keys(d.hours[st])) {
+        team[r] = { ...(team[r] || { on: true, n: 1 }), days: Math.round(((team[r]?.days || 0) + Number(d.hours[st][r] || 0)) * 2) / 2 }
+      }
+      pr.team = team
+    }
+    return pr
+  })
   useEffect(() => {
-    try { localStorage.setItem(STORAGE, JSON.stringify({ project, hours })) } catch {}
-  }, [project, hours, STORAGE])
+    try { localStorage.setItem(STORAGE, JSON.stringify({ project })) } catch {}
+  }, [project, STORAGE])
 
-  // the venue type is descriptive (it goes into the proposal); hours depend on area and complexity only
-  const regenerate = () => setHours(autoHours(P, areaM2(project), Number(project.complexity) || 1))
+  // Days are entered per specialist for the whole project; they are split across the active
+  // stages in the proportions of the base table (equally when the base has no entry).
+  const splitDays = (team, stagesOn) => {
+    const out = {}
+    const activeIds = STAGE_BASE.filter((st) => stagesOn[st.id]).map((st) => st.id)
+    for (const r of roles) {
+      const total = Number(team?.[r.id]?.days) || 0
+      const weights = activeIds.map((id) => Number(STAGE_BASE.find((st) => st.id === id)?.hours?.[r.id] || 0))
+      const wsum = weights.reduce((a, w) => a + w, 0)
+      activeIds.forEach((id, i) => {
+        out[id] = out[id] || {}
+        out[id][r.id] = total ? (wsum ? total * weights[i] / wsum : total / activeIds.length) : 0
+      })
+    }
+    return out
+  }
+  const hours = useMemo(() => splitDays(project.team, project.stages), [project.team, project.stages, roles, STAGE_BASE]) // eslint-disable-line react-hooks/exhaustive-deps
+  // optional helper: estimate each specialist's days from the base table, area and complexity
+  const regenerate = () => {
+    const est = autoHours(P, areaM2(project), Number(project.complexity) || 1)
+    const team = { ...(project.team || {}) }
+    for (const r of roles) {
+      const d = STAGE_BASE.filter((st) => project.stages[st.id]).reduce((a, st) => a + Number(est[st.id]?.[r.id] || 0), 0)
+      team[r.id] = { ...(team[r.id] || { on: true, n: 1 }), days: Math.round(d * 2) / 2 }
+    }
+    upProj('team', team)
+  }
 
   // ─────────── calculations ───────────
   const calc = useMemo(() => {
@@ -221,7 +256,6 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs, lang }) {
   const upRole = (i, k, v) => setRoles((rs) => rs.map((r, j) => (j === i ? { ...r, [k]: v } : r)))
   const upOver = (i, k, v) => setOverhead((os) => os.map((o, j) => (j === i ? { ...o, [k]: v } : o)))
   const upProj = (k, v) => setProject((p) => ({ ...p, [k]: v }))
-  const upHours = (s, r, v) => setHours((h) => ({ ...h, [s]: { ...(h[s] || {}), [r]: v } }))
   const [pdfBusy, setPdfBusy] = useState(false)
   const downloadPdf = async () => {
     if (pdfBusy) return
@@ -246,7 +280,6 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs, lang }) {
   const reset = () => {
     if (!confirm('Сбросить все значения к настройкам по умолчанию?')) return
     setRoles(DEFAULT_ROLES); setOverhead(DEFAULT_OVERHEAD); setProject(defaultProject(P))
-    setHours({})
   }
 
   return (
@@ -340,12 +373,15 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs, lang }) {
                     <button type="button" onClick={() => set({ n: Math.max(1, (Number(t.n) || 1) - 1) })} disabled={t.on === false}>−</button>
                     <input type="number" min="1" value={t.n ?? 1} onChange={(e) => set({ n: e.target.value })} disabled={t.on === false} />
                     <button type="button" onClick={() => set({ n: (Number(t.n) || 1) + 1 })} disabled={t.on === false}>+</button>
+                    {(r.pay || 'hour') === 'hour'
+                      ? <label className="calc-days"><input type="number" min="0" step="0.5" value={t.days ?? ''} placeholder="0" onChange={(e) => set({ days: e.target.value })} disabled={t.on === false} /><span>дн.</span></label>
+                      : <span className="calc-days-fixed">{r.pay === 'm2' ? 'за м²' : 'за проект'}</span>}
                   </div>
                 </div>
               )
             })}
           </div>
-          <p className="calc-hint">Галочка включает специалиста в проект, число — сколько таких специалистов работают параллельно. Рабочие дни каждого вводятся вручную в таблице ниже.</p>
+          <p className="calc-hint">Галочка включает специалиста в проект; «− 1 +» — сколько таких специалистов работают параллельно (влияет на срок); «дн.» — сколько рабочих дней (8 часов) специалист потратит на проект, шаг полдня. У оплачиваемых за м² или за проект дни не нужны.</p>
 
           <h2>Прямые расходы</h2>
           <div className="calc-row three">
@@ -424,27 +460,6 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs, lang }) {
         </section>
       </div>
 
-      {/* ───── hours matrix ───── */}
-      <section className="calc-card">
-        <h2>Рабочие дни по этапам и ролям</h2>
-        <p className="calc-hint" style={{ marginTop: 0, marginBottom: 12 }}>Введите, сколько рабочих дней (8 часов) каждый специалист потратит на каждый этап. Шаг — полдня. Выключенные этапы и специалисты не считаются.</p>
-        <div className="calc-scroll">
-          <table className="calc-table edit">
-            <thead><tr><th>Этап</th>{roles.map((r) => <th key={r.id} className={calc.inTeam(r) && !calc.fixedPay(r) ? '' : 'off'}>{r.name}{calc.fixedPay(r) && <div className="calc-sub">{r.pay === 'm2' ? 'за м²' : 'за проект'} — дни не считаются</div>}</th>)}<th>Σ</th></tr></thead>
-            <tbody>
-              {STAGE_BASE.map((s) => (
-                <tr key={s.id} className={project.stages[s.id] ? '' : 'off'}>
-                  <td>{s.name}</td>
-                  {roles.map((r) => (
-                    <td key={r.id} className={calc.inTeam(r) && !calc.fixedPay(r) ? '' : 'off'}><input type="number" min="0" step="0.5" value={hours[s.id]?.[r.id] ?? 0} disabled={calc.fixedPay(r)} onChange={(e) => upHours(s.id, r.id, e.target.value)} /></td>
-                  ))}
-                  <td>{fmt(roles.filter((r) => calc.inTeam(r) && !calc.fixedPay(r)).reduce((a, r) => a + Number(hours[s.id]?.[r.id] || 0), 0), 1)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
 
       <div className="calc-grid">
         {/* ───── overhead ───── */}
@@ -496,8 +511,8 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs, lang }) {
 
       <section className="calc-card calc-bottom">
         <h2>Подсказка по дням</h2>
-        <p className="calc-hint" style={{ marginTop: 0 }}>Если нужна отправная точка — кнопка заполнит таблицу дней оценкой от базы «{P.baseNote}» с учётом площади (степень 0.75) и сложности. Текущие значения будут заменены.</p>
-        <button type="button" className="calc-auto" onClick={() => { if (confirm('Заменить введённые дни расчётной оценкой?')) regenerate() }}>Заполнить дни оценкой по площади</button>
+        <p className="calc-hint" style={{ marginTop: 0 }}>Если нужна отправная точка — кнопка подставит каждому специалисту оценку дней от базы «{P.baseNote}» с учётом площади (степень 0.75), сложности и включённых этапов. Введённые дни будут заменены.</p>
+        <button type="button" className="calc-auto" onClick={() => { if (confirm('Заменить введённые дни расчётной оценкой?')) regenerate() }}>Подставить оценку дней по площади</button>
       </section>
 
       <footer className="calc-foot">Все значения сохраняются в этом браузере. Страница закрыта от индексации.</footer>
