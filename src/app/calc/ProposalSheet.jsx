@@ -313,7 +313,7 @@ export default function ProposalSheet({ P, project, calc, roles, base = '', asse
   const days = (stage) => {
     let d = 0
     for (const r of roles) {
-      if (team[r.id]?.on === false || r.pay === 'm2' || r.pay === 'project') continue // fixed-fee roles: days not counted
+      if (team[r.id]?.on === false) continue
       const h = Number(calc.stageHours?.[stage.id]?.[r.id] || 0)
       if (h) d = Math.max(d, h / dayCap(r))
     }

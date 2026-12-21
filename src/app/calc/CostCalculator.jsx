@@ -206,7 +206,7 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs, lang }) {
     const area = area0
     const hoursByRole = active.map((r) => {
       const fixed = perM2(r) || perProject(r)
-      const h = fixed ? 0 : stages.reduce((a, s) => a + Number(hours[s.id]?.[r.id] || 0), 0)
+      const h = stages.reduce((a, s) => a + Number(hours[s.id]?.[r.id] || 0), 0) // for fixed-fee roles the days only drive the schedule
       const cost = fixed ? fixedFee(r) : h * rate[r.id]
       return { ...r, n: headcount(r), rate: rate[r.id], hours: h, cost }
     })
@@ -353,15 +353,14 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs, lang }) {
                     <button type="button" onClick={() => set({ n: Math.max(1, (Number(t.n) || 1) - 1) })} disabled={t.on === false}>−</button>
                     <input type="number" min="1" value={t.n ?? 1} onChange={(e) => set({ n: e.target.value })} disabled={t.on === false} />
                     <button type="button" onClick={() => set({ n: (Number(t.n) || 1) + 1 })} disabled={t.on === false}>+</button>
-                    {(r.pay || 'hour') === 'hour'
-                      ? <label className="calc-days"><input type="number" min="0" step="0.5" value={t.days ?? ''} placeholder="0" onChange={(e) => set({ days: e.target.value })} disabled={t.on === false} /><span>дн.</span></label>
-                      : <span className="calc-days-fixed">{r.pay === 'm2' ? 'за м²' : 'за проект'}</span>}
+                    {(r.pay || 'hour') !== 'hour' && <span className="calc-days-fixed">{r.pay === 'm2' ? 'за м²' : 'за проект'}</span>}
+                    <label className="calc-days"><input type="number" min="0" step="0.5" value={t.days ?? ''} placeholder="0" onChange={(e) => set({ days: e.target.value })} disabled={t.on === false} /><span>дн.</span></label>
                   </div>
                 </div>
               )
             })}
           </div>
-          <p className="calc-hint">Галочка включает специалиста в проект; «− 1 +» — сколько таких специалистов работают параллельно (влияет на срок); «дн.» — сколько рабочих дней (8 часов) специалист потратит на проект, шаг полдня. У оплачиваемых за м² или за проект дни не нужны.</p>
+          <p className="calc-hint">Дни у специалистов «за м²» и «за проект» не влияют на стоимость, только на график. Галочка включает специалиста в проект; «− 1 +» — сколько таких специалистов работают параллельно (влияет на срок); «дн.» — сколько рабочих дней (8 часов) специалист потратит на проект, шаг полдня.</p>
 
           <h2>Прямые расходы</h2>
           <div className="calc-row three">
@@ -423,6 +422,7 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs, lang }) {
                     <>
                       <label>Цена, €/м²<input type="number" min="0" step="0.5" value={r.m2rate ?? 0} onChange={(e) => upRole(i, 'm2rate', e.target.value)} /></label>
                       <label>Метров, м²<input type="number" min="0" placeholder={String(Math.round(calc.area))} value={r.m2area ?? ''} onChange={(e) => upRole(i, 'm2area', e.target.value)} /></label>
+<label>Дней на проект (для графика)<input type="number" min="0" step="0.5" value={project.team?.[r.id]?.days ?? ''} onChange={(e) => upProj('team', { ...(project.team || {}), [r.id]: { ...(project.team?.[r.id] || { on: true, n: 1 }), days: e.target.value } })} /></label>
                       <div className="calc-role-rate"><span>Гонорар</span><strong>{eur(Number(r.m2rate || 0) * (Number(r.m2area) > 0 ? Number(r.m2area) : calc.area))}</strong></div>
                     </>
                   )}
@@ -430,6 +430,7 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs, lang }) {
                     <>
                       <label>Гонорар за проект, €<input type="number" min="0" step="50" value={r.projectFee ?? 0} onChange={(e) => upRole(i, 'projectFee', e.target.value)} /></label>
                       <div />
+<label>Дней на проект (для графика)<input type="number" min="0" step="0.5" value={project.team?.[r.id]?.days ?? ''} onChange={(e) => upProj('team', { ...(project.team || {}), [r.id]: { ...(project.team?.[r.id] || { on: true, n: 1 }), days: e.target.value } })} /></label>
                       <div className="calc-role-rate"><span>Гонорар</span><strong>{eur(Number(r.projectFee || 0))}</strong></div>
                     </>
                   )}
