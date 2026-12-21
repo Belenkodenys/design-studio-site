@@ -52,7 +52,7 @@ const I18N = {
     coverLine: (t) => `Commercial proposal for interior design project for ${t}`,
     dateOfIssue: 'Date of issue',
     content: 'Content',
-    toc: ['Studio profile', 'Project workflow', 'Letter', 'Scope of services', 'Project team', 'Project development schedule', 'Project fees', 'Payment schedule', 'Author supervision', 'Contacts'],
+    toc: ['Studio profile', 'Scope of services', 'Project development schedule', 'Project fees and payment schedule', 'Author supervision', 'Contacts'],
     profile: 'Studio profile',
     profileLead: (y) => `BELENKO is an architecture and interior design studio founded in 2000 and based in Barcelona. For ${y} years we have designed restaurants, bars, hotels and private residences as complete products: concept, interior, brand, furniture and opening.`,
     profileText: 'We design venues that work as a business: spaces that guests remember, return to and recommend. Every project is led personally by the founder, Denys Belenko, and delivered by an in-house team of architects, interior designers, 3D visualisers, FF&E specialists and project managers.',
@@ -84,7 +84,7 @@ const I18N = {
     designProject: (n, list) => `Design project, stages 1.1–1.${n} (${list})`,
     costPer: (u) => `Cost per ${u}`, totalDesign: 'Total cost of the design project',
     superSub: 'Author supervision during construction', superMonthly: 'Author supervision fee, per month of construction', superDuration: 'Estimated duration of construction', months: (n) => `${n} months`,
-    feesNote: (cur) => `the fee does not include the cost of construction, materials, furniture and equipment, local permits and city submittals, measured survey / 3D scanning of the premises, and travel expenses (airfare and accommodation at cost). Prices are quoted in ${cur} and exclude VAT. The payment schedule is given in section 5.`,
+    feesNote: (cur) => `the fee does not include the cost of construction, materials, furniture and equipment, local permits and city submittals, measured survey / 3D scanning of the premises, and travel expenses (airfare and accommodation at cost). Prices are quoted in ${cur} and exclude VAT. The payment schedule is given in section 3.2.`,
     payment: 'Payment schedule', paymentSub: (m) => `Interior design fees — ${m}`,
     advanceFirst: (st) => `Advance payment before the start of the ${st.toLowerCase()} stage`,
     advance50: (st) => `${st} — advance payment 50 %`, completion50: (st) => `${st} — completion payment upon delivery 50 %`,
@@ -107,7 +107,7 @@ const I18N = {
     coverLine: (t) => `Коммерческое предложение на разработку дизайн-проекта интерьера: ${t}`,
     dateOfIssue: 'Дата выпуска',
     content: 'Содержание',
-    toc: ['О студии', 'Этапы работы', 'Письмо', 'Состав услуг', 'Команда проекта', 'График разработки проекта', 'Стоимость проекта', 'График платежей', 'Авторский надзор', 'Контакты'],
+    toc: ['О студии', 'Состав услуг', 'График разработки проекта', 'Стоимость и график платежей', 'Авторский надзор', 'Контакты'],
     profile: 'О студии',
     profileLead: (y) => `BELENKO — студия архитектуры и дизайна интерьеров, основанная в 2000 году в Барселоне. ${y} лет мы проектируем рестораны, бары, отели и частные резиденции как законченный продукт: концепция, интерьер, бренд, мебель и открытие.`,
     profileText: 'Мы создаём заведения, которые работают как бизнес: пространства, которые гости запоминают, в которые возвращаются и которые рекомендуют. Каждый проект лично ведёт основатель студии Денис Беленко, а реализует собственная команда архитекторов, дизайнеров интерьера, 3D-визуализаторов, специалистов FF&E и проект-менеджеров.',
@@ -139,7 +139,7 @@ const I18N = {
     designProject: (n, list) => `Дизайн-проект, этапы 1.1–1.${n} (${list})`,
     costPer: (u) => `Стоимость за ${u}`, totalDesign: 'Итого стоимость дизайн-проекта',
     superSub: 'Авторский надзор на этапе строительства', superMonthly: 'Авторский надзор, за месяц строительства', superDuration: 'Ориентировочный срок строительства', months: (n) => `${n} мес.`,
-    feesNote: (cur) => `в стоимость не входят строительные работы, материалы, мебель и оборудование, местные разрешения и согласования, обмеры / 3D-сканирование помещения и командировочные расходы (перелёт и проживание по факту). Цены указаны в ${cur} без НДС. График платежей приведён в разделе 5.`,
+    feesNote: (cur) => `в стоимость не входят строительные работы, материалы, мебель и оборудование, местные разрешения и согласования, обмеры / 3D-сканирование помещения и командировочные расходы (перелёт и проживание по факту). Цены указаны в ${cur} без НДС. График платежей приведён в п. 3.2.`,
     payment: 'График платежей', paymentSub: (m) => `Стоимость дизайн-проекта — ${m}`,
     advanceFirst: (st) => `Аванс до начала этапа «${st}»`,
     advance50: (st) => `${st} — аванс 50 %`, completion50: (st) => `${st} — оплата по сдаче этапа 50 %`,
@@ -162,7 +162,7 @@ const I18N = {
     coverLine: (ty) => `Комерційна пропозиція на розроблення дизайн-проєкту інтер’єру: ${ty}`,
     dateOfIssue: 'Дата випуску',
     content: 'Зміст',
-    toc: ['Про студію', 'Етапи роботи', 'Лист', 'Склад послуг', 'Команда проєкту', 'Графік розроблення проєкту', 'Вартість проєкту', 'Графік платежів', 'Авторський нагляд', 'Контакти'],
+    toc: ['Про студію', 'Склад послуг', 'Графік розроблення проєкту', 'Вартість і графік платежів', 'Авторський нагляд', 'Контакти'],
     profile: 'Про студію',
     profileLead: (y) => `BELENKO — студія архітектури та дизайну інтер’єрів, заснована 2000 року в Барселоні. ${y} років ми проєктуємо ресторани, бари, готелі та приватні резиденції як завершений продукт: концепція, інтер’єр, бренд, меблі та відкриття.`,
     profileText: 'Ми створюємо заклади, які працюють як бізнес: простори, які гості запам’ятовують, до яких повертаються і які рекомендують. Кожен проєкт особисто веде засновник студії Денис Беленко, а реалізує власна команда архітекторів, дизайнерів інтер’єру, 3D-візуалізаторів, фахівців FF&E та проєкт-менеджерів.',
@@ -194,7 +194,7 @@ const I18N = {
     designProject: (n, list) => `Дизайн-проєкт, етапи 1.1–1.${n} (${list})`,
     costPer: (u) => `Вартість за ${u}`, totalDesign: 'Разом вартість дизайн-проєкту',
     superSub: 'Авторський нагляд на етапі будівництва', superMonthly: 'Авторський нагляд, за місяць будівництва', superDuration: 'Орієнтовний термін будівництва', months: (n) => `${n} міс.`,
-    feesNote: (cur) => `у вартість не входять будівельні роботи, матеріали, меблі та обладнання, місцеві дозволи й погодження, обміри / 3D-сканування приміщення та відрядні витрати (переліт і проживання за фактом). Ціни вказано в ${cur} без ПДВ. Графік платежів наведено в розділі 5.`,
+    feesNote: (cur) => `у вартість не входять будівельні роботи, матеріали, меблі та обладнання, місцеві дозволи й погодження, обміри / 3D-сканування приміщення та відрядні витрати (переліт і проживання за фактом). Ціни вказано в ${cur} без ПДВ. Графік платежів наведено в п. 3.2.`,
     payment: 'Графік платежів', paymentSub: (m) => `Вартість дизайн-проєкту — ${m}`,
     advanceFirst: (st) => `Аванс до початку етапу «${st}»`,
     advance50: (st) => `${st} — аванс 50 %`, completion50: (st) => `${st} — оплата після здачі етапу 50 %`,
@@ -225,36 +225,36 @@ const WORKFLOW = [
 
 // minimal black-and-white Gantt: one bar per stage, sequential, 5-day weeks
 function Gantt({ rows, total, weekLabel, totalLabel, daysLabel }) {
-  const W = 560, labelW = 190, left = labelW, right = W - 4, top = 26, rowH = 26, barH = 11
+  const W = 560, labelW = 200, left = labelW, right = W - 4, top = 30, rowH = 40, barH = 16
   const span = right - left
   const bars = rows.map((r) => ({ ...r, s: r.start, e: r.end }))
   const horizon = Math.max(total, ...bars.map((b) => b.e))
   const weeks = Math.max(1, Math.ceil(horizon / 5))
   const x = (d) => left + (d / (weeks * 5)) * span
-  const H = top + rows.length * rowH + 36
+  const H = top + rows.length * rowH + 44
   return (
     <svg className="pp-gantt" viewBox={`0 0 ${W} ${H}`} width="100%" xmlns="http://www.w3.org/2000/svg" fontFamily="Inter, Helvetica, Arial, sans-serif" fill="#111">
       {Array.from({ length: weeks + 1 }, (_, i) => (
         <g key={i}>
-          <line x1={x(i * 5)} x2={x(i * 5)} y1={top - 6} y2={H - 30} stroke={i === 0 || i === weeks ? '#111' : '#cfcdc8'} strokeWidth={i === 0 || i === weeks ? 0.8 : 0.5} />
-          {i < weeks && <text x={x(i * 5 + 2.5)} y={top - 13} fontSize="9" textAnchor="middle" fill="#6f6d68" letterSpacing="0.8">{weeks > 8 ? i + 1 : `${weekLabel} ${i + 1}`}</text>}
+          <line x1={x(i * 5)} x2={x(i * 5)} y1={top - 6} y2={H - 34} stroke={i === 0 || i === weeks ? '#111' : '#cfcdc8'} strokeWidth={i === 0 || i === weeks ? 0.8 : 0.5} />
+          {i < weeks && <text x={x(i * 5 + 2.5)} y={top - 14} fontSize="10" textAnchor="middle" fill="#6f6d68" letterSpacing="0.8">{weeks > 8 ? i + 1 : `${weekLabel} ${i + 1}`}</text>}
         </g>
       ))}
       {bars.map((b, i) => {
         const y = top + i * rowH + rowH / 2
         return (
           <g key={b.id}>
-            <text x={0} y={y + 4} fontSize="12">{b.name}</text>
+            <text x={0} y={y + 4.5} fontSize="13">{b.name}</text>
             <line x1={left} x2={right} y1={y} y2={y} stroke="#e4e2dd" strokeWidth="0.5" />
             <rect x={x(b.s)} y={y - barH / 2} width={Math.max(1.5, x(b.e) - x(b.s))} height={barH} fill="#111" />
-            {x(b.e) + 20 > right ? <text x={x(b.e) - 5} y={y + 3.5} fontSize="9.5" fill="#fff" textAnchor="end">{b.days}</text> : <text x={x(b.e) + 5} y={y + 3.5} fontSize="9.5" fill="#6f6d68">{b.days}</text>}
+            {x(b.e) + 20 > right ? <text x={x(b.e) - 5} y={y + 3.5} fontSize="10.5" fill="#fff" textAnchor="end">{b.days}</text> : <text x={x(b.e) + 5} y={y + 3.5} fontSize="10.5" fill="#6f6d68">{b.days}</text>}
           </g>
         )
       })}
-      <line x1={x(total)} x2={x(total)} y1={top - 6} y2={H - 30} stroke="#111" strokeWidth="1.2" />
-      <line x1={0} x2={right} y1={H - 24} y2={H - 24} stroke="#111" strokeWidth="0.8" />
-      <text x={0} y={H - 8} fontSize="8.5" letterSpacing="1.2" fill="#6f6d68">{(weeks > 8 ? `${totalLabel} · ${weekLabel.toLowerCase()} 1–${weeks}` : totalLabel).toUpperCase()}</text>
-      <text x={right} y={H - 8} fontSize="12" textAnchor="end">{total} {daysLabel}</text>
+      <line x1={x(total)} x2={x(total)} y1={top - 6} y2={H - 34} stroke="#111" strokeWidth="1.2" />
+      <line x1={0} x2={right} y1={H - 28} y2={H - 28} stroke="#111" strokeWidth="0.8" />
+      <text x={0} y={H - 9} fontSize="9.5" letterSpacing="1.2" fill="#6f6d68">{(weeks > 8 ? `${totalLabel} · ${weekLabel.toLowerCase()} 1–${weeks}` : totalLabel).toUpperCase()}</text>
+      <text x={right} y={H - 9} fontSize="13" textAnchor="end">{total} {daysLabel}</text>
     </svg>
   )
 }
@@ -358,6 +358,13 @@ export default function ProposalSheet({ P, project, calc, roles, base = '', asse
   )
 
   let pn = 0
+  // pages: profile, workflow, letter, scope (3 stages per page), team, schedule (table + Gantt), fees, payment, supervision, contacts
+  const scopeChunks = []
+  for (let i = 0; i < calc.stages.length; i += 3) scopeChunks.push(calc.stages.slice(i, i + 3))
+  const scopePages = Math.max(1, scopeChunks.length)
+  const PAY_PER_PAGE = 7
+  const payPages = payments.length > PAY_PER_PAGE ? 2 : 1
+  const tocPage = [1, 2, 2 + scopePages, 4 + scopePages, 5 + scopePages + payPages, 6 + scopePages + payPages]
   return (
     <section className="calc-pdf pp" aria-hidden="true">
       {/* ─── cover ─── */}
@@ -380,14 +387,14 @@ export default function ProposalSheet({ P, project, calc, roles, base = '', asse
         <h1 className="pp-h1">{T.content}</h1>
         <ol className="pp-toc">
           {T.toc.map((t, i) => (
-            <li key={t}><span>{t}</span><span>{i + 1}</span></li>
+            <li key={t}><span>{t}</span><span>{tocPage[i]}</span></li>
           ))}
         </ol>
         <img className="pp-half-img" src={photo(P.cover, 1400)} alt="" />
       </div>
 
       {/* ─── studio profile ─── */}
-      <div className="pp-page">
+      <div className="pp-page pp-profile">
         <h1 className="pp-h1">{T.profile}</h1>
         <p className="pp-lead">{T.profileLead(today.getFullYear() - STUDIO.founded)}</p>
         <p>{T.profileText}</p>
@@ -397,107 +404,63 @@ export default function ProposalSheet({ P, project, calc, roles, base = '', asse
           <div><strong>{STUDIO.countries}+</strong><span>{T.stats[2]}</span></div>
           <div><strong>{STUDIO.team}</strong><span>{T.stats[3]}</span></div>
         </div>
-        <h2 className="pp-h2">{T.awards}</h2>
+        <h2 className="pp-h2" style={{ marginTop: '8mm' }}>{T.awards}</h2>
         <p>{STUDIO.awards.join(' · ')}</p>
         <Foot n={++pn} title={T.toc[0]} />
       </div>
 
-      {/* ─── workflow ─── */}
-      <div className="pp-page">
-        <h1 className="pp-h1">{T.workflow}</h1>
-        <ol className="pp-flow">
-          {WF.map(([t, d]) => <li key={t}><strong>{t}</strong><span>{d}</span></li>)}
-        </ol>
-        <Foot n={++pn} title={T.toc[1]} />
-      </div>
-
-      {/* ─── letter ─── */}
-      <div className="pp-page">
-        <div className="pp-letter">
-          <p>{T.dear(project.client)}</p>
-          <p>{T.letter1(name, ft2mode ? ft(ft2) : m2(area), typeEn.toLowerCase(), project.address)}</p>
-          <p>{T.letter2}</p>
-          <p>{T.letter3(startText)}</p>
-          <p>{T.sincerely}<br />{uk ? 'Денис Беленко' : ru ? 'Денис Беленко' : 'Denys Belenko'}<br /><span className="pp-muted">{T.founder}</span></p>
-        </div>
-        <Foot n={++pn} title={T.toc[2]} />
-      </div>
-
       {/* ─── scope ─── */}
-      <div className="pp-page">
-        <Head />
-        <h1 className="pp-h1 num">{"1\u2003" + T.scope}</h1>
-        <div className="pp-scope">
-          {calc.stages.map((s, i) => {
-            const sc = P.scope?.[s.id]
-            return (
-              <div key={s.id} className="pp-scope-block">
-                <h3>1.{i + 1}{'\u2002'}{stageName(s)}</h3>
-                <ul>{((uk ? sc?.items_uk : ru ? sc?.items_ru : sc?.items) || sc?.items || []).map((it) => <li key={it}>{it}</li>)}</ul>
-              </div>
-            )
-          })}
+      {scopeChunks.map((chunk, ci) => (
+        <div className="pp-page" key={ci}>
+          <Head />
+          {ci === 0 ? <h1 className="pp-h1 num">{"1\u2003" + T.scope}</h1> : <div className="pp-cont">{"1\u2003" + T.scope}</div>}
+          <div className="pp-scope">
+            {chunk.map((st) => {
+              const i = calc.stages.indexOf(st)
+              const sc = P.scope?.[st.id]
+              return (
+                <div key={st.id} className="pp-scope-block">
+                  <h3>1.{i + 1}{'\u2002'}{stageName(st)}</h3>
+                  <ul>{((uk ? sc?.items_uk : ru ? sc?.items_ru : sc?.items) || sc?.items || []).map((it) => <li key={it}>{it}</li>)}</ul>
+                </div>
+              )
+            })}
+          </div>
+          {ci === scopeChunks.length - 1 && <p className="pp-note">{T.scopeNote}</p>}
+          <Foot n={++pn} title={T.toc[1]} />
         </div>
-        <p className="pp-note">{T.scopeNote}</p>
-        <Foot n={++pn} title={T.toc[3]} />
-      </div>
-
-      {/* ─── team & hours ─── */}
-      <div className="pp-page">
-        <Head />
-        <h1 className="pp-h1 num">{"2\u2003" + T.team}</h1>
-        <p className="pp-intro">{T.teamIntro(calc.people, totalDays)}</p>
-        <div className="pp-two">
-        <div>
-        <div className="pp-sub">2.1 {T.specialists}</div>
-        <table className="pp-table">
-          <tbody>
-            {calc.hoursByRole.filter((r) => r.hours > 0 || r.cost > 0).map((r) => (
-              <tr key={r.id}><td>{roleName(r)}</td><td className="pp-num">{r.n}</td><td className="pp-unit">{r.n === 1 ? T.specialist : T.specialistsU}</td></tr>
-            ))}
-            <tr className="pp-total"><td>{T.projectTeam}</td><td className="pp-num">{calc.people}</td><td className="pp-unit">{T.specialistsU}</td></tr>
-          </tbody>
-        </table>
-        </div>
-        <div>
-        <div className="pp-sub">2.2 {T.daysTitle}</div>
-        <table className="pp-table">
-          <tbody>
-            <tr className="pp-total"><td>{T.totalLeadShort}</td><td className="pp-num">{totalDays}</td><td className="pp-unit">{T.workingDays}</td></tr>
-          </tbody>
-        </table>
-        <p className="pp-small" style={{ marginTop: '4mm' }}>{T.daysHint}</p>
-        </div>
-        </div>
-        <p className="pp-note"><b>{uk ? 'Примітка:' : ru ? 'Примечание:' : 'Note:'}</b> {T.teamNote}</p>
-        <Foot n={++pn} title={T.toc[4]} />
-      </div>
+      ))}
 
       {/* ─── schedule ─── */}
       <div className="pp-page">
         <Head />
-        <h1 className="pp-h1 num">{"3\u2003" + T.schedule}</h1>
+        <h1 className="pp-h1 num">{"2\u2003" + T.schedule}</h1>
         <div className="pp-sub">{T.start(startText)}</div>
         <p className="pp-note" style={{ marginTop: 0 }}>{T.startNote}</p>
         <table className="pp-table">
           <tbody>
             {sched.map((st, i) => (
-              <tr key={st.id}><td className="pp-idx">3.{i + 1}</td><td>{stageName(st)}</td><td className="pp-num">{st.days}</td><td className="pp-unit">{T.workingDays}</td></tr>
+              <tr key={st.id}><td className="pp-idx">2.{i + 1}</td><td>{stageName(st)}</td><td className="pp-num">{st.days}</td><td className="pp-unit">{T.workingDays}</td></tr>
             ))}
             <tr className="pp-total"><td></td><td>{T.totalLead}</td><td className="pp-num">{totalDays}</td><td className="pp-unit">{T.workingDays}</td></tr>
           </tbody>
         </table>
-        <Gantt rows={sched.map((st) => ({ id: st.id, name: stageName(st), days: st.days, start: st.start, end: st.end }))} total={totalDays} weekLabel={uk ? 'Тиждень' : ru ? 'Неделя' : 'Week'} totalLabel={T.totalLead} daysLabel={T.workingDays} />
-        <p className="pp-note"><b>{uk ? 'Примітка:' : ru ? 'Примечание:' : 'Note:'}</b> {T.scheduleNote}</p>
-        <Foot n={++pn} title={T.toc[5]} />
+        <Foot n={++pn} title={T.toc[2]} />
       </div>
-
-      {/* ─── fees ─── */}
       <div className="pp-page">
         <Head />
-        <h1 className="pp-h1 num">{"4\u2003" + T.fees}</h1>
+        <div className="pp-cont">{"2\u2003" + T.schedule}</div>
+        <Gantt rows={sched.map((st) => ({ id: st.id, name: stageName(st), days: st.days, start: st.start, end: st.end }))} total={totalDays} weekLabel={uk ? 'Тиждень' : ru ? 'Неделя' : 'Week'} totalLabel={T.totalLead} daysLabel={T.workingDays} />
+        <p className="pp-note"><b>{uk ? 'Примітка:' : ru ? 'Примечание:' : 'Note:'}</b> {T.scheduleNote}</p>
+        <Foot n={++pn} title={T.toc[2]} />
+      </div>
+
+      {/* ─── fees & payment ─── */}
+      <div className="pp-page">
+        <Head />
+        <h1 className="pp-h1 num">{"3\u2003" + T.toc[3]}</h1>
         <p className="pp-intro">{T.feesIntro(typeEn.toLowerCase())}</p>
-        <div className="pp-sub">4.1 {T.feesSub(areaText(area))}</div>
+        <div className="pp-sub">3.1 {T.feesSub(areaText(area))}</div>
         <table className="pp-table">
           <tbody>
             <tr><td className="pp-idx"></td><td>{T.designProject(designStages.length, designStages.map((s) => stageName(s).toLowerCase()).join(', '))}</td><td className="pp-num">{money(designFee)}</td></tr>
@@ -505,48 +468,43 @@ export default function ProposalSheet({ P, project, calc, roles, base = '', asse
             <tr className="pp-total"><td></td><td>{T.totalDesign}</td><td className="pp-num">{money(designFee)}</td></tr>
           </tbody>
         </table>
-        {superStage && (
-          <>
-            <div className="pp-sub">4.2 {T.superSub}</div>
-            <table className="pp-table"><tbody>
-              <tr><td className="pp-idx"></td><td>{T.superMonthly}</td><td className="pp-num">{money(superMonthly)}</td></tr>
-              <tr><td className="pp-idx"></td><td>{T.superDuration}</td><td className="pp-num">{T.months(superMonths)}</td></tr>
-            </tbody></table>
-          </>
-        )}
         <p className="pp-note"><b>{uk ? 'Примітка:' : ru ? 'Примечание:' : 'Note:'}</b> {T.feesNote(usd ? T.usd : T.eur)}</p>
-        <Foot n={++pn} title={T.toc[6]} />
+        <Foot n={++pn} title={T.toc[3]} />
       </div>
-
-      {/* ─── payment ─── */}
-      <div className="pp-page">
-        <Head />
-        <h1 className="pp-h1 num">{"5\u2003" + T.payment}</h1>
-        <div className="pp-sub">5.1 {T.paymentSub(money(designFee))}</div>
-        <table className="pp-table">
-          <tbody>
-            {payments.map((pm, i) => <tr key={i}><td className="pp-idx"></td><td>{pm.label}</td><td className="pp-num">{money(pm.amount)}</td></tr>)}
-            <tr className="pp-total"><td></td><td>{T.total}</td><td className="pp-num">{money(designFee)}</td></tr>
-          </tbody>
-        </table>
-        {superStage && <p className="pp-note">5.2 {T.paymentSuper(money(superMonthly))}</p>}
-        <p className="pp-note">{T.paymentNote}</p>
-        <Foot n={++pn} title={T.toc[7]} />
-      </div>
+      {Array.from({ length: payPages }, (_, pi) => {
+        const rows = payments.slice(pi * PAY_PER_PAGE, (pi + 1) * PAY_PER_PAGE)
+        const last = pi === payPages - 1
+        return (
+          <div className="pp-page" key={pi}>
+            <Head />
+            <div className="pp-cont">{"3\u2003" + T.toc[3]}</div>
+            {pi === 0 && <div className="pp-sub" style={{ marginTop: 0 }}>3.2 {T.paymentSub(money(designFee))}</div>}
+            <table className="pp-table">
+              <tbody>
+                {rows.map((pm, i) => <tr key={i}><td className="pp-idx"></td><td>{pm.label}</td><td className="pp-num">{money(pm.amount)}</td></tr>)}
+                {last && <tr className="pp-total"><td></td><td>{T.total}</td><td className="pp-num">{money(designFee)}</td></tr>}
+              </tbody>
+            </table>
+            {last && superStage && <p className="pp-note">3.3 {T.paymentSuper(money(superMonthly))}</p>}
+            {last && <p className="pp-note">{T.paymentNote}</p>}
+            <Foot n={++pn} title={T.toc[3]} />
+          </div>
+        )
+      })}
 
       {/* ─── supervision ─── */}
       <div className="pp-page">
         <Head />
-        <h1 className="pp-h1 num">{"6\u2003" + T.supervision}</h1>
+        <h1 className="pp-h1 num">{"4\u2003" + T.supervision}</h1>
         <p className="pp-intro">{T.superIntro}</p>
         <ul className="pp-list">
           {T.superList.map((it) => <li key={it}>{it}</li>)}
         </ul>
         {superStage
-          ? <div className="pp-sub">{T.superFee(money(superMonthly))}</div>
+          ? <div className="pp-sub">{T.superFee(money(superMonthly))} · {T.superDuration.toLowerCase()}: {T.months(superMonths)}</div>
           : <div className="pp-sub">{T.superNotIncluded}</div>}
         <p className="pp-note">{T.superNote}</p>
-        <Foot n={++pn} title={T.toc[8]} />
+        <Foot n={++pn} title={T.toc[4]} />
       </div>
 
       {/* ─── contacts ─── */}
@@ -558,7 +516,7 @@ export default function ProposalSheet({ P, project, calc, roles, base = '', asse
           <div><span>{T.follow}</span>instagram.com/belenko<br />pinterest.com/belenkodesign</div>
         </div>
         <Logo className="big pp-contact-logo" />
-        <Foot n={++pn} title={T.toc[9]} />
+        <Foot n={++pn} title={T.toc[5]} />
       </div>
     </section>
   )
