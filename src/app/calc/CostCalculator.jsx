@@ -52,6 +52,7 @@ const TEAM_STORAGE = 'belenko-calc-team-v2'
 const TEAM_STORAGE_V1 = 'belenko-calc-team-v1'
 export const FT2 = 10.7639
 export const areaM2 = (project) => { const a = Number(project.area) || 0; return project.units === 'ft2' ? a / FT2 : a }
+const WORKDAYS = 20 // working days in a month: day rate = salary ÷ 20
 const fmt = (n, d = 0) => (Number.isFinite(Number(n)) ? Number(n) : 0).toLocaleString('ru-RU', { maximumFractionDigits: d, minimumFractionDigits: d })
 const eur = (n) => `${fmt(n)} €`
 
@@ -159,7 +160,7 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs, lang }) {
     let teamBillable = 0
     for (const r of roles) {
       const monthly = Number(r.salary) // gross monthly cost of the specialist
-      const bill = Math.max(Number(r.billable), 1)
+      const bill = WORKDAYS
       rate[r.id] = monthly / bill
       teamBillable += bill
     }
@@ -212,7 +213,7 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs, lang }) {
     // duration: the slowest role sets the pace; each person gives ~70 % of billable hours to one project
     let weeks = 0, bottleneck = ''
     for (const r of hoursByRole) {
-      const perWeek = (Number(r.billable) / 4.33) * 0.7 * r.n // working days per week this role gives the project
+      const perWeek = (WORKDAYS / 4.33) * 0.7 * r.n // working days per week this role gives the project
       const w = perWeek ? r.hours / perWeek : 0
       if (w > weeks) { weeks = w; bottleneck = r.name }
     }
@@ -399,7 +400,7 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs, lang }) {
         {/* ───── team ───── */}
         <section className="calc-card">
           <h2>Команда и ставки</h2>
-          <p className="calc-hint" style={{ marginTop: 0 }}>Выберите форму оплаты для каждого специалиста: <b>по дням</b> — оклад в месяц и рабочие дни в месяц (ставка = оклад ÷ дни); <b>за м²</b> — цена за м² и количество метров; <b>за проект</b> — фиксированный гонорар. Накладные: {fmt(calc.overheadPerHour)} € на рабочий день.</p>
+          <p className="calc-hint" style={{ marginTop: 0 }}>Выберите форму оплаты для каждого специалиста: <b>по дням</b> — оклад в месяц и дни на проект (гонорар = оклад ÷ 20 рабочих дней × дни); <b>за м²</b> — цена за м² и количество метров; <b>за проект</b> — фиксированный гонорар. Накладные: {fmt(calc.overheadPerHour)} € на рабочий день.</p>
           <div className="calc-roles">
             {roles.map((r, i) => {
               const pay = r.pay || 'hour'
@@ -414,8 +415,8 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs, lang }) {
                   {pay === 'hour' && (
                     <>
                       <label>Оклад, €/мес<input type="number" min="0" value={r.salary} onChange={(e) => upRole(i, 'salary', e.target.value)} /></label>
-                      <label>Раб. дней/мес<input type="number" min="1" value={r.billable} onChange={(e) => upRole(i, 'billable', e.target.value)} /></label>
-                      <div className="calc-role-rate"><span>Ставка</span><strong>{fmt(calc.rate[r.id])} €/день</strong></div>
+                      <label>Дней на проект<input type="number" min="0" step="0.5" value={project.team?.[r.id]?.days ?? ''} onChange={(e) => upProj('team', { ...(project.team || {}), [r.id]: { ...(project.team?.[r.id] || { on: true, n: 1 }), days: e.target.value } })} /></label>
+                      <div className="calc-role-rate"><span>Гонорар за проект · {fmt(calc.rate[r.id])} €/день × {fmt(Number(project.team?.[r.id]?.days) || 0, 1)} дн.</span><strong>{eur((Number(project.team?.[r.id]?.days) || 0) * calc.rate[r.id])}</strong></div>
                     </>
                   )}
                   {pay === 'm2' && (
@@ -456,7 +457,7 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs, lang }) {
               <tr><td>На рабочий день команды</td><td className="num">{fmt(calc.overheadPerHour, 1)} €</td></tr>
             </tbody>
           </table>
-          <p className="calc-hint">Накладные распределяются на все рабочие дни команды ({fmt(roles.reduce((a, r) => a + Number(r.billable), 0))} дн./мес).</p>
+          <p className="calc-hint">Накладные распределяются на все рабочие дни команды ({fmt(roles.length * WORKDAYS)} дн./мес, по 20 на специалиста).</p>
         </section>
 
         {/* ───── breakdown ───── */}
