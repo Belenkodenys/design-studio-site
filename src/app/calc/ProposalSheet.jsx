@@ -223,6 +223,41 @@ const WORKFLOW = [
   ['Construction', 'Author supervision on site until the opening.'],
 ]
 
+// minimal black-and-white Gantt: one bar per stage, sequential, 5-day weeks
+function Gantt({ rows, total, weekLabel, totalLabel, daysLabel }) {
+  const W = 560, labelW = 190, left = labelW, right = W - 4, top = 28, rowH = 34, barH = 12
+  const span = right - left
+  const weeks = Math.max(1, Math.ceil(total / 5))
+  const x = (d) => left + (d / (weeks * 5)) * span
+  const H = top + rows.length * rowH + 36
+  let acc = 0
+  const bars = rows.map((r) => { const s = acc; acc += r.days; return { ...r, s, e: acc } })
+  return (
+    <svg className="pp-gantt" viewBox={`0 0 ${W} ${H}`} width="100%" xmlns="http://www.w3.org/2000/svg" fontFamily="Inter, Helvetica, Arial, sans-serif" fill="#111">
+      {Array.from({ length: weeks + 1 }, (_, i) => (
+        <g key={i}>
+          <line x1={x(i * 5)} x2={x(i * 5)} y1={top - 6} y2={H - 30} stroke={i === 0 || i === weeks ? '#111' : '#cfcdc8'} strokeWidth={i === 0 || i === weeks ? 0.8 : 0.5} />
+          {i < weeks && <text x={x(i * 5 + 2.5)} y={top - 13} fontSize="9" textAnchor="middle" fill="#6f6d68" letterSpacing="0.8">{weeks > 8 ? i + 1 : `${weekLabel} ${i + 1}`}</text>}
+        </g>
+      ))}
+      {bars.map((b, i) => {
+        const y = top + i * rowH + rowH / 2
+        return (
+          <g key={b.id}>
+            <text x={0} y={y + 4} fontSize="12">{b.name}</text>
+            <line x1={left} x2={right} y1={y} y2={y} stroke="#e4e2dd" strokeWidth="0.5" />
+            <rect x={x(b.s)} y={y - barH / 2} width={Math.max(1.5, x(b.e) - x(b.s))} height={barH} fill="#111" />
+            <text x={x(b.e) + 5} y={y + 3.5} fontSize="9.5" fill="#6f6d68">{b.days}</text>
+          </g>
+        )
+      })}
+      <line x1={0} x2={right} y1={H - 24} y2={H - 24} stroke="#111" strokeWidth="0.8" />
+      <text x={0} y={H - 8} fontSize="8.5" letterSpacing="1.2" fill="#6f6d68">{(weeks > 8 ? `${totalLabel} · ${weekLabel.toLowerCase()} 1–${weeks}` : totalLabel).toUpperCase()}</text>
+      <text x={right} y={H - 8} fontSize="12" textAnchor="end">{total} {daysLabel}</text>
+    </svg>
+  )
+}
+
 export default function ProposalSheet({ P, project, calc, roles, base = '', assets = {} }) {
   const lang = ['ru', 'uk'].includes(project.lang) ? project.lang : 'en'
   const ru = lang !== 'en' // Cyrillic layout (RU or UK)
@@ -439,6 +474,7 @@ export default function ProposalSheet({ P, project, calc, roles, base = '', asse
             <tr className="pp-total"><td></td><td>{T.totalLead}</td><td className="pp-num">{totalDays}</td><td className="pp-unit">{T.workingDays}</td></tr>
           </tbody>
         </table>
+        <Gantt rows={sched.map((st) => ({ id: st.id, name: stageName(st), days: st.days }))} total={totalDays} weekLabel={uk ? 'Тиждень' : ru ? 'Неделя' : 'Week'} totalLabel={T.totalLead} daysLabel={T.workingDays} />
         <p className="pp-note"><b>{uk ? 'Примітка:' : ru ? 'Примечание:' : 'Note:'}</b> {T.scheduleNote}</p>
         <Foot n={++pn} title={T.toc[5]} />
       </div>
