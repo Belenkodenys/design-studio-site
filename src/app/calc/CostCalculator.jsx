@@ -168,12 +168,13 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs, lang }) {
       let h = 0, labor = 0
       for (const r of active) {
         const v = Number(hours[s.id]?.[r.id] || 0)
-        h += v
         if (perM2(r) || perProject(r)) {
+          // fixed fee: days are not counted (no overhead, no duration)
           const fee = fixedFee(r)
           const share = roleHoursTotal[r.id] > 0 ? v / roleHoursTotal[r.id] : 1 / Math.max(activeStages.length, 1)
           labor += fee * share
         } else {
+          h += v
           labor += v * rate[r.id]
         }
       }
@@ -189,8 +190,9 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs, lang }) {
     const fee = cost / (1 - Math.min(Number(project.margin), 90) / 100)
     const area = area0
     const hoursByRole = active.map((r) => {
-      const h = stages.reduce((a, s) => a + Number(hours[s.id]?.[r.id] || 0), 0)
-      const cost = perM2(r) || perProject(r) ? fixedFee(r) : h * rate[r.id]
+      const fixed = perM2(r) || perProject(r)
+      const h = fixed ? 0 : stages.reduce((a, s) => a + Number(hours[s.id]?.[r.id] || 0), 0)
+      const cost = fixed ? fixedFee(r) : h * rate[r.id]
       return { ...r, n: headcount(r), rate: rate[r.id], hours: h, cost }
     })
     // duration: the slowest role sets the pace; each person gives ~70 % of billable hours to one project
@@ -212,7 +214,7 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs, lang }) {
     const supFeeMonthly = supManual > 0 ? supManual : supCostMonthly * marginK
     const profit = fee - cost
     const profitPct = Number(project.margin)
-    return { rate, overheadMonthly, overheadPerHour, stages, totalHours, labor, over, direct, contingency, cost, fee, area, hoursByRole, profit, profitPct, weeks, bottleneck, people, inTeam, stageHours: hours, totalDays: totalHours, supMonths, supCostMonthly, supFeeMonthly, hasSuper: Boolean(sup) }
+    return { rate, overheadMonthly, overheadPerHour, stages, totalHours, labor, over, direct, contingency, cost, fee, area, hoursByRole, profit, profitPct, weeks, bottleneck, people, inTeam, stageHours: hours, totalDays: totalHours, fixedPay: (r) => r.pay === 'm2' || r.pay === 'project', supMonths, supCostMonthly, supFeeMonthly, hasSuper: Boolean(sup) }
   }, [roles, overhead, project, hours, STAGE_BASE, P])
 
   // ─────────── helpers ───────────
@@ -382,7 +384,7 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs, lang }) {
         {/* ───── team ───── */}
         <section className="calc-card">
           <h2>Команда и ставки</h2>
-          <p className="calc-hint">Ставка = оклад ÷ рабочие дни на проектах в месяц. Накладные добавляются отдельно: {fmt(calc.overheadPerHour)} €/день. Для специалиста «за м²» стоимость = гонорар × площадь проекта, «за проект» — фиксированный гонорар × число таких специалистов в команде; дни в матрице у них нужны только для срока и накладных.</p>
+          <p className="calc-hint">Ставка = оклад ÷ рабочие дни на проектах в месяц. Накладные добавляются отдельно: {fmt(calc.overheadPerHour)} €/день. Для специалиста «за м²» стоимость = гонорар × площадь проекта, «за проект» — фиксированный гонорар × число таких специалистов в команде; рабочие дни у них не учитываются.</p>
           <div className="calc-scroll">
             <table className="calc-table edit">
               <thead><tr><th>Роль</th><th>Оплата</th><th>Оклад, €/мес</th><th>Раб. дней/мес</th><th>Ставка</th></tr></thead>
@@ -428,15 +430,15 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs, lang }) {
         <p className="calc-hint" style={{ marginTop: 0, marginBottom: 12 }}>Введите, сколько рабочих дней (8 часов) каждый специалист потратит на каждый этап. Шаг — полдня. Выключенные этапы и специалисты не считаются.</p>
         <div className="calc-scroll">
           <table className="calc-table edit">
-            <thead><tr><th>Этап</th>{roles.map((r) => <th key={r.id} className={calc.inTeam(r) ? '' : 'off'}>{r.name}</th>)}<th>Σ</th></tr></thead>
+            <thead><tr><th>Этап</th>{roles.map((r) => <th key={r.id} className={calc.inTeam(r) && !calc.fixedPay(r) ? '' : 'off'}>{r.name}{calc.fixedPay(r) && <div className="calc-sub">{r.pay === 'm2' ? 'за м²' : 'за проект'} — дни не считаются</div>}</th>)}<th>Σ</th></tr></thead>
             <tbody>
               {STAGE_BASE.map((s) => (
                 <tr key={s.id} className={project.stages[s.id] ? '' : 'off'}>
                   <td>{s.name}</td>
                   {roles.map((r) => (
-                    <td key={r.id} className={calc.inTeam(r) ? '' : 'off'}><input type="number" min="0" step="0.5" value={hours[s.id]?.[r.id] ?? 0} onChange={(e) => upHours(s.id, r.id, e.target.value)} /></td>
+                    <td key={r.id} className={calc.inTeam(r) && !calc.fixedPay(r) ? '' : 'off'}><input type="number" min="0" step="0.5" value={hours[s.id]?.[r.id] ?? 0} disabled={calc.fixedPay(r)} onChange={(e) => upHours(s.id, r.id, e.target.value)} /></td>
                   ))}
-                  <td>{fmt(roles.filter(calc.inTeam).reduce((a, r) => a + Number(hours[s.id]?.[r.id] || 0), 0), 1)}</td>
+                  <td>{fmt(roles.filter((r) => calc.inTeam(r) && !calc.fixedPay(r)).reduce((a, r) => a + Number(hours[s.id]?.[r.id] || 0), 0), 1)}</td>
                 </tr>
               ))}
             </tbody>
@@ -485,7 +487,7 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs, lang }) {
             <thead><tr><th>Роль</th><th>Чел.</th><th>Ставка</th><th>Раб. дни</th><th>Стоимость</th></tr></thead>
             <tbody>
               {calc.hoursByRole.filter((r) => r.hours > 0 || r.cost > 0).map((r) => (
-                <tr key={r.id}><td>{r.name}</td><td>{r.n}</td><td>{r.pay === 'm2' ? `${fmt(r.m2rate, 1)} €/м²` : r.pay === 'project' ? `${fmt(r.projectFee)} €/проект` : `${fmt(r.rate)} €/день`}</td><td>{fmt(r.hours, 1)}</td><td>{eur(r.cost)}</td></tr>
+                <tr key={r.id}><td>{r.name}</td><td>{r.n}</td><td>{r.pay === 'm2' ? `${fmt(r.m2rate, 1)} €/м²` : r.pay === 'project' ? `${fmt(r.projectFee)} €/проект` : `${fmt(r.rate)} €/день`}</td><td>{calc.fixedPay(r) ? '—' : fmt(r.hours, 1)}</td><td>{eur(r.cost)}</td></tr>
               ))}
             </tbody>
           </table>
