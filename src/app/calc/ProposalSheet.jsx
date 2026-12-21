@@ -203,6 +203,7 @@ export default function ProposalSheet({ P, project, calc, roles, base = '', asse
 
   // schedule: working days per stage = the slowest role on that stage (headcount, 70 % focus on one project)
   const team = project.team || {}
+  // stage days per role ÷ (that role's working days per month ÷ 21.7 × 70 % focus × headcount)
   const dayCap = (r) => (Number(r.billable) / 21.7) * 0.7 * Math.max(1, Number(team[r.id]?.n) || 1)
   const days = (stage) => {
     let d = 0

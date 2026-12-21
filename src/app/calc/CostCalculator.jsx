@@ -5,14 +5,14 @@ import { PRESETS, HORECA } from './presets'
 
 // ───────────────────────── defaults ─────────────────────────
 const DEFAULT_ROLES = [
-  { id: 'cd', name: 'Креативный директор', salary: 6000, ss: 30, billable: 80 },
-  { id: 'sa', name: 'Старший архитектор', salary: 3200, ss: 30, billable: 130 },
-  { id: 'ar', name: 'Архитектор', salary: 2300, ss: 30, billable: 140 },
-  { id: 'id', name: 'Дизайнер интерьера', salary: 2200, ss: 30, billable: 140 },
-  { id: '3d', name: '3D-визуализатор', salary: 2000, ss: 30, billable: 140 },
-  { id: 'pm', name: 'Проект-менеджер', salary: 2600, ss: 30, billable: 120 },
-  { id: 'ff', name: 'FF&E-специалист', salary: 2100, ss: 30, billable: 140 },
-  { id: 'gd', name: 'Графический дизайнер', salary: 2000, ss: 30, billable: 140 },
+  { id: 'cd', name: 'Креативный директор', salary: 6000, ss: 30, billable: 10 },
+  { id: 'sa', name: 'Старший архитектор', salary: 3200, ss: 30, billable: 16 },
+  { id: 'ar', name: 'Архитектор', salary: 2300, ss: 30, billable: 18 },
+  { id: 'id', name: 'Дизайнер интерьера', salary: 2200, ss: 30, billable: 18 },
+  { id: '3d', name: '3D-визуализатор', salary: 2000, ss: 30, billable: 18 },
+  { id: 'pm', name: 'Проект-менеджер', salary: 2600, ss: 30, billable: 15 },
+  { id: 'ff', name: 'FF&E-специалист', salary: 2100, ss: 30, billable: 18 },
+  { id: 'gd', name: 'Графический дизайнер', salary: 2000, ss: 30, billable: 18 },
 ]
 
 const DEFAULT_OVERHEAD = [
@@ -48,7 +48,8 @@ const defaultProject = (P) => ({
   units: 'm2',
 })
 
-const TEAM_STORAGE = 'belenko-calc-team-v1'
+const TEAM_STORAGE = 'belenko-calc-team-v2'
+const TEAM_STORAGE_V1 = 'belenko-calc-team-v1'
 export const FT2 = 10.7639
 export const areaM2 = (project) => { const a = Number(project.area) || 0; return project.units === 'ft2' ? a / FT2 : a }
 const fmt = (n, d = 0) => (Number.isFinite(Number(n)) ? Number(n) : 0).toLocaleString('ru-RU', { maximumFractionDigits: d, minimumFractionDigits: d })
@@ -60,7 +61,7 @@ function autoHours(P, area, complexity) {
   const out = {}
   for (const s of P.stages) {
     out[s.id] = {}
-    for (const r of Object.keys(s.hours)) out[s.id][r] = Math.round(s.hours[r] * scale)
+    for (const r of Object.keys(s.hours)) out[s.id][r] = Math.round((s.hours[r] * scale) / 8 * 2) / 2 // working days (8 h), half-day steps
   }
   return out
 }
@@ -75,9 +76,12 @@ export default function CostCalculator() {
   // team and overhead are shared by both calculators
   useEffect(() => {
     try {
-      const raw = localStorage.getItem(TEAM_STORAGE)
+      let raw = localStorage.getItem(TEAM_STORAGE)
+      let legacy = false
+      if (!raw) { raw = localStorage.getItem(TEAM_STORAGE_V1); legacy = Boolean(raw) }
       if (raw) {
         const d = JSON.parse(raw)
+        if (legacy && d.roles) d.roles = d.roles.map((r) => ({ ...r, billable: Math.max(1, Math.round(Number(r.billable) / 8)) })) // hours → days
         if (d.roles) setRoles([...d.roles, ...DEFAULT_ROLES.filter((r) => !d.roles.some((x) => x.id === r.id))])
         if (d.overhead) setOverhead(d.overhead)
         if (d.tab) setTab(d.tab)
@@ -111,15 +115,23 @@ export default function CostCalculator() {
 function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs, lang }) {
   const STAGE_BASE = P.stages
   const TYPES = P.types
-  const STORAGE = `belenko-calc-${P.id}-v1`
-  const [project, setProject] = useState(() => {
-    try { const d = JSON.parse(localStorage.getItem(STORAGE) || 'null'); if (d?.project) return { ...defaultProject(P), ...d.project } } catch {}
-    return defaultProject(P)
-  })
-  const [hours, setHours] = useState(() => {
-    try { const d = JSON.parse(localStorage.getItem(STORAGE) || 'null'); if (d?.hours) return d.hours } catch {}
-    return autoHours(P, P.area, 1)
-  })
+  const STORAGE = `belenko-calc-${P.id}-v2`
+  const STORAGE_V1 = `belenko-calc-${P.id}-v1`
+  const loadSaved = () => {
+    try {
+      const d = JSON.parse(localStorage.getItem(STORAGE) || 'null')
+      if (d) return d
+      const old = JSON.parse(localStorage.getItem(STORAGE_V1) || 'null')
+      if (old?.hours) { // hours → working days
+        const h = {}
+        for (const st of Object.keys(old.hours)) { h[st] = {}; for (const r of Object.keys(old.hours[st])) h[st][r] = Math.round(Number(old.hours[st][r] || 0) / 8 * 2) / 2 }
+        return { ...old, hours: h }
+      }
+      return old
+    } catch { return null }
+  }
+  const [project, setProject] = useState(() => { const d = loadSaved(); return d?.project ? { ...defaultProject(P), ...d.project } : defaultProject(P) })
+  const [hours, setHours] = useState(() => { const d = loadSaved(); return d?.hours ? d.hours : autoHours(P, P.area, 1) })
   useEffect(() => {
     try { localStorage.setItem(STORAGE, JSON.stringify({ project, hours })) } catch {}
   }, [project, hours, STORAGE])
@@ -182,7 +194,7 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs, lang }) {
     // duration: the slowest role sets the pace; each person gives ~70 % of billable hours to one project
     let weeks = 0, bottleneck = ''
     for (const r of hoursByRole) {
-      const perWeek = (Number(r.billable) / 4.33) * 0.7 * r.n
+      const perWeek = (Number(r.billable) / 4.33) * 0.7 * r.n // working days per week this role gives the project
       const w = perWeek ? r.hours / perWeek : 0
       if (w > weeks) { weeks = w; bottleneck = r.name }
     }
@@ -191,7 +203,7 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs, lang }) {
     const clientFee = Number(project.clientFee) || 0
     const profit = clientFee ? clientFee - cost : fee - cost
     const profitPct = clientFee ? (profit / clientFee) * 100 : Number(project.margin)
-    return { rate, overheadMonthly, overheadPerHour, stages, totalHours, labor, over, direct, contingency, cost, fee, area, hoursByRole, profit, profitPct, weeks, bottleneck, people, inTeam, stageHours: hours }
+    return { rate, overheadMonthly, overheadPerHour, stages, totalHours, labor, over, direct, contingency, cost, fee, area, hoursByRole, profit, profitPct, weeks, bottleneck, people, inTeam, stageHours: hours, totalDays: totalHours }
   }, [roles, overhead, project, hours, STAGE_BASE, P])
 
   // ─────────── helpers ───────────
@@ -245,7 +257,7 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs, lang }) {
         <div className="calc-kpi main">
           <span>Себестоимость проекта</span>
           <strong>{eur(calc.cost)}</strong>
-          <small>{calc.area ? `${fmt(calc.cost / calc.area)} €/м²` : ''}{project.units === 'ft2' && calc.area ? ` (${fmt(calc.cost / calc.area / FT2, 1)} €/ft²)` : ''} · {fmt(calc.totalHours)} ч · {calc.people} чел. · ≈ {calc.weeks} нед.{calc.bottleneck ? ` (темп задаёт: ${calc.bottleneck.toLowerCase()})` : ''}</small>
+          <small>{calc.area ? `${fmt(calc.cost / calc.area)} €/м²` : ''}{project.units === 'ft2' && calc.area ? ` (${fmt(calc.cost / calc.area / FT2, 1)} €/ft²)` : ''} · {fmt(calc.totalHours, 1)} раб. дн. · {calc.people} чел. · ≈ {calc.weeks} нед.{calc.bottleneck ? ` (темп задаёт: ${calc.bottleneck.toLowerCase()})` : ''}</small>
         </div>
         <div className="calc-kpi">
           <span>Рекомендуемый гонорар (маржа {project.margin} %)</span>
@@ -322,9 +334,9 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs, lang }) {
               )
             })}
           </div>
-          <p className="calc-hint">Галочка включает специалиста в проект (без неё его часы не считаются), число — сколько таких специалистов работают параллельно: это не меняет стоимость, но сокращает срок.</p>
-          <button type="button" className="calc-auto" onClick={regenerate}>Пересчитать часы по площади и типу</button>
-          <p className="calc-hint">Часы считаются от базы «{P.baseNote}» с коэффициентом площади (степень 0.75) и сложности. После этого их можно править вручную в таблице ниже.</p>
+          <p className="calc-hint">Галочка включает специалиста в проект (без неё его дни не считаются), число — сколько таких специалистов работают параллельно: это не меняет стоимость, но сокращает срок.</p>
+          <button type="button" className="calc-auto" onClick={regenerate}>Пересчитать дни по площади и типу</button>
+          <p className="calc-hint">Рабочие дни считаются от базы «{P.baseNote}» с коэффициентом площади (степень 0.75) и сложности, с шагом в полдня. После этого их можно править вручную в таблице ниже.</p>
 
           <h2>Прямые расходы</h2>
           <div className="calc-row three">
@@ -364,22 +376,22 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs, lang }) {
         <section className="calc-card">
           <h2>Структура себестоимости</h2>
           <table className="calc-table">
-            <thead><tr><th>Этап</th><th>Часы</th><th>Труд</th><th>Накладные</th><th>Итого</th></tr></thead>
+            <thead><tr><th>Этап</th><th>Раб. дни</th><th>Труд</th><th>Накладные</th><th>Итого</th></tr></thead>
             <tbody>
               {calc.stages.map((s) => (
-                <tr key={s.id}><td>{s.name}</td><td>{fmt(s.hours)}</td><td>{eur(s.labor)}</td><td>{eur(s.overhead)}</td><td>{eur(s.labor + s.overhead)}</td></tr>
+                <tr key={s.id}><td>{s.name}</td><td>{fmt(s.hours, 1)}</td><td>{eur(s.labor)}</td><td>{eur(s.overhead)}</td><td>{eur(s.labor + s.overhead)}</td></tr>
               ))}
               <tr><td>Прямые расходы</td><td></td><td></td><td></td><td>{eur(calc.direct)}</td></tr>
               <tr><td>Резерв {project.contingency} %</td><td></td><td></td><td></td><td>{eur(calc.contingency)}</td></tr>
-              <tr className="total"><td>Себестоимость</td><td>{fmt(calc.totalHours)}</td><td>{eur(calc.labor)}</td><td>{eur(calc.over)}</td><td>{eur(calc.cost)}</td></tr>
+              <tr className="total"><td>Себестоимость</td><td>{fmt(calc.totalHours, 1)}</td><td>{eur(calc.labor)}</td><td>{eur(calc.over)}</td><td>{eur(calc.cost)}</td></tr>
             </tbody>
           </table>
           <h2>Загрузка по ролям</h2>
           <table className="calc-table">
-            <thead><tr><th>Роль</th><th>Чел.</th><th>Ставка</th><th>Часы</th><th>Стоимость</th></tr></thead>
+            <thead><tr><th>Роль</th><th>Чел.</th><th>Ставка</th><th>Раб. дни</th><th>Стоимость</th></tr></thead>
             <tbody>
               {calc.hoursByRole.filter((r) => r.hours > 0 || r.cost > 0).map((r) => (
-                <tr key={r.id}><td>{r.name}</td><td>{r.n}</td><td>{r.pay === 'm2' ? `${fmt(r.m2rate, 1)} €/м²` : `${fmt(r.rate, 1)} €/ч`}</td><td>{fmt(r.hours)}</td><td>{eur(r.cost)}</td></tr>
+                <tr key={r.id}><td>{r.name}</td><td>{r.n}</td><td>{r.pay === 'm2' ? `${fmt(r.m2rate, 1)} €/м²` : `${fmt(r.rate)} €/день`}</td><td>{fmt(r.hours, 1)}</td><td>{eur(r.cost)}</td></tr>
               ))}
             </tbody>
           </table>
@@ -388,7 +400,7 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs, lang }) {
 
       {/* ───── hours matrix ───── */}
       <section className="calc-card">
-        <h2>Часы по этапам и ролям</h2>
+        <h2>Рабочие дни по этапам и ролям</h2>
         <div className="calc-scroll">
           <table className="calc-table edit">
             <thead><tr><th>Этап</th>{roles.map((r) => <th key={r.id} className={calc.inTeam(r) ? '' : 'off'}>{r.name}</th>)}<th>Σ</th></tr></thead>
@@ -397,9 +409,9 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs, lang }) {
                 <tr key={s.id} className={project.stages[s.id] ? '' : 'off'}>
                   <td>{s.name}</td>
                   {roles.map((r) => (
-                    <td key={r.id} className={calc.inTeam(r) ? '' : 'off'}><input type="number" min="0" value={hours[s.id]?.[r.id] ?? 0} onChange={(e) => upHours(s.id, r.id, e.target.value)} /></td>
+                    <td key={r.id} className={calc.inTeam(r) ? '' : 'off'}><input type="number" min="0" step="0.5" value={hours[s.id]?.[r.id] ?? 0} onChange={(e) => upHours(s.id, r.id, e.target.value)} /></td>
                   ))}
-                  <td>{fmt(roles.filter(calc.inTeam).reduce((a, r) => a + Number(hours[s.id]?.[r.id] || 0), 0))}</td>
+                  <td>{fmt(roles.filter(calc.inTeam).reduce((a, r) => a + Number(hours[s.id]?.[r.id] || 0), 0), 1)}</td>
                 </tr>
               ))}
             </tbody>
@@ -411,17 +423,17 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs, lang }) {
         {/* ───── team ───── */}
         <section className="calc-card">
           <h2>Команда и ставки</h2>
-          <p className="calc-hint">Ставка = оклад × (1 + налоги работодателя) ÷ оплачиваемые часы в месяц. Накладные добавляются отдельно: {fmt(calc.overheadPerHour, 1)} €/час. Для специалиста «за м²» стоимость = гонорар × площадь проекта, часы в матрице нужны только для срока и накладных.</p>
+          <p className="calc-hint">Ставка = оклад × (1 + налоги работодателя) ÷ рабочие дни на проектах в месяц. Накладные добавляются отдельно: {fmt(calc.overheadPerHour)} €/день. Для специалиста «за м²» стоимость = гонорар × площадь проекта, дни в матрице нужны только для срока и накладных.</p>
           <div className="calc-scroll">
             <table className="calc-table edit">
-              <thead><tr><th>Роль</th><th>Оплата</th><th>Оклад gross, €/мес</th><th>Налоги, %</th><th>Billable ч/мес</th><th>Ставка</th></tr></thead>
+              <thead><tr><th>Роль</th><th>Оплата</th><th>Оклад gross, €/мес</th><th>Налоги, %</th><th>Раб. дней/мес</th><th>Ставка</th></tr></thead>
               <tbody>
                 {roles.map((r, i) => (
                   <tr key={r.id}>
                     <td><input value={r.name} onChange={(e) => upRole(i, 'name', e.target.value)} /></td>
                     <td>
                       <select value={r.pay || 'hour'} onChange={(e) => upRole(i, 'pay', e.target.value)}>
-                        <option value="hour">по часам</option>
+                        <option value="hour">по дням</option>
                         <option value="m2">за м²</option>
                       </select>
                     </td>
@@ -435,7 +447,7 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs, lang }) {
                         <td><input type="number" min="0" value={r.salary} onChange={(e) => upRole(i, 'salary', e.target.value)} /></td>
                         <td><input type="number" min="0" value={r.ss} onChange={(e) => upRole(i, 'ss', e.target.value)} /></td>
                         <td><input type="number" min="1" value={r.billable} onChange={(e) => upRole(i, 'billable', e.target.value)} /></td>
-                        <td>{fmt(calc.rate[r.id], 1)} €/ч</td>
+                        <td>{fmt(calc.rate[r.id])} €/день</td>
                       </>
                     )}
                   </tr>
@@ -457,10 +469,10 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs, lang }) {
                 </tr>
               ))}
               <tr className="total"><td>Итого в месяц</td><td className="num">{eur(calc.overheadMonthly)}</td></tr>
-              <tr><td>На час работы команды</td><td className="num">{fmt(calc.overheadPerHour, 2)} €</td></tr>
+              <tr><td>На рабочий день команды</td><td className="num">{fmt(calc.overheadPerHour, 1)} €</td></tr>
             </tbody>
           </table>
-          <p className="calc-hint">Накладные распределяются на все оплачиваемые часы команды ({fmt(roles.reduce((a, r) => a + Number(r.billable), 0))} ч/мес).</p>
+          <p className="calc-hint">Накладные распределяются на все рабочие дни команды ({fmt(roles.reduce((a, r) => a + Number(r.billable), 0))} дн./мес).</p>
         </section>
       </div>
 
