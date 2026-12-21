@@ -86,7 +86,10 @@ const I18N = {
     costPer: (u) => `Cost per ${u}`, totalDesign: 'Total cost of the design project',
     superSub: 'Author supervision during construction', superMonthly: 'Author supervision fee, per month of construction', superDuration: 'Estimated duration of construction', months: (n) => `${n} months`,
     feesNote: (cur) => `the fee does not include the cost of construction, materials, furniture and equipment, local permits and city submittals, measured survey / 3D scanning of the premises, and travel expenses (airfare and accommodation at cost). Prices are quoted in ${cur} and exclude VAT. The payment schedule is given in section 3.2.`,
-    payment: 'Payment schedule', paymentSub: (m) => `Interior design fees — ${m}`,
+    payment: 'Payment schedule', paymentSub: 'Payment schedule', feesTitle: 'Design project fee', areaRow: 'Design area',
+    stageRow: (n, name) => `Stage ${n} — ${name}`, stagesRow: (ns, names) => `Stages ${ns.slice(0, -1).join(', ')} and ${ns[ns.length - 1]} — ${names.slice(0, -1).join(', ')} & ${names[names.length - 1]}`,
+    paymentHead: ['Design stages', 'Payment'], allIncluded: 'All stages are included in the total fee of the design project. Payment amounts are calculated from the total fee.',
+    superTerms: 'Design supervision — terms', superTermsRef: 'terms in section 3.3',
     advanceFirst: (st) => `Advance payment before the start of the ${st.toLowerCase()} stage`,
     advance50: (st) => `${st} — advance payment 50 %`, completion50: (st) => `${st} — completion payment upon delivery 50 %`,
     total: 'Total',
@@ -142,7 +145,10 @@ const I18N = {
     costPer: (u) => `Стоимость за ${u}`, totalDesign: 'Итого стоимость дизайн-проекта',
     superSub: 'Авторский надзор на этапе строительства', superMonthly: 'Авторский надзор, за месяц строительства', superDuration: 'Ориентировочный срок строительства', months: (n) => `${n} мес.`,
     feesNote: (cur) => `в стоимость не входят строительные работы, материалы, мебель и оборудование, местные разрешения и согласования, обмеры / 3D-сканирование помещения и командировочные расходы (перелёт и проживание по факту). Цены указаны в ${cur} без НДС. График платежей приведён в п. 3.2.`,
-    payment: 'График платежей', paymentSub: (m) => `Стоимость дизайн-проекта — ${m}`,
+    payment: 'График платежей', paymentSub: 'График платежей', feesTitle: 'Стоимость дизайн-проекта', areaRow: 'Площадь проектирования',
+    stageRow: (n, name) => `Этап ${n} — ${name}`, stagesRow: (ns, names) => `Этапы ${ns.slice(0, -1).join(', ')} и ${ns[ns.length - 1]} — ${names.slice(0, -1).join(', ')} & ${names[names.length - 1]}`,
+    paymentHead: ['Этапы проектирования', 'Оплата'], allIncluded: 'Все этапы включены в общую стоимость дизайн-проекта. Суммы платежей рассчитаны от общей стоимости.',
+    superTerms: 'Авторский надзор — условия', superTermsRef: 'условия — в п. 3.3',
     advanceFirst: (st) => `Аванс до начала этапа «${st}»`,
     advance50: (st) => `${st} — аванс 50 %`, completion50: (st) => `${st} — оплата по сдаче этапа 50 %`,
     total: 'Итого',
@@ -198,7 +204,10 @@ const I18N = {
     costPer: (u) => `Вартість за ${u}`, totalDesign: 'Разом вартість дизайн-проєкту',
     superSub: 'Авторський нагляд на етапі будівництва', superMonthly: 'Авторський нагляд, за місяць будівництва', superDuration: 'Орієнтовний термін будівництва', months: (n) => `${n} міс.`,
     feesNote: (cur) => `у вартість не входять будівельні роботи, матеріали, меблі та обладнання, місцеві дозволи й погодження, обміри / 3D-сканування приміщення та відрядні витрати (переліт і проживання за фактом). Ціни вказано в ${cur} без ПДВ. Графік платежів наведено в п. 3.2.`,
-    payment: 'Графік платежів', paymentSub: (m) => `Вартість дизайн-проєкту — ${m}`,
+    payment: 'Графік платежів', paymentSub: 'Графік платежів', feesTitle: 'Вартість дизайн-проєкту', areaRow: 'Площа проєктування',
+    stageRow: (n, name) => `Етап ${n} — ${name}`, stagesRow: (ns, names) => `Етапи ${ns.slice(0, -1).join(', ')} і ${ns[ns.length - 1]} — ${names.slice(0, -1).join(', ')} & ${names[names.length - 1]}`,
+    paymentHead: ['Етапи проєктування', 'Оплата'], allIncluded: 'Усі етапи включено до загальної вартості дизайн-проєкту. Суми платежів розраховано від загальної вартості.',
+    superTerms: 'Авторський нагляд — умови', superTermsRef: 'умови — у п. 3.3',
     advanceFirst: (st) => `Аванс до початку етапу «${st}»`,
     advance50: (st) => `${st} — аванс 50 %`, completion50: (st) => `${st} — оплата після здачі етапу 50 %`,
     total: 'Разом',
@@ -341,17 +350,22 @@ export default function ProposalSheet({ P, project, calc, roles, base = '', asse
   })
   const totalDays = Math.max(1, ...sched.filter((st) => !st.parallel).map((st) => st.end))
 
-  // payment schedule: first stage 100 % in advance, the rest 50 / 50
-  const payments = []
-  sched.forEach((st, i) => {
-    const pr = priceOf(st)
-    if (i === 0) payments.push({ label: T.advanceFirst(stageShort(st)), amount: pr })
-    else {
-      payments.push({ label: T.advance50(stageShort(st)), amount: pr / 2 })
-      payments.push({ label: T.completion50(stageShort(st)), amount: pr / 2 })
-    }
+  // payment schedule: Stage 1 (PP) 30 %, Stage 2 (SD) 30 %, Stages 3–5 (CD, Shop Drawings, FF&E) 40 % of the total fee
+  const PCT = { concept: 30, design: 30 }
+  const ids = designStages.map((st) => st.id)
+  const restIds = ids.filter((id) => !(id in PCT))
+  const rawShares = []
+  for (const id of ids) if (id in PCT) rawShares.push({ ids: [id], pct: PCT[id] })
+  if (restIds.length) rawShares.push({ ids: restIds, pct: 40 })
+  const pctSum = rawShares.reduce((a, r) => a + r.pct, 0) || 1
+  const stageNo = (id) => ids.indexOf(id) + 1
+  const payments = rawShares.map((r) => {
+    const pct = Math.round((r.pct / pctSum) * 100)
+    const nos = r.ids.map(stageNo)
+    const names = r.ids.map((id) => { const sc = P.scope?.[id] || {}; return (r.ids.length === 1 ? sc.en : sc.short_en) || stageShort(designStages.find((st) => st.id === id)) })
+    const label = nos.length === 1 ? T.stageRow(nos[0], names[0]) : T.stagesRow(nos, names)
+    return { label, pct, amount: designFee * r.pct / pctSum }
   })
-
 
   const Logo = ({ white, className = '' }) => (
     <img className={`pp-logo ${className}`} src={white ? (assets.logoWhite || base + '/calc/belenko-logo-white.png') : (assets.logoDark || base + '/calc/belenko-logo-dark.png')} alt={STUDIO.name} />
@@ -387,8 +401,7 @@ export default function ProposalSheet({ P, project, calc, roles, base = '', asse
     if (cur.length) scopeChunks.push(cur)
   }
   const scopePages = Math.max(1, scopeChunks.length)
-  const PAY_PER_PAGE = 7
-  const payPages = payments.length > PAY_PER_PAGE ? 2 : 1
+  const payPages = 1
   const tocPage = [1, 2, 2 + scopePages, 4 + scopePages, 5 + scopePages + payPages, 6 + scopePages + payPages]
   return (
     <section className="calc-pdf pp" aria-hidden="true">
@@ -430,7 +443,11 @@ export default function ProposalSheet({ P, project, calc, roles, base = '', asse
           <div><strong>{STUDIO.team}</strong><span>{T.stats[3]}</span></div>
         </div>
         <h2 className="pp-h2" style={{ marginTop: '8mm' }}>{T.awards}</h2>
-        <p>{STUDIO.awards.join(' · ')}</p>
+        <div className="pp-awards">
+          {[['rbda', 'Restaurant & Bar Design Awards'], ['kgda', 'Kyoto Global Design Awards'], ['fis', 'FoodInSpace Awards'], ['mix', 'Mix Awards North']].map(([k, alt]) => (
+            <img key={k} src={assets.awards?.[k] || `${base}/calc/awards/${k}.png`} alt={alt} className={`pp-award pp-award-${k}`} />
+          ))}
+        </div>
         <Foot n={++pn} title={T.toc[0]} />
       </div>
 
@@ -494,41 +511,34 @@ export default function ProposalSheet({ P, project, calc, roles, base = '', asse
       </div>
 
       {/* ─── fees & payment ─── */}
-      <div className="pp-page">
+      <div className="pp-page pp-fees">
         <Head />
         <h1 className="pp-h1 num">{"3\u2003" + T.toc[3]}</h1>
-        <p className="pp-intro">{T.feesIntro(typeEn.toLowerCase())}</p>
-        <div className="pp-sub">3.1 {T.feesSub(areaText(area))}</div>
+        <div className="pp-sub" style={{ marginTop: 0 }}>3.1 {T.feesTitle}</div>
         <table className="pp-table">
           <tbody>
-            <tr><td className="pp-idx"></td><td>{T.designProject(designStages.length, designStages.map((s) => stageShort(s)).join(', '))}</td><td className="pp-num">{money(designFee)}</td></tr>
+            <tr><td className="pp-idx"></td><td>{T.areaRow}</td><td className="pp-num">{areaText(area)}</td></tr>
             <tr className="pp-key"><td className="pp-idx"></td><td>{T.costPer(unitName)}</td><td className="pp-num">{perUnit(designFee, area)}</td></tr>
             <tr className="pp-total pp-key pp-key-big"><td></td><td>{T.totalDesign}</td><td className="pp-num">{money(designFee)}</td></tr>
           </tbody>
         </table>
-        <p className="pp-note"><b>{uk ? 'Примітка:' : ru ? 'Примечание:' : 'Note:'}</b> {T.feesNote(usd ? T.usd : T.eur)}</p>
+        <div className="pp-sub">3.2 {T.paymentSub}</div>
+        <table className="pp-table pp-pay">
+          <thead><tr><th className="pp-idx"></th><th>{T.paymentHead[0]}</th><th className="pp-pct">{T.paymentHead[1]}</th><th className="pp-num"></th></tr></thead>
+          <tbody>
+            {payments.map((pm, i) => <tr key={i}><td className="pp-idx"></td><td>{pm.label}</td><td className="pp-pct">{pm.pct} %</td><td className="pp-num">{money(pm.amount)}</td></tr>)}
+            <tr className="pp-total"><td></td><td>{T.total}</td><td className="pp-pct">100 %</td><td className="pp-num">{money(designFee)}</td></tr>
+          </tbody>
+        </table>
+        {superStage && (() => { const sc = P.scope?.super || {}; const L = (k) => (uk ? sc[`${k}_uk`] : ru ? sc[`${k}_ru`] : sc[k]) || sc[k]; return (
+          <>
+            <div className="pp-sub">3.3 {T.superTerms}</div>
+            <ul className="pp-list pp-list-sm">{(L('terms') || (() => []))(superIncluded, money(superMonthly)).map((it) => <li key={it}>{it}</li>)}</ul>
+          </>
+        ) })()}
+        <p className="pp-note"><b>{uk ? 'Примітка:' : ru ? 'Примечание:' : 'Note:'}</b> {T.feesNote(usd ? T.usd : T.eur)} {T.paymentNote}</p>
         <Foot n={++pn} title={T.toc[3]} />
       </div>
-      {Array.from({ length: payPages }, (_, pi) => {
-        const rows = payments.slice(pi * PAY_PER_PAGE, (pi + 1) * PAY_PER_PAGE)
-        const last = pi === payPages - 1
-        return (
-          <div className="pp-page" key={pi}>
-            <Head />
-            <div className="pp-cont">{"3\u2003" + T.toc[3]}</div>
-            {pi === 0 && <div className="pp-sub" style={{ marginTop: 0 }}>3.2 {T.paymentSub(money(designFee))}</div>}
-            <table className="pp-table">
-              <tbody>
-                {rows.map((pm, i) => <tr key={i}><td className="pp-idx"></td><td>{pm.label}</td><td className="pp-num">{money(pm.amount)}</td></tr>)}
-                {last && <tr className="pp-total"><td></td><td>{T.total}</td><td className="pp-num">{money(designFee)}</td></tr>}
-              </tbody>
-            </table>
-            {last && superStage && <p className="pp-note">3.3 {T.paymentSuper(money(superMonthly), superIncluded)}</p>}
-            {last && <p className="pp-note">{T.paymentNote}</p>}
-            <Foot n={++pn} title={T.toc[3]} />
-          </div>
-        )
-      })}
 
       {/* ─── supervision ─── */}
       <div className="pp-page">
@@ -539,11 +549,11 @@ export default function ProposalSheet({ P, project, calc, roles, base = '', asse
             <p className="pp-intro">{L('intro')}</p>
             <ul className="pp-list">{(L('items') || []).map((it) => <li key={it}>{it}</li>)}</ul>
             <p className="pp-scope-p">{L('purpose')}</p>
-            <h4 className="pp-scope-h4">{L('termsTitle')}</h4>
-            <ul className="pp-list">{(L('terms') || (() => []))(superIncluded, money(superMonthly)).map((it) => <li key={it}>{it}</li>)}</ul>
+            {superStage
+              ? <div className="pp-sub">{T.superDuration}: {T.months(superMonths)} · {T.superTermsRef}</div>
+              : <div className="pp-sub">{T.superNotIncluded}</div>}
           </>
         ) })()}
-        {!superStage && <div className="pp-sub">{T.superNotIncluded}</div>}
         <Foot n={++pn} title={T.toc[4]} />
       </div>
 

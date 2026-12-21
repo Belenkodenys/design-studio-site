@@ -30,11 +30,13 @@ export async function POST(request) {
     } catch { return null; }
   };
   const img = (src, w) => `${base}/_next/image?url=${encodeURIComponent(src)}&w=${w}&q=75`;
-  const [cover, coverSmall, logoDark, logoWhite] = await Promise.all([
+  const AWARDS = ["rbda", "kgda", "fis", "mix"];
+  const [cover, coverSmall, logoDark, logoWhite, ...awardImgs] = await Promise.all([
     toDataUri(img(P.cover, 1920)), toDataUri(img(P.cover, 1200)),
     toDataUri(`${base}/calc/belenko-logo-dark.png`), toDataUri(`${base}/calc/belenko-logo-white.png`),
+    ...AWARDS.map((a) => toDataUri(`${base}/calc/awards/${a}.png`)),
   ]);
-  const assets = { cover, coverSmall, logoDark, logoWhite };
+  const assets = { cover, coverSmall, logoDark, logoWhite, awards: Object.fromEntries(AWARDS.map((a, i) => [a, awardImgs[i]])) };
   const body = renderToStaticMarkup(<ProposalSheet P={P} project={project} calc={calc} roles={roles || []} base={base} assets={assets} />);
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
