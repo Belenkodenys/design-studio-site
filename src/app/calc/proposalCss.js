@@ -55,7 +55,7 @@ export const PROPOSAL_CSS = String.raw`
 .pp-scope { columns: 1; }
 .pp-scope-block { break-inside: avoid; margin-bottom: 7mm; }
 .pp-scope h3 { font-size: 17.25pt; font-weight: 600; margin: 0 0 3.5mm; }
-.pp-scope ul { margin: 0; padding: 0; list-style: none; font-size: 15pt; line-height: 21.75pt; color: #222; }
+.pp-scope ul { margin: 0; padding: 0; list-style: none; font-size: 13pt; line-height: 18pt; color: #222; }
 .pp-scope li, .pp-list li { padding-left: 4mm; text-indent: -4mm; }
 .pp-scope li::before, .pp-list li::before { content: "–"; display: inline-block; width: 4mm; text-indent: 0; }
 .pp-intro { margin-bottom: 4mm !important; }
@@ -80,12 +80,23 @@ export const PROPOSAL_CSS = String.raw`
 .pp-contact-grid span { display: block; color: #555; margin-bottom: 3mm; }
 .pp-contact-grid b { display: block; font-weight: 400; }
 .pp-contact-logo { position: absolute; left: 20mm; bottom: 36mm; }
-.pp-list { font-size: 14pt; line-height: 20pt; }
-.pp-list li { padding: 1mm 0; }
-.pp-intro { margin-bottom: 6mm; }
+.pp-list { font-size: 12.5pt; line-height: 17pt; }
+.pp-list li { padding: .6mm 0; }
+.pp-intro { margin-bottom: 4mm; }
+.pp-list + .pp-scope-p { font-size: 12.5pt; line-height: 17pt; margin-top: 3mm; }
 .pp-profile .pp-lead { font-size: 15pt; line-height: 22pt; margin-bottom: 5mm !important; }
 .pp-profile > p { font-size: 15pt; line-height: 22pt; }
 .pp-profile .pp-stats { margin-top: 8mm; gap: 6mm 10mm; }
 .pp-profile .pp-stats strong { font-size: 28pt; margin-bottom: 2.5mm; }
 .pp-profile .pp-h2 { margin: 7mm 0 2mm; }
+.pp-scope-block { margin-bottom: 8mm; }
+.pp-scope h3 { font-size: 14pt; margin: 0 0 2.5mm; }
+.pp-scope ul.pp-numbered li, .pp-scope ul.pp-dash li { padding-left: 13mm; text-indent: -13mm; }
+.pp-scope ul.pp-numbered li::before { content: none; }
+.pp-scope ul.pp-dash li::before { content: "–"; display: inline-block; width: 13mm; text-indent: 0; }
+.pp-li-n { display: inline-block; width: 13mm; text-indent: 0; color: #555; font-variant-numeric: tabular-nums; }
+.pp-result { font-size: 12.5pt; line-height: 17pt; margin: 2.5mm 0 0; color: #222; }
+.pp-result b { font-weight: 600; color: #111; }
+.pp-scope-p { font-size: 13pt; line-height: 18pt; margin: 0 0 2.5mm; }
+.pp-scope-h4 { font-family: 'Oswald', 'Inter', sans-serif; font-weight: 400; text-transform: uppercase; letter-spacing: .14em; font-size: 10.5pt; margin: 5mm 0 2.5mm; }
 `

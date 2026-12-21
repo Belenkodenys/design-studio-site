@@ -43,6 +43,7 @@ const defaultProject = (P) => ({
   fx: 1.08,
   startDate: '',
   superMonths: 6,
+  superIncluded: 4,
   superFeeMonthly: 0,
   lang: 'en',
   units: 'm2',
@@ -123,7 +124,8 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs, lang }) {
   }
   const [project, setProject] = useState(() => {
     const d = loadSaved()
-    const pr = d?.project ? { ...defaultProject(P), ...d.project } : defaultProject(P)
+    const base = defaultProject(P)
+    const pr = d?.project ? { ...base, ...d.project, stages: { ...base.stages, ...(d.project.stages || {}) } } : base
     if (d?.hours && !Object.values(pr.team || {}).some((t) => t && t.days != null)) { // old saves: matrix → days per specialist
       const team = { ...(pr.team || {}) }
       for (const st of Object.keys(d.hours)) for (const r of Object.keys(d.hours[st])) {
@@ -339,9 +341,10 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs, lang }) {
             ))}
           </div>
           {project.stages.super && (
-            <div className="calc-row two" style={{ marginTop: 14 }}>
+            <div className="calc-row three" style={{ marginTop: 14 }}>
               <label>Авторский надзор, месяцев стройки<input type="number" min="1" value={project.superMonths} onChange={(e) => upProj('superMonths', e.target.value)} /></label>
               <label>Авторский надзор, € в месяц (0 = из расчёта дней)<input type="number" min="0" step="50" value={project.superFeeMonthly ?? 0} onChange={(e) => upProj('superFeeMonthly', e.target.value)} /></label>
+              <label>Месяцев надзора включено в стоимость проекта (для КП)<input type="number" min="0" value={project.superIncluded ?? 4} onChange={(e) => upProj('superIncluded', e.target.value)} /></label>
             </div>
           )}
           <h2>Команда проекта</h2>

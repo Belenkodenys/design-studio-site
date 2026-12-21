@@ -52,7 +52,7 @@ const I18N = {
     coverLine: (t) => `Commercial proposal for interior design project for ${t}`,
     dateOfIssue: 'Date of issue',
     content: 'Content',
-    toc: ['Studio profile', 'Scope of services', 'Project development schedule', 'Project fees and payment schedule', 'Author supervision', 'Contacts'],
+    toc: ['Studio profile', 'Scope of services', 'Project development schedule', 'Project fees and payment schedule', 'Design supervision', 'Contacts'],
     profile: 'Studio profile',
     profileLead: (y) => `BELENKO is an architecture and interior design studio founded in 2000 and based in Barcelona. For ${y} years we have designed restaurants, bars, hotels and private residences as complete products: concept, interior, brand, furniture and opening.`,
     profileText: 'We design venues that work as a business: spaces that guests remember, return to and recommend. Every project is led personally by the founder, Denys Belenko, and delivered by an in-house team of architects, interior designers, 3D visualisers, FF&E specialists and project managers.',
@@ -66,6 +66,7 @@ const I18N = {
     sincerely: 'Yours sincerely,',
     founder: 'Founder and Creative Director, BELENKO',
     scope: 'Scope of services',
+    stageWord: 'Stage', deliverables: 'Deliverables',
     scopeNote: 'Under this scope BELENKO acts as the designer of the project and coordinates with the consultants and contractors appointed by the client.',
     team: 'Project team',
     teamIntro: (n, d) => `The project is delivered by a dedicated team of ${n} specialists. Lead time of the design project: ${d} working days.`,
@@ -89,12 +90,12 @@ const I18N = {
     advanceFirst: (st) => `Advance payment before the start of the ${st.toLowerCase()} stage`,
     advance50: (st) => `${st} — advance payment 50 %`, completion50: (st) => `${st} — completion payment upon delivery 50 %`,
     total: 'Total',
-    paymentSuper: (m) => `Author supervision is invoiced monthly from the start of construction works: ${m} per month.`,
+    paymentSuper: (m, n) => `Design supervision: the first ${n} months are included in the design project fee; each subsequent month is invoiced separately at ${m} per month.`,
     paymentNote: 'Payments are due within 5 banking days of the invoice. Each stage starts after the corresponding advance payment is received.',
-    supervision: 'Author supervision',
+    supervision: 'Design supervision',
     superIntro: 'From the start of construction BELENKO will:',
     superList: ['review contractor material and technical submittals and shop drawings;', 'review prototypes, samples and mock-ups provided by contractors and suppliers;', 'liaise with the other consultants and respond to queries so that the approved design intent is achieved;', 'adjust the design documents where constructability issues are raised on site;', 'carry out site inspections at the key stages and check the quality and detail of the works;', 'assist the procurement: follow the manufacturing of custom items, approve shop drawings, coordinate delivery and oversee installation;', 'carry out the final walk-through and styling before the opening.'],
-    superFee: (m) => `Author supervision fee: ${m} per month`,
+    superFee: (m, n) => `First ${n} months included · then ${m} per month`,
     superNotIncluded: 'Author supervision is not included in this proposal and can be quoted separately.',
     superNote: 'The author supervision fee is not included in the design project fee and is billed monthly after the start of construction works. Travel expenses are not included and are invoiced at cost (airfare, accommodation and local transport).',
     contacts: 'Get in touch with us', contactsTitle: 'Contacts', barcelona: 'Barcelona', inquiries: 'General inquiries', follow: 'Follow us',
@@ -121,6 +122,7 @@ const I18N = {
     sincerely: 'С уважением,',
     founder: 'Основатель и креативный директор BELENKO',
     scope: 'Состав услуг',
+    stageWord: 'Этап', deliverables: 'Результат',
     scopeNote: 'В рамках этого состава работ BELENKO выступает автором проекта и координирует работу с консультантами и подрядчиками, назначенными клиентом.',
     team: 'Команда проекта',
     teamIntro: (n, d) => `Проект выполняет выделенная команда из ${n} специалистов. Срок разработки проекта: ${d} рабочих дней.`,
@@ -144,12 +146,12 @@ const I18N = {
     advanceFirst: (st) => `Аванс до начала этапа «${st}»`,
     advance50: (st) => `${st} — аванс 50 %`, completion50: (st) => `${st} — оплата по сдаче этапа 50 %`,
     total: 'Итого',
-    paymentSuper: (m) => `Авторский надзор оплачивается ежемесячно с начала строительных работ: ${m} в месяц.`,
+    paymentSuper: (m, n) => `Авторский надзор: первые ${n} мес. включены в стоимость дизайн-проекта; каждый последующий месяц оплачивается отдельно — ${m} в месяц.`,
     paymentNote: 'Оплата производится в течение 5 банковских дней с даты счёта. Каждый этап начинается после получения соответствующего аванса.',
     supervision: 'Авторский надзор',
     superIntro: 'С начала строительства BELENKO:',
     superList: ['проверяет материалы, технические заявки и чертежи подрядчика;', 'проверяет прототипы, образцы и макеты подрядчиков и поставщиков;', 'взаимодействует с другими консультантами и отвечает на вопросы, чтобы утверждённый замысел был реализован;', 'корректирует проектную документацию при возникновении вопросов реализации на объекте;', 'выезжает на объект на ключевых этапах и контролирует качество и детали работ;', 'сопровождает закупку: следит за изготовлением нестандартных изделий, утверждает чертежи, координирует поставку и контролирует монтаж;', 'проводит финальный обход и стайлинг перед открытием.'],
-    superFee: (m) => `Авторский надзор: ${m} в месяц`,
+    superFee: (m, n) => `Первые ${n} мес. включены · далее ${m} в месяц`,
     superNotIncluded: 'Авторский надзор не включён в это предложение и может быть рассчитан отдельно.',
     superNote: 'Авторский надзор не входит в стоимость дизайн-проекта и оплачивается ежемесячно после начала строительных работ. Командировочные расходы не включены и оплачиваются по факту (перелёт, проживание и местный транспорт).',
     contacts: 'Свяжитесь с нами', contactsTitle: 'Контакты', barcelona: 'Барселона', inquiries: 'Общие вопросы', follow: 'Мы в сети',
@@ -176,6 +178,7 @@ const I18N = {
     sincerely: 'З повагою,',
     founder: 'Засновник і креативний директор BELENKO',
     scope: 'Склад послуг',
+    stageWord: 'Етап', deliverables: 'Результат',
     scopeNote: 'У межах цього складу робіт BELENKO виступає автором проєкту та координує роботу з консультантами й підрядниками, призначеними клієнтом.',
     team: 'Команда проєкту',
     teamIntro: (n, d) => `Проєкт виконує виділена команда з ${n} фахівців. Термін розроблення проєкту: ${d} робочих днів.`,
@@ -199,12 +202,12 @@ const I18N = {
     advanceFirst: (st) => `Аванс до початку етапу «${st}»`,
     advance50: (st) => `${st} — аванс 50 %`, completion50: (st) => `${st} — оплата після здачі етапу 50 %`,
     total: 'Разом',
-    paymentSuper: (m) => `Авторський нагляд оплачується щомісяця з початку будівельних робіт: ${m} на місяць.`,
+    paymentSuper: (m, n) => `Авторський нагляд: перші ${n} міс. включено у вартість дизайн-проєкту; кожен наступний місяць оплачується окремо — ${m} на місяць.`,
     paymentNote: 'Оплата здійснюється протягом 5 банківських днів від дати рахунку. Кожен етап починається після отримання відповідного авансу.',
     supervision: 'Авторський нагляд',
     superIntro: 'З початку будівництва BELENKO:',
     superList: ['перевіряє матеріали, технічні заявки та креслення підрядника;', 'перевіряє прототипи, зразки та макети підрядників і постачальників;', 'взаємодіє з іншими консультантами та відповідає на запитання, щоб затверджений задум було реалізовано;', 'коригує проєктну документацію в разі питань реалізації на об’єкті;', 'виїжджає на об’єкт на ключових етапах і контролює якість та деталі робіт;', 'супроводжує закупівлю: стежить за виготовленням нестандартних виробів, затверджує креслення, координує постачання та контролює монтаж;', 'проводить фінальний обхід і стайлінг перед відкриттям.'],
-    superFee: (m) => `Авторський нагляд: ${m} на місяць`,
+    superFee: (m, n) => `Перші ${n} міс. включено · далі ${m} на місяць`,
     superNotIncluded: 'Авторський нагляд не включено до цієї пропозиції; його можна розрахувати окремо.',
     superNote: 'Авторський нагляд не входить у вартість дизайн-проєкту та оплачується щомісяця після початку будівельних робіт. Відрядні витрати не включено й оплачуються за фактом (переліт, проживання та місцевий транспорт).',
     contacts: 'Зв’яжіться з нами', contactsTitle: 'Контакти', barcelona: 'Барселона', inquiries: 'Загальні питання', follow: 'Ми в мережі',
@@ -292,6 +295,7 @@ export default function ProposalSheet({ P, project, calc, roles, base = '', asse
   const typeEn = uk ? (P.typesUk?.[project.type] || 'проєкт') : ru ? (P.typesRu?.[project.type] || 'проект') : (P.typesEn?.[project.type] || 'Project')
   const name = project.name || (uk ? `Проєкт: ${typeEn}` : ru ? `Проект: ${typeEn}` : `${typeEn} project`)
   const stageName = (st) => uk ? (P.scope?.[st.id]?.uk || st.name) : ru ? (P.scope?.[st.id]?.ru || st.name) : st.en
+  const stageShort = (st) => { const sc = P.scope?.[st.id] || {}; return (uk ? sc.short_uk : ru ? sc.short_ru : sc.short_en) || stageName(st) }
   const roleName = (r) => uk ? (ROLE_UK[r.id] || r.name) : ru ? (ROLE_RU[r.id] || r.name) : (ROLE_EN[r.id] || r.name)
   const WF = uk ? WORKFLOW_UK : ru ? WORKFLOW_RU : WORKFLOW
   const today = new Date()
@@ -304,6 +308,7 @@ export default function ProposalSheet({ P, project, calc, roles, base = '', asse
   const designFee = designStages.reduce((a, s) => a + priceOf(s), 0)
   const superFee = superStage ? priceOf(superStage) : 0
   const superMonths = Math.max(1, Number(project.superMonths) || 6)
+  const superIncluded = Math.max(0, Number(project.superIncluded ?? 4) || 0)
   const superManual = Number(project.superFeeMonthly) || 0
   const superMonthly = superManual > 0 ? superManual : superFee / superMonths
 
@@ -323,7 +328,7 @@ export default function ProposalSheet({ P, project, calc, roles, base = '', asse
   // stages run partly in parallel: concept → design → working documentation is the critical path;
   // FF&E and decoration start after the design project; branding runs from day one alongside
   // and never extends the lead time.
-  const AFTER = { concept: null, design: 'concept', working: 'design', ffe: 'design', decor: 'design', brand: null }
+  const AFTER = { concept: null, design: 'concept', working: 'design', shop: 'design', ffe: 'design', decor: 'design', brand: null }
   const PARALLEL = new Set(['brand'])
   const plain = designStages.map((st) => ({ ...st, days: days(st) }))
   const endOf = {}
@@ -339,10 +344,10 @@ export default function ProposalSheet({ P, project, calc, roles, base = '', asse
   const payments = []
   sched.forEach((st, i) => {
     const pr = priceOf(st)
-    if (i === 0) payments.push({ label: T.advanceFirst(stageName(st)), amount: pr })
+    if (i === 0) payments.push({ label: T.advanceFirst(stageShort(st)), amount: pr })
     else {
-      payments.push({ label: T.advance50(stageName(st)), amount: pr / 2 })
-      payments.push({ label: T.completion50(stageName(st)), amount: pr / 2 })
+      payments.push({ label: T.advance50(stageShort(st)), amount: pr / 2 })
+      payments.push({ label: T.completion50(stageShort(st)), amount: pr / 2 })
     }
   })
 
@@ -360,7 +365,26 @@ export default function ProposalSheet({ P, project, calc, roles, base = '', asse
   let pn = 0
   // pages: profile, workflow, letter, scope (3 stages per page), team, schedule (table + Gantt), fees, payment, supervision, contacts
   const scopeChunks = []
-  for (let i = 0; i < calc.stages.length; i += 3) scopeChunks.push(calc.stages.slice(i, i + 3))
+  {
+    const lines = (txt, per = 78) => Math.max(1, Math.ceil(String(txt || '').length / per))
+    const weight = (st) => {
+      const sc = P.scope?.[st.id] || {}
+      const L = (k) => (uk ? sc[`${k}_uk`] : ru ? sc[`${k}_ru`] : sc[k]) || sc[k]
+      let w = 4 // heading + gap
+      for (const it of L('items') || []) w += lines(it, 70)
+      if (st.id === 'super') w += 8 + lines(L('intro')) + lines(L('purpose')) + 2 + (L('terms') ? L('terms')(4, '0').reduce((a, t) => a + lines(t, 70), 0) : 0)
+      else w += lines(L('result'), 95)
+      return w
+    }
+    let cur = [], used = 0
+    for (const st of calc.stages) {
+      const w = weight(st)
+      const budget = scopeChunks.length === 0 && cur.length === 0 ? 29 : 34
+      if (cur.length && used + w > (scopeChunks.length === 0 ? 29 : 34)) { scopeChunks.push(cur); cur = []; used = 0 }
+      cur.push(st); used += w; void budget
+    }
+    if (cur.length) scopeChunks.push(cur)
+  }
   const scopePages = Math.max(1, scopeChunks.length)
   const PAY_PER_PAGE = 7
   const payPages = payments.length > PAY_PER_PAGE ? 2 : 1
@@ -416,17 +440,30 @@ export default function ProposalSheet({ P, project, calc, roles, base = '', asse
           {ci === 0 ? <h1 className="pp-h1 num">{"1\u2003" + T.scope}</h1> : <div className="pp-cont">{"1\u2003" + T.scope}</div>}
           <div className="pp-scope">
             {chunk.map((st) => {
-              const i = calc.stages.indexOf(st)
-              const sc = P.scope?.[st.id]
+              const n = calc.stages.indexOf(st) + 1
+              const sc = P.scope?.[st.id] || {}
+              const L = (k) => (uk ? sc[`${k}_uk`] : ru ? sc[`${k}_ru`] : sc[k]) || sc[k]
+              const items = L('items') || []
+              const isSuper = st.id === 'super'
               return (
                 <div key={st.id} className="pp-scope-block">
-                  <h3>1.{i + 1}{'\u2002'}{stageName(st)}</h3>
-                  <ul>{((uk ? sc?.items_uk : ru ? sc?.items_ru : sc?.items) || sc?.items || []).map((it) => <li key={it}>{it}</li>)}</ul>
+                  <h3>{T.stageWord} {n}. {stageName(st)}</h3>
+                  {isSuper && <p className="pp-scope-p">{L('intro')}</p>}
+                  <ul className={isSuper ? 'pp-dash' : 'pp-numbered'}>
+                    {items.map((it, i) => <li key={it}>{!isSuper && <span className="pp-li-n">{n}.{i + 1}.</span>}{it}</li>)}
+                  </ul>
+                  {!isSuper && L('result') && <p className="pp-result"><b>{T.deliverables}:</b> {L('result')}</p>}
+                  {isSuper && (
+                    <>
+                      <p className="pp-scope-p">{L('purpose')}</p>
+                      <h4 className="pp-scope-h4">{L('termsTitle')}</h4>
+                      <ul className="pp-dash">{(L('terms') || (() => []))(superIncluded, money(superMonthly)).map((it) => <li key={it}>{it}</li>)}</ul>
+                    </>
+                  )}
                 </div>
               )
             })}
           </div>
-          {ci === scopeChunks.length - 1 && <p className="pp-note">{T.scopeNote}</p>}
           <Foot n={++pn} title={T.toc[1]} />
         </div>
       ))}
@@ -450,7 +487,7 @@ export default function ProposalSheet({ P, project, calc, roles, base = '', asse
       <div className="pp-page">
         <Head />
         <div className="pp-cont">{"2\u2003" + T.schedule}</div>
-        <Gantt rows={sched.map((st) => ({ id: st.id, name: stageName(st), days: st.days, start: st.start, end: st.end }))} total={totalDays} weekLabel={uk ? 'Тиждень' : ru ? 'Неделя' : 'Week'} totalLabel={T.totalLead} daysLabel={T.workingDays} />
+        <Gantt rows={sched.map((st) => ({ id: st.id, name: stageShort(st), days: st.days, start: st.start, end: st.end }))} total={totalDays} weekLabel={uk ? 'Тиждень' : ru ? 'Неделя' : 'Week'} totalLabel={T.totalLead} daysLabel={T.workingDays} />
         <p className="pp-note"><b>{uk ? 'Примітка:' : ru ? 'Примечание:' : 'Note:'}</b> {T.scheduleNote}</p>
         <Foot n={++pn} title={T.toc[2]} />
       </div>
@@ -463,7 +500,7 @@ export default function ProposalSheet({ P, project, calc, roles, base = '', asse
         <div className="pp-sub">3.1 {T.feesSub(areaText(area))}</div>
         <table className="pp-table">
           <tbody>
-            <tr><td className="pp-idx"></td><td>{T.designProject(designStages.length, designStages.map((s) => stageName(s).toLowerCase()).join(', '))}</td><td className="pp-num">{money(designFee)}</td></tr>
+            <tr><td className="pp-idx"></td><td>{T.designProject(designStages.length, designStages.map((s) => stageShort(s)).join(', '))}</td><td className="pp-num">{money(designFee)}</td></tr>
             <tr><td className="pp-idx"></td><td>{T.costPer(unitName)}</td><td className="pp-num">{perUnit(designFee, area)}</td></tr>
             <tr className="pp-total"><td></td><td>{T.totalDesign}</td><td className="pp-num">{money(designFee)}</td></tr>
           </tbody>
@@ -485,7 +522,7 @@ export default function ProposalSheet({ P, project, calc, roles, base = '', asse
                 {last && <tr className="pp-total"><td></td><td>{T.total}</td><td className="pp-num">{money(designFee)}</td></tr>}
               </tbody>
             </table>
-            {last && superStage && <p className="pp-note">3.3 {T.paymentSuper(money(superMonthly))}</p>}
+            {last && superStage && <p className="pp-note">3.3 {T.paymentSuper(money(superMonthly), superIncluded)}</p>}
             {last && <p className="pp-note">{T.paymentNote}</p>}
             <Foot n={++pn} title={T.toc[3]} />
           </div>
@@ -496,14 +533,16 @@ export default function ProposalSheet({ P, project, calc, roles, base = '', asse
       <div className="pp-page">
         <Head />
         <h1 className="pp-h1 num">{"4\u2003" + T.supervision}</h1>
-        <p className="pp-intro">{T.superIntro}</p>
-        <ul className="pp-list">
-          {T.superList.map((it) => <li key={it}>{it}</li>)}
-        </ul>
-        {superStage
-          ? <div className="pp-sub">{T.superFee(money(superMonthly))} · {T.superDuration.toLowerCase()}: {T.months(superMonths)}</div>
-          : <div className="pp-sub">{T.superNotIncluded}</div>}
-        <p className="pp-note">{T.superNote}</p>
+        {(() => { const sc = P.scope?.super || {}; const L = (k) => (uk ? sc[`${k}_uk`] : ru ? sc[`${k}_ru`] : sc[k]) || sc[k]; return (
+          <>
+            <p className="pp-intro">{L('intro')}</p>
+            <ul className="pp-list">{(L('items') || []).map((it) => <li key={it}>{it}</li>)}</ul>
+            <p className="pp-scope-p">{L('purpose')}</p>
+            <h4 className="pp-scope-h4">{L('termsTitle')}</h4>
+            <ul className="pp-list">{(L('terms') || (() => []))(superIncluded, money(superMonthly)).map((it) => <li key={it}>{it}</li>)}</ul>
+          </>
+        ) })()}
+        {!superStage && <div className="pp-sub">{T.superNotIncluded}</div>}
         <Foot n={++pn} title={T.toc[4]} />
       </div>
 
