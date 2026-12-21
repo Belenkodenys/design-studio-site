@@ -199,7 +199,8 @@ export default function ProposalSheet({ P, project, calc, roles, base = '', asse
   const designFee = designStages.reduce((a, s) => a + priceOf(s), 0)
   const superFee = superStage ? priceOf(superStage) : 0
   const superMonths = Math.max(1, Number(project.superMonths) || 6)
-  const superMonthly = superFee / superMonths
+  const superManual = Number(project.superFeeMonthly) || 0
+  const superMonthly = superManual > 0 ? superManual : superFee / superMonths
 
   // schedule: working days per stage = the slowest role on that stage (headcount, 70 % focus on one project)
   const team = project.team || {}

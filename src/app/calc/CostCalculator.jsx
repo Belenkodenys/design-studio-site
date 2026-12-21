@@ -43,6 +43,7 @@ const defaultProject = (P) => ({
   fx: 1.08,
   startDate: '',
   superMonths: 6,
+  superFeeMonthly: 0,
   lang: 'en',
   units: 'm2',
 })
@@ -207,7 +208,8 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs, lang }) {
     const marginK = 1 / (1 - Math.min(Number(project.margin), 90) / 100)
     const supShare = base ? (sup ? (sup.labor + sup.overhead) * (1 + (labor + over ? (direct + contingency) / (labor + over) : 0)) : 0) : 0
     const supCostMonthly = sup ? supShare / supMonths : 0
-    const supFeeMonthly = supCostMonthly * marginK
+    const supManual = Number(project.superFeeMonthly) || 0
+    const supFeeMonthly = supManual > 0 ? supManual : supCostMonthly * marginK
     const profit = fee - cost
     const profitPct = Number(project.margin)
     return { rate, overheadMonthly, overheadPerHour, stages, totalHours, labor, over, direct, contingency, cost, fee, area, hoursByRole, profit, profitPct, weeks, bottleneck, people, inTeam, stageHours: hours, totalDays: totalHours, supMonths, supCostMonthly, supFeeMonthly, hasSuper: Boolean(sup) }
@@ -371,6 +373,9 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs, lang }) {
             <label>Курс € → $ (для USD)<input type="number" min="0" step="0.01" value={project.fx} onChange={(e) => upProj('fx', e.target.value)} disabled={project.currency !== 'USD'} /></label>
             <label>Авторский надзор, месяцев стройки<input type="number" min="1" value={project.superMonths} onChange={(e) => upProj('superMonths', e.target.value)} /></label>
           </div>
+          <div className="calc-row three">
+            <label>Авторский надзор, € в месяц — вручную (0 = из расчёта дней)<input type="number" min="0" step="50" value={project.superFeeMonthly ?? 0} onChange={(e) => upProj('superFeeMonthly', e.target.value)} /></label>
+          </div>
           <p className="calc-hint">Эти поля идут только в PDF коммерческого предложения: обложка, письмо, график, стоимость и график платежей формируются из расчёта автоматически.</p>
         </section>
 
@@ -466,7 +471,7 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs, lang }) {
             <tbody>
               {calc.stages.map((s) => (
                 <tr key={s.id}>
-                  <td>{s.name}{s.id === 'super' && <div className="calc-sub">в месяц стройки ({calc.supMonths} мес.): {eur(calc.supCostMonthly)} себестоимость · {eur(calc.supFeeMonthly)} с маржой</div>}</td>
+                  <td>{s.name}{s.id === 'super' && <div className="calc-sub">в месяц стройки ({calc.supMonths} мес.): {eur(calc.supCostMonthly)} себестоимость · {eur(calc.supFeeMonthly)} {Number(project.superFeeMonthly) > 0 ? 'вручную' : 'с маржой'}</div>}</td>
                   <td>{fmt(s.hours, 1)}</td><td>{eur(s.labor)}</td><td>{eur(s.overhead)}</td><td>{eur(s.labor + s.overhead)}</td>
                 </tr>
               ))}
