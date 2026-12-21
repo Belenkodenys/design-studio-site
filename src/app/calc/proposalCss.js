@@ -76,7 +76,7 @@ export const PROPOSAL_CSS = String.raw`
 .pp-table .pp-num { text-align: right; white-space: nowrap; width: 30mm; font-variant-numeric: tabular-nums lining-nums; }
 .pp-table .pp-unit { width: 40mm; color: #555; font-size: 13pt; }
 .pp-table .pp-total td { border-top: .6pt solid #111; border-bottom: 0; padding-top: 2.5mm; }
-.pp-contact-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8mm; font-size: 13pt; line-height: 19pt; margin-top: 4mm; }
+.pp-contact-grid { display: grid; grid-template-columns: 1fr; justify-items: start; gap: 9mm; font-size: 13pt; line-height: 19pt; margin-top: 4mm; }
 .pp-contact-grid span { display: block; color: #555; margin-bottom: 3mm; }
 .pp-contact-grid b { display: block; font-weight: 400; }
 .pp-contact-logo { position: absolute; left: 20mm; bottom: 36mm; }
