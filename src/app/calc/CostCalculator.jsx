@@ -37,7 +37,6 @@ const defaultProject = (P) => ({
   subcontract: 0,
   contingency: 10,
   margin: 35,
-  clientFee: 0,
   client: '',
   address: '',
   currency: 'EUR',
@@ -200,9 +199,8 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs, lang }) {
     }
     weeks = Math.ceil(weeks)
     const people = hoursByRole.filter((r) => r.hours > 0 || r.cost > 0).reduce((a, r) => a + r.n, 0)
-    const clientFee = Number(project.clientFee) || 0
-    const profit = clientFee ? clientFee - cost : fee - cost
-    const profitPct = clientFee ? (profit / clientFee) * 100 : Number(project.margin)
+    const profit = fee - cost
+    const profitPct = Number(project.margin)
     return { rate, overheadMonthly, overheadPerHour, stages, totalHours, labor, over, direct, contingency, cost, fee, area, hoursByRole, profit, profitPct, weeks, bottleneck, people, inTeam, stageHours: hours, totalDays: totalHours }
   }, [roles, overhead, project, hours, STAGE_BASE, P])
 
@@ -265,7 +263,7 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs, lang }) {
           <small>{calc.area ? `${fmt(calc.fee / calc.area)} €/м²` : ''}{project.units === 'ft2' && calc.area ? ` (${fmt(calc.fee / calc.area / FT2, 1)} €/ft²)` : ''}</small>
         </div>
         <div className="calc-kpi">
-          <span>{project.clientFee ? 'Прибыль при гонораре клиента' : 'Прибыль при рекомендуемом гонораре'}</span>
+          <span>Прибыль при рекомендуемом гонораре</span>
           <strong className={calc.profit < 0 ? 'neg' : ''}>{eur(calc.profit)}</strong>
           <small>{fmt(calc.profitPct, 1)} % от гонорара</small>
         </div>
@@ -348,9 +346,6 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs, lang }) {
             <label>Субподряд (инженерия и пр.), €<input type="number" min="0" value={project.subcontract} onChange={(e) => upProj('subcontract', e.target.value)} /></label>
             <label>Резерв на риски, %<input type="number" min="0" value={project.contingency} onChange={(e) => upProj('contingency', e.target.value)} /></label>
             <label>Целевая маржа, %<input type="number" min="0" max="90" value={project.margin} onChange={(e) => upProj('margin', e.target.value)} /></label>
-          </div>
-          <div className="calc-row">
-            <label>Гонорар, который готов платить клиент, € (необязательно)<input type="number" min="0" value={project.clientFee} onChange={(e) => upProj('clientFee', e.target.value)} /></label>
           </div>
 
           <h2>Данные для коммерческого предложения</h2>
