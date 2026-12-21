@@ -55,17 +55,6 @@ export const areaM2 = (project) => { const a = Number(project.area) || 0; return
 const fmt = (n, d = 0) => (Number.isFinite(Number(n)) ? Number(n) : 0).toLocaleString('ru-RU', { maximumFractionDigits: d, minimumFractionDigits: d })
 const eur = (n) => `${fmt(n)} €`
 
-// hours scale sub-linearly with area: doubling the area ≈ +70 % hours
-function autoHours(P, area, complexity) {
-  const scale = Math.pow(Math.max(area, 30) / 100, 0.75) * complexity
-  const out = {}
-  for (const s of P.stages) {
-    out[s.id] = {}
-    for (const r of Object.keys(s.hours)) out[s.id][r] = Math.round((s.hours[r] * scale) / 8 * 2) / 2 // working days (8 h), half-day steps
-  }
-  return out
-}
-
 export default function CostCalculator() {
   const [tab, setTab] = useState('horeca')
   const [lang, setLang] = useState('en')
@@ -164,17 +153,6 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs, lang }) {
     return out
   }
   const hours = useMemo(() => splitDays(project.team, project.stages), [project.team, project.stages, roles, STAGE_BASE]) // eslint-disable-line react-hooks/exhaustive-deps
-  // optional helper: estimate each specialist's days from the base table, area and complexity
-  const regenerate = () => {
-    const est = autoHours(P, areaM2(project), Number(project.complexity) || 1)
-    const team = { ...(project.team || {}) }
-    for (const r of roles) {
-      const d = STAGE_BASE.filter((st) => project.stages[st.id]).reduce((a, st) => a + Number(est[st.id]?.[r.id] || 0), 0)
-      team[r.id] = { ...(team[r.id] || { on: true, n: 1 }), days: Math.round(d * 2) / 2 }
-    }
-    upProj('team', team)
-  }
-
   // ─────────── calculations ───────────
   const calc = useMemo(() => {
     const rate = {}
@@ -509,12 +487,6 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs, lang }) {
           </table></div>
         </section>
       </div>
-
-      <section className="calc-card calc-bottom">
-        <h2>Подсказка по дням</h2>
-        <p className="calc-hint" style={{ marginTop: 0 }}>Если нужна отправная точка — кнопка подставит каждому специалисту оценку дней от базы «{P.baseNote}» с учётом площади (степень 0.75), сложности и включённых этапов. Введённые дни будут заменены.</p>
-        <button type="button" className="calc-auto" onClick={() => { if (confirm('Заменить введённые дни расчётной оценкой?')) regenerate() }}>Подставить оценку дней по площади</button>
-      </section>
 
       <footer className="calc-foot">Все значения сохраняются в этом браузере. Страница закрыта от индексации.</footer>
     </main>
