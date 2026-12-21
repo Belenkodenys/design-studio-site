@@ -3083,3 +3083,11 @@ html .wstmt.wstmt--center {
   html .proposal-hero-note { display: none; }
   .proposal-hero .bk-scroll { display: none; }
 }
+
+/* Short desktop viewports (small laptops, ultra-wide windows): the menu bar takes a large share of
+   the height, so the hero copy is anchored to the bottom and scaled by height, never under the menu */
+@media (min-width: 721px) and (max-height: 720px) {
+  .proposal-hero-copy { top: auto; bottom: 7vh; transform: none; gap: 12px; }
+  html .proposal-hero-headline { font-size: min(8.4vw, 15vh, 120px); }
+  html .proposal-hero-lead { font-size: clamp(13px, 2.6vh, 18px); line-height: 1.4; max-width: 560px; }
+}
