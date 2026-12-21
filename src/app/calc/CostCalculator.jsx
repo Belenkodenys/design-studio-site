@@ -37,6 +37,7 @@ const defaultProject = (P) => ({
   subcontract: 0,
   contingency: 10,
   margin: 35,
+  priceM2: 0,
   client: '',
   address: '',
   currency: 'EUR',
@@ -204,8 +205,21 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs, lang }) {
     const base = labor + over + direct
     const contingency = base * (Number(project.contingency) / 100)
     const cost = base + contingency
-    const fee = cost / (1 - Math.min(Number(project.margin), 90) / 100)
     const area = area0
+    const targetK = 1 / (1 - Math.min(Number(project.margin), 90) / 100)
+    // supervision cost (with its share of direct costs and contingency) is priced by the target margin;
+    // the design stages are priced either by the target margin or by a manual client price per m²
+    const supStage = stages.find((s) => s.id === 'super')
+    const extraK = labor + over ? 1 + (direct + contingency) / (labor + over) : 1
+    const supCost = supStage ? (supStage.labor + supStage.overhead) * extraK : 0
+    const designCost = cost - supCost
+    const priceM2 = Number(project.priceM2) || 0 // manual client price per m² (0 = from the target margin)
+    const designFee = priceM2 > 0 && area > 0 ? priceM2 * area : designCost * targetK
+    const superFee = supCost * targetK
+    const fee = designFee + superFee
+    const effMargin = designFee > 0 ? (1 - designCost / designFee) * 100 : 0
+    const kDesign = designCost > 0 ? designFee / designCost : targetK
+    const kSuper = targetK
     const hoursByRole = active.map((r) => {
       const fixed = perM2(r) || perProject(r)
       const h = stages.reduce((a, s) => a + Number(hours[s.id]?.[r.id] || 0), 0) // for fixed-fee roles the days only drive the schedule
@@ -224,14 +238,14 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs, lang }) {
     // author supervision per month of construction (cost and price with margin)
     const sup = stages.find((s) => s.id === 'super')
     const supMonths = Math.max(1, Number(project.superMonths) || 6)
-    const marginK = 1 / (1 - Math.min(Number(project.margin), 90) / 100)
+    const marginK = targetK
     const supShare = base ? (sup ? (sup.labor + sup.overhead) * (1 + (labor + over ? (direct + contingency) / (labor + over) : 0)) : 0) : 0
     const supCostMonthly = sup ? supShare / supMonths : 0
     const supManual = Number(project.superFeeMonthly) || 0
     const supFeeMonthly = supManual > 0 ? supManual : supCostMonthly * marginK
     const profit = fee - cost
-    const profitPct = Number(project.margin)
-    return { rate, overheadMonthly, overheadPerHour, stages, totalHours, labor, over, direct, contingency, cost, fee, area, hoursByRole, profit, profitPct, weeks, bottleneck, people, inTeam, stageHours: hours, totalDays: totalHours, fixedPay: (r) => r.pay === 'm2' || r.pay === 'project', supMonths, supCostMonthly, supFeeMonthly, hasSuper: Boolean(sup) }
+    const profitPct = fee > 0 ? (profit / fee) * 100 : 0
+    return { rate, overheadMonthly, overheadPerHour, stages, totalHours, labor, over, direct, contingency, cost, fee, area, priceM2, effMargin, kDesign, kSuper, designFee, designCost, hoursByRole, profit, profitPct, weeks, bottleneck, people, inTeam, stageHours: hours, totalDays: totalHours, fixedPay: (r) => r.pay === 'm2' || r.pay === 'project', supMonths, supCostMonthly, supFeeMonthly, hasSuper: Boolean(sup) }
   }, [roles, overhead, project, hours, STAGE_BASE, P])
 
   // ─────────── helpers ───────────
@@ -286,9 +300,9 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs, lang }) {
           <small>{calc.area ? `${fmt(calc.cost / calc.area)} €/м²` : ''}{project.units === 'ft2' && calc.area ? ` (${fmt(calc.cost / calc.area / FT2, 1)} €/ft²)` : ''} · {fmt(calc.totalHours, 1)} раб. дн. · {calc.people} чел. · ≈ {calc.weeks} нед.{calc.bottleneck ? ` (темп задаёт: ${calc.bottleneck.toLowerCase()})` : ''}</small>
         </div>
         <div className="calc-kpi">
-          <span>Рекомендуемый гонорар (маржа {project.margin} %)</span>
+          <span>{calc.priceM2 > 0 ? `Гонорар при цене ${fmt(calc.priceM2)} €/м² (маржа проекта ${fmt(calc.effMargin, 1)} %)` : `Рекомендуемый гонорар (маржа ${project.margin} %)`}</span>
           <strong>{eur(calc.fee)}</strong>
-          <small>{calc.area ? `${fmt(calc.fee / calc.area)} €/м²` : ''}{project.units === 'ft2' && calc.area ? ` (${fmt(calc.fee / calc.area / FT2, 1)} €/ft²)` : ''}{calc.hasSuper ? ` · авторский надзор ${eur(calc.supFeeMonthly)}/мес` : ''}</small>
+          <small>{calc.area ? `дизайн-проект ${eur(calc.designFee)} · ${fmt(calc.designFee / calc.area)} €/м²` : ''}{project.units === 'ft2' && calc.area ? ` (${fmt(calc.designFee / calc.area / FT2, 1)} €/ft²)` : ''}{calc.hasSuper ? ` · авторский надзор ${eur(calc.supFeeMonthly)}/мес` : ''}</small>
         </div>
         <div className="calc-kpi">
           <span>Прибыль при рекомендуемом гонораре</span>
@@ -379,7 +393,11 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs, lang }) {
           <div className="calc-row three">
             <label>Субподряд (инженерия и пр.), €<input type="number" min="0" value={project.subcontract} onChange={(e) => upProj('subcontract', e.target.value)} /></label>
             <label>Резерв на риски, %<input type="number" min="0" value={project.contingency} onChange={(e) => upProj('contingency', e.target.value)} /></label>
-            <label>Целевая маржа, %<input type="number" min="0" max="90" value={project.margin} onChange={(e) => upProj('margin', e.target.value)} /></label>
+            <label>Целевая маржа, %<input type="number" min="0" max="90" value={project.margin} onChange={(e) => upProj('margin', e.target.value)} disabled={Number(project.priceM2) > 0} /></label>
+          </div>
+          <div className="calc-row two">
+            <label>Цена для клиента, €/м² — вручную (0 = по марже)<input type="number" min="0" step="5" value={project.priceM2 ?? 0} onChange={(e) => upProj('priceM2', e.target.value)} /></label>
+            <div className="calc-role-rate"><span>Гонорар за дизайн-проект при этой цене</span><strong>{Number(project.priceM2) > 0 ? `${eur(calc.designFee)} · маржа ${fmt(calc.effMargin, 1)} %` : `— (по марже ${project.margin} %: ${eur(calc.designFee)})`}</strong></div>
           </div>
 
           <h2>Данные для коммерческого предложения</h2>

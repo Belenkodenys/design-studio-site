@@ -298,7 +298,7 @@ export default function ProposalSheet({ P, project, calc, roles, base = '', asse
   const k = 1 / (1 - margin)
   const stageBase = calc.stages.reduce((a, s) => a + s.labor + s.overhead, 0)
   const extra = calc.direct + calc.contingency
-  const priceOf = (s) => (s.labor + s.overhead) * (1 + (stageBase ? extra / stageBase : 0)) * k
+  const priceOf = (s) => (s.labor + s.overhead) * (1 + (stageBase ? extra / stageBase : 0)) * (s.id === 'super' ? (calc.kSuper ?? k) : (calc.kDesign ?? k))
 
   const area = calc.area ?? (ft2mode ? (Number(project.area) || 0) / FT2 : Number(project.area) || 0) // m²
   const ft2 = Math.round(area * FT2)
