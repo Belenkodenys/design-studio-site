@@ -338,6 +338,12 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs, lang }) {
               </label>
             ))}
           </div>
+          {project.stages.super && (
+            <div className="calc-row two" style={{ marginTop: 14 }}>
+              <label>Авторский надзор, месяцев стройки<input type="number" min="1" value={project.superMonths} onChange={(e) => upProj('superMonths', e.target.value)} /></label>
+              <label>Авторский надзор, € в месяц (0 = из расчёта дней)<input type="number" min="0" step="50" value={project.superFeeMonthly ?? 0} onChange={(e) => upProj('superFeeMonthly', e.target.value)} /></label>
+            </div>
+          )}
           <h2>Команда проекта</h2>
           <div className="calc-team">
             {roles.map((r) => {
@@ -387,10 +393,6 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs, lang }) {
               </select>
             </label>
             <label>Курс € → $ (для USD)<input type="number" min="0" step="0.01" value={project.fx} onChange={(e) => upProj('fx', e.target.value)} disabled={project.currency !== 'USD'} /></label>
-            <label>Авторский надзор, месяцев стройки<input type="number" min="1" value={project.superMonths} onChange={(e) => upProj('superMonths', e.target.value)} /></label>
-          </div>
-          <div className="calc-row three">
-            <label>Авторский надзор, € в месяц — вручную (0 = из расчёта дней)<input type="number" min="0" step="50" value={project.superFeeMonthly ?? 0} onChange={(e) => upProj('superFeeMonthly', e.target.value)} /></label>
           </div>
           <p className="calc-hint">Эти поля идут только в PDF коммерческого предложения: обложка, письмо, график, стоимость и график платежей формируются из расчёта автоматически.</p>
         </section>

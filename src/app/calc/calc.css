@@ -36,6 +36,7 @@ html body .calc.calc .calc-kpi strong, html body .calc.calc h1 { font-family: 'O
 .calc-grid .calc-card { margin-bottom: 0; }
 
 .calc-row { display: grid; gap: 14px; margin-bottom: 14px; }
+.calc-row.two { grid-template-columns: repeat(2, 1fr); }
 .calc-row.three { grid-template-columns: repeat(3, 1fr); }
 .calc-row.four { grid-template-columns: repeat(4, 1fr); }
 .calc-unit { display: grid; grid-template-columns: 1fr 72px; gap: 6px; }
@@ -104,7 +105,7 @@ html body .calc.calc .calc-kpi strong, html body .calc.calc h1 { font-family: 'O
 .calc-tabs button.on { background: #1a1a1c; color: #fff; border-color: #1a1a1c; }
 
 @media (max-width: 900px) {
-  .calc-results, .calc-grid, .calc-row.three, .calc-row.four, .calc-team { grid-template-columns: 1fr; }
+  .calc-results, .calc-grid, .calc-row.two, .calc-row.three, .calc-row.four, .calc-team { grid-template-columns: 1fr; }
 }
 @media print {
   .calc, .calc-card, .calc-kpi { background: #fff !important; color: #000 !important; border-color: #ccc !important; }
