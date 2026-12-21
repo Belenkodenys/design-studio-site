@@ -19,7 +19,8 @@ export const PROPOSAL_CSS = String.raw`
 .pp-lead { font-size: 14pt; line-height: 21pt; margin: 0 0 8mm !important; max-width: 132mm; }
 .pp-page > p, .pp-letter, .pp-list { max-width: 132mm; }
 .pp-small, .pp-muted { font-size: 9.5pt; line-height: 13.5pt; color: #555; }
-.pp-gantt { display: block; width: 100%; height: auto; margin: 10mm 0 0; }
+.pp-gantt { display: block; width: 100%; height: auto; margin: 7mm 0 0; }
+.pp-gantt + .pp-note { margin-top: 3mm !important; }
 .pp-note { font-size: 9.5pt; line-height: 14pt; color: #444; margin-top: 7mm !important; max-width: 132mm; text-indent: 0 !important; }
 .pp-note b { color: #111; margin-right: .3em; }
 .pp-head { display: flex; justify-content: space-between; align-items: center; color: #555; padding-bottom: 3mm; margin-bottom: 16mm; border-bottom: .25pt solid #111; }

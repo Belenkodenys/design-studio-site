@@ -77,7 +77,7 @@ const I18N = {
     start: (d) => `Start of the project: ${d}*`,
     startNote: '* The starting date is valid for two weeks after the date of this proposal.',
     workingDays: 'working days', totalLead: 'Total lead time of the design project',
-    scheduleNote: 'after each stage is completed, the time for client adjustments is agreed separately. Time required for revisions, approvals and permits is not included. Stages are carried out partly in parallel; the overall calendar schedule is agreed with the client.',
+    scheduleNote: 'after each stage is completed, the time for client adjustments is agreed separately. Time required for revisions, approvals and permits is not included. FF&E runs alongside the construction documentation and branding runs from the start of the project; the overall calendar schedule is agreed with the client.',
     fees: 'Project fees',
     feesIntro: (t) => `The cost of the design project for the ${t} is calculated as follows:`,
     feesSub: (a) => `Interior design project — ${a}`,
@@ -132,7 +132,7 @@ const I18N = {
     start: (d) => `Начало работ: ${d}*`,
     startNote: '* Дата старта действительна в течение двух недель с даты этого предложения.',
     workingDays: 'рабочих дней', totalLead: 'Общий срок разработки проекта',
-    scheduleNote: 'после завершения каждого этапа время на корректировки согласовывается отдельно. Время на правки, согласования и разрешения не включено. Этапы выполняются частично параллельно; общий календарный график согласовывается с клиентом.',
+    scheduleNote: 'после завершения каждого этапа время на корректировки согласовывается отдельно. Время на правки, согласования и разрешения не включено. FF&E ведётся параллельно с рабочей документацией, брендинг — с начала проекта; общий календарный график согласовывается с клиентом.',
     fees: 'Стоимость проекта',
     feesIntro: (t) => `Стоимость дизайн-проекта (${t}) рассчитывается следующим образом:`,
     feesSub: (a) => `Дизайн-проект интерьера — ${a}`,
@@ -187,7 +187,7 @@ const I18N = {
     start: (d) => `Початок робіт: ${d}*`,
     startNote: '* Дата старту дійсна протягом двох тижнів від дати цієї пропозиції.',
     workingDays: 'робочих днів', totalLead: 'Загальний термін розроблення проєкту',
-    scheduleNote: 'після завершення кожного етапу час на коригування погоджується окремо. Час на правки, погодження та дозволи не включено. Етапи виконуються частково паралельно; загальний календарний графік погоджується з клієнтом.',
+    scheduleNote: 'після завершення кожного етапу час на коригування погоджується окремо. Час на правки, погодження та дозволи не включено. FF&E ведеться паралельно з робочою документацією, брендинг — від початку проєкту; загальний календарний графік погоджується з клієнтом.',
     fees: 'Вартість проєкту',
     feesIntro: (ty) => `Вартість дизайн-проєкту (${ty}) розраховується так:`,
     feesSub: (a) => `Дизайн-проєкт інтер’єру — ${a}`,
@@ -225,13 +225,13 @@ const WORKFLOW = [
 
 // minimal black-and-white Gantt: one bar per stage, sequential, 5-day weeks
 function Gantt({ rows, total, weekLabel, totalLabel, daysLabel }) {
-  const W = 560, labelW = 190, left = labelW, right = W - 4, top = 28, rowH = 34, barH = 12
+  const W = 560, labelW = 190, left = labelW, right = W - 4, top = 26, rowH = 26, barH = 11
   const span = right - left
-  const weeks = Math.max(1, Math.ceil(total / 5))
+  const bars = rows.map((r) => ({ ...r, s: r.start, e: r.end }))
+  const horizon = Math.max(total, ...bars.map((b) => b.e))
+  const weeks = Math.max(1, Math.ceil(horizon / 5))
   const x = (d) => left + (d / (weeks * 5)) * span
   const H = top + rows.length * rowH + 36
-  let acc = 0
-  const bars = rows.map((r) => { const s = acc; acc += r.days; return { ...r, s, e: acc } })
   return (
     <svg className="pp-gantt" viewBox={`0 0 ${W} ${H}`} width="100%" xmlns="http://www.w3.org/2000/svg" fontFamily="Inter, Helvetica, Arial, sans-serif" fill="#111">
       {Array.from({ length: weeks + 1 }, (_, i) => (
@@ -247,10 +247,11 @@ function Gantt({ rows, total, weekLabel, totalLabel, daysLabel }) {
             <text x={0} y={y + 4} fontSize="12">{b.name}</text>
             <line x1={left} x2={right} y1={y} y2={y} stroke="#e4e2dd" strokeWidth="0.5" />
             <rect x={x(b.s)} y={y - barH / 2} width={Math.max(1.5, x(b.e) - x(b.s))} height={barH} fill="#111" />
-            <text x={x(b.e) + 5} y={y + 3.5} fontSize="9.5" fill="#6f6d68">{b.days}</text>
+            {x(b.e) + 20 > right ? <text x={x(b.e) - 5} y={y + 3.5} fontSize="9.5" fill="#fff" textAnchor="end">{b.days}</text> : <text x={x(b.e) + 5} y={y + 3.5} fontSize="9.5" fill="#6f6d68">{b.days}</text>}
           </g>
         )
       })}
+      <line x1={x(total)} x2={x(total)} y1={top - 6} y2={H - 30} stroke="#111" strokeWidth="1.2" />
       <line x1={0} x2={right} y1={H - 24} y2={H - 24} stroke="#111" strokeWidth="0.8" />
       <text x={0} y={H - 8} fontSize="8.5" letterSpacing="1.2" fill="#6f6d68">{(weeks > 8 ? `${totalLabel} · ${weekLabel.toLowerCase()} 1–${weeks}` : totalLabel).toUpperCase()}</text>
       <text x={right} y={H - 8} fontSize="12" textAnchor="end">{total} {daysLabel}</text>
@@ -319,8 +320,20 @@ export default function ProposalSheet({ P, project, calc, roles, base = '', asse
     }
     return Math.max(1, Math.ceil(d))
   }
-  const sched = designStages.map((st) => ({ ...st, days: days(st) }))
-  const totalDays = sched.reduce((a, st) => a + st.days, 0)
+  // stages run partly in parallel: concept → design → working documentation is the critical path;
+  // FF&E and decoration start after the design project; branding runs from day one alongside
+  // and never extends the lead time.
+  const AFTER = { concept: null, design: 'concept', working: 'design', ffe: 'design', decor: 'design', brand: null }
+  const PARALLEL = new Set(['brand'])
+  const plain = designStages.map((st) => ({ ...st, days: days(st) }))
+  const endOf = {}
+  const sched = plain.map((st, i) => {
+    const dep = AFTER[st.id] === undefined ? plain[i - 1]?.id : AFTER[st.id]
+    const start = dep && endOf[dep] != null ? endOf[dep] : 0
+    endOf[st.id] = start + st.days
+    return { ...st, start, end: start + st.days, parallel: PARALLEL.has(st.id) }
+  })
+  const totalDays = Math.max(1, ...sched.filter((st) => !st.parallel).map((st) => st.end))
 
   // payment schedule: first stage 100 % in advance, the rest 50 / 50
   const payments = []
@@ -474,7 +487,7 @@ export default function ProposalSheet({ P, project, calc, roles, base = '', asse
             <tr className="pp-total"><td></td><td>{T.totalLead}</td><td className="pp-num">{totalDays}</td><td className="pp-unit">{T.workingDays}</td></tr>
           </tbody>
         </table>
-        <Gantt rows={sched.map((st) => ({ id: st.id, name: stageName(st), days: st.days }))} total={totalDays} weekLabel={uk ? 'Тиждень' : ru ? 'Неделя' : 'Week'} totalLabel={T.totalLead} daysLabel={T.workingDays} />
+        <Gantt rows={sched.map((st) => ({ id: st.id, name: stageName(st), days: st.days, start: st.start, end: st.end }))} total={totalDays} weekLabel={uk ? 'Тиждень' : ru ? 'Неделя' : 'Week'} totalLabel={T.totalLead} daysLabel={T.workingDays} />
         <p className="pp-note"><b>{uk ? 'Примітка:' : ru ? 'Примечание:' : 'Note:'}</b> {T.scheduleNote}</p>
         <Foot n={++pn} title={T.toc[5]} />
       </div>
