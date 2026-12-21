@@ -353,14 +353,13 @@ function Calculator({ P, roles, setRoles, overhead, setOverhead, tabs, lang }) {
                     <button type="button" onClick={() => set({ n: Math.max(1, (Number(t.n) || 1) - 1) })} disabled={t.on === false}>−</button>
                     <input type="number" min="1" value={t.n ?? 1} onChange={(e) => set({ n: e.target.value })} disabled={t.on === false} />
                     <button type="button" onClick={() => set({ n: (Number(t.n) || 1) + 1 })} disabled={t.on === false}>+</button>
-                    {(r.pay || 'hour') !== 'hour' && <span className="calc-days-fixed">{r.pay === 'm2' ? 'за м²' : 'за проект'}</span>}
-                    <label className="calc-days"><input type="number" min="0" step="0.5" value={t.days ?? ''} placeholder="0" onChange={(e) => set({ days: e.target.value })} disabled={t.on === false} /><span>дн.</span></label>
+                    <span className="calc-days-fixed">{r.pay === 'm2' ? 'за м²' : r.pay === 'project' ? 'за проект' : 'по дням'}</span>
                   </div>
                 </div>
               )
             })}
           </div>
-          <p className="calc-hint">Дни у специалистов «за м²» и «за проект» не влияют на стоимость, только на график. Галочка включает специалиста в проект; «− 1 +» — сколько таких специалистов работают параллельно (влияет на срок); «дн.» — сколько рабочих дней (8 часов) специалист потратит на проект, шаг полдня.</p>
+          <p className="calc-hint">Галочка включает специалиста в проект; «− 1 +» — сколько таких специалистов работают параллельно (влияет на срок). Дни на проект и форма оплаты задаются в разделе «Команда и ставки».</p>
 
           <h2>Прямые расходы</h2>
           <div className="calc-row three">
