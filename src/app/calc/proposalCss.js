@@ -111,18 +111,26 @@ export const PROPOSAL_CSS = String.raw`
 .pp-fees .pp-sub { margin: 6mm 0 3mm; padding-bottom: 2mm; }
 .pp-fees .pp-table td { padding: 1.6mm 0; }
 .pp-fees .pp-table tr.pp-key td { padding-top: 2.5mm; padding-bottom: 2.5mm; }
-.pp-fees .pp-table tr.pp-key-big td.pp-num { font-size: 22pt; }
+.pp-fees .pp-table tr.pp-key-big td.pp-num { font-size: 20pt; }
 .pp-fees .pp-note { font-size: 11pt; line-height: 15pt; margin-top: 3mm !important; }
 .pp-fees .pp-list-sm { font-size: 11.5pt; line-height: 15.5pt; }
 .pp-fees .pp-h1 { margin-bottom: 9mm; }
 .pp-awards { display: flex; align-items: center; gap: 12mm; margin-top: 4mm; }
 .pp-award { height: 14mm; width: auto; object-fit: contain; }
 .pp-award-rbda { height: 9mm; }
-.pp-fees { padding-top: 22mm; }
+.pp-fees { padding-top: 18mm; }
 .pp-fees .pp-h1 { font-size: 23pt; line-height: 27pt; margin-bottom: 5mm; }
 .pp-fees .pp-head { margin-bottom: 10mm; }
 .pp-fees .pp-sub { margin: 4mm 0 2mm; }
 .pp-fees .pp-note { font-size: 9.5pt; line-height: 12.5pt; margin-top: 3mm !important; }
 .pp-fees .pp-list-sm { font-size: 11pt; line-height: 14.5pt; }
 .pp-fees .pp-table { font-size: 14pt; }
+.pp-sched td { padding: 1.5mm 0; }
+.pp-sched + .pp-foot { }
+.pp-page:has(.pp-sched) .pp-h1 { margin-bottom: 9mm; }
+.pp-page:has(.pp-sched) .pp-sub { margin-top: 0; }
+.pp-sched .pp-unit { width: 34mm; }
+.pp-fees .pp-table td { padding: 1.3mm 0; }
+.pp-fees .pp-head { margin-bottom: 7mm; }
+.pp-fees .pp-list-sm li { padding: .2mm 0; }
 `

@@ -492,7 +492,7 @@ export default function ProposalSheet({ P, project, calc, roles, base = '', asse
         <h1 className="pp-h1 num">{"2\u2003" + T.schedule}</h1>
         <div className="pp-sub">{T.start(startText)}</div>
         <p className="pp-note" style={{ marginTop: 0 }}>{T.startNote}</p>
-        <table className="pp-table">
+        <table className="pp-table pp-sched">
           <tbody>
             {sched.map((st, i) => (
               <tr key={st.id}><td className="pp-idx">2.{i + 1}</td><td>{stageName(st)}</td><td className="pp-num">{st.days}</td><td className="pp-unit">{T.workingDays}</td></tr>
