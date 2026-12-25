@@ -10,6 +10,13 @@ export const projects = [
     image: '/projects/belenko-interior-design-sixth-key-miami-cocktail-bar-01.webp',
     images: [
       '/projects/belenko-interior-design-sixth-key-miami-cocktail-bar-01.webp',
+      '/projects/belenko-interior-design-sixth-key-miami-cocktail-bar-07.webp',
+      '/projects/belenko-interior-design-sixth-key-miami-cocktail-bar-08.webp',
+      '/projects/belenko-interior-design-sixth-key-miami-cocktail-bar-09.webp',
+      '/projects/belenko-interior-design-sixth-key-miami-cocktail-bar-10.webp',
+      '/projects/belenko-interior-design-sixth-key-miami-cocktail-bar-11.webp',
+      '/projects/belenko-interior-design-sixth-key-miami-cocktail-bar-12.webp',
+      '/projects/belenko-interior-design-sixth-key-miami-cocktail-bar-13.webp',
       '/projects/belenko-interior-design-sixth-key-miami-cocktail-bar-02.webp',
       '/projects/belenko-interior-design-sixth-key-miami-cocktail-bar-03.webp',
       '/projects/belenko-interior-design-sixth-key-miami-cocktail-bar-04.webp',
