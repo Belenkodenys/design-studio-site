@@ -2544,7 +2544,7 @@ export default function ClientLanding() {
 
       {/* Sixth Key, Miami — first card after the hero, on laptop and phone */}
       <section className="proposal-modules-row proposal-hero-film proposal-sixth-key-row" aria-label="Sixth Key Miami">
-        <VideoModule src="/projects/belenko-design-sixth-key-miami-film.mp4" alt="Sixth Key, Miami — film by Belenko Design Studio" poster="/projects/belenko-interior-design-sixth-key-miami-poster-colour-2x.webp" logo="/projects/belenko-interior-design-sixth-key-miami-logo-white.png" logoAlt="Sixth Key Miami" />
+        <VideoModule src="/projects/belenko-design-sixth-key-miami-film.mp4" alt="Sixth Key, Miami — film by Belenko Design Studio" poster="/projects/belenko-interior-design-sixth-key-miami-bar-interior-poster-colour-2x.webp" logo="/projects/belenko-interior-design-sixth-key-miami-logo-white.png" logoAlt="Sixth Key Miami" />
       </section>
 
       <section className="proposal-intro-video-stage proposal-burlesque-stage proposal-hero-film" aria-label="Burlesque dance show">
