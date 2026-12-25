@@ -2734,6 +2734,9 @@ html .proposal-statement-text--bold {
    clear of the Play button in the lower third. */
 .proposal-mimosa-burger-row .vmod-logo { max-width: clamp(200px, 56%, 440px); }
 
+/* Sixth Key: logo 30% smaller than the standard card logo. */
+.proposal-sixth-key-row .vmod-logo { max-width: calc(0.7 * clamp(290px, 77%, 610px)); max-height: 70%; }
+
 .proposal-process-frame--tall .proposal-process-title { font-size: clamp(14px, 1.4vw, 19px); left: clamp(14px, 1.8vw, 22px); bottom: clamp(12px, 1.6vw, 20px); }
 
 /* Phones: the two Pixi films sit at the level of the panel before them
