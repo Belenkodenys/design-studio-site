@@ -2293,7 +2293,7 @@ export default function ClientLanding() {
       <div className="proposal-statement-hold proposal-statement-hold--words" aria-hidden="true" />
 
       <section className="proposal-modules-row tl-stmt-2 proposal-agata-row" aria-label="Agatha">
-        <VideoModule src="/projects/belenko-design-agatha-restaurant-interior-film.mp4" alt="Agatha restaurant interior — film by Belenko Design Studio" poster="/projects/belenko-interior-design-agata-poster2-colour-2x.webp" logo="/projects/belenko-interior-design-agata-logo-white.png" logoAlt="Agatha" />
+        <VideoModule src="/projects/belenko-design-agatha-restaurant-interior-film.mp4" alt="Agatha restaurant interior — film by Belenko Design Studio" poster="/projects/belenko-interior-design-agatha-restaurant-crystal-ceiling-poster-colour-2x.webp" logo="/projects/belenko-interior-design-agata-logo-white.png" logoAlt="Agatha" />
       </section>
 
       <section className="proposal-modules-row proposal-mimosa-row proposal-pair-second" aria-label="Mimosa">
@@ -2321,7 +2321,7 @@ export default function ClientLanding() {
 
 
       <section className="proposal-modules-row proposal-monkeys-row tl-stmt-3" aria-label="12 Monkeys">
-        <VideoModule src="/projects/belenko-design-12-monkeys-bar-odesa-interior.mp4" alt="12 Monkeys bar interior, Odesa — film by Belenko Design Studio" poster="/projects/belenko-interior-design-monkeys2-poster3-colour-2x.webp" logo="/projects/belenko-interior-design-12-monkeys-old-logo-white.png" logoAlt="12 Monkeys" />
+        <VideoModule src="/projects/belenko-design-12-monkeys-bar-odesa-interior.mp4" alt="12 Monkeys bar interior, Odesa — film by Belenko Design Studio" poster="/projects/belenko-interior-design-12-monkeys-bar-odesa-chandelier-poster-colour-2x.webp" logo="/projects/belenko-interior-design-12-monkeys-old-logo-white.png" logoAlt="12 Monkeys" />
       </section>
 
       <section className="proposal-modules-row proposal-monkeys-row proposal-final-row proposal-pair-second" aria-label="Cent Aura">

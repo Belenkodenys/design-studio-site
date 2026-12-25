@@ -24,7 +24,7 @@ const RESTAURANT_DESIGN_LANGS = {
 // Pictures on the home page: hero slides and the covers of the project films.
 const HOME_IMAGES = [
   ...[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((n) => `/belenko-studio-hero-${n}.jpg`),
-  ...['intro-poster-colour', 'pixi-poster3', 'agata-poster2-colour', 'video3-poster-colour', 'saint-poster2-colour', 'monkeys2-poster3-colour', 'cent-aura-poster-colour', 'nikos-poster2-colour'].map(
+  ...['intro-poster-colour', 'pixi-poster3', 'agatha-restaurant-crystal-ceiling-poster-colour', 'video3-poster-colour', 'saint-poster2-colour', '12-monkeys-bar-odesa-chandelier-poster-colour', 'cent-aura-poster-colour', 'nikos-poster2-colour'].map(
     (n) => `/projects/belenko-interior-design-${n}-2x.webp`
   )
 ]
