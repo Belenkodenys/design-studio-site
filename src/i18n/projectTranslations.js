@@ -1,4 +1,22 @@
 export const projectTranslations = {
+  45: {
+    en: {
+      title: 'Sixth Key',
+      description: 'A 120-seat cocktail lounge on the sixth floor of the historic Miami Woman’s Club, overlooking Biscayne Bay. The interior turns to Old Hollywood: burgundy lacquered beams under a mirrored ceiling, crystal chandeliers, red velvet curtains and tall palms. Dark veined marble, houndstooth bar stools and armchairs with a tiger pattern set the tone up close, while small brass table lamps keep the light low and personal. The room is built for live performance, so the show happens among the guests.'
+    },
+    uk: {
+      title: 'Sixth Key',
+      description: 'Коктейльний лаунж на 120 місць на шостому поверсі історичної будівлі Miami Woman’s Club з видом на затоку Біскейн. Інтер’єр відсилає до старого Голлівуду: бордові лаковані балки під дзеркальною стелею, кришталеві люстри, портьєри з червоного оксамиту та високі пальми. Зблизька тон задають темний мармур із прожилками, барні стільці з візерунком «гусяча лапка» та крісла з тиграми, а невеликі латунні лампи на столах лишають світло приглушеним і особистим. Зал розрахований на живі виступи, тож шоу відбувається просто серед гостей.'
+    },
+    ru: {
+      title: 'Sixth Key',
+      description: 'Коктейльный лаунж на 120 мест на шестом этаже исторического здания Miami Woman’s Club с видом на залив Бискейн. Интерьер отсылает к старому Голливуду: бордовые лаковые балки под зеркальным потолком, хрустальные люстры, портьеры из красного бархата и высокие пальмы. Вблизи тон задают тёмный мрамор с прожилками, барные стулья с узором «гусиная лапка» и кресла с тиграми, а небольшие латунные лампы на столах оставляют свет приглушённым и личным. Зал рассчитан на живые выступления, поэтому шоу происходит прямо среди гостей.'
+    },
+    es: {
+      title: 'Sixth Key',
+      description: 'Un cocktail lounge de 120 plazas en la sexta planta del histórico Miami Woman’s Club, con vistas a la bahía Vizcaína. El interior mira al viejo Hollywood: vigas lacadas en burdeos bajo un techo de espejo, lámparas de araña de cristal, cortinas de terciopelo rojo y palmeras altas. De cerca, el tono lo marcan el mármol oscuro veteado, los taburetes de pata de gallo y las butacas con estampado de tigres, mientras las pequeñas lámparas de latón mantienen una luz baja e íntima. La sala está pensada para el directo, así que el espectáculo sucede entre los invitados.'
+    }
+  },
   44: {
     en: {
       title: 'Tamuda Bay',

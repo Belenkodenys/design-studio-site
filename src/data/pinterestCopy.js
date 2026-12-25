@@ -2,6 +2,7 @@
 // style: what people type into Pinterest search ("<style> interior design").
 // features: true of the venue as a whole, so they fit any photo of it.
 export const pinterestCopy = {
+  45: { style: 'Cocktail lounge', features: ['burgundy lacquered beams and a mirrored ceiling', 'crystal chandeliers, red velvet and palms', 'dark marble and brass table lamps'] },
   43: { style: 'Boutique hotel', features: ['vaulted plaster ceilings and arched oak doors', 'limewashed walls, brass and bouclé', 'warm Mediterranean light'] },
   42: { style: 'Greek restaurant', features: ['wood, marble and a double-height hall', 'ceramic pebble ceiling installation', 'wrought-iron spiral stair and fluted stone columns'] },
   37: { style: 'French brasserie', features: ['mahogany, red velvet and crystal chandeliers', 'classic mosaic floor', 'Parisian brasserie mood'] },

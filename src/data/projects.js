@@ -1,5 +1,23 @@
 export const projects = [
   {
+    id: 45,
+    title: 'Sixth Key',
+    category: 'Bar',
+    location: 'Miami, Florida, USA',
+    year: '2026',
+    description: 'A 120-seat cocktail lounge on the sixth floor of the historic Miami Woman’s Club, overlooking Biscayne Bay. The interior turns to Old Hollywood: burgundy lacquered beams under a mirrored ceiling, crystal chandeliers, red velvet curtains and tall palms. Dark veined marble, houndstooth bar stools and armchairs with a tiger pattern set the tone up close, while small brass table lamps keep the light low and personal. The room is built for live performance, so the show happens among the guests.',
+    services: ['Interior Design', 'Branding'],
+    image: '/projects/belenko-interior-design-sixth-key-miami-cocktail-bar-01.webp',
+    images: [
+      '/projects/belenko-interior-design-sixth-key-miami-cocktail-bar-01.webp',
+      '/projects/belenko-interior-design-sixth-key-miami-cocktail-bar-02.webp',
+      '/projects/belenko-interior-design-sixth-key-miami-cocktail-bar-03.webp',
+      '/projects/belenko-interior-design-sixth-key-miami-cocktail-bar-04.webp',
+      '/projects/belenko-interior-design-sixth-key-miami-cocktail-bar-05.webp',
+      '/projects/belenko-interior-design-sixth-key-miami-cocktail-bar-06.webp'
+    ]
+  },
+  {
     id: 44,
     title: 'Tamuda Bay',
     category: 'Hotel',
