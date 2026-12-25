@@ -699,21 +699,13 @@ function MobileWarped({ data, label }) {
   )
 }
 
-// Giant statement that fills the whole screen edge to edge and is revealed word by word:
-// the panel stays pinned while the empty "hold" block after it scrolls past, and every
-// step of that scroll (one turn of the wheel, one swipe) brings the next word up from
-// below. Scrolling back takes them away again. Each line is fitted to the full width and
-// to its share of the height, so the letters reach all four edges of the screen.
-const WSTMT_HOLD = 2   // gestures the finished statement withstands before it is thrown apart
-
-function WordsStatement({ desktop, phone, fit = true, logo = false, byLine = false, still = false }) {
+// Giant statement that fills the whole screen edge to edge: a plain, still slide. The text is
+// simply there — nothing plays, nothing holds the page. Each line is fitted to the full width
+// and to its share of the height, so the letters reach all four edges of the screen.
+function WordsStatement({ desktop, phone, fit = true, logo = false }) {
   const ref = useRef(null)
   const [isPhone, setIsPhone] = useState(false)
-  const [shown, setShown] = useState(0)
   const lines = isPhone ? phone : desktop
-  const total = lines.reduce((n, l) => n + l.length, 0)
-  // long statements come up a line per gesture, short ones a word per gesture
-  const stopsKey = byLine ? lines.map((l) => l.length).join(',') : ''
 
   useEffect(() => {
     const mql = window.matchMedia('(max-width: 720px)')
@@ -731,14 +723,18 @@ function WordsStatement({ desktop, phone, fit = true, logo = false, byLine = fal
     let dead = false
     const fitNow = () => {
       if (dead) return
+      // The panel is as tall as the largest phone viewport; the text is sized for the smallest one
+      // (100svh) and centred. Neither changes when the browser bar folds, so the letters never
+      // resize while the page is being scrolled.
+      el.style.height = '100svh'
+      const visH = Math.min(panel.clientHeight, el.offsetHeight || panel.clientHeight)
       // a margin around the statement: the letters stop short of the edges of the screen
       const padX = Math.round(Math.max(18, panel.clientWidth * 0.05))
-      const padY = Math.round(Math.max(18, Math.min(panel.clientHeight, window.innerHeight || panel.clientHeight) * 0.06))
+      const padY = Math.round(Math.max(18, visH * 0.06))
+      const top = Math.round((panel.clientHeight - visH) / 2) + padY
       el.style.boxSizing = 'border-box'
-      el.style.padding = `${padY}px ${padX}px`
-      // the panel is as tall as the largest phone viewport; the text keeps to the part that is visible now
-      const visH = Math.min(panel.clientHeight, window.innerHeight || panel.clientHeight)
-      el.style.height = `${visH}px`
+      el.style.padding = `${top}px ${padX}px`
+      el.style.height = `${panel.clientHeight}px`
       const W = panel.clientWidth - padX * 2, H = visH - padY * 2
       const rows = Array.from(el.querySelectorAll('.wstmt-line'))
       if (!W || !H || !rows.length) return
@@ -768,331 +764,35 @@ function WordsStatement({ desktop, phone, fit = true, logo = false, byLine = fal
     if (document.fonts && document.fonts.load) document.fonts.load("400 100px Anton").then(fitNow).catch(() => {})
     const ro = new ResizeObserver(fitNow)
     ro.observe(panel)
-    window.addEventListener('resize', fitNow)
-    return () => { dead = true; ro.disconnect(); window.removeEventListener('resize', fitNow) }
+    return () => { dead = true; ro.disconnect() }
   }, [isPhone, fit])
 
+  // Only the menu bar steps aside while the statement is on the screen.
   useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    const panel = el.closest('.proposal-statement')
+    const panel = ref.current && ref.current.closest('.proposal-statement')
     const hold = panel && panel.nextElementSibling
-    if (!panel || !hold) { setShown(total); return }
-    if (still) {
-      // a still statement: the words are simply there — no word-by-word play, no page stop, no scatter.
-      // Only the menu bar still steps aside while the statement is on the screen.
-      setShown(total)
-      const front = () => {
-        const vh = window.innerHeight
-        panel.classList.toggle('is-front', panel.getBoundingClientRect().top <= vh * 0.5 && hold.getBoundingClientRect().bottom > vh * 0.5)
-      }
-      front()
-      window.addEventListener('scroll', front, { passive: true })
-      window.addEventListener('resize', front)
-      return () => { panel.classList.remove('is-front'); window.removeEventListener('scroll', front); window.removeEventListener('resize', front) }
-    }
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setShown(total); return }
-    const stops = []
-    if (stopsKey) stopsKey.split(',').reduce((n, l) => { stops.push(n + Number(l)); return n + Number(l) }, 0)
-    else for (let n = 1; n <= total; n += 1) stops.push(n)
-    const nextStop = (c) => stops.find((s) => s > c) ?? total
-    const prevStop = (c) => { let r = 0; for (const s of stops) if (s < c) r = s; return r }
-    const END = total + 1 + WSTMT_HOLD   // 0…total: words come up one by one; then WSTMT_HOLD gestures only make the text spring; END: the words scatter and the next screen comes
-    let raf = 0, lastY = window.scrollY, vel = 0
-    let cur = 0             // position in the sequence, 0…END
-    let dir = 0             // direction of the last real scroll: 1 down, -1 up
-    let locked = false      // the page is held on this statement
-    let done = false        // this statement has been passed (until the visitor scrolls back above it)
-    let coolUntil = 0, gestureAt = 0   // a wheel gesture counts once (its inertia is ignored)
-    let touchY = null
-    let safety = 0
-    let leaving = false     // the words are flying apart; gestures wait
-    // A visitor who scrolls fast (looking for something further down) is simply let through:
-    // no stop, the statement is just there. Someone who scrolls slowly, looking around, gets the
-    // word-by-word play.
-    let speed = 0, lastT = performance.now()   // recent peak scroll speed, px per ms
-    let flick = false                          // phones: the last swipe was a quick flick (its momentum counts as fast)
-    let touchT = 0, lastTouchEnd = 0
-    let skipUp = false                         // passing back up in a hurry: no stop either
-    const fastNow = () => flick || speed > Math.max(1.4, window.innerHeight * 0.0022)
-    const root = document.documentElement
-    const coarse = window.matchMedia('(pointer: coarse)').matches
-    // time to read: once the whole statement is up it cannot be sent away before this many ms
-    let fullAt = 0
-    const READ = 400 + 25 * el.querySelectorAll('.wstmt-ch').length
-    const show = (n) => { if (n === total && cur < total) fullAt = performance.now(); cur = n; setShown((s) => (s === n ? s : n)) }
-    let nudgeT = 0
-    const nudge = (n) => {
-      el.style.setProperty('--wn', `${-(3 + n * 3.5)}vh`)
-      clearTimeout(nudgeT)
-      nudgeT = setTimeout(() => el.style.setProperty('--wn', '0px'), 190)
-    }
-    const kick = () => { vel = 150; if (!raf) raf = requestAnimationFrame(sync) }
-
-    // The page stops on the statement: while it is locked nothing scrolls, and every separate
-    // wheel turn or swipe brings up exactly one word. After the last word a few more gestures
-    // only make the text spring, then the page is released.
-    const pinY = () => Math.round(hold.getBoundingClientRect().top + window.scrollY - panel.offsetHeight)   // the panel exactly at the top of the screen
-    let watchdog = 0
-    const lock = () => {
-      if (locked) return
-      locked = true
-      // Watchdog: whatever happens (missed touch events in an in-app browser, a stuck timer),
-      // the page is never held on this statement for more than a few seconds.
-      clearTimeout(watchdog)
-      watchdog = setTimeout(() => {
-        if (!locked) return
-        leaving = false
-        show(total)
-        unlock(true)
-        const y = Math.round(hold.getBoundingClientRect().bottom + window.scrollY)
-        if (window.scrollY < y - 4) window.scrollTo({ top: y, behavior: 'smooth' })
-      }, 5000)
-      // the scroll that brought the visitor here (and its inertia) is spent on stopping
-      gestureAt = performance.now(); coolUntil = gestureAt + 450
-      dir = 0
-      // touch screens: stop the page itself (and its momentum); with a mouse the wheel is simply swallowed
-      if (coarse) root.style.overflow = 'hidden'
-      window.scrollTo({ top: pinY(), behavior: 'instant' })   // at once: the page's CSS smooth scrolling must not turn the stop into a glide
-    }
-    function unlock(finished) {
-      if (!locked) return
-      locked = false
-      clearTimeout(safety)
-      clearTimeout(watchdog)
-      root.style.overflow = ''
-      dir = 0
-      if (finished) done = true
-    }
-    // forward: the next word comes up; when the whole statement has been read, one more gesture
-    // throws the words apart in all directions and the next screen slides in.
-    // back: the words fly together again, then leave one per gesture.
-    const step = (fwd) => {
-      if (leaving) return
-      // still reading: the text only hops, nothing leaves yet
-      if (coarse && fwd && cur >= total && performance.now() < fullAt + READ) { nudge(1); return }
-      if (fwd) {
-        const was = cur
-        if (cur < total) show(nextStop(cur))
-        else show(END)                         // the statement is complete: the very next gesture sends it away (phones too — extra "hold" hops read as a frozen page)
-        // the statement is complete but not leaving yet: it hops up (higher each time) and falls
-        // back — a hint to keep scrolling
-        if (was >= total && cur < END) nudge(cur - total)
-        else kick()
-        if (cur >= END) {
-          // the page stays put while the words fly apart, and only then the next screen slides in
-          leaving = true
-          clearTimeout(safety)
-          safety = setTimeout(() => {
-            leaving = false
-            if (!locked) return
-            unlock(true)
-            if (cur < END) return
-            const y = Math.round(hold.getBoundingClientRect().bottom + window.scrollY)
-            if (window.scrollY < y - 4) window.scrollTo({ top: y, behavior: 'smooth' })
-          }, 320)
-        }
-      } else {
-        clearTimeout(safety)
-        if (cur > total) show(cur - 1)
-        else if (cur === total) {
-          // going back up from the complete statement: the letters fly off the top, then the page moves up
-          show(-1)
-          leaving = true
-          safety = setTimeout(() => {
-            leaving = false
-            if (!locked) return
-            const y = Math.max(0, pinY() - window.innerHeight)
-            done = false
-            unlock(false)
-            window.scrollTo({ top: y, behavior: 'smooth' })
-          }, 1300)
-          return
-        }
-        else if (cur > 0) show(prevStop(cur))
-        vel = -150; if (!raf) raf = requestAnimationFrame(sync)
-        if (cur <= 0) { done = false; unlock(false) }
-      }
-    }
-
-    function sync() {
-      raf = 0
+    if (!hold) return
+    const front = () => {
       const vh = window.innerHeight
-      const pr = panel.getBoundingClientRect()
-      const hr = hold.getBoundingClientRect()
-      if (dir > 0) skipUp = false
-      if (pr.top > vh * 0.6 && !locked) { done = false; skipUp = false; show(0) }                                        // back above the section: start over
-      else if (!locked && dir < 0 && cur === total && pr.top > vh * 0.12) show(-1)                                         // passing back up without the play: the letters fly off the top
-      else if (!locked && done && dir > 0 && cur < 0 && pr.top < vh * 0.12) show(total)                                    // …and turned round again: the statement is back
-      else if (coarse && !locked && !done && dir > 0 && pr.top < vh * 0.55 && hr.top > vh * 0.35 && fastNow()) { done = true; show(total) }   // fast scroll down: let through, the statement is simply there
-      else if (!locked && !done && dir > 0 && pr.top <= 1 && hr.top > vh * 0.35) { const hurry = fastNow(); lock(); if (!coarse || hurry) show(total); else if (cur < 1) show(stops[0]) }       // slow arrival from above: hold the page, first word
-      else if (!locked && done && dir < 0 && cur >= END && hr.bottom > vh * 0.2 && hr.top < vh - 2) show(total)             // coming back up: the letters gather again as soon as the card shows
-      else if (!locked && done && !skipUp && dir < 0 && hr.top >= vh - 2) {                                             // back from below
-        if (fastNow() || pr.top > vh * 0.2) { skipUp = true; show(total) }                                              // in a hurry: let through
-        else { lock(); if (cur >= total) show(total) }                                                                  // slowly: hold it again, words leave one by one
-      }
-      else if (!locked && done && dir > 0 && cur === total && hr.bottom < vh * 0.85) show(END)                             // passing on without the play: the letters fly apart as the next screen comes
-      else if (!locked && !done && dir > 0 && hr.top <= vh * 0.35) { done = true; if (cur < total) show(total) }        // carried past without stopping
-      // the page was moved some other way (keyboard, scrollbar): let go, keep the words as they are
-      if (locked && !coarse && Math.abs(window.scrollY - pinY()) > vh * 0.25) {
-        const below = window.scrollY > pinY()
-        unlock(false)
-        done = below
-      }
-      // the menu bar stays away while this statement is on the screen
-      panel.classList.toggle('is-front', pr.top <= vh * 0.5 && hr.bottom > vh * 0.5)
-      // rubber band: while the page is moving (or on every gesture) the statement is dragged
-      // a little and stretched, then springs back
-      vel *= 0.84
-      const seen = pr.top < vh && pr.bottom > 0
-      const v = seen ? Math.max(-1, Math.min(1, vel / 160)) : 0
-      el.style.setProperty('--wb', `${(v * 34).toFixed(1)}px`)
-      el.style.setProperty('--ws', (1 + Math.abs(v) * 0.09).toFixed(3))
-      el.style.setProperty('--wk', `${(v * -3).toFixed(2)}deg`)
-      if (Math.abs(vel) > 0.4) raf = requestAnimationFrame(sync)
-      else { el.style.setProperty('--wb', '0px'); el.style.setProperty('--ws', '1'); el.style.setProperty('--wk', '0deg') }
+      panel.classList.toggle('is-front', panel.getBoundingClientRect().top <= vh * 0.5 && hold.getBoundingClientRect().bottom > vh * 0.5)
     }
-    const on = () => {
-      const y = window.scrollY
-      vel = Math.max(-260, Math.min(260, vel + (y - lastY)))
-      const now = performance.now()
-      const dt = Math.max(4, now - lastT)
-      speed = dt > 250 ? 0 : Math.max(Math.abs(y - lastY) / dt, speed * 0.8)
-      lastT = now
-      if (y !== lastY && !locked) dir = y > lastY ? 1 : -1
-      lastY = y
-      if (!raf) raf = requestAnimationFrame(sync)
-    }
-    const onWheel = (e) => {
-      if (!locked || !e.deltaY) return
-      if (e.cancelable) e.preventDefault()
-      const now = performance.now()
-      // the same gesture still rolling (inertia) — an endless spin counts again every 0.9 s
-      if (now < coolUntil && now - gestureAt < 900) { coolUntil = Math.max(coolUntil, now + 140); return }
-      coolUntil = now + 420
-      gestureAt = now
-      step(e.deltaY > 0)
-    }
-    const onTouchStart = (e) => { touchY = e.touches[0].clientY; touchT = performance.now(); flick = false }
-    const onTouchMove = (e) => {
-      if (!locked || touchY === null) return
-      if (e.cancelable) e.preventDefault()                  // the page does not move under the finger
-    }
-    const onTouchEnd = (e) => {
-      if (touchY === null) return
-      const t0 = e.changedTouches && e.changedTouches[0]
-      const dy = t0 ? touchY - t0.clientY : 0               // > 0: swipe up (page would go down)
-      touchY = null
-      // a quick flick, or swipes coming one right after another: the visitor is in a hurry
-      const now = performance.now()
-      const v = Math.abs(dy) / Math.max(30, now - touchT)
-      flick = !locked && Math.abs(dy) > 30 && (v > 1.2 || (v > 0.5 && now - lastTouchEnd < 600))
-      lastTouchEnd = now
-      if (!locked) return
-      if (dy > 24) step(true)                               // swipe up — the next word
-      else if (dy < -24) step(false)                        // swipe down — the last word flies away
-    }
-    sync()
-    window.addEventListener('scroll', on, { passive: true })
-    window.addEventListener('resize', on)
-    window.addEventListener('wheel', onWheel, { passive: false })
-    window.addEventListener('touchstart', onTouchStart, { passive: true })
-    window.addEventListener('touchmove', onTouchMove, { passive: false })
-    window.addEventListener('touchend', onTouchEnd, { passive: true })
-    window.addEventListener('touchcancel', onTouchEnd, { passive: true })
-    return () => {
-      unlock(false)
-      clearTimeout(safety)
-      clearTimeout(watchdog)
-      clearTimeout(nudgeT)
-      panel.classList.remove('is-front')
-      window.removeEventListener('scroll', on); window.removeEventListener('resize', on)
-      window.removeEventListener('wheel', onWheel); window.removeEventListener('touchstart', onTouchStart)
-      window.removeEventListener('touchmove', onTouchMove); window.removeEventListener('touchend', onTouchEnd)
-      window.removeEventListener('touchcancel', onTouchEnd)
-      cancelAnimationFrame(raf)
-    }
-  }, [total, stopsKey, still])
+    front()
+    window.addEventListener('scroll', front, { passive: true })
+    window.addEventListener('resize', front)
+    return () => { panel.classList.remove('is-front'); window.removeEventListener('scroll', front); window.removeEventListener('resize', front) }
+  }, [])
 
-  // Falling down, the letters leave the card: copies of them drop in a fixed layer above the page,
-  // so they shower over the next section as it comes in.
-  useEffect(() => {
-    const el = ref.current
-    if (!el || !(shown > total + WSTMT_HOLD)) return
-    // only when the card is really on the screen (not already covered by the sections after it)
-    const after = el.closest('.proposal-statement')?.nextElementSibling
-    if (after && after.getBoundingClientRect().bottom <= 4) return
-    const src = Array.from(el.querySelectorAll('.wstmt-ch'))
-    const shots = src.map((ch) => {
-      const r = ch.getBoundingClientRect()
-      const cs = getComputedStyle(ch)
-      return { r, cs, ch, sx: ch.offsetWidth ? r.width / ch.offsetWidth : 1 }
-    })
-    const layer = document.createElement('div')
-    layer.className = 'wstmt-fall'
-    layer.setAttribute('aria-hidden', 'true')
-    shots.forEach(({ r, cs, ch, sx }) => {
-      if (!r.width || !r.height) return
-      const box = document.createElement('span')
-      box.style.left = `${r.left}px`
-      box.style.top = `${r.top}px`
-      box.style.width = `${r.width}px`
-      box.style.height = `${r.height}px`
-      ;['--ox', '--oy', '--or', '--od'].forEach((v) => box.style.setProperty(v, ch.style.getPropertyValue(v)))
-      const g = document.createElement('i')
-      g.textContent = ch.textContent
-      g.style.fontFamily = cs.fontFamily
-      g.style.fontSize = cs.fontSize
-      g.style.fontWeight = cs.fontWeight
-      g.style.lineHeight = cs.lineHeight
-      g.style.textTransform = cs.textTransform
-      g.style.transform = `scaleX(${sx.toFixed(4)})`
-      box.appendChild(g)
-      layer.appendChild(box)
-    })
-    document.body.appendChild(layer)
-    const raf1 = requestAnimationFrame(() => requestAnimationFrame(() => layer.classList.add('is-go')))
-    const gone = setTimeout(() => layer.remove(), 2000)
-    return () => { cancelAnimationFrame(raf1); clearTimeout(gone); layer.remove() }
-  }, [shown, total])
-
-  let i = 0
-  let j = 0
   return (
     <>
-    <h2 ref={ref} className={`wstmt${fit ? '' : ' wstmt--center'}${still ? ' wstmt--still' : ''}${shown > total + WSTMT_HOLD ? ' is-scatter' : shown < 0 ? ' is-scatter is-up' : ''}`} aria-label={desktop.map((l) => l.join(' ')).join(' ')}>
+    <h2 ref={ref} className={`wstmt${fit ? '' : ' wstmt--center'}`} aria-label={desktop.map((l) => l.join(' ')).join(' ')}>
       {lines.map((line, li) => (
         <span className="wstmt-line" key={`${isPhone ? 'p' : 'd'}${li}`} aria-hidden="true">
-          <span className="wstmt-fit">
-            {line.map((w, wi) => {
-              const k = i++
-              return (
-                <span className={`wstmt-word${shown > total + WSTMT_HOLD || shown < 0 ? ' is-out' : k < shown ? ' is-on' : ''}`} key={k}>
-                  {wi > 0 ? '\u00a0' : ''}
-                  {Array.from(w).map((ch, ci) => {
-                    // the letters crumble: each one drops off the bottom with its own delay, drift and spin
-                    const n = j++
-                    const drift = ((n * 37) % 17) - 8
-                    const drop = 115 + ((n * 53) % 40)
-                    const spin = ((n * 71) % 140) - 70
-                    const wait = (n * 97) % 380
-                    return (
-                      <span className="wstmt-ch" key={ci} style={{ '--ox': `${drift}vw`, '--oy': `${drop}vh`, '--or': `${spin}deg`, '--od': `${wait}ms` }}>{ch}</span>
-                    )
-                  })}
-                </span>
-              )
-            })}
-          </span>
+          <span className="wstmt-fit">{line.join('\u00a0')}</span>
         </span>
       ))}
     </h2>
     {logo && (
-      // the studio logo under the statement: it swings in like a hanging sign once the text is complete
-      <img
-        className={`wstmt-logo${still ? ' wstmt-logo--still' : ''}${shown < 0 ? ' is-out is-up' : shown > total + WSTMT_HOLD ? ' is-out' : shown >= total ? ' is-on' : ''}`}
-        src="/belenko-logo-white.png" alt="Belenko" width="871" height="134" decoding="async"
-      />
+      <img className="wstmt-logo" src="/belenko-logo-white.png" alt="Belenko" width="871" height="134" decoding="async" />
     )}
     </>
   )
@@ -2538,7 +2238,7 @@ export default function ClientLanding() {
       </header>
 
       <section className="proposal-statement proposal-statement--cds proposal-statement--words proposal-statement--words-dark proposal-statement--words-center" aria-label="Destinations, not venues">
-        <WordsStatement fit={false} logo still desktop={[['Destinations,', 'not', 'venues']]} phone={[['Destinations,'], ['not', 'venues']]} />
+        <WordsStatement fit={false} logo desktop={[['Destinations,', 'not', 'venues']]} phone={[['Destinations,'], ['not', 'venues']]} />
       </section>
       <div className="proposal-statement-hold proposal-statement-hold--words" aria-hidden="true" />
 
@@ -2588,7 +2288,7 @@ export default function ClientLanding() {
       </section>
 
       <section className="proposal-statement proposal-statement--concept proposal-statement--words" aria-label="Our approach">
-        <WordsStatement byLine desktop={[['Concepts', 'from'], ['the', 'first', 'idea'], ['to', 'the', 'first', 'guests']]} phone={[['Concepts'], ['from', 'the'], ['first', 'idea'], ['to', 'the'], ['first'], ['guests']]} />
+        <WordsStatement desktop={[['Concepts', 'from'], ['the', 'first', 'idea'], ['to', 'the', 'first', 'guests']]} phone={[['Concepts'], ['from', 'the'], ['first', 'idea'], ['to', 'the'], ['first'], ['guests']]} />
       </section>
       <div className="proposal-statement-hold proposal-statement-hold--words" aria-hidden="true" />
 
@@ -2610,7 +2310,7 @@ export default function ClientLanding() {
       </section>
 
       <section className="proposal-statement proposal-statement--branding proposal-statement--words" aria-label="Branding">
-        <WordsStatement byLine desktop={[['Branding', 'that'], ['reinforces'], ['the', 'concept']]} phone={[['Branding'], ['that'], ['reinforces'], ['the'], ['concept']]} />
+        <WordsStatement desktop={[['Branding', 'that'], ['reinforces'], ['the', 'concept']]} phone={[['Branding'], ['that'], ['reinforces'], ['the'], ['concept']]} />
         {/* orange starburst sticker: the link to the Branding page */}
         <a href="/branding" className="wstmt-sticker" aria-label="Check our branding work">
           <svg className="wstmt-sticker-burst" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50.0,0.0 56.9,11.1 67.1,3.0 69.8,15.8 82.1,11.7 80.3,24.6 93.3,25.0 87.1,36.5 99.2,41.3 89.5,50.0 99.2,58.7 87.1,63.5 93.3,75.0 80.3,75.4 82.1,88.3 69.8,84.2 67.1,97.0 56.9,88.9 50.0,100.0 43.1,88.9 32.9,97.0 30.2,84.2 17.9,88.3 19.7,75.4 6.7,75.0 12.9,63.5 0.8,58.7 10.5,50.0 0.8,41.3 12.9,36.5 6.7,25.0 19.7,24.6 17.9,11.7 30.3,15.8 32.9,3.0 43.1,11.1" /></svg>
@@ -2637,7 +2337,7 @@ export default function ClientLanding() {
       </section>
 
       <section className="proposal-statement proposal-statement--ideas proposal-statement--words" aria-label="All ideas in one place">
-        <WordsStatement byLine desktop={[['All', 'ideas'], ['you', 'need'], ['in', 'one', 'place']]} phone={[['All'], ['ideas'], ['you', 'need'], ['in', 'one'], ['place']]} />
+        <WordsStatement desktop={[['All', 'ideas'], ['you', 'need'], ['in', 'one', 'place']]} phone={[['All'], ['ideas'], ['you', 'need'], ['in', 'one'], ['place']]} />
       </section>
       <div className="proposal-statement-hold proposal-statement-hold--words" aria-hidden="true" />
 
