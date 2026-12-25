@@ -1473,7 +1473,7 @@ const MAP_PINS = [
 // are transparent panels that roll up over it (the existing pair mechanics).
 // ---------------------------------------------------------------------------
 const CARD_AR = [
-  ['proposal-burlesque-stage', 16 / 9], ['proposal-fitz-row', 9 / 16], ['proposal-chou-party-row', 9 / 16],
+  ['proposal-sixth-key-row', 9 / 16], ['proposal-burlesque-stage', 16 / 9], ['proposal-fitz-row', 9 / 16], ['proposal-chou-party-row', 9 / 16],
   ['proposal-mimosa-burger-row', 9 / 16], ['proposal-coco-row', 9 / 16], ['proposal-mamaliga-row', 9 / 16],
   ['proposal-bella-film-row', 9 / 16], ['proposal-pixi-stage', 16 / 9], ['proposal-agata-row', 9 / 16],
   ['proposal-mimosa-row', 2 / 3], ['proposal-saint-stage', 16 / 9], ['proposal-olive-stage', 16 / 9], ['proposal-pixi-film-row', 9 / 16],
@@ -2541,6 +2541,11 @@ export default function ClientLanding() {
         <WordsStatement fit={false} logo still desktop={[['Destinations,', 'not', 'venues']]} phone={[['Destinations,'], ['not', 'venues']]} />
       </section>
       <div className="proposal-statement-hold proposal-statement-hold--words" aria-hidden="true" />
+
+      {/* Sixth Key, Miami — first card after the hero (laptop/desktop only, see the CSS) */}
+      <section className="proposal-modules-row proposal-hero-film proposal-sixth-key-row" aria-label="Sixth Key Miami">
+        <VideoModule src="/projects/belenko-design-sixth-key-miami-film.mp4" alt="Sixth Key, Miami — film by Belenko Design Studio" poster="/projects/belenko-interior-design-sixth-key-miami-poster-colour-2x.webp" logo="/projects/belenko-interior-design-sixth-key-miami-logo-white.png" logoAlt="Sixth Key Miami" />
+      </section>
 
       <section className="proposal-intro-video-stage proposal-burlesque-stage proposal-hero-film" aria-label="Burlesque dance show">
         <VideoModule src="/projects/belenko-design-chou-chou-burlesque-dance-show.mp4" alt="Burlesque dance show in a restaurant interior by Belenko Design Studio" poster="/projects/belenko-design-barcelona-restaurant-interior-design-burlesque-dancers-mirrored-bar-poster.webp" posterMobile="/projects/belenko-design-barcelona-restaurant-interior-design-burlesque-dancers-mirrored-bar-poster-mobile.webp" logo="/projects/belenko-interior-design-burlesque-logo-white.png" logoAlt="Burlesque" landscape />

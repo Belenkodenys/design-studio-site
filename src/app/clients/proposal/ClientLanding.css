@@ -1168,6 +1168,7 @@ html .proposal-hero-note {
 
 /* Fitz (portrait film, second video after the hero — between Burlesque and
    the showreel, so it must sit at their z-level, not the modules' default). */
+.proposal-stack > .proposal-sixth-key-row,
 .proposal-stack > .proposal-fitz-row,
 .proposal-stack > .proposal-chou-party-row,
 .proposal-stack > .proposal-mimosa-burger-row,
@@ -1196,6 +1197,7 @@ html .proposal-hero-note {
 }
 @media (max-width: 720px) {
   /* Phones: this row (12 Monkeys cocktails + Ladies Room) is laptop/desktop only. */
+  .proposal-stack > .proposal-sixth-key-row,
   .proposal-stack > .proposal-ladies-row,
   .proposal-stack > .proposal-monkeys-cocktails-row,
   .proposal-stack > .proposal-fitz-evening-row,
