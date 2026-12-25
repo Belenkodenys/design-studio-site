@@ -2542,7 +2542,7 @@ export default function ClientLanding() {
       </section>
       <div className="proposal-statement-hold proposal-statement-hold--words" aria-hidden="true" />
 
-      {/* Sixth Key, Miami — first card after the hero (laptop/desktop only, see the CSS) */}
+      {/* Sixth Key, Miami — first card after the hero, on laptop and phone */}
       <section className="proposal-modules-row proposal-hero-film proposal-sixth-key-row" aria-label="Sixth Key Miami">
         <VideoModule src="/projects/belenko-design-sixth-key-miami-film.mp4" alt="Sixth Key, Miami — film by Belenko Design Studio" poster="/projects/belenko-interior-design-sixth-key-miami-poster-colour-2x.webp" logo="/projects/belenko-interior-design-sixth-key-miami-logo-white.png" logoAlt="Sixth Key Miami" />
       </section>
