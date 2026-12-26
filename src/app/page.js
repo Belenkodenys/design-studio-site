@@ -90,7 +90,7 @@ const homeVideosLd = {
       "@type": "VideoObject",
       "name": "12 Monkeys bar, Odesa — interior design by Belenko Design",
       "description": "Film of the 12 Monkeys bar in Odesa designed by Belenko Design Studio.",
-      "thumbnailUrl": "https://www.belenko.design/projects/belenko-interior-design-12-monkeys-poster-colour-2x.webp",
+      "thumbnailUrl": "https://www.belenko.design/projects/belenko-interior-design-12-monkeys-bar-chandelier-cascade-poster-2x.webp",
       "contentUrl": "https://www.belenko.design/projects/belenko-design-12-monkeys-bar-odesa-film.mp4",
       "uploadDate": "2026-12-03",
       "duration": "PT0M26S",
